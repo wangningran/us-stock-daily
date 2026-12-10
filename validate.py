@@ -89,9 +89,22 @@ def validate(day_dir: Path) -> dict:
     return {"errors": errors, "warnings": warnings, "external_numbers": external, "tokens": tokens}
 
 
+def record(day_dir: Path, r: dict) -> None:
+    """写入 validation.json；第一次校验的结果单独保留，用于统计试运行的首轮错误率。"""
+    p = day_dir / "validation.json"
+    prev = json.loads(p.read_text()) if p.exists() else {}
+    summary = {"errors": r["errors"], "external": len(r["external_numbers"]), "tokens": r["tokens"]}
+    prev.setdefault("first_pass", summary)
+    prev["final"] = summary
+    prev["passes"] = prev.get("passes", 0) + 1
+    p.write_text(json.dumps(prev, ensure_ascii=False, indent=1))
+
+
 if __name__ == "__main__":
     d = Path(sys.argv[1])
     r = validate(d)
+    if "--record" in sys.argv:
+        record(d, r)
     print(f"事实引用 {r['tokens']} 处；外部数字（待核）{len(r['external_numbers'])} 句；错误 {len(r['errors'])} 条")
     for e in r["errors"]:
         print("  ✗", e)

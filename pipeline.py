@@ -96,7 +96,7 @@ def bar(df: pd.DataFrame, day: pd.Timestamp):
 
 
 # ---------------------------------------------------------------- 分析
-def build(day_arg: str | None):
+def build(day_arg: str | None, skip_existing: bool = False):
     all_syms = (list(C.INDICES) + list(C.SECTORS) + list(C.THEMES) + list(C.CROSS_ASSET)
                 + list(C.GLOBAL) + list(C.STOCKS))
     data = download(all_syms)
@@ -105,6 +105,9 @@ def build(day_arg: str | None):
     if day not in spx.index:
         raise SystemExit(f"{day.date()} 不是美股交易日，或数据尚未更新")
     ds = day.strftime("%Y-%m-%d")
+    if skip_existing and (ROOT / "data" / ds / "report.html").exists():
+        print(f"SKIP {ds}：日报已存在（休市日或重复运行）")
+        return None
     fs = FactStore(ds)
     A: dict = {"date": ds, "weekday": "一二三四五六日"[day.weekday()]}
 
@@ -286,4 +289,6 @@ def earnings_calendar(day: pd.Timestamp) -> list[dict]:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--date")
-    build(ap.parse_args().date)
+    ap.add_argument("--skip-existing", action="store_true", help="当天日报已存在则跳过")
+    a = ap.parse_args()
+    build(a.date, a.skip_existing)
