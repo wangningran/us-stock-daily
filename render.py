@@ -1,0 +1,339 @@
+"""第 4 层：把 事实库 + 分析结果 + 解读稿 渲染成日报（HTML + Markdown）。
+
+- 表格里的数字全部直接取自事实库，不经过 AI。
+- 解读稿里的 {{事实 id}} 在这里替换成数字。
+- 发布前先跑 validate；有错误就拒绝渲染（--force 可强制出草稿）。
+
+用法：python render.py data/2026-12-09 [--force]
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+import config as C
+from validate import TOKEN, validate
+
+UP_COLOR, DOWN_COLOR = "#d93025", "#188038"   # 中文习惯：红涨绿跌
+
+
+class Ctx:
+    def __init__(self, d: Path):
+        self.dir = d
+        self.facts = json.loads((d / "facts.json").read_text())["facts"]
+        self.A = json.loads((d / "analysis.json").read_text())
+        p = d / "narrative.json"
+        self.N = json.loads(p.read_text()) if p.exists() else {}
+
+    # ---------- 数字格式
+    def fmt(self, fid: str | None, mod: str = "") -> str:
+        if not fid or fid not in self.facts:
+            return "—"
+        f = self.facts[fid]
+        v, u, dec = f["value"], f["unit"], f["decimals"]
+        if mod == "abs":
+            v = abs(v)
+        sign = "+" if v > 0 and mod != "abs" and u in ("pct", "pp", "bp") else ""
+        if u == "pct":
+            return f"{sign}{v:,.{dec}f}%"
+        if u == "pct_plain":
+            return f"{v:.{dec}f}%"
+        if u == "pp":
+            return f"{sign}{v:.{dec}f} 个百分点"
+        if u == "bp":
+            return f"{sign}{v:.{dec}f} 个基点"
+        if u == "pctlevel":
+            return f"{v:.{dec}f}%"
+        if u == "usd":
+            return f"{v:,.{dec}f} 美元"
+        if u == "x":
+            return f"{v:.{dec}f} 倍"
+        if u == "count":
+            return f"{v:,.0f}"
+        return f"{v:,.{dec}f}"
+
+    def val(self, fid):
+        return self.facts[fid]["value"] if fid in self.facts else 0
+
+    def fill(self, text: str) -> str:
+        return TOKEN.sub(lambda m: self.fmt(m.group(1), (m.group(2) or "").lstrip("|")), text)
+
+
+# ---------- 统一的“块”结构，同时输出 HTML 和 Markdown
+class Doc:
+    def __init__(self):
+        self.blocks = []
+
+    def h(self, level, text): self.blocks.append(("h", level, text))
+    def p(self, text, cls=""): self.blocks.append(("p", text, cls))
+    def ul(self, items): self.blocks.append(("ul", items))
+    def table(self, head, rows, align=None): self.blocks.append(("table", head, rows, align))
+    def raw(self, html_str, md=""): self.blocks.append(("raw", html_str, md))
+
+    def md(self) -> str:
+        out = []
+        for b in self.blocks:
+            if b[0] == "h":
+                out.append("#" * b[1] + " " + strip(b[2]))
+            elif b[0] == "p":
+                out.append(strip(b[1]))
+            elif b[0] == "ul":
+                out.append("\n".join(f"- {strip(i)}" for i in b[1]))
+            elif b[0] == "table":
+                out.append("| " + " | ".join(b[1]) + " |\n| " + " | ".join("---" for _ in b[1]) + " |\n"
+                           + "\n".join("| " + " | ".join(strip(c) for c in r) + " |" for r in b[2]))
+            elif b[0] == "raw" and b[2]:
+                out.append(b[2])
+        return "\n\n".join(out) + "\n"
+
+    def html(self) -> str:
+        out = []
+        for b in self.blocks:
+            if b[0] == "h":
+                out.append(f"<h{b[1]}>{b[2]}</h{b[1]}>")
+            elif b[0] == "p":
+                out.append(f"<p class='{b[2]}'>{tags(b[1])}</p>")
+            elif b[0] == "ul":
+                out.append("<ul>" + "".join(f"<li>{tags(i)}</li>" for i in b[1]) + "</ul>")
+            elif b[0] == "table":
+                al = b[3] or ["l"] * len(b[1])
+                th = "".join(f"<th class='{a}'>{c}</th>" for c, a in zip(b[1], al))
+                trs = "".join("<tr>" + "".join(f"<td class='{a}'>{tags(c)}</td>" for c, a in zip(r, al)) + "</tr>" for r in b[2])
+                out.append(f"<div class='tw'><table><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>")
+            elif b[0] == "raw":
+                out.append(b[1])
+        return "\n".join(out)
+
+
+def strip(s: str) -> str:
+    return re.sub(r"<[^>]+>", "", s)
+
+
+def tags(s: str) -> str:
+    s = s.replace("【事实】", "<span class='tag fact'>事实</span>")
+    s = s.replace("【解读】", "<span class='tag view'>解读</span>")
+    s = s.replace("【本报判断】", "<span class='tag ours'>本报判断</span>")
+    s = re.sub(r"\[(S\d+)\]", r"<sup class='src'><a href='#\1'>\1</a></sup>", s)
+    return s
+
+
+def colored(ctx: Ctx, fid, mod=""):
+    v = ctx.val(fid)
+    color = UP_COLOR if v > 0 else DOWN_COLOR if v < 0 else "inherit"
+    return f"<span style='color:{color}'>{ctx.fmt(fid, mod)}</span>"
+
+
+# ---------- 各版块
+def build(ctx: Ctx) -> Doc:
+    A, N, D = ctx.A, ctx.N, Doc()
+    F = ctx.fill
+
+    # 今日要点
+    D.h(2, "今日要点")
+    if N.get("headline"):
+        D.p(f"<strong>{F(N['headline'])}</strong>", "lead")
+    if N.get("key_points"):
+        D.ul([F(x) for x in N["key_points"]])
+    else:
+        D.ul(auto_points(ctx))
+
+    # 指数
+    D.h(2, "指数表现")
+    rows = [[i["name"], ctx.fmt(i["close"]), colored(ctx, i["chg_pct"]), colored(ctx, i["low_pct"]), colored(ctx, i["high_pct"])]
+            for i in A["indices"]]
+    D.table(["指数", "收盘", "涨跌幅", "盘中最低", "盘中最高"], rows, ["l", "r", "r", "r", "r"])
+    b = A["breadth"]
+    D.p(f"【事实】个股池 {b['total']} 只股票中，上涨 {ctx.fmt(b['up'])} 只、下跌 {ctx.fmt(b['down'])} 只。", "note")
+    for t in N.get("indices", []):
+        D.p(F(t))
+
+    # 板块
+    D.h(2, "板块轮动")
+    D.raw(sector_bars(ctx), "")
+    if A.get("chip_vs_software"):
+        D.p(f"【事实】半导体（SMH）与软件（IGV）的涨跌幅差为 {ctx.fmt(A['chip_vs_software'])}；最强与最弱板块相差 {ctx.fmt(A['sector_spread'])}。", "note")
+    for t in N.get("sectors", []):
+        D.p(F(t))
+
+    # 宏观与全球
+    D.h(2, "宏观与全球联动")
+    for t in N.get("macro", []):
+        D.p(F(t))
+    D.h(3, "利率、美元与商品")
+    D.table(["品种", "收盘", "变动"], [[x["name"], ctx.fmt(x["close"]), colored(ctx, x["chg"])] for x in A["cross_asset"]], ["l", "r", "r"])
+    if A.get("curve"):
+        D.p(f"【事实】10 年期与 3 个月美债利差为 {ctx.fmt(A['curve'])}。", "note")
+    D.h(3, "海外市场")
+    D.table(["市场", "交易日", "收盘", "涨跌幅"], [[g["name"], g["date"][5:], ctx.fmt(g["close"]), colored(ctx, g["chg_pct"])] for g in A["global"]],
+            ["l", "l", "r", "r"])
+    for t in N.get("global", []):
+        D.p(F(t))
+
+    # 个股异动
+    D.h(2, "个股异动")
+    D.p(f"筛选规则：涨跌幅绝对值 ≥ {C.MOVER_MIN_ABS_PCT}%，或剔除大盘贝塔后的超额涨跌 ≥ {C.MOVER_MIN_ABNORMAL} 个百分点，按超额涨跌排序。", "note")
+    mv = N.get("movers", {})
+    rows = []
+    for m in A["movers"]:
+        n = mv.get(m["symbol"], {})
+        rows.append([f"{m['name']}（{m['symbol']}）", colored(ctx, m["chg_pct"]), colored(ctx, m["abn_pp"]),
+                     ctx.fmt(m["vol_ratio"]), F(n.get("why", "<span class='todo'>原因待补</span>")), F(n.get("view", ""))])
+    D.table(["个股", "涨跌幅", "超额涨跌", "量比", "【事实】直接原因", "【本报判断】"], rows, ["l", "r", "r", "r", "l", "l"])
+
+    # 财报
+    if N.get("earnings"):
+        D.h(2, "财报预期差")
+        for t in N["earnings"].get("text", []):
+            D.p(F(t))
+        if N["earnings"].get("table"):
+            tb = N["earnings"]["table"]
+            D.table(tb["head"], [[F(c) for c in r] for r in tb["rows"]])
+
+    # 历史对照
+    D.h(2, "历史对照")
+    if not A["history"]:
+        D.p("今天的走势没有触发历史对照条件（只在大涨大跌或盘中大幅反转时启用）。", "note")
+    for h in A["history"]:
+        D.h(3, h["label"])
+        if h.get("fwd1_mean"):
+            D.table(["样本数", "次日平均", "次日上涨概率", "5 日平均", "5 日中位数", "5 日上涨概率"],
+                    [[ctx.fmt(h["n"]), colored(ctx, h["fwd1_mean"]), ctx.fmt(h["fwd1_win"]), colored(ctx, h["fwd5_mean"]),
+                      colored(ctx, h["fwd5_median"]), ctx.fmt(h["fwd5_win"])]], ["r"] * 6)
+            D.p(f"对比基准：1990 年以来所有交易日的 5 日上涨概率为 {ctx.fmt('HIST.base.fwd5_win')}，5 日平均涨跌 {ctx.fmt('HIST.base.fwd5_mean')}。", "note")
+        else:
+            D.p(f"样本只有 {ctx.fmt(h['n'])} 个，少于 {C.HISTORY_MIN_SAMPLES} 个，不计算平均值，只列个例。", "note")
+        if h["recent"]:
+            D.p("最近几次：" + "；".join(f"{r['date']}（当天 {r['ret']:+.2f}%，之后 5 日 {r['fwd5']:+.2f}%）" for r in h["recent"]), "note")
+    for t in N.get("history", []):
+        D.p(F(t))
+
+    # 多空
+    if N.get("bull_bear"):
+        D.h(2, "多空观点")
+        D.table(["", "看多的理由", "看空的理由"], [[F(c) for c in r] for r in N["bull_bear"]])
+        if N.get("pivot"):
+            D.p(F(N["pivot"]))
+
+    # 明日关注
+    D.h(2, "下一交易日关注")
+    exp = lambda e: "，".join(x for x in (
+        f"EPS 约 {e['eps_est']:.2f} 美元" if e.get("eps_est") else "",
+        f"收入约 {e['rev_est'] / 1e8:,.0f} 亿美元" if e.get("rev_est") else "") if x) or "—"
+    rows = [[e["date"][5:], f"{e['name']}（{e['symbol']}）财报", exp(e) + "<sup class='src'><a href='#Y'>Y</a></sup>",
+             e.get("note", "—")] for e in A["earnings"]]
+    named = {r[1] for r in N.get("next_day", [])}
+    rows = [r for r in rows if r[1] not in named]
+    rows += [[F(c) for c in r] for r in N.get("next_day", [])]
+    rows.sort(key=lambda r: r[0])
+    D.table(["日期", "事项", "预期", "看点"], rows)
+    if N.get("watchlist"):
+        D.p(F(N["watchlist"]))
+
+    # 来源
+    D.h(2, "来源")
+    src = [f"<span id='Y'>Y</span> 行情与财报日历：雅虎财经（{len(ctx.facts)} 条事实，取数时间 {next(iter(ctx.facts.values()))['fetched_at']} UTC）"]
+    for s in N.get("sources", []):
+        src.append(f"<span id='{s['id']}'>{s['id']}</span> <a href='{html.escape(s['url'])}'>{html.escape(s['title'])}</a>（{s.get('type', '媒体')}，待核）")
+    D.ul(src)
+    return D
+
+
+def auto_points(ctx: Ctx) -> list[str]:
+    """没有 AI 解读稿时，按规则生成的要点（纯数据版）。"""
+    A = ctx.A
+    spx = next(i for i in A["indices"] if i["symbol"] == "^GSPC")
+    pts = [f"【事实】标普 500 收于 {ctx.fmt(spx['close'])}，涨跌幅 {ctx.fmt(spx['chg_pct'])}，盘中最低 {ctx.fmt(spx['low_pct'])}。"]
+    s0, s1 = A["sectors"][0], A["sectors"][-1]
+    pts.append(f"【事实】最强板块为{s0['name']}（{ctx.fmt(s0['chg_pct'])}），最弱为{s1['name']}（{ctx.fmt(s1['chg_pct'])}）。")
+    if A["movers"]:
+        m = A["movers"][0]
+        pts.append(f"【事实】超额涨跌最大的个股是{m['name']}（{ctx.fmt(m['chg_pct'])}，量比 {ctx.fmt(m['vol_ratio'])}）。")
+    return pts
+
+
+def sector_bars(ctx: Ctx) -> str:
+    rows = ctx.A["sectors"] + ctx.A["themes"]
+    mx = max(abs(r["chg"]) for r in rows) or 1
+    out = ["<div class='bars'>"]
+    for r in rows:
+        v = r["chg"]
+        w = abs(v) / mx * 48
+        color = UP_COLOR if v > 0 else DOWN_COLOR
+        left = 50 if v >= 0 else 50 - w
+        cls = " theme" if r["group"] == "theme" else ""
+        out.append(f"<div class='bar{cls}'><span class='bl'>{r['name']}</span><span class='bt'>"
+                   f"<i style='left:{left}%;width:{w}%;background:{color}'></i><b class='axis'></b></span>"
+                   f"<span class='bv' style='color:{color}'>{v:+.2f}%</span></div>")
+    out.append("</div>")
+    return "".join(out)
+
+
+CSS = """
+:root{--ink:#1f2328;--muted:#656d76;--line:#e6e8eb;--bg:#fff;--soft:#f6f8fa}
+*{box-sizing:border-box}body{margin:0;background:var(--soft);color:var(--ink);font:15px/1.7 -apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+main{max-width:860px;margin:0 auto;background:var(--bg);padding:40px 44px 56px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+header{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:8px}
+header .kicker{color:var(--muted);font-size:13px;letter-spacing:.08em}
+h1{font-size:28px;margin:4px 0 6px}h2{font-size:19px;margin:34px 0 10px;padding-top:14px;border-top:1px solid var(--line)}h3{font-size:15px;margin:20px 0 6px;color:#333}
+.status{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;margin-right:6px}
+.ok{background:#e6f4ea;color:#137333}.bad{background:#fce8e6;color:#c5221f}.warn{background:#fef7e0;color:#8a6100}
+p.lead{font-size:17px;margin:10px 0}p.note{color:var(--muted);font-size:13px}
+.tag{display:inline-block;font-size:11px;padding:0 6px;border-radius:4px;margin-right:4px;vertical-align:1px;font-weight:600}
+.tag.fact{background:#e8f0fe;color:#1a56c4}.tag.view{background:#fef3e0;color:#a15c00}.tag.ours{background:#f3e8fd;color:#7b2cbf}
+sup.src a{font-size:10px;color:#1a56c4;text-decoration:none;margin-left:2px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}th{background:var(--soft);font-weight:600;text-align:left}
+td.r,th.r{text-align:right;white-space:nowrap}
+.todo{color:#b06000;font-style:italic}
+.bars{margin:10px 0 4px}.bar{display:flex;align-items:center;gap:10px;height:24px;font-size:13px}
+.bar.theme .bl{font-style:italic}.bl{width:84px;text-align:right;color:#333}.bt{position:relative;flex:1;height:14px}
+.bt i{position:absolute;top:0;height:14px;border-radius:2px;opacity:.85}.bt .axis{position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1px solid #999}
+.bv{width:64px;font-variant-numeric:tabular-nums}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+footer li{margin:2px 0}
+@media(max-width:640px){main{padding:24px 16px}.bl{width:64px}}
+"""
+
+
+def render(day_dir: Path, force: bool = False) -> Path:
+    v = validate(day_dir)
+    if v["errors"] and not force:
+        print("✗ 校验未通过，拒绝发布：")
+        for e in v["errors"]:
+            print("  ", e)
+        sys.exit(1)
+    ctx = Ctx(day_dir)
+    D = build(ctx)
+    A = ctx.A
+    if v["errors"]:
+        status = f"<span class='status bad'>校验未通过 {len(v['errors'])} 处 · 草稿</span>"
+    else:
+        status = "<span class='status ok'>数字校验通过</span>"
+    ext = len(v["external_numbers"])
+    if ext:
+        status += f"<span class='status warn'>外部来源数字 {ext} 句待核</span>"
+    mode = "AI 解读版" if ctx.N else "纯数据版"
+    head = (f"<header><div class='kicker'>美股深度日报 · {mode} · 自动生成</div>"
+            f"<h1>{A['date'][:4]} 年 {int(A['date'][5:7])} 月 {int(A['date'][8:])} 日（周{A['weekday']}）</h1>{status}</header>")
+    foot = ("<footer><strong>校验报告</strong><ul>"
+            f"<li>事实库 {len(ctx.facts)} 条；正文引用事实 {v['tokens']} 处，全部由程序填数。</li>"
+            f"<li>外部来源数字 {ext} 句（来自新闻或公告，接入一手数据前标为待核）：</li>"
+            + "".join(f"<li style='margin-left:16px'>{html.escape(strip(ctx.fill(x['sentence'])))}</li>" for x in v["external_numbers"])
+            + "".join(f"<li class='todo'>{html.escape(e)}</li>" for e in v["errors"])
+            + "<li>标签说明：<span class='tag fact'>事实</span>可核对的数据或公告；<span class='tag view'>解读</span>机构或媒体观点，注明出处；"
+              "<span class='tag ours'>本报判断</span>日报自己的推断，日后复盘。</li>"
+            "<li>本日报仅做信息整理与解读，不构成投资建议。</li></ul></footer>")
+    page = (f"<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
+            f"<title>美股深度日报 {A['date']}</title><style>{CSS}</style></head><body><main>{head}{D.html()}{foot}</main></body></html>")
+    out_html = day_dir / "report.html"
+    out_html.write_text(page)
+    (day_dir / "report.md").write_text(f"# 美股深度日报 · {A['date']}（{mode}）\n\n" + D.md())
+    print(f"[render] {out_html}  （{mode}；错误 {len(v['errors'])}，待核 {ext}）")
+    return out_html
+
+
+if __name__ == "__main__":
+    render(Path(sys.argv[1]), "--force" in sys.argv)

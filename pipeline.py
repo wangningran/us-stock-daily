@@ -1,0 +1,289 @@
+"""第 1 层 + 第 2 层：采集行情 → 事实库 → 规则分析。
+
+用法：
+    python pipeline.py                # 自动选最近一个已收盘交易日
+    python pipeline.py --date 2026-12-09
+
+输出（data/<日期>/）：
+    facts.json     事实库：每条事实有 id、数值、单位、来源、取数时间
+    analysis.json  分析结果：只引用事实 id，不直接写数字
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import warnings
+from datetime import datetime, time, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import pandas as pd
+import yfinance as yf
+
+import config as C
+
+warnings.filterwarnings("ignore")
+ET = ZoneInfo("America/New_York")
+ROOT = Path(__file__).parent
+
+
+# ---------------------------------------------------------------- 事实库
+class FactStore:
+    def __init__(self, asof: str):
+        self.asof = asof
+        self.fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        self.facts: dict[str, dict] = {}
+
+    def add(self, fid: str, label: str, value: float, unit: str, symbol: str, date: str, decimals: int = 2):
+        if value is None or (isinstance(value, float) and math.isnan(value)):
+            return None
+        self.facts[fid] = {
+            "id": fid,
+            "label": label,
+            "value": round(float(value), 6),
+            "unit": unit,           # pct | pp | bp | pts | usd | x | level | count
+            "decimals": decimals,
+            "symbol": symbol,
+            "date": date,
+            "source": C.SOURCE_NAME,
+            "url": C.SOURCE_URL.format(symbol=symbol),
+            "fetched_at": self.fetched_at,
+        }
+        return fid
+
+    def dump(self, path: Path):
+        path.write_text(json.dumps({"asof": self.asof, "fetched_at": self.fetched_at,
+                                    "facts": self.facts}, ensure_ascii=False, indent=1))
+
+
+def fid(symbol: str, field: str) -> str:
+    clean = symbol.replace("^", "").replace("=", "").replace(".", "_").replace("-", "_")
+    return f"{clean}.{field}"
+
+
+# ---------------------------------------------------------------- 采集
+def download(symbols: list[str], period: str = "2y") -> dict[str, pd.DataFrame]:
+    raw = yf.download(symbols, period=period, group_by="ticker", auto_adjust=False,
+                      progress=False, threads=True)
+    out = {}
+    for s in symbols:
+        try:
+            df = raw[s].dropna(subset=["Close"])
+        except KeyError:
+            continue
+        if len(df):
+            df.index = pd.to_datetime(df.index).tz_localize(None).normalize()
+            out[s] = df
+    return out
+
+
+def last_closed_session(spx: pd.DataFrame) -> pd.Timestamp:
+    """最近一个已收盘的美股交易日（收盘 16:00 ET 后再留 20 分钟让数据落定）。"""
+    now = datetime.now(ET)
+    last = spx.index[-1]
+    if last.date() == now.date() and now.time() < time(16, 20):
+        return spx.index[-2]
+    return last
+
+
+def bar(df: pd.DataFrame, day: pd.Timestamp):
+    """取 <= day 的最后一根 K 线及其前一根；海外市场可能与美股日期不同。"""
+    sub = df[df.index <= day]
+    if len(sub) < 2:
+        return None, None
+    return sub.iloc[-1], sub.iloc[-2]
+
+
+# ---------------------------------------------------------------- 分析
+def build(day_arg: str | None):
+    all_syms = (list(C.INDICES) + list(C.SECTORS) + list(C.THEMES) + list(C.CROSS_ASSET)
+                + list(C.GLOBAL) + list(C.STOCKS))
+    data = download(all_syms)
+    spx = data["^GSPC"]
+    day = pd.Timestamp(day_arg) if day_arg else last_closed_session(spx)
+    if day not in spx.index:
+        raise SystemExit(f"{day.date()} 不是美股交易日，或数据尚未更新")
+    ds = day.strftime("%Y-%m-%d")
+    fs = FactStore(ds)
+    A: dict = {"date": ds, "weekday": "一二三四五六日"[day.weekday()]}
+
+    def price_facts(sym, name, group):
+        cur, prev = bar(data[sym], day)
+        if cur is None:
+            return None
+        d = cur.name.strftime("%Y-%m-%d")
+        chg = cur.Close / prev.Close - 1
+        ids = {
+            "close": fs.add(fid(sym, "close"), f"{name} 收盘", cur.Close, "level", sym, d),
+            "chg_pct": fs.add(fid(sym, "chg_pct"), f"{name} 涨跌幅", chg * 100, "pct", sym, d),
+            "low_pct": fs.add(fid(sym, "low_pct"), f"{name} 盘中最低相对前收", (cur.Low / prev.Close - 1) * 100, "pct", sym, d),
+            "high_pct": fs.add(fid(sym, "high_pct"), f"{name} 盘中最高相对前收", (cur.High / prev.Close - 1) * 100, "pct", sym, d),
+        }
+        return {"symbol": sym, "name": name, "group": group, "date": d, "chg": chg * 100, **ids}
+
+    # 指数
+    A["indices"] = [r for s, n in C.INDICES.items() if s in data and (r := price_facts(s, n, "index"))]
+
+    # 板块 + 主题，按涨跌排序
+    secs = [r for s, n in C.SECTORS.items() if s in data and (r := price_facts(s, n, "sector"))]
+    A["sectors"] = sorted(secs, key=lambda r: -r["chg"])
+    A["themes"] = [r for s, n in C.THEMES.items() if s in data and (r := price_facts(s, n, "theme"))]
+    if len(A["themes"]) == 2:
+        smh, igv = A["themes"]
+        A["chip_vs_software"] = fs.add("SPREAD.SMH_IGV", "半导体减软件涨跌幅差", smh["chg"] - igv["chg"], "pp", "SMH", ds)
+    A["sector_spread"] = fs.add("SPREAD.SECTOR", "最强与最弱板块涨跌幅差", secs and (A["sectors"][0]["chg"] - A["sectors"][-1]["chg"]), "pp", "XLK", ds)
+
+    # 跨资产
+    xa = []
+    for s, (n, kind) in C.CROSS_ASSET.items():
+        if s not in data:
+            continue
+        cur, prev = bar(data[s], day)
+        if cur is None:
+            continue
+        d = cur.name.strftime("%Y-%m-%d")
+        row = {"symbol": s, "name": n, "kind": kind, "date": d,
+               "close": fs.add(fid(s, "close"), f"{n} 收盘", cur.Close, "pctlevel" if kind == "yield" else "level", s, d, 3 if kind == "yield" else 2)}
+        if kind == "yield":
+            row["chg"] = fs.add(fid(s, "chg_bp"), f"{n} 变动", (cur.Close - prev.Close) * 100, "bp", s, d, 1)
+        else:
+            row["chg"] = fs.add(fid(s, "chg_pct"), f"{n} 涨跌幅", (cur.Close / prev.Close - 1) * 100, "pct", s, d)
+        xa.append(row)
+    A["cross_asset"] = xa
+    if "^TNX" in data and "^IRX" in data:
+        t10, _ = bar(data["^TNX"], day)
+        t3m, _ = bar(data["^IRX"], day)
+        A["curve"] = fs.add("CURVE.10Y_3M", "10 年减 3 个月利差", (t10.Close - t3m.Close) * 100, "bp", "^TNX", ds, 0)
+
+    # 海外市场
+    A["global"] = [r for s, n in C.GLOBAL.items() if s in data and (r := price_facts(s, n, "global"))]
+
+    # 个股：涨跌、成交量倍数、剔除大盘后的超额涨跌（贝塔调整）
+    spx_ret = spx["Close"].pct_change()
+    spx_today = spx_ret.loc[day]
+    stocks = []
+    for s, (n, peer) in C.STOCKS.items():
+        if s not in data or day not in data[s].index:
+            continue
+        df = data[s]
+        r = df["Close"].pct_change()
+        joined = pd.concat([r, spx_ret], axis=1, keys=["s", "m"]).dropna()
+        joined = joined[(joined.index < day)].tail(250)
+        beta = joined["s"].cov(joined["m"]) / joined["m"].var() if len(joined) > 60 else 1.0
+        chg = r.loc[day] * 100
+        abn = chg - beta * spx_today * 100
+        hist = df[df.index < day]
+        vol_ratio = df.loc[day, "Volume"] / hist["Volume"].tail(20).mean() if hist["Volume"].tail(20).mean() else float("nan")
+        hi52 = df[df.index <= day]["High"].tail(252).max()
+        row = {
+            "symbol": s, "name": n, "peer": peer, "chg": chg, "abn": abn,
+            "close": fs.add(fid(s, "close"), f"{n} 收盘", df.loc[day, "Close"], "usd", s, ds),
+            "chg_pct": fs.add(fid(s, "chg_pct"), f"{n} 涨跌幅", chg, "pct", s, ds),
+            "abn_pp": fs.add(fid(s, "abn_pp"), f"{n} 剔除大盘后超额涨跌", abn, "pp", s, ds),
+            "beta": fs.add(fid(s, "beta"), f"{n} 一年贝塔", beta, "x", s, ds),
+            "vol_ratio": fs.add(fid(s, "vol_ratio"), f"{n} 成交量 / 20 日均量", vol_ratio, "x", s, ds, 1),
+            "off_high": fs.add(fid(s, "off_high"), f"{n} 距 52 周高点", (df.loc[day, "Close"] / hi52 - 1) * 100, "pct", s, ds),
+        }
+        stocks.append(row)
+    up = sum(1 for r in stocks if r["chg"] > 0)
+    A["breadth"] = {
+        "up": fs.add("BREADTH.up", "个股池上涨家数", up, "count", "^GSPC", ds, 0),
+        "down": fs.add("BREADTH.down", "个股池下跌家数", len(stocks) - up, "count", "^GSPC", ds, 0),
+        "total": len(stocks),
+    }
+    movers = [r for r in stocks if abs(r["chg"]) >= C.MOVER_MIN_ABS_PCT or abs(r["abn"]) >= C.MOVER_MIN_ABNORMAL]
+    A["movers"] = sorted(movers, key=lambda r: -abs(r["abn"]))[: C.MOVER_MAX]
+
+    # 历史对照（标普 500，1990 年起）
+    A["history"] = history(fs, day)
+
+    # 财报日历（个股池内，未来 7 天）
+    A["earnings"] = earnings_calendar(day)
+
+    out = ROOT / "data" / ds
+    out.mkdir(parents=True, exist_ok=True)
+    fs.dump(out / "facts.json")
+    (out / "analysis.json").write_text(json.dumps(A, ensure_ascii=False, indent=1, default=str))
+    print(f"[pipeline] {ds}: {len(fs.facts)} 条事实 → {out}")
+    return out
+
+
+def history(fs: FactStore, day: pd.Timestamp) -> list[dict]:
+    h = yf.download("^GSPC", start="1990-01-01", auto_adjust=False, progress=False)
+    if isinstance(h.columns, pd.MultiIndex):
+        h.columns = h.columns.get_level_values(0)
+    h.index = pd.to_datetime(h.index).tz_localize(None).normalize()
+    prev = h["Close"].shift(1)
+    h["ret"] = (h["Close"] / prev - 1) * 100
+    h["low"] = (h["Low"] / prev - 1) * 100
+    h["fwd1"] = (h["Close"].shift(-1) / h["Close"] - 1) * 100
+    h["fwd5"] = (h["Close"].shift(-5) / h["Close"] - 1) * 100
+    today = h.loc[day]
+    past = h[h.index < day].dropna(subset=["fwd5"])
+    # 2010 年后雅虎的指数盘中低点才可靠
+    past_intraday = past[past.index >= "2010-01-01"]
+
+    conds = []
+    r = today["ret"]
+    band = 0.3
+    if abs(r) >= 1:  # 小幅波动日没有对照价值
+      conds.append({
+        "key": "same_move",
+        "label": f"标普 500 单日涨跌幅与当天相差不超过 {band} 个百分点（1990 年起）",
+        "rows": past[(past["ret"] - r).abs() <= band],
+    })
+    if today["low"] <= -1 and abs(r) <= 0.3:
+        conds.append({
+            "key": "intraday_reversal",
+            "label": "盘中跌超 1%、收盘涨跌幅在 ±0.3% 以内（2010 年起）",
+            "rows": past_intraday[(past_intraday["low"] <= -1) & (past_intraday["ret"].abs() <= 0.3)],
+        })
+    if r <= -2:
+        conds.append({
+            "key": "big_drop",
+            "label": "标普 500 单日下跌 2% 以上（2010 年起）",
+            "rows": past_intraday[past_intraday["ret"] <= -2],
+        })
+
+    out = []
+    for c in conds:
+        rows, k = c["rows"], c["key"]
+        n = len(rows)
+        item = {"key": k, "label": c["label"],
+                "n": fs.add(f"HIST.{k}.n", f"{c['label']} 样本数", n, "count", "^GSPC", day.strftime("%Y-%m-%d"), 0)}
+        if n >= C.HISTORY_MIN_SAMPLES:
+            for col, nm in (("fwd1", "次日"), ("fwd5", "5 日")):
+                item[f"{col}_mean"] = fs.add(f"HIST.{k}.{col}_mean", f"{nm}平均涨跌", rows[col].mean(), "pct", "^GSPC", day.strftime("%Y-%m-%d"))
+                item[f"{col}_median"] = fs.add(f"HIST.{k}.{col}_median", f"{nm}涨跌中位数", rows[col].median(), "pct", "^GSPC", day.strftime("%Y-%m-%d"))
+                item[f"{col}_win"] = fs.add(f"HIST.{k}.{col}_win", f"{nm}上涨概率", (rows[col] > 0).mean() * 100, "pct_plain", "^GSPC", day.strftime("%Y-%m-%d"), 0)
+        item["recent"] = [
+            {"date": d.strftime("%Y-%m-%d"), "ret": round(x.ret, 2), "fwd5": round(x.fwd5, 2)}
+            for d, x in rows.tail(5).iloc[::-1].iterrows()
+        ]
+        out.append(item)
+    # 基准：所有交易日的 5 日上涨概率，用来判断条件样本是否真的有差别
+    fs.add("HIST.base.fwd5_win", "所有交易日 5 日上涨概率（1990 年起）", (past["fwd5"] > 0).mean() * 100, "pct_plain", "^GSPC", day.strftime("%Y-%m-%d"), 0)
+    fs.add("HIST.base.fwd5_mean", "所有交易日 5 日平均涨跌（1990 年起）", past["fwd5"].mean(), "pct", "^GSPC", day.strftime("%Y-%m-%d"))
+    return out
+
+
+def earnings_calendar(day: pd.Timestamp) -> list[dict]:
+    out = []
+    for s, (n, _) in C.STOCKS.items():
+        try:
+            cal = yf.Ticker(s).calendar or {}
+        except Exception:
+            continue
+        for d in cal.get("Earnings Date", []) or []:
+            d = pd.Timestamp(d)
+            if day < d <= day + pd.Timedelta(days=7):
+                out.append({"symbol": s, "name": n, "date": d.strftime("%Y-%m-%d"),
+                            "eps_est": cal.get("Earnings Average"), "rev_est": cal.get("Revenue Average")})
+    return sorted(out, key=lambda r: r["date"])
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--date")
+    build(ap.parse_args().date)
