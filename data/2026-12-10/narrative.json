@@ -1,0 +1,56 @@
+{
+  "headline": "通胀仍高、AI 数据中心融资受挫两件事叠加，标普 500 跌 {{GSPC.chg_pct|abs}}，个股池 {{BREADTH.total}} 只股票中仅 {{BREADTH.up}} 只上涨；半导体（{{SMH.chg_pct}}）领跌，博通是少数逆势上涨的大票（{{AVGO.chg_pct}}）。",
+  "key_points": [
+    "<strong>普跌，没有避风港。</strong>【事实】标普 500 {{GSPC.chg_pct}}、道琼斯 {{DJI.chg_pct}}、纳斯达克 100 {{NDX.chg_pct}}、罗素 2000 {{RUT.chg_pct}}；所有行业板块全部下跌，跌幅最小的必需消费也有 {{XLP.chg_pct}}。VIX 升至 {{VIX.close}}（{{VIX.chg_pct}}）。",
+    "<strong>AI 基建的融资链条第一次出现裂缝。</strong>【事实】英国 AI 云服务商 Nscale 以融资问题为由，暂停为 Anthropic 建设的 450 亿美元数据中心，计划 2027 年一季度完成融资后复工 [S2]。【本报判断】市场担心的不是需求，而是“有订单却没钱建”。这条线索影响的是整条 AI 资本开支链，而不只是一家公司。",
+    "<strong>通胀数据的定性有分歧。</strong>【事实】11 月 CPI 同比 3.7% [S1]。【解读】AP 称通胀“仍然偏高” [S1]，Motley Fool 称数据“偏热” [S4]，Schwab 则称数据符合预期 [S5]。本报暂不判断 CPI 是否超预期，待 BLS 原文核对；可以确定的是，加息后第二天通胀仍在 3.7%，压制了降息想象 [S1]。"
+  ],
+  "indices": [
+    "【本报判断】标普 500 盘中最低 {{GSPC.low_pct}}，收盘 {{GSPC.chg_pct}}，几乎收在最低点附近，尾盘没有承接，抛压一直持续到收盘。与前一天“盘中大跌、收盘收平”形成鲜明对比。"
+  ],
+  "sectors": [
+    "【事实】信息技术（{{XLK.chg_pct}}）、原材料（{{XLB.chg_pct}}）、工业（{{XLI.chg_pct}}）跌幅居前；半导体 ETF {{SMH.chg_pct}}，软件 ETF {{IGV.chg_pct}}。【本报判断】前一天还是“买芯片、卖软件”，今天变成一起卖，而且芯片跌得更多。资金从 AI 硬件的“相对强势”中撤出，这比软件股单独走弱更值得警惕。"
+  ],
+  "macro": [
+    "【事实】11 月 CPI 同比 3.7% [S1]。10 年期美债收益率盘中一度升至 4.99%，随后回落至约 4.92% [S1]。",
+    "【事实】按收盘数据，10 年期美债收益率变动 {{TNX.chg_bp}}，收于 {{TNX.close}}；美元指数 {{DX_Y_NYB.chg_pct}}，黄金 {{GCF.chg_pct}}，WTI 原油 {{CLF.chg_pct}}。",
+    "【本报判断】股市大跌而长端利率基本不动，美元反而走强、黄金下跌，说明这次抛售主要是风险偏好收缩和美元流动性收紧，而不是利率冲击。"
+  ],
+  "global": [
+    "【事实】海外市场与比特币的 12 月 10 日收盘数据尚未取到（见下表标注）。按惯例，亚洲市场会在明天消化今晚美股的大跌。"
+  ],
+  "movers": {
+    "AMAT": {"why": "半导体设备股随 AI 资本开支担忧集体下跌 [S4]；未查到公司层面消息", "view": "设备股对资本开支预期最敏感，Nscale 事件直接打在这条线上"},
+    "CAT": {"why": "Nscale 暂停数据中心建设，引发市场对 AI 相关支出的担忧 [S3]", "view": "卡特彼勒的发电设备是数据中心建设的一环，被市场当作“AI 基建股”交易"},
+    "INTC": {"why": "随半导体板块下跌；未查到公司层面消息", "view": "板块联动"},
+    "LRCX": {"why": "随半导体设备股下跌 [S4]；未查到公司层面消息", "view": "同应用材料"},
+    "AMD": {"why": "随 AI 芯片股下跌 [S4]；未查到公司层面消息", "view": "按贝塔推算属于抗跌，下跌主要来自板块联动"},
+    "ARM": {"why": "随半导体板块下跌；未查到公司层面消息", "view": "按贝塔推算本应跌得更多，相对抗跌"},
+    "MU": {"why": "随半导体板块下跌；未查到公司层面消息", "view": "按贝塔推算属于抗跌；12 月 17 日财报是下一个验证点"},
+    "ORCL": {"why": "未查到公司层面消息", "view": "AI 基建敞口大但跌幅小于贝塔推算；12 月 14 日财报将直接回答“AI 数据中心融资”问题"},
+    "AVGO": {"why": "前一晚财报超预期，AI 芯片收入同比增长 245% [S9]", "view": "大跌日逆势上涨，说明有实际收入支撑的 AI 公司仍被区别对待"},
+    "TSLA": {"why": "未查到公司层面消息", "view": "高贝塔股在大跌日基本收平，原因待查"}
+  },
+  "history": [
+    "【本报判断】历史上标普 500 单日大跌之后（条件见上表），5 日上涨概率为 {{HIST.big_drop.fwd5_win}}，高于所有交易日的基准（{{HIST.base.fwd5_win}}），短期反弹是常态。但这只说明“大跌后常有反弹”，不说明这次的利空已经出尽。"
+  ],
+  "bull_bear": [
+    ["AI 产业链", "博通逆势上涨，有实际收入的 AI 公司仍被买入 [S9]", "Nscale 至少还需约 300 亿美元融资才能完工，Anthropic 可在算力不能按期交付时退出合同 [S2]"],
+    ["利率", "10 年期收益率收盘基本持平，没有出现利率冲击", "通胀仍在 3.7%，加息后的第二天仍没有缓解迹象 [S1]"]
+  ],
+  "pivot": "【本报判断】接下来判断“AI 融资担忧”会不会扩散，关键看 12 月 14 日甲骨文财报里的资本开支和融资安排，以及 Nscale 是否有新的融资进展。",
+  "next_day": [
+    ["12-11", "周五：无重要经济数据和大型财报 [S8]", "—", "看大跌后的承接力度；美股收盘后亚洲市场的反应"],
+    ["12-11", "政府拨款截止日 [S8]", "—", "若未达成协议，可能影响后续数据发布"]
+  ],
+  "watchlist": "观察池动作建议：博通保留；新建“AI 基建融资”主题，纳入卡特彼勒、甲骨文，跟踪 Nscale 等 AI 云服务商的融资进展；甲骨文 12 月 14 日财报列为本周最重要事件。",
+  "sources": [
+    {"id": "S1", "title": "AP（Local10 转载）：The S&P 500 sinks 2.9%, and the Dow drops 1,500 as inflation stays high", "url": "https://www.local10.com/business/2026/12/10/the-sp-500-sinks-29-and-the-dow-drops-1500-in-a-wipeout-on-wall-street-as-inflation-stays-high/", "type": "媒体"},
+    {"id": "S2", "title": "Yahoo Finance：Nscale pauses Anthropic data center build, hitting neocloud stocks", "url": "https://finance.yahoo.com/technology/ai/articles/nscale-pauses-anthropic-data-center-160000050.html", "type": "媒体"},
+    {"id": "S3", "title": "Yahoo Finance：Caterpillar Sinks 6% as Nscale Pauses Data Center Behind $45 Billion Anthropic Deal", "url": "https://finance.yahoo.com/markets/stocks/articles/caterpillar-sinks-6-nscale-pauses-163444161.html", "type": "媒体"},
+    {"id": "S4", "title": "Motley Fool：Stock Market Today, Dec. 10", "url": "https://www.fool.com/coverage/stock-market-today/2026/12/10/stock-market-today-dec-10-stocks-tumble-as-hot-inflation-data-and-ai-spending-doubts-weigh-on-markets/", "type": "媒体"},
+    {"id": "S5", "title": "Schwab：Stock Market Update", "url": "https://www.schwab.com/learn/story/stock-market-update-open", "type": "媒体"},
+    {"id": "S8", "title": "HeyGoTrade：Weekly Economic Outlook", "url": "https://www.heygotrade.com/en/news/weekly-economic-outlook-2026-12-07/", "type": "聚合站"},
+    {"id": "S9", "title": "CNBC：Broadcom beats on earnings", "url": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html", "type": "媒体"}
+  ]
+}

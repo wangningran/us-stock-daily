@@ -1,0 +1,18 @@
+{
+ "first_pass": {
+  "errors": [
+   ".headline: 事实 id 不存在 {{BREADTH.total}}",
+   ".key_points[0]: 裸数字 ['11'] 没有事实 id 也没有来源 —— 「</strong>【事实】标普 500 {{GSPC.chg_pct}}、道琼斯 {{DJI.chg_pct}}、纳斯达」",
+   ".key_points[2]: 裸数字 ['3.7'] 没有事实 id 也没有来源 —— 「本报暂不判断 CPI 是否超预期，待 BLS 原文核对；可以确定的是，加息后第二天通胀仍在 3.7%，压制了降息想象。」",
+   ".history[0]: 裸数字 ['2'] 没有事实 id 也没有来源 —— 「【本报判断】历史上标普 500 单日跌超 2% 之后，5 日上涨概率为 {{HIST.big_drop.fwd5_win」"
+  ],
+  "external": 7,
+  "tokens": 26
+ },
+ "final": {
+  "errors": [],
+  "external": 8,
+  "tokens": 26
+ },
+ "passes": 3
+}

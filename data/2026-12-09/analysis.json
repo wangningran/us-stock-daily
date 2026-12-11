@@ -7,6 +7,7 @@
    "name": "标普 500",
    "group": "index",
    "date": "2026-12-09",
+   "stale": false,
    "chg": 0.013638351555922412,
    "close": "GSPC.close",
    "chg_pct": "GSPC.chg_pct",
@@ -18,6 +19,7 @@
    "name": "道琼斯",
    "group": "index",
    "date": "2026-12-09",
+   "stale": false,
    "chg": -0.007152132478738249,
    "close": "DJI.close",
    "chg_pct": "DJI.chg_pct",
@@ -29,6 +31,7 @@
    "name": "纳斯达克综指",
    "group": "index",
    "date": "2026-12-09",
+   "stale": false,
    "chg": 0.15512908808190673,
    "close": "IXIC.close",
    "chg_pct": "IXIC.chg_pct",
@@ -40,6 +43,7 @@
    "name": "纳斯达克 100",
    "group": "index",
    "date": "2026-12-09",
+   "stale": false,
    "chg": 0.603410496439083,
    "close": "NDX.close",
    "chg_pct": "NDX.chg_pct",
@@ -51,6 +55,7 @@
    "name": "罗素 2000",
    "group": "index",
    "date": "2026-12-09",
+   "stale": false,
    "chg": 0.6762446117430709,
    "close": "RUT.close",
    "chg_pct": "RUT.chg_pct",
@@ -62,6 +67,7 @@
    "name": "VIX 波动率",
    "group": "index",
    "date": "2026-12-09",
+   "stale": false,
    "chg": -5.038939007394094,
    "close": "VIX.close",
    "chg_pct": "VIX.chg_pct",
@@ -75,6 +81,7 @@
    "name": "原材料",
    "group": "sector",
    "date": "2026-12-09",
+   "stale": false,
    "chg": 1.2712648104890922,
    "close": "XLB.close",
    "chg_pct": "XLB.chg_pct",
@@ -86,6 +93,7 @@
    "name": "工业",
    "group": "sector",
    "date": "2026-12-09",
+   "stale": false,
    "chg": 1.0853256054587979,
    "close": "XLI.close",
    "chg_pct": "XLI.chg_pct",
@@ -97,6 +105,7 @@
    "name": "信息技术",
    "group": "sector",
    "date": "2026-12-09",
+   "stale": false,
    "chg": 0.8273218678670258,
    "close": "XLK.close",
    "chg_pct": "XLK.chg_pct",
@@ -108,6 +117,7 @@
    "name": "房地产",
    "group": "sector",
    "date": "2026-12-09",
+   "stale": false,
    "chg": 0.29498767645896873,
    "close": "XLRE.close",
    "chg_pct": "XLRE.chg_pct",
@@ -119,6 +129,7 @@
    "name": "能源",
    "group": "sector",
    "date": "2026-12-09",
+   "stale": false,
    "chg": 0.25534607054218394,
    "close": "XLE.close",
    "chg_pct": "XLE.chg_pct",
@@ -130,6 +141,7 @@
    "name": "公用事业",
    "group": "sector",
    "date": "2026-12-09",
+   "stale": false,
    "chg": 0.0,
    "close": "XLU.close",
    "chg_pct": "XLU.chg_pct",
@@ -141,6 +153,7 @@
    "name": "金融",
    "group": "sector",
    "date": "2026-12-09",
+   "stale": false,
    "chg": -0.3015756114360224,
    "close": "XLF.close",
    "chg_pct": "XLF.chg_pct",
@@ -152,6 +165,7 @@
    "name": "通信服务",
    "group": "sector",
    "date": "2026-12-09",
+   "stale": false,
    "chg": -0.3847189031855991,
    "close": "XLC.close",
    "chg_pct": "XLC.chg_pct",
@@ -163,6 +177,7 @@
    "name": "可选消费",
    "group": "sector",
    "date": "2026-12-09",
+   "stale": false,
    "chg": -0.40959411804226686,
    "close": "XLY.close",
    "chg_pct": "XLY.chg_pct",
@@ -174,6 +189,7 @@
    "name": "必需消费",
    "group": "sector",
    "date": "2026-12-09",
+   "stale": false,
    "chg": -0.6414480819223467,
    "close": "XLP.close",
    "chg_pct": "XLP.chg_pct",
@@ -185,6 +201,7 @@
    "name": "医疗保健",
    "group": "sector",
    "date": "2026-12-09",
+   "stale": false,
    "chg": -0.6969251768692231,
    "close": "XLV.close",
    "chg_pct": "XLV.chg_pct",
@@ -198,6 +215,7 @@
    "name": "半导体",
    "group": "theme",
    "date": "2026-12-09",
+   "stale": false,
    "chg": 3.03847295931603,
    "close": "SMH.close",
    "chg_pct": "SMH.chg_pct",
@@ -209,6 +227,7 @@
    "name": "软件",
    "group": "theme",
    "date": "2026-12-09",
+   "stale": false,
    "chg": -1.3833396471867765,
    "close": "IGV.close",
    "chg_pct": "IGV.chg_pct",
@@ -224,6 +243,7 @@
    "name": "3 个月美债收益率",
    "kind": "yield",
    "date": "2026-12-09",
+   "stale": false,
    "close": "IRX.close",
    "chg": "IRX.chg_bp"
   },
@@ -232,6 +252,7 @@
    "name": "5 年期美债收益率",
    "kind": "yield",
    "date": "2026-12-09",
+   "stale": false,
    "close": "FVX.close",
    "chg": "FVX.chg_bp"
   },
@@ -240,6 +261,7 @@
    "name": "10 年期美债收益率",
    "kind": "yield",
    "date": "2026-12-09",
+   "stale": false,
    "close": "TNX.close",
    "chg": "TNX.chg_bp"
   },
@@ -248,6 +270,7 @@
    "name": "30 年期美债收益率",
    "kind": "yield",
    "date": "2026-12-09",
+   "stale": false,
    "close": "TYX.close",
    "chg": "TYX.chg_bp"
   },
@@ -256,6 +279,7 @@
    "name": "美元指数",
    "kind": "price",
    "date": "2026-12-09",
+   "stale": false,
    "close": "DX_Y_NYB.close",
    "chg": "DX_Y_NYB.chg_pct"
   },
@@ -264,6 +288,7 @@
    "name": "黄金期货（美元/盎司）",
    "kind": "price",
    "date": "2026-12-09",
+   "stale": false,
    "close": "GCF.close",
    "chg": "GCF.chg_pct"
   },
@@ -272,6 +297,7 @@
    "name": "WTI 原油期货（美元/桶）",
    "kind": "price",
    "date": "2026-12-09",
+   "stale": false,
    "close": "CLF.close",
    "chg": "CLF.chg_pct"
   },
@@ -280,6 +306,7 @@
    "name": "比特币（美元）",
    "kind": "price",
    "date": "2026-12-09",
+   "stale": false,
    "close": "BTC_USD.close",
    "chg": "BTC_USD.chg_pct"
   }
@@ -291,6 +318,7 @@
    "name": "欧洲斯托克 50",
    "group": "global",
    "date": "2026-12-09",
+   "stale": false,
    "chg": 0.5900624212774153,
    "close": "STOXX50E.close",
    "chg_pct": "STOXX50E.chg_pct",
@@ -302,6 +330,7 @@
    "name": "德国 DAX",
    "group": "global",
    "date": "2026-12-09",
+   "stale": false,
    "chg": 0.8395885447457951,
    "close": "GDAXI.close",
    "chg_pct": "GDAXI.chg_pct",
@@ -313,6 +342,7 @@
    "name": "英国富时 100",
    "group": "global",
    "date": "2026-12-09",
+   "stale": false,
    "chg": 0.24197156174292633,
    "close": "FTSE.close",
    "chg_pct": "FTSE.chg_pct",
@@ -324,6 +354,7 @@
    "name": "日经 225",
    "group": "global",
    "date": "2026-12-09",
+   "stale": false,
    "chg": -1.0953413478324348,
    "close": "N225.close",
    "chg_pct": "N225.chg_pct",
@@ -335,6 +366,7 @@
    "name": "恒生指数",
    "group": "global",
    "date": "2026-12-09",
+   "stale": false,
    "chg": -0.48548444044841377,
    "close": "HSI.close",
    "chg_pct": "HSI.chg_pct",
@@ -346,6 +378,7 @@
    "name": "上证综指",
    "group": "global",
    "date": "2026-12-09",
+   "stale": false,
    "chg": -0.12429750611442358,
    "close": "000001_SS.close",
    "chg_pct": "000001_SS.chg_pct",
@@ -357,6 +390,7 @@
    "name": "韩国综合",
    "group": "global",
    "date": "2026-12-09",
+   "stale": false,
    "chg": -1.2673625238531994,
    "close": "KS11.close",
    "chg_pct": "KS11.chg_pct",
@@ -367,7 +401,7 @@
  "breadth": {
   "up": "BREADTH.up",
   "down": "BREADTH.down",
-  "total": 58
+  "total": "BREADTH.total"
  },
  "movers": [
   {
@@ -381,7 +415,8 @@
    "abn_pp": "CHWY.abn_pp",
    "beta": "CHWY.beta",
    "vol_ratio": "CHWY.vol_ratio",
-   "off_high": "CHWY.off_high"
+   "off_high": "CHWY.off_high",
+   "why_listed": "绝对涨跌"
   },
   {
    "symbol": "MU",
@@ -394,7 +429,8 @@
    "abn_pp": "MU.abn_pp",
    "beta": "MU.beta",
    "vol_ratio": "MU.vol_ratio",
-   "off_high": "MU.off_high"
+   "off_high": "MU.off_high",
+   "why_listed": "绝对涨跌"
   },
   {
    "symbol": "SNPS",
@@ -407,7 +443,8 @@
    "abn_pp": "SNPS.abn_pp",
    "beta": "SNPS.beta",
    "vol_ratio": "SNPS.vol_ratio",
-   "off_high": "SNPS.off_high"
+   "off_high": "SNPS.off_high",
+   "why_listed": "绝对涨跌"
   },
   {
    "symbol": "COIN",
@@ -420,7 +457,8 @@
    "abn_pp": "COIN.abn_pp",
    "beta": "COIN.beta",
    "vol_ratio": "COIN.vol_ratio",
-   "off_high": "COIN.off_high"
+   "off_high": "COIN.off_high",
+   "why_listed": "绝对涨跌"
   },
   {
    "symbol": "OKTA",
@@ -433,46 +471,8 @@
    "abn_pp": "OKTA.abn_pp",
    "beta": "OKTA.beta",
    "vol_ratio": "OKTA.vol_ratio",
-   "off_high": "OKTA.off_high"
-  },
-  {
-   "symbol": "ADBE",
-   "name": "Adobe",
-   "peer": "IGV",
-   "chg": -5.657809241065137,
-   "abn": -5.660950256321687,
-   "close": "ADBE.close",
-   "chg_pct": "ADBE.chg_pct",
-   "abn_pp": "ADBE.abn_pp",
-   "beta": "ADBE.beta",
-   "vol_ratio": "ADBE.vol_ratio",
-   "off_high": "ADBE.off_high"
-  },
-  {
-   "symbol": "ARM",
-   "name": "Arm",
-   "peer": "SMH",
-   "chg": 5.025097491961361,
-   "abn": 4.9754498339716395,
-   "close": "ARM.close",
-   "chg_pct": "ARM.chg_pct",
-   "abn_pp": "ARM.abn_pp",
-   "beta": "ARM.beta",
-   "vol_ratio": "ARM.vol_ratio",
-   "off_high": "ARM.off_high"
-  },
-  {
-   "symbol": "CRM",
-   "name": "Salesforce",
-   "peer": "IGV",
-   "chg": -4.695168710380237,
-   "abn": -4.701352936434862,
-   "close": "CRM.close",
-   "chg_pct": "CRM.chg_pct",
-   "abn_pp": "CRM.abn_pp",
-   "beta": "CRM.beta",
-   "vol_ratio": "CRM.vol_ratio",
-   "off_high": "CRM.off_high"
+   "off_high": "OKTA.off_high",
+   "why_listed": "绝对涨跌"
   }
  ],
  "history": [
@@ -520,15 +520,16 @@
    "symbol": "COST",
    "name": "Costco",
    "date": "2026-12-10",
-   "eps_est": 4.93238,
-   "rev_est": 75015550110
+   "eps_est": 5.13286,
+   "rev_est": 76485172150
   },
   {
    "symbol": "ORCL",
    "name": "甲骨文",
    "date": "2026-12-14",
    "eps_est": 1.88895,
-   "rev_est": 21317476060
+   "rev_est": 21320372610
   }
- ]
+ ],
+ "stale": []
 }

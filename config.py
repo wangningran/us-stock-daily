@@ -86,7 +86,7 @@ STOCKS = {
 # 异动阈值
 MOVER_MIN_ABS_PCT = 3.0      # 绝对涨跌幅 ≥ 3%
 MOVER_MIN_ABNORMAL = 2.5     # 或剔除大盘后的超额涨跌 ≥ 2.5 个百分点
-MOVER_MAX = 8
+MOVER_EACH = 5            # 两份名单各取前 5，合并去重
 
 # 历史对照：最少样本数，不足则只列个例
 HISTORY_MIN_SAMPLES = 8

@@ -146,7 +146,7 @@ def build(ctx: Ctx) -> Doc:
             for i in A["indices"]]
     D.table(["指数", "收盘", "涨跌幅", "盘中最低", "盘中最高"], rows, ["l", "r", "r", "r", "r"])
     b = A["breadth"]
-    D.p(f"【事实】个股池 {b['total']} 只股票中，上涨 {ctx.fmt(b['up'])} 只、下跌 {ctx.fmt(b['down'])} 只。", "note")
+    D.p(f"【事实】个股池 {ctx.fmt(b['total'])} 只股票中，上涨 {ctx.fmt(b['up'])} 只、下跌 {ctx.fmt(b['down'])} 只。", "note")
     for t in N.get("indices", []):
         D.p(F(t))
 
@@ -163,10 +163,13 @@ def build(ctx: Ctx) -> Doc:
     for t in N.get("macro", []):
         D.p(F(t))
     D.h(3, "利率、美元与商品")
-    D.table(["品种", "收盘", "变动"], [[x["name"], ctx.fmt(x["close"]), colored(ctx, x["chg"])] for x in A["cross_asset"]], ["l", "r", "r"])
+    stale = lambda x: f"<br><span class='todo'>数据停在 {x['date'][5:]}</span>" if x.get("stale") else ""
+    D.table(["品种", "收盘", "变动"], [[x["name"] + stale(x), ctx.fmt(x["close"]), colored(ctx, x["chg"])] for x in A["cross_asset"]], ["l", "r", "r"])
     if A.get("curve"):
         D.p(f"【事实】10 年期与 3 个月美债利差为 {ctx.fmt(A['curve'])}。", "note")
     D.h(3, "海外市场")
+    if any(g.get("stale") for g in A["global"]):
+        D.p("<span class='todo'>部分海外市场尚未取到当天收盘，下表显示的是最近一个交易日的数据。</span>", "note")
     D.table(["市场", "交易日", "收盘", "涨跌幅"], [[g["name"], g["date"][5:], ctx.fmt(g["close"]), colored(ctx, g["chg_pct"])] for g in A["global"]],
             ["l", "l", "r", "r"])
     for t in N.get("global", []):
@@ -174,7 +177,7 @@ def build(ctx: Ctx) -> Doc:
 
     # 个股异动
     D.h(2, "个股异动")
-    D.p(f"筛选规则：涨跌幅绝对值 ≥ {C.MOVER_MIN_ABS_PCT}%，或剔除大盘贝塔后的超额涨跌 ≥ {C.MOVER_MIN_ABNORMAL} 个百分点，按超额涨跌排序。", "note")
+    D.p(f"筛选规则：涨跌幅绝对值最大的前 {C.MOVER_EACH} 只（≥ {C.MOVER_MIN_ABS_PCT}%），加上剔除大盘贝塔后超额涨跌最大的前 {C.MOVER_EACH} 只（≥ {C.MOVER_MIN_ABNORMAL} 个百分点），按涨跌幅排序。", "note")
     mv = N.get("movers", {})
     rows = []
     for m in A["movers"]:

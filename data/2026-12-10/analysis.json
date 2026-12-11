@@ -1,0 +1,652 @@
+{
+ "date": "2026-12-10",
+ "weekday": "四",
+ "indices": [
+  {
+   "symbol": "^GSPC",
+   "name": "标普 500",
+   "group": "index",
+   "date": "2026-12-10",
+   "stale": false,
+   "chg": -2.913997868886109,
+   "close": "GSPC.close",
+   "chg_pct": "GSPC.chg_pct",
+   "low_pct": "GSPC.low_pct",
+   "high_pct": "GSPC.high_pct"
+  },
+  {
+   "symbol": "^DJI",
+   "name": "道琼斯",
+   "group": "index",
+   "date": "2026-12-10",
+   "stale": false,
+   "chg": -3.1271837122361146,
+   "close": "DJI.close",
+   "chg_pct": "DJI.chg_pct",
+   "low_pct": "DJI.low_pct",
+   "high_pct": "DJI.high_pct"
+  },
+  {
+   "symbol": "^IXIC",
+   "name": "纳斯达克综指",
+   "group": "index",
+   "date": "2026-12-10",
+   "stale": false,
+   "chg": -3.029669936595669,
+   "close": "IXIC.close",
+   "chg_pct": "IXIC.chg_pct",
+   "low_pct": "IXIC.low_pct",
+   "high_pct": "IXIC.high_pct"
+  },
+  {
+   "symbol": "^NDX",
+   "name": "纳斯达克 100",
+   "group": "index",
+   "date": "2026-12-10",
+   "stale": false,
+   "chg": -3.248577348615833,
+   "close": "NDX.close",
+   "chg_pct": "NDX.chg_pct",
+   "low_pct": "NDX.low_pct",
+   "high_pct": "NDX.high_pct"
+  },
+  {
+   "symbol": "^RUT",
+   "name": "罗素 2000",
+   "group": "index",
+   "date": "2026-12-10",
+   "stale": false,
+   "chg": -2.9922637832020316,
+   "close": "RUT.close",
+   "chg_pct": "RUT.chg_pct",
+   "low_pct": "RUT.low_pct",
+   "high_pct": "RUT.high_pct"
+  },
+  {
+   "symbol": "^VIX",
+   "name": "VIX 波动率",
+   "group": "index",
+   "date": "2026-12-10",
+   "stale": false,
+   "chg": 26.53159730560548,
+   "close": "VIX.close",
+   "chg_pct": "VIX.chg_pct",
+   "low_pct": "VIX.low_pct",
+   "high_pct": "VIX.high_pct"
+  }
+ ],
+ "sectors": [
+  {
+   "symbol": "XLP",
+   "name": "必需消费",
+   "group": "sector",
+   "date": "2026-12-10",
+   "stale": false,
+   "chg": -1.6194285342195802,
+   "close": "XLP.close",
+   "chg_pct": "XLP.chg_pct",
+   "low_pct": "XLP.low_pct",
+   "high_pct": "XLP.high_pct"
+  },
+  {
+   "symbol": "XLC",
+   "name": "通信服务",
+   "group": "sector",
+   "date": "2026-12-10",
+   "stale": false,
+   "chg": -1.6256490193342854,
+   "close": "XLC.close",
+   "chg_pct": "XLC.chg_pct",
+   "low_pct": "XLC.low_pct",
+   "high_pct": "XLC.high_pct"
+  },
+  {
+   "symbol": "XLE",
+   "name": "能源",
+   "group": "sector",
+   "date": "2026-12-10",
+   "stale": false,
+   "chg": -1.6396032860562681,
+   "close": "XLE.close",
+   "chg_pct": "XLE.chg_pct",
+   "low_pct": "XLE.low_pct",
+   "high_pct": "XLE.high_pct"
+  },
+  {
+   "symbol": "XLRE",
+   "name": "房地产",
+   "group": "sector",
+   "date": "2026-12-10",
+   "stale": false,
+   "chg": -1.877832164542903,
+   "close": "XLRE.close",
+   "chg_pct": "XLRE.chg_pct",
+   "low_pct": "XLRE.low_pct",
+   "high_pct": "XLRE.high_pct"
+  },
+  {
+   "symbol": "XLU",
+   "name": "公用事业",
+   "group": "sector",
+   "date": "2026-12-10",
+   "stale": false,
+   "chg": -1.9213177702065543,
+   "close": "XLU.close",
+   "chg_pct": "XLU.chg_pct",
+   "low_pct": "XLU.low_pct",
+   "high_pct": "XLU.high_pct"
+  },
+  {
+   "symbol": "XLY",
+   "name": "可选消费",
+   "group": "sector",
+   "date": "2026-12-10",
+   "stale": false,
+   "chg": -2.013536537190963,
+   "close": "XLY.close",
+   "chg_pct": "XLY.chg_pct",
+   "low_pct": "XLY.low_pct",
+   "high_pct": "XLY.high_pct"
+  },
+  {
+   "symbol": "XLV",
+   "name": "医疗保健",
+   "group": "sector",
+   "date": "2026-12-10",
+   "stale": false,
+   "chg": -2.2686460063827796,
+   "close": "XLV.close",
+   "chg_pct": "XLV.chg_pct",
+   "low_pct": "XLV.low_pct",
+   "high_pct": "XLV.high_pct"
+  },
+  {
+   "symbol": "XLF",
+   "name": "金融",
+   "group": "sector",
+   "date": "2026-12-10",
+   "stale": false,
+   "chg": -2.722424507515464,
+   "close": "XLF.close",
+   "chg_pct": "XLF.chg_pct",
+   "low_pct": "XLF.low_pct",
+   "high_pct": "XLF.high_pct"
+  },
+  {
+   "symbol": "XLI",
+   "name": "工业",
+   "group": "sector",
+   "date": "2026-12-10",
+   "stale": false,
+   "chg": -3.630320945968879,
+   "close": "XLI.close",
+   "chg_pct": "XLI.chg_pct",
+   "low_pct": "XLI.low_pct",
+   "high_pct": "XLI.high_pct"
+  },
+  {
+   "symbol": "XLB",
+   "name": "原材料",
+   "group": "sector",
+   "date": "2026-12-10",
+   "stale": false,
+   "chg": -3.920430334402647,
+   "close": "XLB.close",
+   "chg_pct": "XLB.chg_pct",
+   "low_pct": "XLB.low_pct",
+   "high_pct": "XLB.high_pct"
+  },
+  {
+   "symbol": "XLK",
+   "name": "信息技术",
+   "group": "sector",
+   "date": "2026-12-10",
+   "stale": false,
+   "chg": -4.146203997884424,
+   "close": "XLK.close",
+   "chg_pct": "XLK.chg_pct",
+   "low_pct": "XLK.low_pct",
+   "high_pct": "XLK.high_pct"
+  }
+ ],
+ "themes": [
+  {
+   "symbol": "SMH",
+   "name": "半导体",
+   "group": "theme",
+   "date": "2026-12-10",
+   "stale": false,
+   "chg": -5.110615713274836,
+   "close": "SMH.close",
+   "chg_pct": "SMH.chg_pct",
+   "low_pct": "SMH.low_pct",
+   "high_pct": "SMH.high_pct"
+  },
+  {
+   "symbol": "IGV",
+   "name": "软件",
+   "group": "theme",
+   "date": "2026-12-10",
+   "stale": false,
+   "chg": -3.457472966447628,
+   "close": "IGV.close",
+   "chg_pct": "IGV.chg_pct",
+   "low_pct": "IGV.low_pct",
+   "high_pct": "IGV.high_pct"
+  }
+ ],
+ "chip_vs_software": "SPREAD.SMH_IGV",
+ "sector_spread": "SPREAD.SECTOR",
+ "cross_asset": [
+  {
+   "symbol": "^IRX",
+   "name": "3 个月美债收益率",
+   "kind": "yield",
+   "date": "2026-12-10",
+   "stale": false,
+   "close": "IRX.close",
+   "chg": "IRX.chg_bp"
+  },
+  {
+   "symbol": "^FVX",
+   "name": "5 年期美债收益率",
+   "kind": "yield",
+   "date": "2026-12-10",
+   "stale": false,
+   "close": "FVX.close",
+   "chg": "FVX.chg_bp"
+  },
+  {
+   "symbol": "^TNX",
+   "name": "10 年期美债收益率",
+   "kind": "yield",
+   "date": "2026-12-10",
+   "stale": false,
+   "close": "TNX.close",
+   "chg": "TNX.chg_bp"
+  },
+  {
+   "symbol": "^TYX",
+   "name": "30 年期美债收益率",
+   "kind": "yield",
+   "date": "2026-12-10",
+   "stale": false,
+   "close": "TYX.close",
+   "chg": "TYX.chg_bp"
+  },
+  {
+   "symbol": "DX-Y.NYB",
+   "name": "美元指数",
+   "kind": "price",
+   "date": "2026-12-10",
+   "stale": false,
+   "close": "DX_Y_NYB.close",
+   "chg": "DX_Y_NYB.chg_pct"
+  },
+  {
+   "symbol": "GC=F",
+   "name": "黄金期货（美元/盎司）",
+   "kind": "price",
+   "date": "2026-12-10",
+   "stale": false,
+   "close": "GCF.close",
+   "chg": "GCF.chg_pct"
+  },
+  {
+   "symbol": "CL=F",
+   "name": "WTI 原油期货（美元/桶）",
+   "kind": "price",
+   "date": "2026-12-10",
+   "stale": false,
+   "close": "CLF.close",
+   "chg": "CLF.chg_pct"
+  },
+  {
+   "symbol": "BTC-USD",
+   "name": "比特币（美元）",
+   "kind": "price",
+   "date": "2026-12-09",
+   "stale": true,
+   "close": "BTC_USD.close",
+   "chg": "BTC_USD.chg_pct"
+  }
+ ],
+ "curve": "CURVE.10Y_3M",
+ "global": [
+  {
+   "symbol": "^STOXX50E",
+   "name": "欧洲斯托克 50",
+   "group": "global",
+   "date": "2026-12-09",
+   "stale": true,
+   "chg": 0.5900624212774153,
+   "close": "STOXX50E.close",
+   "chg_pct": "STOXX50E.chg_pct",
+   "low_pct": "STOXX50E.low_pct",
+   "high_pct": "STOXX50E.high_pct"
+  },
+  {
+   "symbol": "^GDAXI",
+   "name": "德国 DAX",
+   "group": "global",
+   "date": "2026-12-09",
+   "stale": true,
+   "chg": 0.8395885447457951,
+   "close": "GDAXI.close",
+   "chg_pct": "GDAXI.chg_pct",
+   "low_pct": "GDAXI.low_pct",
+   "high_pct": "GDAXI.high_pct"
+  },
+  {
+   "symbol": "^FTSE",
+   "name": "英国富时 100",
+   "group": "global",
+   "date": "2026-12-09",
+   "stale": true,
+   "chg": 0.24197156174292633,
+   "close": "FTSE.close",
+   "chg_pct": "FTSE.chg_pct",
+   "low_pct": "FTSE.low_pct",
+   "high_pct": "FTSE.high_pct"
+  },
+  {
+   "symbol": "^N225",
+   "name": "日经 225",
+   "group": "global",
+   "date": "2026-12-09",
+   "stale": true,
+   "chg": -1.0953413478324348,
+   "close": "N225.close",
+   "chg_pct": "N225.chg_pct",
+   "low_pct": "N225.low_pct",
+   "high_pct": "N225.high_pct"
+  },
+  {
+   "symbol": "^HSI",
+   "name": "恒生指数",
+   "group": "global",
+   "date": "2026-12-09",
+   "stale": true,
+   "chg": -0.48548444044841377,
+   "close": "HSI.close",
+   "chg_pct": "HSI.chg_pct",
+   "low_pct": "HSI.low_pct",
+   "high_pct": "HSI.high_pct"
+  },
+  {
+   "symbol": "000001.SS",
+   "name": "上证综指",
+   "group": "global",
+   "date": "2026-12-09",
+   "stale": true,
+   "chg": -0.12429750611442358,
+   "close": "000001_SS.close",
+   "chg_pct": "000001_SS.chg_pct",
+   "low_pct": "000001_SS.low_pct",
+   "high_pct": "000001_SS.high_pct"
+  },
+  {
+   "symbol": "^KS11",
+   "name": "韩国综合",
+   "group": "global",
+   "date": "2026-12-09",
+   "stale": true,
+   "chg": -1.2673625238531994,
+   "close": "KS11.close",
+   "chg_pct": "KS11.chg_pct",
+   "low_pct": "KS11.low_pct",
+   "high_pct": "KS11.high_pct"
+  }
+ ],
+ "breadth": {
+  "up": "BREADTH.up",
+  "down": "BREADTH.down",
+  "total": "BREADTH.total"
+ },
+ "movers": [
+  {
+   "symbol": "AMAT",
+   "name": "应用材料",
+   "peer": "SMH",
+   "chg": -8.920797628620058,
+   "abn": -0.44493287036993934,
+   "close": "AMAT.close",
+   "chg_pct": "AMAT.chg_pct",
+   "abn_pp": "AMAT.abn_pp",
+   "beta": "AMAT.beta",
+   "vol_ratio": "AMAT.vol_ratio",
+   "off_high": "AMAT.off_high",
+   "why_listed": "绝对涨跌"
+  },
+  {
+   "symbol": "CAT",
+   "name": "卡特彼勒",
+   "peer": "XLI",
+   "chg": -7.770449543300694,
+   "abn": -2.5360260481439827,
+   "close": "CAT.close",
+   "chg_pct": "CAT.chg_pct",
+   "abn_pp": "CAT.abn_pp",
+   "beta": "CAT.beta",
+   "vol_ratio": "CAT.vol_ratio",
+   "off_high": "CAT.off_high",
+   "why_listed": "绝对涨跌"
+  },
+  {
+   "symbol": "INTC",
+   "name": "英特尔",
+   "peer": "SMH",
+   "chg": -7.419635993694184,
+   "abn": 1.8631615178684822,
+   "close": "INTC.close",
+   "chg_pct": "INTC.chg_pct",
+   "abn_pp": "INTC.abn_pp",
+   "beta": "INTC.beta",
+   "vol_ratio": "INTC.vol_ratio",
+   "off_high": "INTC.off_high",
+   "why_listed": "绝对涨跌"
+  },
+  {
+   "symbol": "LRCX",
+   "name": "泛林",
+   "peer": "SMH",
+   "chg": -7.224079916196047,
+   "abn": 2.3264950169849143,
+   "close": "LRCX.close",
+   "chg_pct": "LRCX.chg_pct",
+   "abn_pp": "LRCX.abn_pp",
+   "beta": "LRCX.beta",
+   "vol_ratio": "LRCX.vol_ratio",
+   "off_high": "LRCX.off_high",
+   "why_listed": "绝对涨跌"
+  },
+  {
+   "symbol": "AMD",
+   "name": "AMD",
+   "peer": "SMH",
+   "chg": -6.943015524201512,
+   "abn": 2.829919148135269,
+   "close": "AMD.close",
+   "chg_pct": "AMD.chg_pct",
+   "abn_pp": "AMD.abn_pp",
+   "beta": "AMD.beta",
+   "vol_ratio": "AMD.vol_ratio",
+   "off_high": "AMD.off_high",
+   "why_listed": "绝对涨跌"
+  },
+  {
+   "symbol": "ARM",
+   "name": "Arm",
+   "peer": "SMH",
+   "chg": -5.597619651623498,
+   "abn": 5.033006455272512,
+   "close": "ARM.close",
+   "chg_pct": "ARM.chg_pct",
+   "abn_pp": "ARM.abn_pp",
+   "beta": "ARM.beta",
+   "vol_ratio": "ARM.vol_ratio",
+   "off_high": "ARM.off_high",
+   "why_listed": "超额涨跌"
+  },
+  {
+   "symbol": "MU",
+   "name": "美光",
+   "peer": "SMH",
+   "chg": -3.9657407697211156,
+   "abn": 6.229342113308299,
+   "close": "MU.close",
+   "chg_pct": "MU.chg_pct",
+   "abn_pp": "MU.abn_pp",
+   "beta": "MU.beta",
+   "vol_ratio": "MU.vol_ratio",
+   "off_high": "MU.off_high",
+   "why_listed": "超额涨跌"
+  },
+  {
+   "symbol": "ORCL",
+   "name": "甲骨文",
+   "peer": "IGV",
+   "chg": -2.606941497402515,
+   "abn": 4.292904468470979,
+   "close": "ORCL.close",
+   "chg_pct": "ORCL.chg_pct",
+   "abn_pp": "ORCL.abn_pp",
+   "beta": "ORCL.beta",
+   "vol_ratio": "ORCL.vol_ratio",
+   "off_high": "ORCL.off_high",
+   "why_listed": "超额涨跌"
+  },
+  {
+   "symbol": "AVGO",
+   "name": "博通",
+   "peer": "SMH",
+   "chg": 1.9881811303224195,
+   "abn": 8.162314313291521,
+   "close": "AVGO.close",
+   "chg_pct": "AVGO.chg_pct",
+   "abn_pp": "AVGO.abn_pp",
+   "beta": "AVGO.beta",
+   "vol_ratio": "AVGO.vol_ratio",
+   "off_high": "AVGO.off_high",
+   "why_listed": "超额涨跌"
+  },
+  {
+   "symbol": "TSLA",
+   "name": "特斯拉",
+   "peer": "XLY",
+   "chg": -0.32949227341799725,
+   "abn": 5.884604483768987,
+   "close": "TSLA.close",
+   "chg_pct": "TSLA.chg_pct",
+   "abn_pp": "TSLA.abn_pp",
+   "beta": "TSLA.beta",
+   "vol_ratio": "TSLA.vol_ratio",
+   "off_high": "TSLA.off_high",
+   "why_listed": "超额涨跌"
+  }
+ ],
+ "history": [
+  {
+   "key": "same_move",
+   "label": "标普 500 单日涨跌幅与当天相差不超过 0.3 个百分点（1990 年起）",
+   "n": "HIST.same_move.n",
+   "fwd1_mean": "HIST.same_move.fwd1_mean",
+   "fwd1_median": "HIST.same_move.fwd1_median",
+   "fwd1_win": "HIST.same_move.fwd1_win",
+   "fwd5_mean": "HIST.same_move.fwd5_mean",
+   "fwd5_median": "HIST.same_move.fwd5_median",
+   "fwd5_win": "HIST.same_move.fwd5_win",
+   "recent": [
+    {
+     "date": "2026-06-05",
+     "ret": -2.64,
+     "fwd5": 0.65
+    },
+    {
+     "date": "2025-10-10",
+     "ret": -2.71,
+     "fwd5": 1.7
+    },
+    {
+     "date": "2025-03-10",
+     "ret": -2.7,
+     "fwd5": 1.08
+    },
+    {
+     "date": "2024-12-18",
+     "ret": -2.95,
+     "fwd5": 2.82
+    },
+    {
+     "date": "2024-08-05",
+     "ret": -3.0,
+     "fwd5": 3.05
+    }
+   ]
+  },
+  {
+   "key": "big_drop",
+   "label": "标普 500 单日下跌 2% 以上（2010 年起）",
+   "n": "HIST.big_drop.n",
+   "fwd1_mean": "HIST.big_drop.fwd1_mean",
+   "fwd1_median": "HIST.big_drop.fwd1_median",
+   "fwd1_win": "HIST.big_drop.fwd1_win",
+   "fwd5_mean": "HIST.big_drop.fwd5_mean",
+   "fwd5_median": "HIST.big_drop.fwd5_median",
+   "fwd5_win": "HIST.big_drop.fwd5_win",
+   "recent": [
+    {
+     "date": "2026-11-20",
+     "ret": -3.7,
+     "fwd5": 6.29
+    },
+    {
+     "date": "2026-11-19",
+     "ret": -2.02,
+     "fwd5": 1.7
+    },
+    {
+     "date": "2026-11-05",
+     "ret": -4.36,
+     "fwd5": 3.25
+    },
+    {
+     "date": "2026-06-05",
+     "ret": -2.64,
+     "fwd5": 0.65
+    },
+    {
+     "date": "2026-01-20",
+     "ret": -2.06,
+     "fwd5": 2.67
+    }
+   ]
+  }
+ ],
+ "earnings": [
+  {
+   "symbol": "ORCL",
+   "name": "甲骨文",
+   "date": "2026-12-14",
+   "eps_est": 1.88895,
+   "rev_est": 21320372610
+  },
+  {
+   "symbol": "MU",
+   "name": "美光",
+   "date": "2026-12-17",
+   "eps_est": 38.28258,
+   "rev_est": 61941998650
+  }
+ ],
+ "stale": [
+  "比特币（美元）（数据停在 2026-12-09）",
+  "欧洲斯托克 50（数据停在 2026-12-09）",
+  "德国 DAX（数据停在 2026-12-09）",
+  "英国富时 100（数据停在 2026-12-09）",
+  "日经 225（数据停在 2026-12-09）",
+  "恒生指数（数据停在 2026-12-09）",
+  "上证综指（数据停在 2026-12-09）",
+  "韩国综合（数据停在 2026-12-09）"
+ ]
+}
