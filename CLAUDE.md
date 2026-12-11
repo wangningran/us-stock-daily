@@ -1,7 +1,7 @@
 # 美股深度日报 · 每日运行规程
 
 本仓库每个交易日收盘后由定时任务启动一个新会话，按下面的步骤生成当天的中文美股日报。
-现在处于**试运行（影子运行）阶段：只生成、不发布**。不要发社媒、不要调用 Metricool、不要对外分享。
+现在处于**试运行（影子运行）阶段**：报告只发布到用户本人的私有网页（第 10 步），不要发社媒、不要调用 Metricool、不要分享给其他人。
 
 ## 每日步骤
 
@@ -23,7 +23,14 @@
 7. 出稿：`python render.py data/<日期>`，然后 `python scorecard.py`。
 8. 问题记录：遇到来源互相矛盾、数据异常（如某品种没有数据、涨跌幅异常大）、查不到原因、校验器误判等情况，写进 `data/<日期>/issues.md`，一条一行。
 9. 提交并推送到 `shadow-run`：`git add data && git commit -m "Daily report <日期>" && git push -u origin shadow-run`。
-10. 最后的回复（会推送到手机）：三行以内 —— 当天一句话结论；首轮 / 最终错误数和待核句数；有无问题记录。
+10. 更新在线网页（每天都更新同一个网页，不要新建）：
+    - 网页 slug：`60be9559-daea-43d6-a7d2-aab9ff1b8fdb`，地址 https://claude.ai/artifact/CwtkjbujfQWEP4wNCU9Pjp
+    - 先用 get_artifact 取当前 version，再用 publish_version（slug + base_version + content = `data/<日期>/report.html` 的全文，label = 日期）发布；不要传 title。
+    - 本会话没有网页发布工具、或发布失败时，跳过此步，在回复里改用 GitHub 链接，并把失败原因写进 issues.md。
+11. 最后的回复（会推送到手机）：四行以内 ——
+    - 当天一句话结论；
+    - 首轮 / 最终错误数和待核句数；有无问题记录；
+    - 在线报告：https://claude.ai/artifact/CwtkjbujfQWEP4wNCU9Pjp （网页更新失败时改为 https://github.com/wangningran/us-stock-daily/blob/shadow-run/data/<日期>/report.md ）。
 
 ## 写作规则（违反会被校验器拦下或在复盘中扣分）
 

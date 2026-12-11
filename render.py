@@ -330,7 +330,13 @@ def render(day_dir: Path, force: bool = False) -> Path:
               "<span class='tag ours'>本报判断</span>日报自己的推断，日后复盘。</li>"
             "<li>本日报仅做信息整理与解读，不构成投资建议。</li></ul></footer>")
     page = (f"<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
-            f"<title>美股深度日报 {A['date']}</title><style>{CSS}</style></head><body><main>{head}{D.html()}{foot}</main></body></html>")
+            f"<title>美股深度日报 {A['date']}</title>"
+            "<meta name='claude:search' content='每日自动生成的中文美股深度日报：指数与板块表现、美联储与跨资产联动、个股异动归因、历史对照统计和下一交易日关注清单。"
+            "每个数字来自事实库并经程序校验，事实、解读与本报判断分开标注。类似财经媒体的收盘日报或券商晨报。'>" f"<style>{CSS}</style></head><body><main>{head}{D.html()}{foot}</main></body></html>")
+    # 自检：模板占位符未替换或页面过小，说明渲染出错，拒绝写出
+    if len(page) < 5000 or "{CSS}" in page or "{{" in page:
+        print("✗ 渲染自检失败：页面过小或含未替换的占位符")
+        sys.exit(2)
     out_html = day_dir / "report.html"
     out_html.write_text(page)
     (day_dir / "report.md").write_text(f"# 美股深度日报 · {A['date']}（{mode}）\n\n" + D.md())
