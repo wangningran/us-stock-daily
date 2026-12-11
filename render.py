@@ -146,7 +146,7 @@ def build(ctx: Ctx) -> Doc:
             for i in A["indices"]]
     D.table(["指数", "收盘", "涨跌幅", "盘中最低", "盘中最高"], rows, ["l", "r", "r", "r", "r"])
     b = A["breadth"]
-    D.p(f"【事实】个股池 {b['total']} 只股票中，上涨 {ctx.fmt(b['up'])} 只、下跌 {ctx.fmt(b['down'])} 只。", "note")
+    D.p(f"【事实】个股池 {ctx.fmt(b['total'])} 只股票中，上涨 {ctx.fmt(b['up'])} 只、下跌 {ctx.fmt(b['down'])} 只。", "note")
     for t in N.get("indices", []):
         D.p(F(t))
 
@@ -163,10 +163,13 @@ def build(ctx: Ctx) -> Doc:
     for t in N.get("macro", []):
         D.p(F(t))
     D.h(3, "利率、美元与商品")
-    D.table(["品种", "收盘", "变动"], [[x["name"], ctx.fmt(x["close"]), colored(ctx, x["chg"])] for x in A["cross_asset"]], ["l", "r", "r"])
+    stale = lambda x: f"<br><span class='todo'>数据停在 {x['date'][5:]}</span>" if x.get("stale") else ""
+    D.table(["品种", "收盘", "变动"], [[x["name"] + stale(x), ctx.fmt(x["close"]), colored(ctx, x["chg"])] for x in A["cross_asset"]], ["l", "r", "r"])
     if A.get("curve"):
         D.p(f"【事实】10 年期与 3 个月美债利差为 {ctx.fmt(A['curve'])}。", "note")
     D.h(3, "海外市场")
+    if any(g.get("stale") for g in A["global"]):
+        D.p("<span class='todo'>部分海外市场尚未取到当天收盘，下表显示的是最近一个交易日的数据。</span>", "note")
     D.table(["市场", "交易日", "收盘", "涨跌幅"], [[g["name"], g["date"][5:], ctx.fmt(g["close"]), colored(ctx, g["chg_pct"])] for g in A["global"]],
             ["l", "l", "r", "r"])
     for t in N.get("global", []):
@@ -174,7 +177,7 @@ def build(ctx: Ctx) -> Doc:
 
     # 个股异动
     D.h(2, "个股异动")
-    D.p(f"筛选规则：涨跌幅绝对值 ≥ {C.MOVER_MIN_ABS_PCT}%，或剔除大盘贝塔后的超额涨跌 ≥ {C.MOVER_MIN_ABNORMAL} 个百分点，按超额涨跌排序。", "note")
+    D.p(f"筛选规则：涨跌幅绝对值最大的前 {C.MOVER_EACH} 只（≥ {C.MOVER_MIN_ABS_PCT}%），加上剔除大盘贝塔后超额涨跌最大的前 {C.MOVER_EACH} 只（≥ {C.MOVER_MIN_ABNORMAL} 个百分点），按涨跌幅排序。", "note")
     mv = N.get("movers", {})
     rows = []
     for m in A["movers"]:
@@ -327,7 +330,13 @@ def render(day_dir: Path, force: bool = False) -> Path:
               "<span class='tag ours'>本报判断</span>日报自己的推断，日后复盘。</li>"
             "<li>本日报仅做信息整理与解读，不构成投资建议。</li></ul></footer>")
     page = (f"<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
-            f"<title>美股深度日报 {A['date']}</title><style>{CSS}</style></head><body><main>{head}{D.html()}{foot}</main></body></html>")
+            f"<title>美股深度日报 {A['date']}</title>"
+            "<meta name='claude:search' content='每日自动生成的中文美股深度日报：指数与板块表现、美联储与跨资产联动、个股异动归因、历史对照统计和下一交易日关注清单。"
+            "每个数字来自事实库并经程序校验，事实、解读与本报判断分开标注。类似财经媒体的收盘日报或券商晨报。'>" f"<style>{CSS}</style></head><body><main>{head}{D.html()}{foot}</main></body></html>")
+    # 自检：模板占位符未替换或页面过小，说明渲染出错，拒绝写出
+    if len(page) < 5000 or "{CSS}" in page or "{{" in page:
+        print("✗ 渲染自检失败：页面过小或含未替换的占位符")
+        sys.exit(2)
     out_html = day_dir / "report.html"
     out_html.write_text(page)
     (day_dir / "report.md").write_text(f"# 美股深度日报 · {A['date']}（{mode}）\n\n" + D.md())

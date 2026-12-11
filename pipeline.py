@@ -123,7 +123,7 @@ def build(day_arg: str | None, skip_existing: bool = False):
             "low_pct": fs.add(fid(sym, "low_pct"), f"{name} 盘中最低相对前收", (cur.Low / prev.Close - 1) * 100, "pct", sym, d),
             "high_pct": fs.add(fid(sym, "high_pct"), f"{name} 盘中最高相对前收", (cur.High / prev.Close - 1) * 100, "pct", sym, d),
         }
-        return {"symbol": sym, "name": name, "group": group, "date": d, "chg": chg * 100, **ids}
+        return {"symbol": sym, "name": name, "group": group, "date": d, "stale": d != ds, "chg": chg * 100, **ids}
 
     # 指数
     A["indices"] = [r for s, n in C.INDICES.items() if s in data and (r := price_facts(s, n, "index"))]
@@ -146,7 +146,7 @@ def build(day_arg: str | None, skip_existing: bool = False):
         if cur is None:
             continue
         d = cur.name.strftime("%Y-%m-%d")
-        row = {"symbol": s, "name": n, "kind": kind, "date": d,
+        row = {"symbol": s, "name": n, "kind": kind, "date": d, "stale": d != ds,
                "close": fs.add(fid(s, "close"), f"{n} 收盘", cur.Close, "pctlevel" if kind == "yield" else "level", s, d, 3 if kind == "yield" else 2)}
         if kind == "yield":
             row["chg"] = fs.add(fid(s, "chg_bp"), f"{n} 变动", (cur.Close - prev.Close) * 100, "bp", s, d, 1)
@@ -193,10 +193,19 @@ def build(day_arg: str | None, skip_existing: bool = False):
     A["breadth"] = {
         "up": fs.add("BREADTH.up", "个股池上涨家数", up, "count", "^GSPC", ds, 0),
         "down": fs.add("BREADTH.down", "个股池下跌家数", len(stocks) - up, "count", "^GSPC", ds, 0),
-        "total": len(stocks),
+        "total": fs.add("BREADTH.total", "个股池股票数", len(stocks), "count", "^GSPC", ds, 0),
     }
-    movers = [r for r in stocks if abs(r["chg"]) >= C.MOVER_MIN_ABS_PCT or abs(r["abn"]) >= C.MOVER_MIN_ABNORMAL]
-    A["movers"] = sorted(movers, key=lambda r: -abs(r["abn"]))[: C.MOVER_MAX]
+    # 两份名单取并集：绝对涨跌最大的，和剔除大盘后超额涨跌最大的。
+    # 只看超额会在大涨大跌日偏向高贝塔股，只看绝对值会漏掉逆势股。
+    by_abs = [r for r in sorted(stocks, key=lambda r: -abs(r["chg"])) if abs(r["chg"]) >= C.MOVER_MIN_ABS_PCT][: C.MOVER_EACH]
+    by_abn = [r for r in sorted(stocks, key=lambda r: -abs(r["abn"])) if abs(r["abn"]) >= C.MOVER_MIN_ABNORMAL][: C.MOVER_EACH]
+    seen, movers = set(), []
+    for r in by_abs + by_abn:
+        if r["symbol"] not in seen:
+            seen.add(r["symbol"])
+            r["why_listed"] = "绝对涨跌" if r in by_abs else "超额涨跌"
+            movers.append(r)
+    A["movers"] = sorted(movers, key=lambda r: -abs(r["chg"]))
 
     # 历史对照（标普 500，1990 年起）
     A["history"] = history(fs, day)
@@ -204,6 +213,8 @@ def build(day_arg: str | None, skip_existing: bool = False):
     # 财报日历（个股池内，未来 7 天）
     A["earnings"] = earnings_calendar(day)
 
+    A["stale"] = [f"{r['name']}（数据停在 {r['date']}）" for k in ("indices", "sectors", "cross_asset", "global")
+                  for r in A[k] if r.get("stale")]
     out = ROOT / "data" / ds
     out.mkdir(parents=True, exist_ok=True)
     fs.dump(out / "facts.json")
