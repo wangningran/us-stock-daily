@@ -75,7 +75,7 @@ NOT_FOUND = re.compile(r"未查到|未能核实|没有查到|未检索到")
 def prose(nar: dict):
     """正文字符串（不含来源清单、表格对齐、条形图的事实 id）。"""
     for path, text in walk({k: v for k, v in nar.items() if k not in ("sources", "window")}):
-        if path.endswith(".align") or re.search(r"\.align\[\d+\]$", path) or re.search(r"\.bars\[\d+\]\[1\]$", path):
+        if path.endswith(".align") or re.search(r"\.align\[\d+\]$", path) or re.search(r"\.bars\[\d+\]\[1\]$", path) or re.search(r"\.(ids|heat)\[\d+\](\[\d+\])?$", path):
             continue
         yield path, text
 

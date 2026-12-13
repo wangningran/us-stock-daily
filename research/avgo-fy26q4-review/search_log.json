@@ -42,5 +42,16 @@
   "to": "2026-12-13",
   "method": "阅读 10-Q、8-K 原文；网页检索 Broadcom backstop customer Anthropic",
   "result": "公告未披露客户名称；电话会报道称首席执行官确认 Anthropic 为两家客户之一"
+ },
+ {
+  "topic": "2026 财年第一季度财报前期权隐含波动",
+  "keywords": [
+   "第一季度的隐含波动未查到"
+  ],
+  "scope": "claim",
+  "from": "2026-02-25",
+  "to": "2026-03-05",
+  "method": "网页检索：Broadcom options implied move earnings March 2026 / straddle；雅虎无历史期权数据",
+  "result": "检索到 2026 年 6 月、9 月、12 月三次的媒体报道值，未检索到 3 月 4 日财报前的隐含波动报道"
  }
 ]

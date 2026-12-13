@@ -119,4 +119,7 @@
    规则：R7 派生数字按算式重算；R8 输入期间对齐；R9 同比/环比用语、混合口径须在句中或表注披露、财年与自然季度同句须披露；
    R10 表头/行首期间与单元格数字一致；R11 恒等式与双源；R12 比率范围。
    反向测试：`python tests/test_basis.py`（逐条植入错误，确认能拦下）；改 basis.py 后必须跑。
-4. 发现新的错误类型时，先在 selfcheck.py 或 basis.py 加规则并写明来源，再改稿。
+4. 图表（research.py，内联 SVG）：narrative 里用 `cols`（柱状图：cats、series[{name, ids, style, styles, signed}]、marks 横线标记、band 正负误差线、legend、caption）
+   和表格的 `heat`（与 rows 同形的事实 id 矩阵，按值红涨绿跌着色）。图里的每个数都写事实 id，由程序取值和格式化，不手填；
+   validate.py 检查这些 id 必须存在；图注里的外部数字照正文规则带来源编号。
+5. 发现新的错误类型时，先在 selfcheck.py 或 basis.py 加规则并写明来源，再改稿。

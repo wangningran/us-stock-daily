@@ -133,6 +133,19 @@
    "missing": []
   },
   {
+   "where": ".sections[0].blocks[6].cols.caption",
+   "sentence": "数据来自各季业绩公告 [S1][S2][S15][S16]。",
+   "sources": [
+    "S1",
+    "S2",
+    "S15",
+    "S16"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
    "where": ".sections[1].blocks[0].p",
    "sentence": "管理层在电话会上将 2027 财年 AI 收入目标由 1150 亿美元上调至 1250 亿美元 [S6]。",
    "sources": [
@@ -168,7 +181,17 @@
    "missing": []
   },
   {
-   "where": ".sections[1].blocks[3].p",
+   "where": ".sections[1].blocks[3].cols.caption",
+   "sentence": "2027 财年第一季度为公司指引；第二至第四季度按恒定环比增速 {{T.qoq}} 推算，为本报计算，四个季度合计等于管理层的全年目标 [S6]。",
+   "sources": [
+    "S6"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[1].blocks[4].p",
    "sentence": "换言之，若后续季度的环比增速维持在第一季度的水平，全年 AI 收入将超过 1250 亿美元 [S6]。",
    "sources": [
     "S6"
@@ -180,7 +203,7 @@
    "missing": []
   },
   {
-   "where": ".sections[1].blocks[4].p",
+   "where": ".sections[1].blocks[5].p",
    "sentence": "据报道，首席执行官在电话会上对 2028 年的展望未作回答 [S6]，而雅虎统计的 2028 财年 EPS 一致预期较 2027 财年增长 {{PV.AVGO.g28}}，即市场已在为 2028 年的持续高增长定价。",
    "sources": [
     "S6"
@@ -397,7 +420,23 @@
    "missing": []
   },
   {
-   "where": ".sections[6].blocks[7].table.rows[12][3]",
+   "where": ".sections[6].blocks[1].cols.caption",
+   "sentence": "期权隐含波动为媒体报道的财报前数值：第二季度约 8.6% [S17]，第三季度约 7% [S18]，第四季度约 10.6% [S19]；第一季度的隐含波动未查到。",
+   "sources": [
+    "S17",
+    "S18",
+    "S19"
+   ],
+   "status": "引文一致",
+   "found": [
+    "8.6%",
+    "7%",
+    "10.6%"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[6].blocks[9].table.rows[12][3]",
    "sentence": "630 → 690 美元 [S9]",
    "sources": [
     "S9"
@@ -410,7 +449,7 @@
    "missing": []
   },
   {
-   "where": ".sections[6].blocks[7].table.rows[13][3]",
+   "where": ".sections[6].blocks[9].table.rows[13][3]",
    "sentence": "维持 460 美元 [S10]",
    "sources": [
     "S10"
@@ -422,7 +461,7 @@
    "missing": []
   },
   {
-   "where": ".sections[6].blocks[7].table.rows[14][3]",
+   "where": ".sections[6].blocks[9].table.rows[14][3]",
    "sentence": "上调（幅度未核实）[S11]",
    "sources": [
     "S11"
@@ -482,17 +521,20 @@
   "S13": "仅定性引用",
   "S14": "一手官方",
   "S15": "一手官方",
-  "S16": "一手官方"
+  "S16": "一手官方",
+  "S17": "引文已核对",
+  "S18": "引文已核对",
+  "S19": "引文已核对"
  },
  "counts": {
   "一手已核": 1,
-  "引文一致": 16,
-  "定性陈述": 25,
+  "引文一致": 17,
+  "定性陈述": 27,
   "原文未找到": 0
  },
  "gate": {
   "passed": true,
   "blocking": [],
-  "narrative_sha": "9cae570dc369dea4f7d94915a954ddb9e55844ad10807071d080e150da663e8f"
+  "narrative_sha": "73ae305525c1bd616a17d0b80526eb548a11eb5d89ea5f3607cd1362c1917b2f"
  }
 }

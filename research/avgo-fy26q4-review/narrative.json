@@ -134,6 +134,63 @@
      "note": "指引取自上一季业绩公告，实际值取自当季业绩公告 [S1][S2][S14][S15][S16]；公告中的金额以十亿美元计、保留一位小数，故与正文中按表格精确值计算的超出幅度略有差异。"
     },
     {
+     "cols": {
+      "title": "AI 半导体收入：各季实际值与公司指引",
+      "cats": [
+       "2026 财年\n第一季度",
+       "2026 财年\n第二季度",
+       "2026 财年\n第三季度",
+       "2026 财年\n第四季度",
+       "2027 财年\n第一季度"
+      ],
+      "series": [
+       {
+        "name": "x",
+        "ids": [
+         "H.fy26q1.ai",
+         "H.fy26q2.ai",
+         "H.fy26q3.ai",
+         "H.fy26q4.ai",
+         "G.ai"
+        ],
+        "style": "main",
+        "styles": [
+         "main",
+         "main",
+         "main",
+         "main",
+         "proj"
+        ]
+       }
+      ],
+      "marks": {
+       "name": "x",
+       "ids": [
+        "H.fy26q1.ai_g",
+        "H.fy26q2.ai_g",
+        "H.fy26q3.ai_g",
+        "H.fy26q4.ai_g",
+        null
+       ]
+      },
+      "legend": [
+       {
+        "name": "实际",
+        "style": "main"
+       },
+       {
+        "name": "上一季公告给出的指引",
+        "style": "mark"
+       },
+       {
+        "name": "下季指引（本季公告）",
+        "style": "proj"
+       }
+      ],
+      "caption": "柱为当季实际值，横线为上一季公告给出的指引，四个季度的实际值均高于指引；虚线柱为本季公告给出的下季指引。数据来自各季业绩公告 [S1][S2][S15][S16]。"
+     }
+    },
+    {
      "p": "从历史看，博通的指引具有较高的可信度和一致性：过去四个季度 AI 收入均高于指引，平均超出 {{T.avg_beat}}，最高的第三季度为 {{H.fy26q3.ai_beat|abs}}；总收入的超出幅度均在百分之二以内。这一模式说明管理层倾向于给出可达成的保守指引，而非大幅低估。由此推断，下季 AI 收入的合理区间应在指引 {{G.ai}} 之上小幅浮动，市场不宜预期大幅超出。"
     },
     {
@@ -198,6 +255,58 @@
     },
     {
      "note": "拆解为本报计算，假设各季环比增速相同，仅用于衡量目标的隐含要求，不代表公司的季度节奏。"
+    },
+    {
+     "cols": {
+      "title": "AI 半导体收入：2026 财年实际与 2027 财年目标的隐含路径",
+      "cats": [
+       "2026 财年\n第一季度",
+       "2026 财年\n第二季度",
+       "2026 财年\n第三季度",
+       "2026 财年\n第四季度",
+       "2027 财年\n第一季度",
+       "2027 财年\n第二季度",
+       "2027 财年\n第三季度",
+       "2027 财年\n第四季度"
+      ],
+      "series": [
+       {
+        "name": "x",
+        "ids": [
+         "H.fy26q1.ai",
+         "H.fy26q2.ai",
+         "H.fy26q3.ai",
+         "H.fy26q4.ai",
+         "G.ai",
+         "T.q2_27",
+         "T.q3_27",
+         "T.q4_27"
+        ],
+        "style": "main",
+        "styles": [
+         "main",
+         "main",
+         "main",
+         "main",
+         "proj",
+         "proj",
+         "proj",
+         "proj"
+        ]
+       }
+      ],
+      "legend": [
+       {
+        "name": "实际",
+        "style": "main"
+       },
+       {
+        "name": "指引与推算",
+        "style": "proj"
+       }
+      ],
+      "caption": "2027 财年第一季度为公司指引；第二至第四季度按恒定环比增速 {{T.qoq}} 推算，为本报计算，四个季度合计等于管理层的全年目标 [S6]。"
+     }
     },
     {
      "p": "拆解结果显示，全年目标对季度增速的要求并不激进：自第一季度起每季环比增长 {{T.qoq}} 即可达成，低于下季指引对应的环比增幅 {{X.gai_qoq|abs}}，也低于本季的 {{X.ai_qoq|abs}}。换言之，若后续季度的环比增速维持在第一季度的水平，全年 AI 收入将超过 1250 亿美元 [S6]。结合过去四个季度均超出指引的记录，本报认为全年目标的达成概率较高。"
@@ -600,6 +709,53 @@
      "p": "财报后首个交易日，标普 500 下跌 {{D.GSPC.1210|abs}}，半导体 ETF 下跌 {{D.SMH.1210|abs}}，博通逆势上涨 {{D.AVGO.1210|abs}}；次日博通再涨 {{D.AVGO.1211|abs}}。两个交易日合计，博通上涨 {{E2.AVGO|abs}}，英伟达下跌 {{E2.NVDA|abs}}，Marvell 下跌 {{E2.MRVL|abs}}，甲骨文下跌 {{E2.ORCL|abs}}。在 AI 板块整体承压的背景下，市场对博通的业绩给予了明确的正面定价。"
     },
     {
+     "cols": {
+      "title": "财报后首个交易日涨跌幅：博通与标普 500",
+      "cats": [
+       "2026 财年\n第一季度",
+       "2026 财年\n第二季度",
+       "2026 财年\n第三季度",
+       "2026 财年\n第四季度"
+      ],
+      "series": [
+       {
+        "name": "博通（红涨绿跌）",
+        "ids": [
+         "RX.fy26q1.r",
+         "RX.fy26q2.r",
+         "RX.fy26q3.r",
+         "RX.fy26q4.r"
+        ],
+        "style": "main",
+        "signed": true
+       },
+       {
+        "name": "标普 500",
+        "ids": [
+         "RX.fy26q1.spx",
+         "RX.fy26q2.spx",
+         "RX.fy26q3.spx",
+         "RX.fy26q4.spx"
+        ],
+        "style": "gray"
+       }
+      ],
+      "band": {
+       "name": "财报前期权隐含波动",
+       "ids": [
+        null,
+        "IM.fy26q2",
+        "IM.fy26q3",
+        "IM.fy26q4"
+       ]
+      },
+      "caption": "发布日取自各季业绩公告，均为盘后发布；涨跌幅为次一交易日收盘相对发布日收盘，行情来自雅虎财经。期权隐含波动为媒体报道的财报前数值：第二季度约 8.6% [S17]，第三季度约 7% [S18]，第四季度约 10.6% [S19]；第一季度的隐含波动未查到。"
+     }
+    },
+    {
+     "p": "将本次反应放入过去四次财报中观察：四次首日涨跌幅绝对值平均为 {{RX.mean_abs}}，仅第二季度的跌幅（{{RX.fy26q2.r|abs}}）超出财报前的期权定价，其余两次可比的季度均落在隐含波动以内。值得注意的是，股价反应与 AI 收入超出指引的幅度并不同向：第三季度 AI 收入超出指引 {{H.fy26q3.ai_beat|abs}}，为四个季度中最高，次日股价仍下跌 {{RX.fy26q3.r|abs}}；第二季度超出幅度最小（{{H.fy26q2.ai_beat|abs}}），股价跌幅最大。这说明市场对博通财报的定价主要取决于指引与远期目标，而非当季超出指引的幅度。本次在大盘下跌 {{RX.fy26q4.spx|abs}} 的情况下上涨 {{RX.fy26q4.r|abs}}，超额涨跌为 {{RX.fy26q4.ex}}，与本次上调 2027 财年目标相符。"
+    },
+    {
      "table": {
       "head": [
        "指标",
@@ -874,11 +1030,31 @@
         "{{VS.p10.14}}（{{VS.p10.14.up}}）",
         "{{VS.p10.17}}（{{VS.p10.17.up}}）"
        ]
+      ],
+      "heat": [
+       [
+        null,
+        "VS.m20.11.up",
+        "VS.m20.14.up",
+        "VS.m20.17.up"
+       ],
+       [
+        null,
+        "VS.base.11.up",
+        "VS.base.14.up",
+        "VS.base.17.up"
+       ],
+       [
+        null,
+        "VS.p10.11.up",
+        "VS.p10.14.up",
+        "VS.p10.17.up"
+       ]
       ]
      }
     },
     {
-     "note": "表中为对应股价及相对现价 {{M.close}} 的涨跌幅，属本报计算。卖方目标价最低值、中位数、最高值分别对应 2028 财年 EPS 一致预期的 {{VX.low}}、{{VX.median}} 和 {{VX.high}}。"
+     "note": "表中为对应股价及相对现价 {{M.close}} 的涨跌幅，属本报计算；底色红为高于现价、绿为低于现价，颜色越深幅度越大。卖方目标价最低值、中位数、最高值分别对应 2028 财年 EPS 一致预期的 {{VX.low}}、{{VX.median}} 和 {{VX.high}}。"
     },
     {
      "p": "敏感性分析显示，现价已接近\"盈利达到一致预期、倍数维持在 {{A.m11}}\"的情形，对应卖方目标价的最低值。卖方中位数目标价 {{AT.median}} 隐含的倍数为 {{VX.median}}，介于表中 {{A.m14}}与 {{A.m17}}之间。换言之，市场当前并未对盈利预测打折，而是对估值倍数打折：只要 2028 财年盈利兑现，倍数回升至 {{A.m14}}即对应约 {{VS.base.14.up|abs}} 的上涨空间；反之，若盈利较一致预期下调两成且倍数不变，股价对应 {{VS.m20.11}}，较现价下跌 {{VS.m20.11.up|abs}}。由于 2028 财年盈利缺乏管理层指引（见第二部分），这一不对称性主要取决于 2027 年下半年对 2028 年需求的能见度。"
@@ -1031,6 +1207,30 @@
    "type": "一手官方",
    "title": "博通 8-K：2026 财年第二季度业绩公告（2026-06-03）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000051/avgo-05032026x8kxex99.htm"
+  },
+  {
+   "id": "S17",
+   "type": "媒体",
+   "title": "tastylive：Broadcom earnings preview: AI demand, guidance and an 8.6% expected move（2026-06）",
+   "url": "https://www.tastylive.com/news-insights/broadcom-earnings-preview-ai-demand-guidance-and-an-8-6-expected-move",
+   "quote_kind": "标题",
+   "quote": "Broadcom earnings preview: AI demand, guidance and an 8.6% expected move"
+  },
+  {
+   "id": "S18",
+   "type": "媒体",
+   "title": "Invezz：Broadcom options price a 7% earnings swing（2026-09-02）",
+   "url": "https://invezz.com/news/2026/09/02/broadcom-options-price-a-7-earnings-swing-will-avgo-hit-400-or-fall-below-343/",
+   "quote_kind": "标题",
+   "quote": "Broadcom options price a 7% earnings swing: will AVGO hit $400 or fall below $343?"
+  },
+  {
+   "id": "S19",
+   "type": "媒体",
+   "title": "24/7 Wall St.：Broadcom Earnings Could Swing the Stock by Double Digits（2026-12-09）",
+   "url": "https://247wallst.com/investing/2026/12/09/broadcom-earnings-could-swing-the-stock-by-double-digits/",
+   "quote_kind": "搜索摘要",
+   "quote": "The position is an at-the-money straddle at the $312.50 strike. Its price implies a move of about 10.6% by Friday, December 11."
   }
  ]
 }

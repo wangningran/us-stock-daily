@@ -244,6 +244,30 @@ for _ in range(60):  # 求恒定环比增速 x：26×(1+(1+x)+(1+x)²+(1+x)³)=1
 add("T.qoq", "达成全年目标所需的恒定环比增速（自一季度指引起）", x * 100, "pct_plain", "计算", "", decimals=0,
     how="二分法求解 26×Σ(1+x)^i (i=0..3) = 1250")
 add("T.q4_27", "按恒定环比增速推算的 2027 财年第四季度 AI 收入", facts["G.ai"]["value"] * (1 + x) ** 3, "usd_yi", "计算", "", decimals=0)
+for i, lab in ((1, "第二"), (2, "第三")):
+    add(f"T.q{i+1}_27", f"按恒定环比增速推算的 2027 财年{lab}季度 AI 收入", facts["G.ai"]["value"] * (1 + x) ** i, "usd_yi", "计算", "", decimals=0)
+
+# 财报后首个交易日反应：发布日取自各季业绩公告 8-K 的提交日（均为盘后发布），涨跌幅为次一交易日收盘相对发布日收盘
+EARN_DAYS = [("fy26q1", "2026-03-04", "q1"), ("fy26q2", "2026-06-03", "q2"), ("fy26q3", "2026-09-02", "q3"), ("fy26q4", "2026-12-09", "q4")]
+hx = yf.download(["AVGO", "^GSPC"], start="2026-02-25", end="2026-12-12", auto_adjust=False, progress=False)["Close"]
+hx.index = pd.to_datetime(hx.index).tz_localize(None)
+for k, d0, doc in EARN_DAYS:
+    i0 = hx.index.get_loc(pd.Timestamp(d0))
+    d1 = f"{hx.index[i0 + 1]:%Y-%m-%d}"
+    for s_, n_, tag in (("AVGO", "博通", "r"), ("^GSPC", "标普 500", "spx")):
+        add(f"RX.{k}.{tag}", f"{k} 财报后首个交易日{n_}涨跌幅（{d0} 盘后发布，{d1} 收盘）",
+            (hx[s_].iloc[i0 + 1] / hx[s_].iloc[i0] - 1) * 100, "pct", Y, yurl, date=d1, decimals=1,
+            how=f"发布日取自 {DOCS[doc][0]}")
+    add(f"RX.{k}.ex", f"{k} 财报后首个交易日博通相对标普 500 的超额涨跌",
+        facts[f"RX.{k}.r"]["value"] - facts[f"RX.{k}.spx"]["value"], "pp", "计算", "", date=d1, decimals=1)
+# 财报前期权隐含波动：雅虎无历史期权数据，取媒体报道值（正文图注逐条引用来源 [S17][S18][S19]）；第一季度未查到
+IMPLIED = {"fy26q2": (8.6, "tastylive 财报前瞻（2026-06）", "https://www.tastylive.com/news-insights/broadcom-earnings-preview-ai-demand-guidance-and-an-8-6-expected-move"),
+           "fy26q3": (7.0, "Invezz（2026-09-02）", "https://invezz.com/news/2026/09/02/broadcom-options-price-a-7-earnings-swing-will-avgo-hit-400-or-fall-below-343/"),
+           "fy26q4": (10.6, "24/7 Wall St.（2026-12-09）", "https://247wallst.com/investing/2026/12/09/broadcom-earnings-could-swing-the-stock-by-double-digits/")}
+for k, (v_, src_, u_) in IMPLIED.items():
+    add(f"IM.{k}", f"{k} 财报前期权隐含波动（媒体报道）", v_, "pct_plain", src_, u_, decimals=1)
+rx_abs = [abs(facts[f"RX.{k}.r"]["value"]) for k, _, _ in EARN_DAYS]
+add("RX.mean_abs", "过去四次财报后首个交易日博通涨跌幅绝对值的平均", sum(rx_abs) / 4, "pct_plain", "计算", "", decimals=1)
 avg_beat = sum(facts[f"H.{k[0]}.ai_beat"]["value"] for k in HIST) / len(HIST)
 add("T.avg_beat", "过去四个季度 AI 收入平均超出指引幅度", avg_beat, "pct_plain", "计算", "", decimals=1)
 
@@ -333,7 +357,7 @@ PERIOD = [  # (id 正则, 统计期)；按顺序匹配第一条
     (r"^R\.", "FY26Q4"), (r"^G\.", "FY27Q1"), (r"^P\.(rev_guide|ai_guide)$", "FY26Q4"), (r"^P\.", "FY26Q3"),
     (r"\.q4p$|^CF\.q4p\.", "FY25Q4"), (r"^GM\.q4$|^CF\.q4\.|_q4$", "FY26Q4"), (r"^GM\.q3$|^CF\.q3\.|^WC\..*_q3$", "FY26Q3"),
     (r"^BS\.(ar|inv|dso|cash)$", "FY26Q4"), (r"^BS\.(ar_p|inv_p|dso_p)$", "FY25Q4"),
-    (r"^H\.fy26q(\d)\.", lambda m: f"FY26Q{m.group(1)}"), (r"^T\.(ai_fy26|avg_beat)$|^ST\.fcf26$", "FY26"),
+    (r"^H\.fy26q(\d)\.", lambda m: f"FY26Q{m.group(1)}"), (r"^T\.q\d_27$", "FY27"), (r"^(RX|IM)\.fy26q(\d)\.?", lambda m: f"FY26Q{m.group(2)}"), (r"^RX\.mean_abs$", "FY26"), (r"^T\.(ai_fy26|avg_beat)$|^ST\.fcf26$", "FY26"),
     (r"^(CC|SG)\..*_q3p$", "FY25Q3"), (r"^(CC|SG)\..*_q3$|^SG\.soft_(share|rev_share)$", "FY26Q3"),
     (r"^HC\.\w+\.p$|^HC\.sum_p$", "CY25Q3"), (r"^HC\.(MSFT|GOOGL|META|AMZN|sum)$", "CY26Q3"),
 ]
@@ -379,6 +403,11 @@ calc("T.rest", "1250-{G.ai}")
 calc("T.rest_avg", "{T.rest}/3")
 calc("T.rest_vs_q1", "({T.rest_avg}/{G.ai}-1)*100")
 calc("T.q4_27", "{G.ai}*(1+{T.qoq}/100)**3")
+calc("T.q2_27", "{G.ai}*(1+{T.qoq}/100)")
+calc("T.q3_27", "{G.ai}*(1+{T.qoq}/100)**2")
+for k in ("fy26q1", "fy26q2", "fy26q3", "fy26q4"):
+    calc(f"RX.{k}.ex", f"{{RX.{k}.r}}-{{RX.{k}.spx}}")
+calc("RX.mean_abs", "(abs({RX.fy26q1.r})+abs({RX.fy26q2.r})+abs({RX.fy26q3.r})+abs({RX.fy26q4.r}))/4", "span")
 calc("T.avg_beat", "({H.fy26q1.ai_beat}+{H.fy26q2.ai_beat}+{H.fy26q3.ai_beat}+{H.fy26q4.ai_beat})/4", "span")
 calc("ST.lease", "{BK.oct_max}/({BK.oct_pct}/100)")
 for r_ in (0, 20, 40, 60):
@@ -406,6 +435,10 @@ for ek, ef in (("m20", 0.8), ("base", 1.0), ("p10", 1.1)):
         calc(f"VS.{ek}.{m_}", f"{{C.eps_1y}}*{ef}*{{A.m{m_}}}")
         calc(f"VS.{ek}.{m_}.up", f"({{VS.{ek}.{m_}}}/{{M.close}}-1)*100")
 calc("PV.AVGO.g28", "({C.eps_1y}/{C.eps_0y}-1)*100")
+
+# 公告中 AI 收入以十亿美元计、保留一位小数，折成亿美元均为整数，统一按整数显示
+for fid in [f"H.fy26q{i}.{t}" for i in range(1, 5) for t in ("ai", "ai_g")] + ["G.ai", "R.ai", "P.ai", "P.ai_guide"]:
+    facts[fid]["decimals"] = 0
 
 # 恒等式与双源核对
 fcf_stated = grab("q4", rf"Free cash flow \$ ({N})")[0] / 100

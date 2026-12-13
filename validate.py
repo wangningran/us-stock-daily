@@ -83,6 +83,9 @@ def copied_facts(sent: str, facts: dict, names: dict) -> list[tuple[str, str, st
     return hits
 
 
+ID_FIELD = re.compile(r"\.(ids|heat)\[\d+\](\[\d+\])?$|\.bars\[\d+\]\[1\]$")
+
+
 def walk(node, path=""):
     """遍历 narrative 里的所有字符串。"""
     if isinstance(node, str):
@@ -108,6 +111,11 @@ def validate(day_dir: Path) -> dict:
     names = names_by_symbol()
     tokens = 0
     for path, text in walk({k: v for k, v in nar.items() if k != "sources"}):
+        if ID_FIELD.search(path):   # 图表、热力表里直接写的事实 id：必须存在，不按正文检查裸数字
+            tokens += 1
+            if text not in facts:
+                errors.append(f"{path}: 图表引用的事实 id 不存在 {text}")
+            continue
         for m in TOKEN.finditer(text):
             tokens += 1
             if m.group(1) not in facts:
