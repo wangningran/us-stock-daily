@@ -119,8 +119,35 @@
    "missing": []
   },
   {
-   "where": ".sections[1].blocks[1].note",
-   "sentence": "数据来自本季业绩公告的利润表与现金流量表 [S1]；毛利率按营业成本（不含收购无形资产摊销与重组费用）计算，由取数脚本完成。",
+   "where": ".sections[0].blocks[5].note",
+   "sentence": "指引取自上一季业绩公告，实际值取自当季业绩公告 [S1][S2][S14][S15][S16]；公告中的金额以十亿美元计、保留一位小数，故与正文中按表格精确值计算的超出幅度略有差异。",
+   "sources": [
+    "S1",
+    "S2",
+    "S14",
+    "S15",
+    "S16"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[1].blocks[0].p",
+   "sentence": "管理层在电话会上将 2027 财年 AI 收入目标由 1150 亿美元上调至 1250 亿美元 [S6]。",
+   "sources": [
+    "S6"
+   ],
+   "status": "引文一致",
+   "found": [
+    "1150亿美元",
+    "1250亿美元"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[1].blocks[1].table.rows[1][2]",
+   "sentence": "本季业绩公告 [S1]",
    "sources": [
     "S1"
    ],
@@ -129,38 +156,32 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[0].table.rows[0][3]",
-   "sentence": "公司公告 [S4]",
+   "where": ".sections[1].blocks[1].table.rows[2][2]",
+   "sentence": "1250 亿美元 [S6] 减去第一季度指引",
    "sources": [
-    "S4"
+    "S6"
    ],
-   "status": "定性陈述",
-   "found": [],
+   "status": "引文一致",
+   "found": [
+    "1250亿美元"
+   ],
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[0].table.rows[1][3]",
-   "sentence": "公司公告 [S4]",
+   "where": ".sections[1].blocks[3].p",
+   "sentence": "换言之，若后续季度的环比增速维持在第一季度的水平，全年 AI 收入将超过 1250 亿美元 [S6]。",
    "sources": [
-    "S4"
+    "S6"
    ],
-   "status": "定性陈述",
-   "found": [],
+   "status": "引文一致",
+   "found": [
+    "1250亿美元"
+   ],
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[0].table.rows[2][3]",
-   "sentence": "公司公告 [S3]",
-   "sources": [
-    "S3"
-   ],
-   "status": "定性陈述",
-   "found": [],
-   "missing": []
-  },
-  {
-   "where": ".sections[2].blocks[0].table.rows[3][1]",
-   "sentence": "财务总监披露了担保敞口的当前水平及 2027 财年末的预计规模（见第三部分正文）[S6]；首席执行官确认 Anthropic 是两家相关客户之一",
+   "where": ".sections[1].blocks[4].p",
+   "sentence": "据报道，首席执行官在电话会上对 2028 年的展望未作回答 [S6]，而雅虎统计的 2028 财年 EPS 一致预期较 2027 财年增长 {{PV.AVGO.g28}}，即市场已在为 2028 年的持续高增长定价。",
    "sources": [
     "S6"
    ],
@@ -170,6 +191,96 @@
   },
   {
    "where": ".sections[2].blocks[1].note",
+   "sentence": "数据来自本季业绩公告的利润表与现金流量表 [S1]；毛利率按营业成本（不含收购无形资产摊销与重组费用）计算，由取数脚本完成。",
+   "sources": [
+    "S1"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[2].p",
+   "sentence": "从分部数据看，第三季度半导体分部营业利润率为 {{SG.semi_q3}}，高于去年同期的 {{SG.semi_q3p}} [S4]；毛利率的下降被收入规模扩大带来的费用摊薄所抵消。",
+   "sources": [
+    "S4"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[3].p",
+   "sentence": "软件业务在利润结构中的作用同样值得关注：第三季度基础设施软件分部营业利润率为 {{SG.soft_q3}}（去年同期 {{SG.soft_q3p}}），以占两分部收入 {{SG.soft_rev_share}} 的规模贡献了分部营业利润的 {{SG.soft_share}} [S4]。",
+   "sources": [
+    "S4"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[7].note",
+   "sentence": "数据来自第三季度 10-Q [S4]；公司未披露前五大终端客户的名称。",
+   "sources": [
+    "S4"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[8].p",
+   "sentence": "第三季度单一分销商客户贡献了 {{CC.dist_q3}} 的收入，去年同期为 {{CC.dist_q3p}}；公司估计前五大终端客户合计占收入的约 {{CC.top5_q3}}，去年同期约为 {{CC.top5_q3p}} [S4]。",
+   "sources": [
+    "S4"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[3].blocks[0].table.rows[0][3]",
+   "sentence": "公司公告 [S4]",
+   "sources": [
+    "S4"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[3].blocks[0].table.rows[1][3]",
+   "sentence": "公司公告 [S4]",
+   "sources": [
+    "S4"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[3].blocks[0].table.rows[2][3]",
+   "sentence": "公司公告 [S3]",
+   "sources": [
+    "S3"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[3].blocks[0].table.rows[3][1]",
+   "sentence": "财务总监披露了担保敞口的当前水平及 2027 财年末的预计规模（见本部分正文）[S6]；首席执行官确认 Anthropic 是两家相关客户之一",
+   "sources": [
+    "S6"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[3].blocks[1].note",
    "sentence": "公司公告未披露客户名称，客户身份来自电话会报道 [S6]。",
    "sources": [
     "S6"
@@ -179,7 +290,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[2].p",
+   "where": ".sections[3].blocks[2].p",
    "sentence": "10 月新增担保的最大潜在负债相当于本季末现金的 {{BK.oct_x_cash}}；公司认为触发概率较低 [S3]。",
    "sources": [
     "S3"
@@ -189,7 +300,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[2].p",
+   "where": ".sections[3].blocks[2].p",
    "sentence": "规模的扩张速度更值得关注：据电话会报道，财务总监表示担保敞口在 11 月 1 日约为 15 亿美元，预计 2027 财年末将增至约 500 亿美元 [S6]。",
    "sources": [
     "S6"
@@ -202,7 +313,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[3].p",
+   "where": ".sections[3].blocks[3].p",
    "sentence": "客户层面的风险已有所显现：据媒体报道，Anthropic 于 11 月 19 日上市，不到一周股价即跌破 83 美元的发行价；管理层预计 Anthropic 将成为博通 2027 年最大的定制 AI 芯片客户 [S7]。",
    "sources": [
     "S7"
@@ -214,7 +325,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[3].p",
+   "where": ".sections[3].blocks[3].p",
    "sentence": "上市次日博通股价下跌 {{D.AVGO.1120|abs}}，同日半导体 ETF 下跌 {{D.SMH.1120|abs}}，标普 500 下跌 {{D.GSPC.1120|abs}}，属于板块性下跌，但时间点与 Anthropic 上市高度重合 [S8]。",
    "sources": [
     "S8"
@@ -224,7 +335,29 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[4].p",
+   "where": ".sections[3].blocks[6].note",
+   "sentence": "按 8-K 的公式计算：潜在损失 = 未偿租金 × 72.5% − 机架处置价值 [S3]。",
+   "sources": [
+    "S3"
+   ],
+   "status": "一手已核",
+   "found": [
+    "72.5%"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[3].blocks[6].note",
+   "sentence": "2026 财年自由现金流 {{ST.fcf26}} 取自本季业绩公告 [S1]。",
+   "sources": [
+    "S1"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[3].blocks[8].p",
    "sentence": "与甲骨文对照阅读：甲骨文在投资者日表示，资本市场融资额度之外的资金缺口将依靠供应商融资、客户自供硬件和客户预付 [S12]。",
    "sources": [
     "S12"
@@ -234,7 +367,7 @@
    "missing": []
   },
   {
-   "where": ".sections[3].blocks[2].table.rows[1][1]",
+   "where": ".sections[5].blocks[2].table.rows[1][1]",
    "sentence": "新设 AI 机架租赁担保（8-K 于次日披露）[S3]",
    "sources": [
     "S3"
@@ -244,7 +377,7 @@
    "missing": []
   },
   {
-   "where": ".sections[3].blocks[2].table.rows[3][1]",
+   "where": ".sections[5].blocks[2].table.rows[3][1]",
    "sentence": "Anthropic 上市次日 [S8]",
    "sources": [
     "S8"
@@ -254,7 +387,7 @@
    "missing": []
   },
   {
-   "where": ".sections[3].blocks[2].table.rows[4][1]",
+   "where": ".sections[5].blocks[2].table.rows[4][1]",
    "sentence": "媒体报道 OpenAI 收入低于内部目标，AI 板块普跌 [S13]",
    "sources": [
     "S13"
@@ -264,7 +397,7 @@
    "missing": []
   },
   {
-   "where": ".sections[4].blocks[3].table.rows[12][3]",
+   "where": ".sections[6].blocks[7].table.rows[12][3]",
    "sentence": "630 → 690 美元 [S9]",
    "sources": [
     "S9"
@@ -277,7 +410,7 @@
    "missing": []
   },
   {
-   "where": ".sections[4].blocks[3].table.rows[13][3]",
+   "where": ".sections[6].blocks[7].table.rows[13][3]",
    "sentence": "维持 460 美元 [S10]",
    "sources": [
     "S10"
@@ -289,7 +422,7 @@
    "missing": []
   },
   {
-   "where": ".sections[4].blocks[3].table.rows[14][3]",
+   "where": ".sections[6].blocks[7].table.rows[14][3]",
    "sentence": "上调（幅度未核实）[S11]",
    "sources": [
     "S11"
@@ -299,7 +432,7 @@
    "missing": []
   },
   {
-   "where": ".sections[5].blocks[0].ul[0]",
+   "where": ".sections[7].blocks[0].ul[0]",
    "sentence": "博通 2027 财年 AI 收入目标上调至 1250 亿美元 [S6]，下季 AI 收入指引 {{G.ai}}。",
    "sources": [
     "S6"
@@ -336,7 +469,7 @@
  "sources": {
   "S1": "一手官方",
   "S2": "一手官方",
-  "S3": "一手官方",
+  "S3": "公告原文已核",
   "S4": "一手官方",
   "S5": "引文已核对",
   "S6": "引文已核对",
@@ -346,17 +479,20 @@
   "S10": "引文已核对",
   "S11": "仅定性引用",
   "S12": "一手官方",
-  "S13": "仅定性引用"
+  "S13": "仅定性引用",
+  "S14": "一手官方",
+  "S15": "一手官方",
+  "S16": "一手官方"
  },
  "counts": {
-  "一手已核": 0,
-  "引文一致": 13,
-  "定性陈述": 17,
+  "一手已核": 1,
+  "引文一致": 16,
+  "定性陈述": 25,
   "原文未找到": 0
  },
  "gate": {
   "passed": true,
   "blocking": [],
-  "narrative_sha": "bda71e97ce3a5e110fb4dcdab0b359556a1e702dadd9dee3ba363d1cd22e229c"
+  "narrative_sha": "9cae570dc369dea4f7d94915a954ddb9e55844ad10807071d080e150da663e8f"
  }
 }

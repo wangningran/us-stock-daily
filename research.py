@@ -188,7 +188,7 @@ def build_html(d: Path, v: dict, vr: dict, sc: dict) -> str:
                 D.ul([fill(x) for x in b["ul"]])
             elif "table" in b:
                 t = b["table"]
-                D.table(t["head"], [[fill(c) for c in r] for r in t["rows"]], t.get("align"))
+                D.table([R.strip(fill(h)) for h in t["head"]], [[fill(c) for c in r] for r in t["rows"]], t.get("align"))
             elif "bars" in b:
                 D.raw(bars(ctx, b["bars"], b.get("title", "")), "")
     if N.get("judgments"):

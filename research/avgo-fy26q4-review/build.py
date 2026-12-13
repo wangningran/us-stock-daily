@@ -32,6 +32,9 @@ DOCS = {
     "q3": ("博通 8-K 2026 财年第三季度业绩公告（2026-09-02）", CDN + "000173016826000076/avgo-08022026x8kxex99.htm"),
     "bs": ("博通 8-K 设立 AI 机架租赁担保（2026-10-27）", CDN + "000119312526434271/d148323d8k.htm"),
     "q3q": ("博通 10-Q 2026 财年第三季度（2026-09）", CDN + "000173016826000080/avgo-20260802.htm"),
+    "q25": ("博通 8-K 2025 财年第四季度业绩公告（2025-12-11）", CDN + "000173016825000116/avgo-11022025x8kxex99.htm"),
+    "q1": ("博通 8-K 2026 财年第一季度业绩公告（2026-03-04）", CDN + "000173016826000011/avgo-02012026x8kxex99.htm"),
+    "q2": ("博通 8-K 2026 财年第二季度业绩公告（2026-06-03）", CDN + "000173016826000051/avgo-05032026x8kxex99.htm"),
 }
 facts: dict = {}
 Y = "雅虎财经"
@@ -196,6 +199,129 @@ for i, x in enumerate(ud.itertuples()):
     add(f"AR.{i}.from", f"{x.Firm} 此前目标价", x.priorPriceTarget, "usd", Y, aurl, decimals=0)
     AR.append({"i": i, "date": f"{x.GradeDate:%Y-%m-%d}", "firm": x.Firm, "grade": x.ToGrade, "from_grade": x.FromGrade,
                "action": x.priceTargetAction})
+
+# ================================================================ 深化部分
+# ---- 一、AI 收入：历次指引与实际（各季业绩公告原文）
+HIST = [  # (季度键, 给出指引的公告, 指引句式, 公布实际的公告, 实际句式, 总收入指引句式, 总收入实际句式)
+    ("fy26q1", "q25", r"expect AI semiconductor revenue to double year-over-year to \$(\d+\.\d) billion",
+     "q1", r"Q1 AI revenue of \$(\d+\.\d) billion", r"We forecast Q1.26 total revenue of \$(\d+\.\d) billion",
+     r"Consolidated revenue grew \d+% year-over-year to a record \$(\d+\.\d) billion"),
+    ("fy26q2", "q1", r"expect AI semiconductor revenue to be \$(\d+\.\d) billion in Q2",
+     "q2", r"Q2 semiconductor revenue from AI of \$(\d+\.\d) billion", r"In Q2 we expect revenue growth to increase \d+% year-over-year to \$(\d+\.\d) billion",
+     r"Q2 consolidated revenue grew \d+% year-over-year to a record \$(\d+\.\d) billion"),
+    ("fy26q3", "q2", r"in Q3 we expect semiconductor revenue from AI to grow over 200 percent year-over-year to \$(\d+\.\d) billion",
+     "q3", r"Q3 AI semiconductor revenue of \$(\d+\.\d) billion", r"In Q3 we expect consolidated revenue growth to increase \d+% year-over-year to \$(\d+\.\d) billion",
+     r"consolidated revenue grew \d+% year-over-year to \$(\d+\.\d) billion"),
+    ("fy26q4", "q3", r"expect AI semiconductor revenue to accelerate to \$(\d+\.\d) billion",
+     "q4", r"In Q4, AI semiconductor revenue of \$(\d+\.\d) billion", r"Q4 consolidated revenue growth is forecasted to increase \d+% year-over-year to \$(\d+\.\d) billion",
+     r"Consolidated revenue grew \d+% year-over-year to \$(\d+\.\d) billion"),
+]
+ai_fy26 = 0.0
+for k, gd, gp, ad, ap, rgp, rap in HIST:
+    g = from_doc(gd, f"H.{k}.ai_g", f"{k} AI 收入指引（上一季公告给出）", gp, "usd_yi", 10)
+    a = from_doc(ad, f"H.{k}.ai", f"{k} AI 收入实际", ap, "usd_yi", 10)
+    rg = from_doc(gd, f"H.{k}.rev_g", f"{k} 总收入指引", rgp, "usd_yi", 10)
+    ra = from_doc(ad, f"H.{k}.rev", f"{k} 总收入实际", rap, "usd_yi", 10)
+    add(f"H.{k}.ai_beat", f"{k} AI 收入较指引", (a / g - 1) * 100, "pct", "计算", "", decimals=1)
+    add(f"H.{k}.rev_beat", f"{k} 总收入较指引", (ra / rg - 1) * 100, "pct", "计算", "", decimals=1)
+    ai_fy26 += a
+add("T.ai_fy26", "2026 财年 AI 半导体收入合计（四个季度相加）", ai_fy26, "usd_yi", "计算", "", decimals=0,
+    how="各季业绩公告 AI 收入相加")
+T27 = 1250.0  # 2027 财年 AI 收入目标，来自电话会报道 [S6]，正文引用时注明出处
+add("T.fy27_g", "2027 财年 AI 收入目标较 2026 财年增长", (T27 / ai_fy26 - 1) * 100, "pct_plain", "计算", "", decimals=0,
+    how="1250 亿美元（电话会报道）÷ 2026 财年 AI 收入合计 − 1")
+rest = T27 - facts["G.ai"]["value"]
+add("T.rest", "扣除一季度指引后，后三个季度需完成的 AI 收入", rest, "usd_yi", "计算", "", decimals=0)
+add("T.rest_avg", "后三个季度平均每季需完成的 AI 收入", rest / 3, "usd_yi", "计算", "", decimals=0)
+add("T.rest_vs_q1", "后三季平均较一季度指引高", (rest / 3 / facts["G.ai"]["value"] - 1) * 100, "pct_plain", "计算", "", decimals=0)
+lo, hi = 0.0, 1.0
+for _ in range(60):  # 求恒定环比增速 x：26×(1+(1+x)+(1+x)²+(1+x)³)=1250
+    x = (lo + hi) / 2
+    tot = sum(facts["G.ai"]["value"] * (1 + x) ** i for i in range(4))
+    lo, hi = (x, hi) if tot < T27 else (lo, x)
+add("T.qoq", "达成全年目标所需的恒定环比增速（自一季度指引起）", x * 100, "pct_plain", "计算", "", decimals=0,
+    how="二分法求解 26×Σ(1+x)^i (i=0..3) = 1250")
+add("T.q4_27", "按恒定环比增速推算的 2027 财年第四季度 AI 收入", facts["G.ai"]["value"] * (1 + x) ** 3, "usd_yi", "计算", "", decimals=0)
+avg_beat = sum(facts[f"H.{k[0]}.ai_beat"]["value"] for k in HIST) / len(HIST)
+add("T.avg_beat", "过去四个季度 AI 收入平均超出指引幅度", avg_beat, "pct_plain", "计算", "", decimals=1)
+
+# ---- 二、客户集中度与应收账款保理（第三季度 10-Q）
+from_doc("q3q", "CC.dist_q3", "单一分销商客户占第三季度收入比例", r"accounted for (\d+)% and \d+% of our net revenue for the fiscal quarter and three fiscal quarters ended August 2, 2026", "pct_plain", decimals=0)
+from_doc("q3q", "CC.dist_q3p", "该分销商占去年同期收入比例", r"and (\d+)% and \d+% of our net revenue for the fiscal quarter and three fiscal quarters ended August 3, 2025", "pct_plain", decimals=0)
+from_doc("q3q", "CC.top5_q3", "前五大终端客户占第三季度收入比例", r"accounted for approximately (\d+)% and \d+% of our net revenue for the fiscal quarter", "pct_plain", decimals=0)
+from_doc("q3q", "CC.top5_q3p", "前五大终端客户占去年同期收入比例", r"and approximately (\d+)% of our net revenue for each of the fiscal quarter", "pct_plain", decimals=0)
+from_doc("q3q", "CC.fact_q3", "第三季度保理出售的应收账款", rf"sold under the factoring arrangements were \$ ({N}) million", "usd_yi", 0.01, decimals=0)
+from_doc("q3q", "CC.fact_q3p", "去年同期保理出售的应收账款", rf"respectively, and \$ ({N}) million and \$ {N} million during the fiscal quarter and three fiscal quarters ended August 3, 2025", "usd_yi", 0.01, decimals=0)
+
+# ---- 三、分部利润率（第三季度 10-Q 分部营业利润 ÷ 第三季度业绩公告分部收入）
+so_q3, so_q3p = grab("q3q", rf"Operating Income by Segment.*?Semiconductor solutions \$ ({N}) \$ ({N}) \$ {N} \d+ %", 2)
+sw_q3, sw_q3p = grab("q3q", rf"Operating Income by Segment.*?Infrastructure software ({N}) ({N}) {N} \d+ % {N} {N}", 2)
+sr_q3, sr_q3p = grab("q3", rf"Semiconductor solutions \$ ({N}) \d+ % \$ ({N}) \d+ %", 2)
+wr_q3, wr_q3p = grab("q3", rf"Infrastructure software ({N}) \d+ ({N}) \d+ \+\d+ %", 2)
+for k, o, rv, nm in (("semi", so_q3, sr_q3, "半导体"), ("soft", sw_q3, wr_q3, "基础设施软件")):
+    add(f"SG.{k}_q3", f"第三季度{nm}分部营业利润率", o / rv * 100, "pct_plain", *q("q3q"), decimals=0, how="分部营业利润 ÷ 分部收入")
+for k, o, rv, nm in (("semi", so_q3p, sr_q3p, "半导体"), ("soft", sw_q3p, wr_q3p, "基础设施软件")):
+    add(f"SG.{k}_q3p", f"去年同期{nm}分部营业利润率", o / rv * 100, "pct_plain", *q("q3q"), decimals=0)
+add("SG.soft_share", "第三季度软件分部占分部营业利润合计的比例", sw_q3 / (so_q3 + sw_q3) * 100, "pct_plain", "计算", "", decimals=0)
+add("SG.soft_rev_share", "第三季度软件收入占两分部收入合计比例", wr_q3 / (sr_q3 + wr_q3) * 100, "pct_plain", "计算", "", decimals=0)
+
+# ---- 四、担保压力测试（10 月 8-K 公式：损失 = 72.5% × 未偿租金 − 机架处置价值）
+lease = facts["BK.oct_max"]["value"] / (facts["BK.oct_pct"]["value"] / 100)
+add("ST.lease", "10 月担保对应的租赁未偿金额（按最大负债反推）", lease, "usd_yi", "计算", "", decimals=0,
+    how="最大潜在负债 ÷ 72.5%（最大负债对应处置价值为零的情形）")
+fcf26 = grab("q4", rf"Free cash flow \$ {N} \$ {N} \$ {N} \$ ({N})")[0]
+add("ST.fcf26", "2026 财年自由现金流", fcf26 / 100, "usd_yi", *q("q4"), decimals=0)
+for r_ in (0, 20, 40, 60):
+    add(f"A.r{r_}", f"假设：机架残值率 {r_}%", r_, "pct_plain", "本报假设", "", decimals=0)
+    loss = max(0.0, facts["BK.oct_pct"]["value"] / 100 - r_ / 100) * lease
+    add(f"ST.loss{r_}", f"残值率 {r_}% 时的担保损失", loss, "usd_yi", "计算", "", decimals=0,
+        how=f"(72.5% − {r_}%) × 租赁未偿金额")
+    add(f"ST.fcf{r_}", f"残值率 {r_}% 时损失占 2026 财年自由现金流", loss / (fcf26 / 100) * 100, "pct_plain", "计算", "", decimals=0)
+    add(f"ST.cash{r_}", f"残值率 {r_}% 时损失占本季末现金", loss / facts["BS.cash"]["value"] * 100, "pct_plain", "计算", "", decimals=0)
+
+# ---- 五、同业估值（雅虎一致预期；统一取约对应 2027 日历年的财年）
+PEERS = {"AVGO": ("博通", "0y", "2027 财年（至 2027 年 11 月）"), "NVDA": ("英伟达", "+1y", "2028 财年（至 2028 年 1 月）"),
+         "MRVL": ("Marvell", "+1y", "2028 财年（至 2028 年 1 月）"), "AMD": ("AMD", "+1y", "2027 财年（至 2027 年 12 月）")}
+for s, (n, per, lab) in PEERS.items():
+    t_ = yf.Ticker(s); e_ = t_.eps_trend; p_ = t_.info["currentPrice"]
+    u_ = f"https://finance.yahoo.com/quote/{s}/analysis"
+    add(f"PV.{s}.pe", f"{n} 现价 ÷ {lab} EPS 一致预期", p_ / e_.loc[per, "current"], "x", Y, u_, decimals=1)
+    add(f"PV.{s}.rev90", f"{n} {lab} EPS 一致预期近 90 天变化", (e_.loc[per, "current"] / e_.loc[per, "90daysAgo"] - 1) * 100, "pct", Y, u_, decimals=1)
+    facts[f"PV.{s}.pe"]["symbol"] = s; facts[f"PV.{s}.rev90"]["symbol"] = s
+add("PV.AVGO.g28", "博通 2028 财年 EPS 一致预期较 2027 财年增长", (et.loc["+1y", "current"] / et.loc["0y", "current"] - 1) * 100, "pct_plain", "计算", "", decimals=0)
+
+# ---- 六、情景定价：目标价对应的倍数与敏感性
+eps28 = et.loc["+1y", "current"]
+for k in ("low", "median", "high"):
+    add(f"VX.{k}", f"目标价{k}对应 2028 财年 EPS 倍数", apt[k] / eps28, "x", "计算", "", decimals=1)
+for m_ in (11, 14, 17):
+    add(f"A.m{m_}", f"假设：估值倍数 {m_} 倍", m_, "x", "本报假设", "", decimals=0)
+add("A.e_m20", "假设：盈利预测下调幅度", 20, "pct_plain", "本报假设", "", decimals=0)
+add("A.e_p10", "假设：盈利预测上调幅度", 10, "pct_plain", "本报假设", "", decimals=0)
+for ek, ef in (("m20", 0.8), ("base", 1.0), ("p10", 1.1)):
+    for m_ in (11, 14, 17):
+        add(f"VS.{ek}.{m_}", f"2028 财年 EPS×{ef} × {m_} 倍", eps28 * ef * m_, "usd", "计算", "", decimals=0)
+        add(f"VS.{ek}.{m_}.up", f"2028 财年 EPS×{ef} × {m_} 倍相对现价", (eps28 * ef * m_ / px.AVGO.iloc[-1] - 1) * 100, "pct", "计算", "", decimals=0)
+
+# ---- 七、需求端：四家云厂商资本开支（雅虎季度现金流量表）
+cx_now = cx_ago = 0.0
+for s, n in (("MSFT", "微软"), ("GOOGL", "谷歌"), ("META", "Meta"), ("AMZN", "亚马逊")):
+    cf_ = yf.Ticker(s).quarterly_cashflow.loc["Capital Expenditure"]
+    cf_.index = pd.to_datetime(cf_.index)
+    a_, b_ = -cf_.loc["2026-09-30"] / 1e8, -cf_.loc["2025-09-30"] / 1e8
+    u_ = f"https://finance.yahoo.com/quote/{s}/cash-flow"
+    add(f"HC.{s}", f"{n} 2026 年三季度资本开支", a_, "usd_yi", Y, u_, date="2026-09-30", decimals=0)
+    add(f"HC.{s}.p", f"{n} 2025 年三季度资本开支", b_, "usd_yi", Y, u_, date="2025-09-30", decimals=0)
+    add(f"HC.{s}.g", f"{n} 资本开支同比增长", (a_ / b_ - 1) * 100, "pct_plain", "计算", "", decimals=0)
+    for x_ in (f"HC.{s}", f"HC.{s}.p"):
+        facts[x_]["symbol"] = s
+    cx_now += a_; cx_ago += b_
+add("HC.sum", "四家云厂商 2026 年三季度资本开支合计", cx_now, "usd_yi", "计算", "", decimals=0)
+add("HC.sum_p", "四家云厂商 2025 年三季度资本开支合计", cx_ago, "usd_yi", "计算", "", decimals=0)
+add("HC.sum_g", "四家云厂商资本开支合计同比增长", (cx_now / cx_ago - 1) * 100, "pct_plain", "计算", "", decimals=0)
+add("HC.ai_share", "博通第三季度 AI 收入 ÷ 四家云厂商同期资本开支", facts["H.fy26q3.ai"]["value"] / cx_now * 100, "pct_plain", "计算", "", decimals=0,
+    how="博通 2026 财年第三季度（5—7 月）AI 收入 ÷ 四家 2026 年三季度（7—9 月）资本开支，口径错开一个月，仅作量级参考")
+
 (HERE / "analyst_actions.json").write_text(json.dumps(AR, ensure_ascii=False, indent=1))
 
 (HERE / "facts.json").write_text(json.dumps({"asof": ASOF, "fetched_at": NOW, "facts": facts,
