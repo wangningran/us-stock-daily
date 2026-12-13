@@ -253,7 +253,23 @@ def verify(day_dir: Path) -> dict:
     return res
 
 
+def show_filings(sym: str, day: str, chars: int = 6000) -> None:
+    """写稿用：列出公司最近 30 天的 8-K 及附件，并打印业绩公告（EX-99.1）正文开头。"""
+    docs = filings(sym, pd.Timestamp(day))
+    if not docs:
+        print(f"{sym}：最近 30 天没有 8-K")
+        return
+    for d in docs:
+        print(f"{d['date']} {d['type']} {d['exhibit']}  {d['url']}")
+    main = next((d for d in docs if d["exhibit"].upper().startswith("EX-99")), docs[0])
+    print(f"\n==== {main['exhibit']} 正文（前 {chars} 字）====\n")
+    print(fetch(main["url"])[:chars])
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "--filing":       # python verify.py --filing ORCL 2026-12-14
+        show_filings(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else pd.Timestamp.now().strftime("%Y-%m-%d"))
+        sys.exit(0)
     d = Path(sys.argv[1])
     r = verify(d)
     print("公告核对：" + "，".join(f"{k} {n}" for k, n in r["counts"].items()))

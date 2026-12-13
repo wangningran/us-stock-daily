@@ -19,7 +19,14 @@
    **每个媒体来源都要存原文片段**：`quote` 填搜索结果里你实际依据的那段英文原文（照抄，不翻译、不改写），
    `quote_kind` 填“搜索摘要”或“标题”（只拿到标题时）。程序会核对正文里的数字和英文关键词是否出现在片段里。
    搜索结果说的和你要写的不一致时，按搜索结果改写，或者不写；同一说法尽量找两家不同网站，能得到“多源印证”。
-5. 写解读稿 `data/<日期>/narrative.json`。结构照抄 `data/2026-12-09/narrative.json`（字段：headline、key_points、indices、sectors、macro、fx、commodities、global、crypto、movers、earnings、history、bull_bear、pivot、next_day、watchlist、watchlist_actions、sources；没有内容的字段可以省略）。
+4b. 当日财报：看 `analysis.json` 的 `earnings_today`。
+   - `今日反应` 的公司：用 `python verify.py --filing <代码> <日期>` 读它的 8-K 业绩公告原文，在 narrative.json 的 `earnings_today.<代码>` 里写
+     `results`（收入、利润及同比，照公告原文）、`guidance`（下季或全年指引）、`highlights`（可选，公告里最重要的一两点），
+     来源编号指向该 8-K（类型“一手官方”）；再写一条 `view`（【本报判断】，结合程序给的 EPS 超预期幅度、股价反应和期权定价波动）。
+   - `今晚盘后` 的公司：多半还没有公告，只写一句 `view` 说明看点；公告已出就照上面写。
+   - 公告里没有的数字（电话会内容、媒体估算）不要写进 results / guidance。
+   - 日程表 `data/earnings_schedule.json` 由程序维护，不要手改；漏记的财报可以补录，并在 note 里写明依据。
+5. 写解读稿 `data/<日期>/narrative.json`。结构照抄 `data/2026-12-09/narrative.json`（字段：headline、key_points、indices、sectors、macro、fx、commodities、global、crypto、movers、earnings_today、earnings、history、bull_bear、pivot、next_day、watchlist、watchlist_actions、sources；没有内容的字段可以省略）。
 6. 校验：`python validate.py data/<日期> --record`。
    - 第一次运行的结果会被记为“首轮”，用于统计错误率，**不要为了好看而跳过或删除 validation.json**。
    - 有错误就修改 narrative.json 后再跑（每次都带 `--record`），最多 3 轮。

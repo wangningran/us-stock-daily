@@ -253,6 +253,38 @@ def build(ctx: Ctx) -> Doc:
                      ctx.fmt(m["vol_ratio"]), F(n.get("why", "<span class='todo'>原因待补</span>")), F(n.get("view", ""))])
     D.table(["个股", "涨跌幅", "超额涨跌", "量比", "【事实】直接原因", "【本报判断】"], rows, ["l", "r", "r", "r", "l", "l"])
 
+    # 当日财报速览
+    ET_ = A.get("earnings_today", [])
+    if ET_:
+        D.h(2, "当日财报速览")
+        D.p("范围：个股池内今天有财报反应的公司（今天盘前发布、或上一交易日盘后发布），以及今晚盘后发布的公司。"
+            "EPS 和预期来自雅虎；收入、指引和要点由写稿环节从公司公告原文整理，并经程序核对。", "note")
+        rows = []
+        for e in ET_:
+            eps = "—"
+            if e.get("eps_actual"):
+                eps = f"{ctx.fmt(e['eps_actual'])} vs 预期 {ctx.fmt(e.get('eps_yahoo_est'))}（{colored(ctx, e.get('eps_surprise'))}）"
+            react = colored(ctx, e["reaction"]) if e.get("reaction") else (
+                f"盘后 {colored(ctx, e['post_market'])}" if e.get("post_market") else "待明日")
+            imp = f"±{ctx.fmt(e['implied_move'])}" if e.get("implied_move") else "—"
+            if e.get("vs_implied"):
+                imp += f"<br><span class='todo'>实际为定价的 {ctx.fmt(e['vs_implied'])}</span>"
+            rows.append([f"{e['name']}（{e['symbol']}）", f"{e['date'][5:]} {e.get('timing') or ''}", eps,
+                         ctx.fmt(e.get("rev_est")) if e.get("rev_est") else "—", react, imp])
+        D.table(["公司", "发布", "EPS 实际 vs 预期", "收入一致预期（发布前）", "股价反应", "期权定价波动"], rows,
+                ["l", "l", "r", "r", "r", "r"])
+        for e in ET_:
+            x = N.get("earnings_today", {}).get(e["symbol"])
+            if not x:
+                if e["phase"] == "今日反应":
+                    D.p(f"<span class='todo'>{e['name']}：公告要点待整理。</span>")
+                continue
+            parts = [f"<strong>{e['name']}</strong>"]
+            for key, label in (("results", "业绩"), ("guidance", "指引"), ("highlights", "要点"), ("view", "")):
+                if x.get(key):
+                    parts.append((f"{label}：" if label else "") + F(x[key]))
+            D.p("　".join(parts))
+
     # 财报
     if N.get("earnings"):
         D.h(2, "财报预期差")

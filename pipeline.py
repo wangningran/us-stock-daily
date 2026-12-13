@@ -313,6 +313,8 @@ def build(day_arg: str | None, skip_existing: bool = False):
     # 财报日历（个股池内，未来 7 天）
     A["earnings"] = earnings_calendar(fs, day)
 
+    A["earnings_today"] = earnings_today(fs, data, day)
+
     A["stale"] = [f"{r['name']}（数据停在 {r['date']}）" for k in ("indices", "sectors", "cross_asset", "global")
                   for r in A[k] if r.get("stale")]
     out = ROOT / "data" / ds
@@ -411,8 +413,101 @@ def earnings_calendar(fs: "FactStore", day: pd.Timestamp) -> list[dict]:
             if recent:   # 期权链只有当前数据，补跑历史日期时不取
                 row["implied_move"] = fs.add(fid(s, "implied_move"), f"{n} 财报期权隐含波动（平值跨式 / 股价）",
                                              implied_move(t, d), "pct_plain", s, ds, 1)
+                row["timing"] = earnings_timing(t)
+                # 写进日程表：发布前最后一次看到的一致预期和期权定价，财报当天拿来对比
+                sch = load_schedule()
+                e = sch.setdefault(s, {}).setdefault(row["date"], {})
+                e.update({k: v for k, v in {
+                    "timing": row["timing"],
+                    "eps_est": fs.facts.get(row.get("eps_est") or "", {}).get("value"),
+                    "rev_est_yi": fs.facts.get(row.get("rev_est") or "", {}).get("value"),
+                    "implied_move": fs.facts.get(row.get("implied_move") or "", {}).get("value"),
+                    "seen": ds}.items() if v is not None})
+                save_schedule(sch)
             out.append(row)
     return sorted(out, key=lambda r: r["date"])
+
+
+SCHEDULE = ROOT / "data" / "earnings_schedule.json"
+
+
+def load_schedule() -> dict:
+    return json.loads(SCHEDULE.read_text()) if SCHEDULE.exists() else {}
+
+
+def save_schedule(sch: dict) -> None:
+    SCHEDULE.write_text(json.dumps(sch, ensure_ascii=False, indent=1, sort_keys=True))
+
+
+def earnings_timing(t) -> str | None:
+    """从 earningsTimestamp 判断盘前 / 盘后（美东 12 点前算盘前，16 点后算盘后）。"""
+    try:
+        ts = t.info.get("earningsTimestamp")
+    except Exception:
+        return None
+    if not ts:
+        return None
+    h = pd.Timestamp(ts, unit="s", tz="UTC").tz_convert(ET).hour
+    return "盘前" if h < 12 else "盘后" if h >= 16 else "盘中"
+
+
+def earnings_today(fs: "FactStore", data: dict, day: pd.Timestamp) -> list[dict]:
+    """当日财报速览：EPS 实际 vs 一致预期、股价反应 vs 期权定价。收入实际值和指引由写稿环节从 8-K 原文写入并核对。"""
+    sch = load_schedule()
+    spx = data["^GSPC"].index
+    prev = spx[spx < day][-1] if (spx < day).any() else None
+    ds = day.strftime("%Y-%m-%d")
+    out = []
+    for s, dates in sch.items():
+        n = C.STOCKS.get(s, (s,))[0]
+        for d, e in dates.items():
+            timing = e.get("timing")
+            if d == ds and timing in ("盘前", "盘中"):
+                phase = "今日反应"
+            elif prev is not None and d == prev.strftime("%Y-%m-%d") and timing == "盘后":
+                phase = "今日反应"
+            elif d == ds and timing == "盘后":
+                phase = "今晚盘后"
+            else:
+                continue
+            row = {"symbol": s, "name": n, "date": d, "timing": timing, "phase": phase}
+            # 发布前的预期（日程表里存的）
+            if e.get("eps_est") is not None:
+                row["eps_est"] = fs.add(fid(s, "pre_eps_est"), f"{n} 发布前 EPS 一致预期", e["eps_est"], "usd", s, e.get("seen", ds))
+            if e.get("rev_est_yi") is not None:
+                row["rev_est"] = fs.add(fid(s, "pre_rev_est"), f"{n} 发布前收入一致预期", e["rev_est_yi"], "usd_yi", s, e.get("seen", ds), 0)
+            if e.get("implied_move") is not None:
+                row["implied_move"] = fs.add(fid(s, "pre_implied_move"), f"{n} 发布前期权隐含波动", e["implied_move"], "pct_plain", s, e.get("seen", ds), 1)
+            # 实际 EPS：最近一季须在 120 天内结束，否则说明雅虎还没更新
+            try:
+                eh = yf.Ticker(s).earnings_history
+                last = eh.iloc[-1]
+                q_end = pd.Timestamp(eh.index[-1])
+                if 0 <= (pd.Timestamp(d) - q_end).days <= 120:
+                    row["eps_actual"] = fs.add(fid(s, "eps_actual"), f"{n} 本季 EPS 实际（调整后）", last["epsActual"], "usd", s, ds)
+                    row["eps_yahoo_est"] = fs.add(fid(s, "eps_yahoo_est"), f"{n} 本季 EPS 一致预期（雅虎事后口径）", last["epsEstimate"], "usd", s, ds)
+                    row["eps_surprise"] = fs.add(fid(s, "eps_surprise"), f"{n} EPS 超预期幅度", last["surprisePercent"] * 100, "pct", s, ds)
+                    row["quarter_end"] = q_end.strftime("%Y-%m-%d")
+            except Exception:
+                pass
+            # 股价反应
+            if phase == "今日反应" and s in data:
+                cur, pv = bar(data[s], day)
+                if cur is not None:
+                    chg = (cur.Close / pv.Close - 1) * 100
+                    row["reaction"] = fs.add(fid(s, "earn_reaction"), f"{n} 财报后首个交易日涨跌", chg, "pct", s, ds)
+                    if e.get("implied_move"):
+                        row["vs_implied"] = fs.add(fid(s, "earn_vs_implied"), f"{n} 实际波动 / 期权定价波动",
+                                                   abs(chg) / e["implied_move"], "x", s, ds, 1)
+            elif phase == "今晚盘后":
+                try:
+                    pm = yf.Ticker(s).info.get("postMarketChangePercent")
+                    if pm is not None:
+                        row["post_market"] = fs.add(fid(s, "post_market"), f"{n} 盘后涨跌（取数时）", pm, "pct", s, ds)
+                except Exception:
+                    pass
+            out.append(row)
+    return out
 
 
 def implied_move(t, earn_day: pd.Timestamp) -> float | None:
