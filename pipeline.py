@@ -95,6 +95,22 @@ def bar(df: pd.DataFrame, day: pd.Timestamp):
     return sub.iloc[-1], sub.iloc[-2]
 
 
+def period_facts(fs: "FactStore", df: pd.DataFrame, sym: str, name: str, day: pd.Timestamp) -> dict:
+    """前一交易日涨跌、本周累计、本月累计。新闻里常引用这些数，事实库里有了就不必抄新闻。"""
+    sub = df[df.index <= day].Close
+    d = day.strftime("%Y-%m-%d")
+    out = {}
+    if len(sub) >= 3:
+        out["prev_chg_pct"] = fs.add(fid(sym, "prev_chg_pct"), f"{name} 前一交易日涨跌幅",
+                                     (sub.iloc[-2] / sub.iloc[-3] - 1) * 100, "pct", sym, sub.index[-2].strftime("%Y-%m-%d"))
+    for key, label, start in (("wtd_pct", "本周累计涨跌幅", day - pd.Timedelta(days=day.weekday())),
+                              ("mtd_pct", "本月累计涨跌幅", day.replace(day=1))):
+        base = sub[sub.index < start]
+        if len(base):
+            out[key] = fs.add(fid(sym, key), f"{name} {label}", (sub.iloc[-1] / base.iloc[-1] - 1) * 100, "pct", sym, d)
+    return out
+
+
 # ---------------------------------------------------------------- 分析
 def build(day_arg: str | None, skip_existing: bool = False):
     all_syms = (list(C.INDICES) + list(C.SECTORS) + list(C.THEMES) + list(C.CROSS_ASSET)
@@ -122,6 +138,7 @@ def build(day_arg: str | None, skip_existing: bool = False):
             "chg_pct": fs.add(fid(sym, "chg_pct"), f"{name} 涨跌幅", chg * 100, "pct", sym, d),
             "low_pct": fs.add(fid(sym, "low_pct"), f"{name} 盘中最低相对前收", (cur.Low / prev.Close - 1) * 100, "pct", sym, d),
             "high_pct": fs.add(fid(sym, "high_pct"), f"{name} 盘中最高相对前收", (cur.High / prev.Close - 1) * 100, "pct", sym, d),
+            **period_facts(fs, data[sym], sym, name, cur.name),
         }
         return {"symbol": sym, "name": name, "group": group, "date": d, "stale": d != ds, "chg": chg * 100, **ids}
 
@@ -211,7 +228,7 @@ def build(day_arg: str | None, skip_existing: bool = False):
     A["history"] = history(fs, day)
 
     # 财报日历（个股池内，未来 7 天）
-    A["earnings"] = earnings_calendar(day)
+    A["earnings"] = earnings_calendar(fs, day)
 
     A["stale"] = [f"{r['name']}（数据停在 {r['date']}）" for k in ("indices", "sectors", "cross_asset", "global")
                   for r in A[k] if r.get("stale")]
@@ -282,19 +299,51 @@ def history(fs: FactStore, day: pd.Timestamp) -> list[dict]:
     return out
 
 
-def earnings_calendar(day: pd.Timestamp) -> list[dict]:
+def earnings_calendar(fs: "FactStore", day: pd.Timestamp) -> list[dict]:
+    """个股池未来 7 天的财报：分析师一致预期（EPS、收入、分析师人数）和期权隐含波动，全部进事实库。"""
     out = []
+    recent = (pd.Timestamp.now(tz=ET).tz_localize(None).normalize() - day).days <= 4
     for s, (n, _) in C.STOCKS.items():
         try:
-            cal = yf.Ticker(s).calendar or {}
+            t = yf.Ticker(s)
+            cal = t.calendar or {}
         except Exception:
             continue
         for d in cal.get("Earnings Date", []) or []:
             d = pd.Timestamp(d)
-            if day < d <= day + pd.Timedelta(days=7):
-                out.append({"symbol": s, "name": n, "date": d.strftime("%Y-%m-%d"),
-                            "eps_est": cal.get("Earnings Average"), "rev_est": cal.get("Revenue Average")})
+            if not (day < d <= day + pd.Timedelta(days=7)):
+                continue
+            ds = day.strftime("%Y-%m-%d")
+            row = {"symbol": s, "name": n, "date": d.strftime("%Y-%m-%d")}
+            try:
+                ee = t.earnings_estimate.loc["0q"]
+                re_ = t.revenue_estimate.loc["0q"]
+                row["eps_est"] = fs.add(fid(s, "eps_est"), f"{n} 本季 EPS 一致预期", ee["avg"], "usd", s, ds)
+                row["eps_n"] = fs.add(fid(s, "eps_n"), f"{n} EPS 预期分析师人数", ee["numberOfAnalysts"], "count", s, ds, 0)
+                row["rev_est"] = fs.add(fid(s, "rev_est"), f"{n} 本季收入一致预期", re_["avg"] / 1e8, "usd_yi", s, ds, 0)
+            except Exception:
+                row["eps_est"] = fs.add(fid(s, "eps_est"), f"{n} 本季 EPS 一致预期", cal.get("Earnings Average"), "usd", s, ds)
+                rev = cal.get("Revenue Average")
+                row["rev_est"] = fs.add(fid(s, "rev_est"), f"{n} 本季收入一致预期", rev / 1e8 if rev else None, "usd_yi", s, ds, 0)
+            if recent:   # 期权链只有当前数据，补跑历史日期时不取
+                row["implied_move"] = fs.add(fid(s, "implied_move"), f"{n} 财报期权隐含波动（平值跨式 / 股价）",
+                                             implied_move(t, d), "pct_plain", s, ds, 1)
+            out.append(row)
     return sorted(out, key=lambda r: r["date"])
+
+
+def implied_move(t, earn_day: pd.Timestamp) -> float | None:
+    """财报后最近一个到期日的平值跨式价格占股价的比例，即期权市场定价的财报后双向波动幅度。"""
+    try:
+        exp = next(e for e in t.options if pd.Timestamp(e) >= earn_day.normalize())
+        ch = t.option_chain(exp)
+        spot = t.fast_info["last_price"]
+        def mid(df):
+            r = df.iloc[(df.strike - spot).abs().argsort()[:1]].iloc[0]
+            return (r.bid + r.ask) / 2 if r.bid > 0 and r.ask > 0 else r.lastPrice
+        return (mid(ch.calls) + mid(ch.puts)) / spot * 100
+    except Exception:
+        return None
 
 
 if __name__ == "__main__":

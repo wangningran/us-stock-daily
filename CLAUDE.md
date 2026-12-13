@@ -20,6 +20,12 @@
 6. 校验：`python validate.py data/<日期> --record`。
    - 第一次运行的结果会被记为“首轮”，用于统计错误率，**不要为了好看而跳过或删除 validation.json**。
    - 有错误就修改 narrative.json 后再跑（每次都带 `--record`），最多 3 轮。
+6b. 核对原始公告：`python verify.py data/<日期>`。程序到公司的 SEC 8-K 公告及附件里查找每句外部来源数字，结果写入 verify.json：
+   - 已核：不用处理。
+   - 原文未找到 / 部分核到：有公告但没有这个数。打开 verify.json 里的原文链接看一遍，然后三选一：
+     按原文改写（来源换成原文，标“一手官方”）；数字确实来自电话会或媒体，改成【解读】并写明“据媒体报道”；查不实就删掉。
+     不论哪种，都在 issues.md 记一行：原句 → 处理方式。改完重新跑第 6 步和本步。
+   - 无可核原文（国会、宏观、未在个股池的公司）：保留来源，照常显示为待核。
 7. 出稿：`python render.py data/<日期>`，然后 `python scorecard.py`。
 8. 问题记录：遇到来源互相矛盾、数据异常（如某品种没有数据、涨跌幅异常大）、查不到原因、校验器误判等情况，写进 `data/<日期>/issues.md`，一条一行。
 9. 提交并推送到 `shadow-run`：`git add data && git commit -m "Daily report <日期>" && git push -u origin shadow-run`。
@@ -35,6 +41,9 @@
 ## 写作规则（违反会被校验器拦下或在复盘中扣分）
 
 - **数字不手打。** 事实库里有的数字一律写 `{{事实 id}}`，可加 `|abs` 取绝对值。事实 id 在 `facts.json` 里查。
+- **行情类数字一律用事实库**，不要从新闻抄：前一交易日涨跌 `{{GSPC.prev_chg_pct}}`、本周累计 `{{GSPC.wtd_pct}}`、本月累计 `{{GSPC.mtd_pct}}`
+  （每个指数、板块、商品、海外市场都有）；未来 7 天财报的一致预期 `{{ORCL.eps_est}}`、`{{ORCL.rev_est}}`、分析师人数 `{{ORCL.eps_n}}`、
+  期权隐含波动 `{{ORCL.implied_move}}`。校验器发现手打的数字与事实库一致会报错。
 - **新闻里的数字**（加息幅度、财报收入、指引、回购金额等）可以直接写，但同一句话必须带来源编号 `[S1]`。
 - **三种标签**：【事实】可核对的数据或公告；【解读】机构或媒体的观点，必须带来源；【本报判断】日报自己的推断，要写成日后能验证对错的句子。
 - **来源矛盾时**：列出分歧、写“本报暂不归因”，不要挑一个说法当结论。
@@ -48,7 +57,7 @@
 
 | 路径 | 内容 |
 | --- | --- |
-| `pipeline.py` / `validate.py` / `render.py` / `scorecard.py` | 采集分析 / 校验 / 出稿 / 试运行成绩单 |
+| `pipeline.py` / `validate.py` / `verify.py` / `render.py` / `scorecard.py` | 采集分析 / 校验 / 对照原始公告 / 出稿 / 试运行成绩单 |
 | `config.py` | 观察范围和阈值 |
-| `data/<日期>/` | facts.json、analysis.json、narrative.json、validation.json、report.html、report.md、issues.md |
+| `data/<日期>/` | facts.json、analysis.json、narrative.json、validation.json、verify.json、report.html、report.md、issues.md |
 | `data/scorecard.md` | 试运行成绩单：连续 10 个交易日首轮 0 错误即达标 |

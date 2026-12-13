@@ -49,6 +49,8 @@ class Ctx:
             return f"{v:.{dec}f}%"
         if u == "usd":
             return f"{v:,.{dec}f} 美元"
+        if u == "usd_yi":
+            return f"{v:,.{dec}f} 亿美元"
         if u == "x":
             return f"{v:.{dec}f} 倍"
         if u == "count":
@@ -223,8 +225,9 @@ def build(ctx: Ctx) -> Doc:
     # 明日关注
     D.h(2, "下一交易日关注")
     exp = lambda e: "，".join(x for x in (
-        f"EPS 约 {e['eps_est']:.2f} 美元" if e.get("eps_est") else "",
-        f"收入约 {e['rev_est'] / 1e8:,.0f} 亿美元" if e.get("rev_est") else "") if x) or "—"
+        f"EPS {ctx.fmt(e['eps_est'])}" if e.get("eps_est") in ctx.facts else "",
+        f"收入 {ctx.fmt(e['rev_est'])}" if e.get("rev_est") in ctx.facts else "",
+        f"期权隐含波动 ±{ctx.fmt(e['implied_move'])}" if e.get("implied_move") in ctx.facts else "") if x) or "—"
     rows = [[e["date"][5:], f"{e['name']}（{e['symbol']}）财报", exp(e) + "<sup class='src'><a href='#Y'>Y</a></sup>",
              e.get("note", "—")] for e in A["earnings"]]
     named = {r[1] for r in N.get("next_day", [])}
@@ -316,15 +319,37 @@ def render(day_dir: Path, force: bool = False) -> Path:
     else:
         status = "<span class='status ok'>数字校验通过</span>"
     ext = len(v["external_numbers"])
-    if ext:
-        status += f"<span class='status warn'>外部来源数字 {ext} 句待核</span>"
+    vp = day_dir / "verify.json"
+    ver = {}
+    if vp.exists():
+        ver = {it["sentence"]: it for it in json.loads(vp.read_text())["items"]}
+    st = [ver.get(x["sentence"], {}).get("status", "待核") for x in v["external_numbers"]]
+    n_ok, n_bad = st.count("已核"), st.count("原文未找到")
+    n_todo = ext - n_ok - n_bad
+    if n_ok:
+        status += f"<span class='status ok'>对照原始公告已核 {n_ok} 句</span>"
+    if n_bad:
+        status += f"<span class='status bad'>原始公告中未找到 {n_bad} 句</span>"
+    if n_todo:
+        status += f"<span class='status warn'>外部来源数字 {n_todo} 句待核</span>"
+
+    def ext_li(x):
+        it = ver.get(x["sentence"], {})
+        tag = it.get("status", "待核")
+        extra = ""
+        if it.get("primary"):
+            extra = f" · <a href='{html.escape(it['primary']['url'])}'>{html.escape(it['primary']['label'])}</a>"
+        if it.get("missing") and tag in ("部分核到", "原文未找到"):
+            extra += f" · 原文未找到：{html.escape('、'.join(it['missing']))}"
+        return (f"<li style='margin-left:16px'><b>[{tag}]</b> {html.escape(strip(ctx.fill(x['sentence'])))}{extra}</li>")
     mode = "AI 解读版" if ctx.N else "纯数据版"
     head = (f"<header><div class='kicker'>美股深度日报 · {mode} · 自动生成</div>"
             f"<h1>{A['date'][:4]} 年 {int(A['date'][5:7])} 月 {int(A['date'][8:])} 日（周{A['weekday']}）</h1>{status}</header>")
     foot = ("<footer><strong>校验报告</strong><ul>"
             f"<li>事实库 {len(ctx.facts)} 条；正文引用事实 {v['tokens']} 处，全部由程序填数。</li>"
-            f"<li>外部来源数字 {ext} 句（来自新闻或公告，接入一手数据前标为待核）：</li>"
-            + "".join(f"<li style='margin-left:16px'>{html.escape(strip(ctx.fill(x['sentence'])))}</li>" for x in v["external_numbers"])
+            f"<li>外部来源数字 {ext} 句（来自新闻或公告）。程序会到公司原始公告（SEC 8-K 及附件）里查找这些数字："
+            "已核 = 原文里找到；原文未找到 = 有公告但没有这个数；待核 = 没有可对照的原始文件（如国会、宏观新闻）：</li>"
+            + "".join(ext_li(x) for x in v["external_numbers"])
             + "".join(f"<li class='todo'>{html.escape(e)}</li>" for e in v["errors"])
             + "<li>标签说明：<span class='tag fact'>事实</span>可核对的数据或公告；<span class='tag view'>解读</span>机构或媒体观点，注明出处；"
               "<span class='tag ours'>本报判断</span>日报自己的推断，日后复盘。</li>"

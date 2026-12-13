@@ -9,6 +9,8 @@
    - 同一句话带了外部来源编号 [S1]，表示来自新闻或公告，标记为“待核”。
    其它裸数字一律视为错误，阻止发布。
 4. 【解读】必须带来源编号，因为解读一定是“某人说的”。
+5. 带来源的数字如果其实就是事实库里的数（同一句提到了该指数或个股，数值一致），
+   说明是从新闻抄了行情数据：应改写成 {{事实 id}}。带小数的判为错误，整数只提示。
 
 用法：python validate.py data/2026-12-09
 返回码：0 = 通过，1 = 有错误
@@ -38,6 +40,47 @@ WHITELIST = [
 ]
 WL = re.compile("|".join(WHITELIST))
 SENT_SPLIT = re.compile(r"(?<=[。！？\n])")
+UNIT_NUM = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(%|个百分点|个基点|亿美元|美元)")
+UNIT_MAP = {"%": ("pct", "pct_plain", "pctlevel"), "个百分点": ("pp",), "个基点": ("bp",),
+            "亿美元": ("usd_yi",), "美元": ("usd",)}
+
+
+def names_by_symbol() -> dict[str, list[str]]:
+    import config as C
+    out = {}
+    for group in (C.INDICES, C.SECTORS, C.THEMES, C.CROSS_ASSET, C.GLOBAL, C.STOCKS):
+        for sym, v in group.items():
+            name = v[0] if isinstance(v, tuple) else v
+            out[sym] = [name, sym.lstrip("^")]
+    return out
+
+
+def mentioned(sent: str, names: list[str]) -> bool:
+    for n in names:
+        if re.fullmatch(r"[A-Z0-9.=\-]+", n):
+            if re.search(rf"(?<![A-Za-z]){re.escape(n)}(?![A-Za-z])", sent):
+                return True
+        elif n and n in sent:
+            return True
+    return False
+
+
+def copied_facts(sent: str, facts: dict, names: dict) -> list[tuple[str, str, str, bool]]:
+    """找出句子里与事实库数值一致的手打数字：返回 (手打数字, 事实 id, 事实值, 是否带小数)。"""
+    hits = []
+    syms = {s for s, ns in names.items() if mentioned(sent, ns)}
+    if not syms:
+        return hits
+    for m in UNIT_NUM.finditer(SRC.sub("", TOKEN.sub("", sent))):
+        raw, unit = m.group(1), m.group(2)
+        num = float(raw.replace(",", ""))
+        dec = len(raw.split(".")[1]) if "." in raw else 0
+        tol = 0.5 * 10 ** -dec + 1e-9
+        for f in facts.values():
+            if f["symbol"] in syms and f["unit"] in UNIT_MAP[unit] and abs(abs(f["value"]) - num) <= tol:
+                hits.append((raw + unit, f["id"], f"{f['value']:.{f['decimals']}f}", dec > 0))
+                break
+    return hits
 
 
 def walk(node, path=""):
@@ -62,6 +105,7 @@ def validate(day_dir: Path) -> dict:
     nar = json.loads(nar_path.read_text())
     sources = {s["id"] for s in nar.get("sources", [])}
     errors, warnings, external = [], [], []
+    names = names_by_symbol()
     tokens = 0
     for path, text in walk({k: v for k, v in nar.items() if k != "sources"}):
         for m in TOKEN.finditer(text):
@@ -82,6 +126,10 @@ def validate(day_dir: Path) -> dict:
             if nums:
                 if cited:
                     external.append({"where": path, "numbers": nums, "sentence": sent.strip()})
+                    for raw, fid_, v, precise in copied_facts(sent, facts, names):
+                        msg = (f"{path}: 「{raw}」与事实 {fid_}（{v}）一致，是行情数据，请改写为 {{{{{fid_}}}}}"
+                               f"（取绝对值用 {{{{{fid_}|abs}}}}）—— 「{sent.strip()[:60]}」")
+                        (errors if precise else warnings).append(msg)
                 else:
                     errors.append(f"{path}: 裸数字 {nums} 没有事实 id 也没有来源 —— 「{sent.strip()[:60]}」")
             if "【解读】" in sent and not cited:
@@ -108,6 +156,8 @@ if __name__ == "__main__":
     print(f"事实引用 {r['tokens']} 处；外部数字（待核）{len(r['external_numbers'])} 句；错误 {len(r['errors'])} 条")
     for e in r["errors"]:
         print("  ✗", e)
+    for w in r["warnings"]:
+        print("  ! 提示", w)
     for x in r["external_numbers"]:
         print("  ? 待核", x["numbers"], "—", x["sentence"])
     sys.exit(1 if r["errors"] else 0)
