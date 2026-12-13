@@ -1,0 +1,46 @@
+[
+ {
+  "topic": "公司公告",
+  "keywords": [
+   "公司公告"
+  ],
+  "from": "2026-09-02",
+  "to": "2026-12-13",
+  "method": "雅虎财经 SEC 公告列表：博通窗口期内全部 8-K、10-Q（research/avgo_filings.json），逐份阅读",
+  "result": "9 月 2 日业绩公告、9 月 10-Q（担保 290 亿美元、可转换票据 420 亿美元）、10 月 27 日担保 8-K、12 月 9 日业绩公告"
+ },
+ {
+  "topic": "下季 AI 收入一致预期",
+  "keywords": [
+   "下季 AI 收入的一致预期",
+   "未查到"
+  ],
+  "scope": "claim",
+  "from": "2026-12-09",
+  "to": "2026-12-13",
+  "method": "网页检索：Broadcom Q1 fiscal 2027 AI revenue consensus / StreetAccount",
+  "result": "仅检索到本季 AI 收入预期 213 亿美元，未检索到下季 AI 收入一致预期"
+ },
+ {
+  "topic": "11 月 5 日下跌原因",
+  "keywords": [
+   "11 月 5 日"
+  ],
+  "scope": "claim",
+  "from": "2026-11-05",
+  "to": "2026-11-06",
+  "method": "行情数据核对；网页检索 Broadcom stock November 5 2026",
+  "result": "半导体 ETF 与标普 500 同日大跌，未检索到统一的原因说法"
+ },
+ {
+  "topic": "担保客户身份",
+  "keywords": [
+   "客户名称"
+  ],
+  "scope": "claim",
+  "from": "2026-09-02",
+  "to": "2026-12-13",
+  "method": "阅读 10-Q、8-K 原文；网页检索 Broadcom backstop customer Anthropic",
+  "result": "公告未披露客户名称；电话会报道称首席执行官确认 Anthropic 为两家客户之一"
+ }
+]

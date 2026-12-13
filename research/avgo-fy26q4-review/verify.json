@@ -1,0 +1,362 @@
+{
+ "cited": [
+  {
+   "where": ".summary_zh",
+   "sentence": "管理层将 2027 财年 AI 收入目标由 1150 亿美元上调至 1250 亿美元 [S6]。",
+   "sources": [
+    "S6"
+   ],
+   "status": "引文一致",
+   "found": [
+    "1150亿美元",
+    "1250亿美元"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".summary_zh",
+   "sentence": "增长质量方面需要关注三点：毛利率由去年同期的 {{GM.q4p}} 降至 {{GM.q4}}；应收账款周转天数由 {{BS.dso_p}} 天升至 {{BS.dso}} 天，自由现金流率由上季的 {{CF.q3.fcf_m}} 降至 {{CF.q4.fcf_m}}；公司在窗口期内为客户的 AI 机架租赁提供担保，10 月新增一项最大潜在负债 {{BK.oct_max}}，管理层确认 Anthropic 是相关客户之一 [S6]。",
+   "sources": [
+    "S6"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".key_points[0]",
+   "sentence": "业绩与指引双双超预期：本季收入较公司指引高 {{X.rev_vs_guide|abs}}，AI 半导体收入较指引高 {{X.ai_vs_guide|abs}}；下季收入指引 {{G.rev}}，高于市场预期 [S5]。",
+   "sources": [
+    "S5"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".key_points[0]",
+   "sentence": "2027 财年 AI 收入目标上调至 1250 亿美元 [S6]。",
+   "sources": [
+    "S6"
+   ],
+   "status": "引文一致",
+   "found": [
+    "1250亿美元"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[0].blocks[0].table.rows[0][2]",
+   "sentence": "348.8 亿美元 [S5]",
+   "sources": [
+    "S5"
+   ],
+   "status": "引文一致",
+   "found": [
+    "348.8亿美元"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[0].blocks[0].table.rows[1][2]",
+   "sentence": "213 亿美元 [S5]",
+   "sources": [
+    "S5"
+   ],
+   "status": "引文一致",
+   "found": [
+    "213亿美元"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[0].blocks[0].table.rows[2][2]",
+   "sentence": "3.81 美元 [S5]；雅虎 {{C.eps_q4_est}}",
+   "sources": [
+    "S5"
+   ],
+   "status": "引文一致",
+   "found": [
+    "3.81美元"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[0].blocks[0].table.rows[3][2]",
+   "sentence": "372.1 亿美元 [S5]",
+   "sources": [
+    "S5"
+   ],
+   "status": "引文一致",
+   "found": [
+    "372.1亿美元"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[0].blocks[1].note",
+   "sentence": "公司指引与实际数据来自业绩公告 [S1][S2]；市场预期来自媒体援引的 LSEG 与 StreetAccount 数据 [S5]。",
+   "sources": [
+    "S1",
+    "S2",
+    "S5"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[0].blocks[2].p",
+   "sentence": "更有信息量的是指引：下季收入指引同比增长 {{G.rev_g}}，高于市场预期；管理层在电话会上将 2027 财年 AI 收入目标由 1150 亿美元上调至 1250 亿美元 [S6]。",
+   "sources": [
+    "S6"
+   ],
+   "status": "引文一致",
+   "found": [
+    "1150亿美元",
+    "1250亿美元"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[1].blocks[1].note",
+   "sentence": "数据来自本季业绩公告的利润表与现金流量表 [S1]；毛利率按营业成本（不含收购无形资产摊销与重组费用）计算，由取数脚本完成。",
+   "sources": [
+    "S1"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[0].table.rows[0][3]",
+   "sentence": "公司公告 [S4]",
+   "sources": [
+    "S4"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[0].table.rows[1][3]",
+   "sentence": "公司公告 [S4]",
+   "sources": [
+    "S4"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[0].table.rows[2][3]",
+   "sentence": "公司公告 [S3]",
+   "sources": [
+    "S3"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[0].table.rows[3][1]",
+   "sentence": "财务总监披露了担保敞口的当前水平及 2027 财年末的预计规模（见第三部分正文）[S6]；首席执行官确认 Anthropic 是两家相关客户之一",
+   "sources": [
+    "S6"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[1].note",
+   "sentence": "公司公告未披露客户名称，客户身份来自电话会报道 [S6]。",
+   "sources": [
+    "S6"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[2].p",
+   "sentence": "10 月新增担保的最大潜在负债相当于本季末现金的 {{BK.oct_x_cash}}；公司认为触发概率较低 [S3]。",
+   "sources": [
+    "S3"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[2].p",
+   "sentence": "规模的扩张速度更值得关注：据电话会报道，财务总监表示担保敞口在 11 月 1 日约为 15 亿美元，预计 2027 财年末将增至约 500 亿美元 [S6]。",
+   "sources": [
+    "S6"
+   ],
+   "status": "引文一致",
+   "found": [
+    "15亿美元",
+    "500亿美元"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[3].p",
+   "sentence": "客户层面的风险已有所显现：据媒体报道，Anthropic 于 11 月 19 日上市，不到一周股价即跌破 83 美元的发行价；管理层预计 Anthropic 将成为博通 2027 年最大的定制 AI 芯片客户 [S7]。",
+   "sources": [
+    "S7"
+   ],
+   "status": "引文一致",
+   "found": [
+    "83美元"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[3].p",
+   "sentence": "上市次日博通股价下跌 {{D.AVGO.1120|abs}}，同日半导体 ETF 下跌 {{D.SMH.1120|abs}}，标普 500 下跌 {{D.GSPC.1120|abs}}，属于板块性下跌，但时间点与 Anthropic 上市高度重合 [S8]。",
+   "sources": [
+    "S8"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[4].p",
+   "sentence": "与甲骨文对照阅读：甲骨文在投资者日表示，资本市场融资额度之外的资金缺口将依靠供应商融资、客户自供硬件和客户预付 [S12]。",
+   "sources": [
+    "S12"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[3].blocks[2].table.rows[1][1]",
+   "sentence": "新设 AI 机架租赁担保（8-K 于次日披露）[S3]",
+   "sources": [
+    "S3"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[3].blocks[2].table.rows[3][1]",
+   "sentence": "Anthropic 上市次日 [S8]",
+   "sources": [
+    "S8"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[3].blocks[2].table.rows[4][1]",
+   "sentence": "媒体报道 OpenAI 收入低于内部目标，AI 板块普跌 [S13]",
+   "sources": [
+    "S13"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[4].blocks[3].table.rows[12][3]",
+   "sentence": "630 → 690 美元 [S9]",
+   "sources": [
+    "S9"
+   ],
+   "status": "引文一致",
+   "found": [
+    "630",
+    "690美元"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[4].blocks[3].table.rows[13][3]",
+   "sentence": "维持 460 美元 [S10]",
+   "sources": [
+    "S10"
+   ],
+   "status": "引文一致",
+   "found": [
+    "460美元"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[4].blocks[3].table.rows[14][3]",
+   "sentence": "上调（幅度未核实）[S11]",
+   "sources": [
+    "S11"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[5].blocks[0].ul[0]",
+   "sentence": "博通 2027 财年 AI 收入目标上调至 1250 亿美元 [S6]，下季 AI 收入指引 {{G.ai}}。",
+   "sources": [
+    "S6"
+   ],
+   "status": "引文一致",
+   "found": [
+    "1250亿美元"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".judgments[1].why",
+   "sentence": "本季及上季 AI 收入均高于公司指引，本季超出 {{X.ai_vs_guide|abs}}；管理层同时上调了全年 AI 收入目标 [S6]。",
+   "sources": [
+    "S6"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".judgments[2].why",
+   "sentence": "应收账款周转天数上升、毛利率下降，且客户融资安排的规模预计扩大（财务总监预计担保敞口在 2027 财年末约为 500 亿美元 [S6]），现金转化率短期内难以回升。",
+   "sources": [
+    "S6"
+   ],
+   "status": "引文一致",
+   "found": [
+    "500亿美元"
+   ],
+   "missing": []
+  }
+ ],
+ "sources": {
+  "S1": "一手官方",
+  "S2": "一手官方",
+  "S3": "一手官方",
+  "S4": "一手官方",
+  "S5": "引文已核对",
+  "S6": "引文已核对",
+  "S7": "引文已核对",
+  "S8": "仅定性引用",
+  "S9": "引文已核对",
+  "S10": "引文已核对",
+  "S11": "仅定性引用",
+  "S12": "一手官方",
+  "S13": "仅定性引用"
+ },
+ "counts": {
+  "一手已核": 0,
+  "引文一致": 13,
+  "定性陈述": 17,
+  "原文未找到": 0
+ },
+ "gate": {
+  "passed": true,
+  "blocking": [],
+  "narrative_sha": "bda71e97ce3a5e110fb4dcdab0b359556a1e702dadd9dee3ba363d1cd22e229c"
+ }
+}

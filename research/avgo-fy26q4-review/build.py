@@ -1,0 +1,206 @@
+"""博通 2026 财年第四季度财报点评：事实库。
+
+- 公司公告（8-K 业绩公告、10 月 26 日担保 8-K、第三季度 10-Q）中的数字按标签从原文抓取，抓不到即报错；
+- 行情、评级、目标价、盈利预测修正来自雅虎财经；
+- 派生数字（毛利率、自由现金流率、应收账款周转天数等）在此计算并写明算法。
+
+用法：python research/avgo-fy26q4-review/build.py
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+import pandas as pd
+import yfinance as yf
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from verify import fetch  # noqa: E402
+
+HERE = Path(__file__).parent
+ASOF = "2026-12-11"
+LAST_EARN = "2026-09-02"     # 上次财报（盘后）
+EARN = "2026-12-09"          # 本次财报（盘后）
+NOW = datetime.now(timezone.utc).isoformat(timespec="seconds")
+CDN = "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/"
+DOCS = {
+    "q4": ("博通 8-K 2026 财年第四季度业绩公告（2026-12-09）", CDN + "000173016826000089/avgo-11012026x8kxex99.htm"),
+    "q3": ("博通 8-K 2026 财年第三季度业绩公告（2026-09-02）", CDN + "000173016826000076/avgo-08022026x8kxex99.htm"),
+    "bs": ("博通 8-K 设立 AI 机架租赁担保（2026-10-27）", CDN + "000119312526434271/d148323d8k.htm"),
+    "q3q": ("博通 10-Q 2026 财年第三季度（2026-09）", CDN + "000173016826000080/avgo-20260802.htm"),
+}
+facts: dict = {}
+Y = "雅虎财经"
+
+
+def add(fid, label, value, unit, source, url, date=ASOF, decimals=1, how=""):
+    facts[fid] = {"id": fid, "label": label, "value": round(float(value), 6), "unit": unit, "decimals": decimals,
+                  "symbol": "AVGO", "date": date, "source": source, "url": url, "fetched_at": NOW, "how": how}
+
+
+def num(s) -> float:
+    s = str(s).strip().replace(",", "")
+    return -float(s.strip("() ")) if s.startswith("(") else float(s)
+
+
+def grab(doc, pattern, n=1):
+    m = re.search(pattern, fetch(DOCS[doc][1]))
+    if not m:
+        raise SystemExit(f"✗ 在 {DOCS[doc][0]} 里找不到：{pattern}")
+    return [num(g) for g in m.groups()[:n]]
+
+
+def from_doc(doc, fid, label, pattern, unit, scale=1.0, idx=0, decimals=1, n=1):
+    v = grab(doc, pattern, n)[idx] * scale
+    add(fid, label, v, unit, *DOCS[doc], decimals=decimals, how=f"公告原文抓取：{pattern[:60]}")
+    return v
+
+
+q = lambda doc: DOCS[doc]
+N = r"\(?[\d,]+(?:\.\d+)? ?\)?"
+D = r"(\d+(?:\.\d+)?)"
+
+# ---------------------------------------------------------------- 本季业绩（2026 财年第四季度）
+pass
+from_doc("q4", "R.rev_g", "本季收入同比增速", r"for the fourth quarter, up (\d+) percent", "pct_plain", decimals=0)
+from_doc("q4", "R.ai", "本季 AI 半导体收入", rf"AI semiconductor revenue of \${D} billion increased", "usd_yi", 10)
+from_doc("q4", "R.ai_g", "本季 AI 半导体收入同比增速", r"AI semiconductor revenue of \$[\d.]+ billion increased (\d+)%", "pct_plain", decimals=0)
+from_doc("q4", "R.eps", "本季非 GAAP 摊薄 EPS", rf"Non-GAAP diluted EPS of \${D} for the fourth quarter", "usd", decimals=2)
+semi, soft = grab("q4", rf"Semiconductor solutions \$ ({N}) \d+ % \$ {N} \d+ % \+\d+ % Infrastructure software ({N}) ", 2)
+add("R.semi", "本季半导体业务收入", semi / 100, "usd_yi", *q("q4"), decimals=1)
+add("R.soft", "本季基础设施软件收入", soft / 100, "usd_yi", *q("q4"), decimals=1)
+from_doc("q4", "R.soft_g", "本季基础设施软件收入同比增速", rf"Infrastructure software {N} \d+ {N} \d+ \+(\d+) %", "pct_plain", decimals=0)
+add("R.nonai", "本季非 AI 半导体收入", semi / 100 - facts["R.ai"]["value"], "usd_yi", "计算", "", decimals=1,
+    how="半导体业务收入 − AI 半导体收入")
+rev_q4, rev_q3, rev_q4p = grab("q4", rf"Revenue \$ ({N}) \$ ({N}) \$ ({N}) \$ {N} \$ {N} Cost of revenue", 3)
+add("R.rev", "本季收入", rev_q4 / 100, "usd_yi", *q("q4"), decimals=1)
+cor_q4, cor_q3, cor_q4p = grab("q4", rf"Cost of revenue: Cost of revenue ({N}) ({N}) ({N}) ", 3)
+for k, rv, cr, nm in (("q4", rev_q4, cor_q4, "本季"), ("q3", rev_q3, cor_q3, "上季"), ("q4p", rev_q4p, cor_q4p, "去年同期")):
+    add(f"GM.{k}", f"{nm}毛利率（不含无形资产摊销和重组费用）", (1 - cr / rv) * 100, "pct_plain", *q("q4"), decimals=1,
+        how="1 − 营业成本（不含收购无形资产摊销、重组费用）÷ 收入")
+oi, = grab("q4", rf"Operating income \$ {N} \$ {N} \+\d+ % \$ ({N}) ")
+add("R.opm", "本季非 GAAP 营业利润率", oi / rev_q4 * 100, "pct_plain", *q("q4"), decimals=1)
+ocf_q4, ocf_q3, ocf_q4p = grab("q4", rf"Net cash provided by operating activities \$ ({N}) \$ ({N}) \$ ({N})", 3)
+cap_q4, cap_q3, cap_q4p = grab("q4", rf"Purchases of property, plant and equipment ({N}) ({N}) ({N})", 3)
+for k, o, c, rv, nm in (("q4", ocf_q4, cap_q4, rev_q4, "本季"), ("q3", ocf_q3, cap_q3, rev_q3, "上季"), ("q4p", ocf_q4p, cap_q4p, rev_q4p, "去年同期")):
+    add(f"CF.{k}.ocf", f"{nm}经营现金流", o / 100, "usd_yi", *q("q4"), decimals=1)
+    add(f"CF.{k}.fcf", f"{nm}自由现金流", (o + c) / 100, "usd_yi", *q("q4"), decimals=1)
+    add(f"CF.{k}.fcf_m", f"{nm}自由现金流率", (o + c) / rv * 100, "pct_plain", *q("q4"), decimals=0)
+ar_q4, ar_q3, ar_q4p = grab("q4", rf"Trade accounts receivable, net \(({N})\) \(({N})\) \(({N})\)", 3)
+add("WC.ar_chg_q4", "本季应收账款增加（现金流量表）", ar_q4 / 100, "usd_yi", *q("q4"), decimals=1)
+add("WC.ar_chg_q3", "上季应收账款增加（现金流量表）", ar_q3 / 100, "usd_yi", *q("q4"), decimals=1)
+inv_q4, inv_q3 = grab("q4", rf"Changes in assets.*?Inventory \(({N})\) \(({N})\)", 2)
+add("WC.inv_chg_q4", "本季存货增加（现金流量表）", inv_q4 / 100, "usd_yi", *q("q4"), decimals=1)
+ar_end, ar_beg = grab("q4", rf"Trade accounts receivable, net ({N}) ({N}) Inventory", 2)
+inv_end, inv_beg = grab("q4", rf"Inventory ({N}) ({N}) Other current assets", 2)
+add("BS.ar", "本季末应收账款", ar_end / 100, "usd_yi", *q("q4"), decimals=0)
+add("BS.ar_p", "一年前应收账款（2025 财年末）", ar_beg / 100, "usd_yi", *q("q4"), decimals=0)
+add("BS.inv", "本季末存货", inv_end / 100, "usd_yi", *q("q4"), decimals=0)
+add("BS.inv_p", "一年前存货（2025 财年末）", inv_beg / 100, "usd_yi", *q("q4"), decimals=0)
+add("BS.dso", "本季应收账款周转天数", ar_end / rev_q4 * 91, "count", "计算", "", decimals=0, how="期末应收账款 ÷ 季度收入 × 91")
+add("BS.dso_p", "去年同期应收账款周转天数", ar_beg / rev_q4p * 91, "count", "计算", "", decimals=0)
+from_doc("q4", "BS.cash", "本季末现金及现金等价物", rf"cash and cash equivalents at the end of the fiscal quarter were \${D} billion", "usd_yi", 10)
+from_doc("q4", "R.div", "季度股息（每股）", rf"to \${D} per share", "usd", decimals=2)
+from_doc("q4", "R.div_g", "股息较上季提高", r"dividend increased by (\d+) percent", "pct_plain", decimals=0)
+from_doc("q4", "R.buyback", "回购授权（至 2027 年底）", r"share repurchases of up to \$(\d+) billion", "usd_yi", 10, decimals=0)
+
+# 下季指引
+from_doc("q4", "G.rev", "下季（2027 财年第一季度）收入指引", rf"revenue guidance of approximately \${D} billion, an increase", "usd_yi", 10)
+from_doc("q4", "G.rev_g", "下季收入指引同比增速", r"an increase of (\d+) percent from the prior year period • First", "pct_plain", decimals=0)
+from_doc("q4", "G.ai", "下季 AI 半导体收入指引", rf"we expect AI semiconductor revenue of \${D} billion", "usd_yi", 10)
+from_doc("q4", "G.opm", "下季非 GAAP 营业利润率指引", r"operating income guidance of approximately (\d+) percent", "pct_plain", decimals=0)
+
+# 上次财报给出的本季指引与上季业绩
+from_doc("q3", "P.rev_guide", "上次财报给出的本季收入指引", rf"Fourth quarter fiscal year 2026 revenue guidance of approximately \${D} billion", "usd_yi", 10)
+from_doc("q3", "P.ai_guide", "上次财报给出的本季 AI 半导体收入指引", rf"expect AI semiconductor revenue to accelerate to \${D} billion", "usd_yi", 10)
+from_doc("q3", "P.rev", "上季收入", rf"Revenue of \${D} billion for the third quarter", "usd_yi", 10)
+from_doc("q3", "P.ai", "上季 AI 半导体收入", rf"Q3 AI semiconductor revenue of \${D} billion", "usd_yi", 10)
+from_doc("q3", "P.cash", "上季末现金及现金等价物", rf"cash and cash equivalents at the end of the fiscal quarter were \${D} billion", "usd_yi", 10)
+add("X.rev_vs_guide", "本季收入较公司指引", (facts["R.rev"]["value"] / facts["P.rev_guide"]["value"] - 1) * 100, "pct", "计算", "", decimals=1)
+add("X.ai_vs_guide", "本季 AI 收入较公司指引", (facts["R.ai"]["value"] / facts["P.ai_guide"]["value"] - 1) * 100, "pct", "计算", "", decimals=1)
+add("X.ai_qoq", "本季 AI 收入环比增速", (facts["R.ai"]["value"] / facts["P.ai"]["value"] - 1) * 100, "pct", "计算", "", decimals=0)
+add("X.gai_qoq", "下季 AI 收入指引环比增速", (facts["G.ai"]["value"] / facts["R.ai"]["value"] - 1) * 100, "pct", "计算", "", decimals=0)
+add("X.ai_share", "本季 AI 收入占总收入比例", facts["R.ai"]["value"] / facts["R.rev"]["value"] * 100, "pct_plain", "计算", "", decimals=0)
+add("X.gm_chg", "本季毛利率同比变化", facts["GM.q4"]["value"] - facts["GM.q4p"]["value"], "pp", "计算", "", decimals=1)
+add("X.ar_x", "本季末应收账款是一年前的倍数", ar_end / ar_beg, "x", "计算", "", decimals=1)
+
+# ---------------------------------------------------------------- 担保与融资安排（10-Q、8-K）
+from_doc("q3q", "BK.q3_max", "第三季度 10-Q 披露的担保最大潜在负债", r"maximum potential liability under the Backstop upon the deployment of all AI racks, on an undiscounted basis, was approximately \$ ?(\d+) billion", "usd_yi", 10, decimals=0)
+from_doc("q3q", "BK.q3_pct", "第三季度担保触发比例（未偿租金的百分比）", r"difference between (\d+) ?% of the outstanding amounts owed", "pct_plain", decimals=1)
+from_doc("q3q", "BK.notes", "客户可向博通发行的可转换票据上限", r"aggregate principal amount of \$ ?(\d+) billion", "usd_yi", 10, decimals=0)
+from_doc("bs", "BK.oct_max", "10 月 26 日担保最大潜在负债", r"Backstop upon the deployment of the AI racks, on an undiscounted basis, is approximately \$(\d+) billion", "usd_yi", 10, decimals=0)
+from_doc("bs", "BK.oct_pct", "10 月 26 日担保触发比例", r"difference between (\d+(?:\.\d+)?)% of the outstanding amounts owed", "pct_plain", decimals=1)
+add("BK.oct_x_cash", "10 月担保最大潜在负债 ÷ 本季末现金", facts["BK.oct_max"]["value"] / facts["BS.cash"]["value"], "x", "计算", "", decimals=1)
+
+# ---------------------------------------------------------------- 行情（雅虎）
+SY = {"AVGO": "博通", "NVDA": "英伟达", "MRVL": "Marvell", "SMH": "半导体 ETF", "^GSPC": "标普 500", "ORCL": "甲骨文"}
+px = yf.download(list(SY), start="2026-08-25", auto_adjust=False, progress=False)["Close"]
+px.index = pd.to_datetime(px.index).tz_localize(None)
+px = px[px.index <= ASOF]
+yurl = "https://finance.yahoo.com/quote/AVGO/history"
+r = px.pct_change() * 100
+for s, n in SY.items():
+    k = s.strip("^")
+    add(f"W.{k}", f"{n} 上次财报以来涨跌幅（{LAST_EARN} 收盘至 {ASOF}）", (px[s].iloc[-1] / px[s].loc[LAST_EARN] - 1) * 100, "pct", Y, yurl, decimals=1)
+    add(f"W0.{k}", f"{n} 窗口期至财报前（{LAST_EARN} 至 {EARN} 收盘）", (px[s].loc[EARN] / px[s].loc[LAST_EARN] - 1) * 100, "pct", Y, yurl, decimals=1)
+    for d in ("2026-09-03", "2026-11-05", "2026-11-20", "2026-12-04", "2026-12-10", "2026-12-11"):
+        add(f"D.{k}.{d[5:].replace("-","")}", f"{n} {d} 涨跌幅", r[s].loc[d], "pct", Y, yurl, date=d, decimals=2)
+    add(f"E2.{k}", f"{n} 财报后两个交易日涨跌幅（{EARN} 至 {ASOF}）", (px[s].iloc[-1] / px[s].loc[EARN] - 1) * 100, "pct", Y, yurl, decimals=1)
+add("M.close", f"博通收盘价（{ASOF}）", px.AVGO.iloc[-1], "usd", Y, yurl, decimals=2)
+add("M.pre", f"博通财报前收盘价（{EARN}）", px.AVGO.loc[EARN], "usd", Y, yurl, decimals=2)
+w = px.AVGO[px.index >= LAST_EARN]
+add("M.hi", "窗口期最高收盘价", w.max(), "usd", Y, yurl, date=f"{w.idxmax():%Y-%m-%d}", decimals=2)
+add("M.lo", "窗口期最低收盘价", w.min(), "usd", Y, yurl, date=f"{w.idxmin():%Y-%m-%d}", decimals=2)
+add("M.big_days", "窗口期单日涨跌超过 4% 的交易日数", (r.AVGO[r.index > LAST_EARN].abs() > 4).sum(), "count", Y, yurl, decimals=0)
+add("X.rel_smh", "窗口期博通相对半导体 ETF 的超额收益", facts["W.AVGO"]["value"] - facts["W.SMH"]["value"], "pp", "计算", "", decimals=1)
+add("X.rel_e2", "财报后两日博通相对半导体 ETF 的超额收益", facts["E2.AVGO"]["value"] - facts["E2.SMH"]["value"], "pp", "计算", "", decimals=1)
+
+tk = yf.Ticker("AVGO")
+info = tk.info
+add("M.off_hi", "距 52 周高点", (px.AVGO.iloc[-1] / info["fiftyTwoWeekHigh"] - 1) * 100, "pct", Y, yurl, decimals=0)
+et = tk.eps_trend
+aurl = "https://finance.yahoo.com/quote/AVGO/analysis"
+for per, nm in (("0q", "2027 财年第一季度"), ("0y", "2027 财年")):
+    add(f"C.eps_{per}", f"{nm} EPS 一致预期（当前）", et.loc[per, "current"], "usd", Y, aurl, decimals=2)
+    add(f"C.eps_{per}_7d", f"{nm} EPS 一致预期（7 天前，即财报前）", et.loc[per, "7daysAgo"], "usd", Y, aurl, decimals=2)
+    add(f"C.eps_{per}_rev", f"{nm} EPS 一致预期财报后上调幅度", (et.loc[per, "current"] / et.loc[per, "7daysAgo"] - 1) * 100, "pct", "计算", "", decimals=1)
+add("C.eps_1y", "2028 财年 EPS 一致预期", et.loc["+1y", "current"], "usd", Y, aurl, decimals=2)
+add("X.pe_fy27", "现价 ÷ 2027 财年 EPS 一致预期", px.AVGO.iloc[-1] / et.loc["0y", "current"], "x", "计算", "", decimals=1)
+add("X.pe_fy28", "现价 ÷ 2028 财年 EPS 一致预期", px.AVGO.iloc[-1] / et.loc["+1y", "current"], "x", "计算", "", decimals=1)
+eh = tk.earnings_history
+row = eh.iloc[-1]
+add("C.eps_q4_est", "本季 EPS 一致预期（雅虎，财报前）", row["epsEstimate"], "usd", Y, aurl, decimals=2)
+add("C.eps_q4_sur", "本季 EPS 超出雅虎一致预期", row["surprisePercent"] * 100, "pct", Y, aurl, decimals=1)
+
+apt = tk.analyst_price_targets
+for k, lab in (("mean", "平均"), ("median", "中位数"), ("high", "最高"), ("low", "最低")):
+    add(f"AT.{k}", f"卖方目标价{lab}（雅虎）", apt[k], "usd", Y, aurl, decimals=0)
+    add(f"AT.{k}_up", f"卖方目标价{lab}相对现价", (apt[k] / px.AVGO.iloc[-1] - 1) * 100, "pct", "计算", "", decimals=0)
+rs = tk.recommendations_summary.set_index("period")
+for per, tag in (("0m", ""), ("-3m", "_3m")):
+    x = rs.loc[per]
+    tot = sum(int(x[k]) for k in ("strongBuy", "buy", "hold", "sell", "strongSell"))
+    add(f"REC.total{tag}", "给出评级的分析师总数", tot, "count", Y, aurl, decimals=0)
+    add(f"REC.buy{tag}", "买入及强烈买入人数", x["strongBuy"] + x["buy"], "count", Y, aurl, decimals=0)
+    add(f"REC.hold{tag}", "持有人数", x["hold"], "count", Y, aurl, decimals=0)
+    add(f"REC.sell{tag}", "卖出及强烈卖出人数", x["sell"] + x["strongSell"], "count", Y, aurl, decimals=0)
+ud = tk.upgrades_downgrades.reset_index()
+ud = ud[(ud.GradeDate >= LAST_EARN) & (ud.GradeDate <= ASOF + " 23:59")].sort_values("GradeDate")
+AR = []
+for i, x in enumerate(ud.itertuples()):
+    add(f"AR.{i}.to", f"{x.Firm} {x.GradeDate:%Y-%m-%d} 目标价", x.currentPriceTarget, "usd", Y, aurl, decimals=0)
+    add(f"AR.{i}.from", f"{x.Firm} 此前目标价", x.priorPriceTarget, "usd", Y, aurl, decimals=0)
+    AR.append({"i": i, "date": f"{x.GradeDate:%Y-%m-%d}", "firm": x.Firm, "grade": x.ToGrade, "from_grade": x.FromGrade,
+               "action": x.priceTargetAction})
+(HERE / "analyst_actions.json").write_text(json.dumps(AR, ensure_ascii=False, indent=1))
+
+(HERE / "facts.json").write_text(json.dumps({"asof": ASOF, "fetched_at": NOW, "facts": facts,
+                                            "coverage": {"雅虎机构评级变动表": {"last": AR[-1]["date"], "max_gap_days": 14}}},
+                                           ensure_ascii=False, indent=1))
+print(f"[build] {len(facts)} 条事实")
+for k, v in facts.items():
+    print(f"  {k:22s} {v['value']:>12,.2f} {v['unit']:9s} {v['label']}")
