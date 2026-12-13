@@ -1,19 +1,6 @@
 {
  "cited": [
   {
-   "where": ".summary_en",
-   "sentence": "In the window Oracle capped new capital-markets funding through FY30 at an equal split of equity and debt, then used the entire cap within a week, with new notes priced at coupons of {{OF.rate_min}} to {{OF.rate_max}} [S3]; a New York judge let a bondholder suit over the 2025 notes proceed [S9]; a report that OpenAI's revenue was running below plan hit the stock {{M.r_dec4|abs}} in a day [S11]; and Oracle's five-year CDS reached a record [S10].",
-   "sources": [
-    "S3",
-    "S9",
-    "S11",
-    "S10"
-   ],
-   "status": "定性陈述",
-   "found": [],
-   "missing": []
-  },
-  {
    "where": ".sections[0].blocks[0].p",
    "sentence": "公司当时表示，按新合同的结构，不会额外增加融资计划 [S1]。",
    "sources": [
@@ -228,30 +215,136 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[4].p",
-   "sentence": "公司说资本开支在 2027 财年至 2028 财年见顶 [S2]。",
+   "where": ".sections[2].blocks[2].note",
+   "sentence": "数据来自各季度业绩公告 [S1][S15][S16][S17][S18]；RPO 环比增加由取数脚本相减得到。",
    "sources": [
-    "S2"
+    "S1",
+    "S15",
+    "S16",
+    "S17",
+    "S18"
    ],
    "status": "定性陈述",
    "found": [],
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[4].p",
-   "sentence": "资本市场的额度已经用完，剩下靠供应商融资、客户自带硬件和客户预付 [S2]。",
+   "where": ".sections[2].blocks[5].p",
+   "sentence": "窗口期内 OpenAI 收入低于内部目标的报道 [S11] 是市场最担心的点，公司如果主动回应，会比数字本身更影响股价。",
    "sources": [
-    "S2"
+    "S11"
    ],
    "status": "定性陈述",
    "found": [],
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[6].p",
-   "sentence": "上季交付 {{Q1.mw}} 兆瓦 [S1]。",
+   "where": ".sections[2].blocks[8].note",
+   "sentence": "来自上季业绩公告的自由现金流表 [S1]；“—”表示公告该季没有单列客户预付。",
    "sources": [
     "S1"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[10].table.rows[0][2]",
+   "sentence": "公司公告 [S16]",
+   "sources": [
+    "S16"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[10].table.rows[1][2]",
+   "sentence": "公司公告 [S15]",
+   "sources": [
+    "S15"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[10].table.rows[2][2]",
+   "sentence": "公司公告 [S1]",
+   "sources": [
+    "S1"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[10].table.rows[3][2]",
+   "sentence": "公司公告 [S2]",
+   "sources": [
+    "S2"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[10].table.rows[4][2]",
+   "sentence": "公司公告 [S3]",
+   "sources": [
+    "S3"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[12].p",
+   "sentence": "还要注意口径：公司 2029 财年的杠杆目标（净负债 ÷ 调整后 EBITDA 低于 {{ID.lev}}）里，净负债包括借款、供应商融资和租赁负债 [S2]。",
+   "sources": [
+    "S2"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[15].p",
+   "sentence": "上季公司新交付数据中心容量 {{Q1.mw}} 兆瓦，交付超过 {{Q1.gpus}} 万块 GPU [S1]。",
+   "sources": [
+    "S1"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[16].p",
+   "sentence": "利润率方面，上季非 GAAP 营业利润率 {{X.margin}}，公司 2030 财年的目标是 40% 以上 [S2]。",
+   "sources": [
+    "S2"
+   ],
+   "status": "一手已核",
+   "found": [
+    "40%"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[3].blocks[2].p",
+   "sentence": "信用和股票是同一个故事：信用违约互换创纪录 [S10]，股价跌幅和 CoreWeave、Nebius 放在一起。",
+   "sources": [
+    "S10"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".judgments[2].why",
+   "sentence": "公司说资本开支在 2027 财年至 2028 财年见顶 [S2]，本季处在高峰期；上季资本开支已经是一年前同季的 {{X.capex_x}}。",
+   "sources": [
+    "S2"
    ],
    "status": "定性陈述",
    "found": [],
@@ -260,7 +353,7 @@
  ],
  "sources": {
   "S1": "一手官方",
-  "S2": "一手官方",
+  "S2": "公告原文已核",
   "S3": "公告原文已核",
   "S4": "一手官方",
   "S5": "一手官方",
@@ -272,17 +365,21 @@
   "S11": "引文已核对",
   "S12": "仅定性引用",
   "S13": "仅定性引用",
-  "S14": "引文已核对"
+  "S14": "引文已核对",
+  "S15": "一手官方",
+  "S16": "一手官方",
+  "S17": "一手官方",
+  "S18": "一手官方"
  },
  "counts": {
-  "一手已核": 1,
+  "一手已核": 2,
   "引文一致": 4,
-  "定性陈述": 19,
+  "定性陈述": 27,
   "原文未找到": 0
  },
  "gate": {
   "passed": true,
   "blocking": [],
-  "narrative_sha": "531d876e8ebd9dd578802559a538263a4b65cec4262cff73f45caac736b90849"
+  "narrative_sha": "878e4c627b98a82add8c203dde36dcd5510fa0ae8cfccd891a95c36c2dba3acd"
  }
 }

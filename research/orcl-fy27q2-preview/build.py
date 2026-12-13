@@ -42,6 +42,11 @@ DOCS = {
     "avgo": ("博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
              "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm"),
 }
+HIST = {"fy26q4": ("甲骨文 8-K 2026 财年第四季度业绩公告（2026-06-10）", "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526265848/orcl-ex99_1.htm"),
+        "fy26q3": ("甲骨文 8-K 2026 财年第三季度业绩公告（2026-03-10）", "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526100148/orcl-ex99_1.htm"),
+        "fy26q2": ("甲骨文 8-K 2026 财年第二季度业绩公告（2025-12-10）", "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312525314207/orcl-ex99_1.htm"),
+        "fy26q1": ("甲骨文 8-K 2026 财年第一季度业绩公告（2025-09-09）", "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312525199175/orcl-ex99_1.htm")}
+DOCS.update(HIST)
 peer = json.loads((ROOT / "research" / "peer_8k.json").read_text())
 DOCS["goog"] = (DOCS["goog"][0], peer["GOOG"]["url"])
 DOCS["msft"] = (DOCS["msft"][0], peer["MSFT"]["url"])
@@ -227,6 +232,37 @@ for s, k in (("AMZN", "amzn"), ("GOOGL", "goog")):
     rv_ = yf.Ticker(s).info["totalRevenue"] / 1e8
     add(f"X.{k}_capex_int", f"{NAMES[s]}过去 12 个月资本开支 ÷ 收入（收入取雅虎）",
         facts[f"P.{k}_capex"]["value"] / rv_ * 100, "pct_plain", "计算", "", decimals=0)
+
+# ---------------------------------------------------------------- 过去四个季度的走势（只用于对照本季）
+QN = {"fy26q1": "2026 财年第一季度", "fy26q2": "2026 财年第二季度", "fy26q3": "2026 财年第三季度", "fy26q4": "2026 财年第四季度"}
+for i, (k, nm) in enumerate(QN.items()):
+    from_doc(k, f"H.{k}.rev", f"{nm}总收入", r"Total Revenues? \$(\d+(?:\.\d+)?) billion", "usd_yi", 10)
+    from_doc(k, f"H.{k}.iaas", f"{nm}云基础设施收入", r"(?:\(IaaS\) Revenue|Revenue \(IaaS\)) \$(\d+(?:\.\d+)?) billion, up (\d+)%", "usd_yi", 10, n=2)
+    from_doc(k, f"H.{k}.iaas_g", f"{nm}云基础设施收入同比增速", r"(?:\(IaaS\) Revenue|Revenue \(IaaS\)) \$(\d+(?:\.\d+)?) billion, up (\d+)%", "pct_plain", idx=1, n=2, decimals=0)
+    from_doc(k, f"H.{k}.rpo", f"{nm}末 RPO", r"Remaining Performance Obligations (?:grew \$\d+ billion in Q4 from \$\d+ billion to )?\$(\d+) billion", "usd_yi", 10, decimals=0)
+    add(f"H.{k}.ocf", f"{nm}经营现金流", ocf[i] / 100, "usd_yi", *q("q1"), decimals=0, how="2027 财年第一季度公告的自由现金流表")
+    add(f"H.{k}.capex", f"{nm}资本开支", -capex[i] / 100, "usd_yi", *q("q1"), decimals=0, how="同上")
+    add(f"H.{k}.fcf", f"{nm}自由现金流（公司口径）", (ocf[i] + capex[i]) / 100, "usd_yi", *q("q1"), decimals=0)
+add("H.fy26q4.prepay", "2026 财年第四季度客户为资本开支预付的款项", -prepay[0] / 100, "usd_yi", *q("q1"), decimals=0)
+from_doc("fy26q4", "H.prepaid_hw", "大型 AI 合同中客户预付和客户自带硬件部分合计（2026 财年第四季度末）",
+         r"prepaid and customer supplied hardware portions of our large AI contracts now total \$(\d+) billion", "usd_yi", 10, decimals=0)
+from_doc("q1", "Q1.oi_ng", "上季非 GAAP 营业利润", r"non-GAAP operating income rose to \$(\d+(?:\.\d+)?) billion", "usd_yi", 10)
+prev = "fy26q4"
+for k, nxt in (("fy26q2", "fy26q1"), ("fy26q3", "fy26q2"), ("fy26q4", "fy26q3")):
+    add(f"H.{k}.rpo_inc", f"{QN[k]} RPO 环比增加", facts[f"H.{k}.rpo"]["value"] - facts[f"H.{nxt}.rpo"]["value"], "usd_yi", "计算", "", decimals=0)
+add("Q1.rpo_inc", "上季 RPO 环比增加", facts["Q1.rpo"]["value"] - facts["H.fy26q4.rpo"]["value"], "usd_yi", "计算", "", decimals=0)
+add("Q1.fcf_ex_pos", "上季扣除预付后的资金缺口", -facts["Q1.fcf_ex"]["value"], "usd_yi", "计算", "", decimals=0)
+add("X.margin", "上季非 GAAP 营业利润率", facts["Q1.oi_ng"]["value"] / facts["Q1.rev"]["value"] * 100, "pct_plain", "计算", "", decimals=1)
+add("X.prepay_share", "上季经营现金流中客户预付占比", facts["Q1.prepay"]["value"] / facts["Q1.ocf"]["value"] * 100, "pct_plain", "计算", "", decimals=0)
+add("X.raise", "11 月融资合计（股票 + 债券）", facts["OF.notes"]["value"] + 100, "usd_yi", *q("offer"), decimals=0,
+    how="增发股票 100 亿美元（公告标题）+ 发行债券合计")
+add("X.cover_q", "11 月融资可覆盖的季度数（按上季扣除预付后的资金缺口）", facts["X.raise"]["value"] / -facts["Q1.fcf_ex"]["value"], "ratio", "计算", "", decimals=1)
+add("X.interest", "11 月新发债券每年利息", facts["OF.notes"]["value"] * facts["OF.rate_avg"]["value"] / 100, "usd_yi", "计算", "", decimals=1)
+add("X.interest_q_share", "新增利息相当于上季非 GAAP 营业利润的比例（按季折算）", facts["X.interest"]["value"] / 4 / facts["Q1.oi_ng"]["value"] * 100, "pct_plain", "计算", "", decimals=1)
+add("X.pe_fy30", "现价 ÷ 2030 财年 EPS 目标", facts["M.close"]["value"] / facts["ID.fy30_eps"]["value"], "x", "计算", "", decimals=1)
+add("O.implied_usd", "期权隐含波动折合每股", facts["M.close"]["value"] * facts["O.implied"]["value"] / 100, "usd", "计算", "", decimals=2)
+add("X.rev_q1_to_c", "本季收入一致预期较上季增加", facts["C.rev"]["value"] - facts["Q1.rev"]["value"], "usd_yi", "计算", "", decimals=1)
+add("X.capex_x", "上季资本开支是一年前同季的倍数", facts["Q1.capex"]["value"] / facts["H.fy26q1.capex"]["value"], "x", "计算", "", decimals=1)
 
 # 美联储（日报事实库）
 day = json.loads((ROOT / "data" / ASOF / "facts.json").read_text())["facts"]

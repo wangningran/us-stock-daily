@@ -156,8 +156,7 @@ EXTRA_CSS = """
 .kp li{margin:4px 0}
 .bt-title{font-size:13px;color:#656d76;margin:0 0 4px}
 .bars .bl{width:110px}
-table.judge td:first-child{width:52%}
-table:not(.judge) td:first-child,table.judge td:nth-child(2){white-space:nowrap}
+table.judge td:first-child{width:30%}table.judge td:nth-child(2){width:34%}\ntable:not(.judge) td:first-child,table.judge td:nth-child(3),table.judge td:nth-child(5),table.judge th{white-space:nowrap}
 """
 
 
@@ -167,6 +166,8 @@ def build_html(d: Path, v: dict, vr: dict) -> str:
     N = json.loads((d / "narrative.json").read_text())
     fill = ctx.fill
     D = R.Doc()
+    if N.get("summary_zh"):
+        D.raw(f"<div class='en'><b>摘要</b>{R.tags(fill(N['summary_zh']))}</div>", "> " + R.strip(fill(N["summary_zh"])))
     if N.get("summary_en"):
         en = R.strip(fill(N["summary_en"]))
         D.raw(f"<div class='en'><b>SUMMARY</b>{html.escape(en)}</div>", "> " + en)
@@ -192,10 +193,10 @@ def build_html(d: Path, v: dict, vr: dict) -> str:
     if N.get("judgments"):
         D.h(2, "本报判断（财报后检验）")
         D.p("每条判断写下时就定好检验方法和日期，财报后按实际结果打分，不事后修改。", "note")
-        rows = [[fill(j["text"]), j["check_by"], fill(j["method"]), j.get("result", "待检验")] for j in N["judgments"]]
-        D.raw("<div class='tw'><table class='judge'><thead><tr><th>判断</th><th>检验日</th><th>检验方法</th><th>结果</th></tr></thead><tbody>"
+        rows = [[fill(j["text"]), fill(j.get("why", "")), j["check_by"], fill(j["method"]), j.get("result", "待检验")] for j in N["judgments"]]
+        D.raw("<div class='tw'><table class='judge'><thead><tr><th>判断</th><th>理由</th><th>检验日</th><th>检验方法</th><th>结果</th></tr></thead><tbody>"
               + "".join("<tr>" + "".join(f"<td>{R.tags(c)}</td>" for c in r) + "</tr>" for r in rows) + "</tbody></table></div>",
-              "\n".join(f"- {R.strip(r[0])}（{r[1]} 检验：{R.strip(r[2])}）" for r in rows))
+              "\n".join(f"- {R.strip(r[0])}理由：{R.strip(r[1])}（{r[2]} 检验：{R.strip(r[3])}）" for r in rows))
     # 来源
     D.h(2, "来源")
     labels = {"公告原文已核": "，正文数字已与原文核对", "引文已核对": "，引文已核对", "仅定性引用": "，定性引用", "引文不符": "，引文不符"}
