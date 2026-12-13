@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-11",
- "fetched_at": "2026-12-13T14:26:55+00:00",
+ "fetched_at": "2026-12-13T15:39:53+00:00",
  "facts": {
   "GSPC.close": {
    "id": "GSPC.close",
@@ -12,7 +12,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^GSPC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GSPC.chg_pct": {
    "id": "GSPC.chg_pct",
@@ -24,7 +24,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^GSPC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GSPC.low_pct": {
    "id": "GSPC.low_pct",
@@ -36,7 +36,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^GSPC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GSPC.high_pct": {
    "id": "GSPC.high_pct",
@@ -48,7 +48,43 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^GSPC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "GSPC.prev_chg_pct": {
+   "id": "GSPC.prev_chg_pct",
+   "label": "标普 500 前一交易日涨跌幅",
+   "value": -2.913998,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^GSPC",
+   "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^GSPC/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "GSPC.wtd_pct": {
+   "id": "GSPC.wtd_pct",
+   "label": "标普 500 本周累计涨跌幅",
+   "value": -3.164282,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^GSPC",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^GSPC/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "GSPC.mtd_pct": {
+   "id": "GSPC.mtd_pct",
+   "label": "标普 500 本月累计涨跌幅",
+   "value": -3.792652,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^GSPC",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^GSPC/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "DJI.close": {
    "id": "DJI.close",
@@ -60,7 +96,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^DJI/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "DJI.chg_pct": {
    "id": "DJI.chg_pct",
@@ -72,7 +108,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^DJI/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "DJI.low_pct": {
    "id": "DJI.low_pct",
@@ -84,7 +120,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^DJI/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "DJI.high_pct": {
    "id": "DJI.high_pct",
@@ -96,7 +132,43 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^DJI/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "DJI.prev_chg_pct": {
+   "id": "DJI.prev_chg_pct",
+   "label": "道琼斯 前一交易日涨跌幅",
+   "value": -3.127184,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^DJI",
+   "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^DJI/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "DJI.wtd_pct": {
+   "id": "DJI.wtd_pct",
+   "label": "道琼斯 本周累计涨跌幅",
+   "value": -3.480856,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^DJI",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^DJI/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "DJI.mtd_pct": {
+   "id": "DJI.mtd_pct",
+   "label": "道琼斯 本月累计涨跌幅",
+   "value": -3.600388,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^DJI",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^DJI/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "IXIC.close": {
    "id": "IXIC.close",
@@ -108,7 +180,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^IXIC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "IXIC.chg_pct": {
    "id": "IXIC.chg_pct",
@@ -120,7 +192,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^IXIC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "IXIC.low_pct": {
    "id": "IXIC.low_pct",
@@ -132,7 +204,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^IXIC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "IXIC.high_pct": {
    "id": "IXIC.high_pct",
@@ -144,7 +216,43 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^IXIC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "IXIC.prev_chg_pct": {
+   "id": "IXIC.prev_chg_pct",
+   "label": "纳斯达克综指 前一交易日涨跌幅",
+   "value": -3.02967,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^IXIC",
+   "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^IXIC/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "IXIC.wtd_pct": {
+   "id": "IXIC.wtd_pct",
+   "label": "纳斯达克综指 本周累计涨跌幅",
+   "value": -2.475809,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^IXIC",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^IXIC/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "IXIC.mtd_pct": {
+   "id": "IXIC.mtd_pct",
+   "label": "纳斯达克综指 本月累计涨跌幅",
+   "value": -3.640844,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^IXIC",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^IXIC/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "NDX.close": {
    "id": "NDX.close",
@@ -156,7 +264,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^NDX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "NDX.chg_pct": {
    "id": "NDX.chg_pct",
@@ -168,7 +276,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^NDX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "NDX.low_pct": {
    "id": "NDX.low_pct",
@@ -180,7 +288,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^NDX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "NDX.high_pct": {
    "id": "NDX.high_pct",
@@ -192,7 +300,43 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^NDX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "NDX.prev_chg_pct": {
+   "id": "NDX.prev_chg_pct",
+   "label": "纳斯达克 100 前一交易日涨跌幅",
+   "value": -3.24857,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^NDX",
+   "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^NDX/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "NDX.wtd_pct": {
+   "id": "NDX.wtd_pct",
+   "label": "纳斯达克 100 本周累计涨跌幅",
+   "value": -2.165951,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^NDX",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^NDX/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "NDX.mtd_pct": {
+   "id": "NDX.mtd_pct",
+   "label": "纳斯达克 100 本月累计涨跌幅",
+   "value": -2.780595,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^NDX",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^NDX/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "RUT.close": {
    "id": "RUT.close",
@@ -204,7 +348,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^RUT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "RUT.chg_pct": {
    "id": "RUT.chg_pct",
@@ -216,7 +360,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^RUT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "RUT.low_pct": {
    "id": "RUT.low_pct",
@@ -228,7 +372,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^RUT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "RUT.high_pct": {
    "id": "RUT.high_pct",
@@ -240,7 +384,43 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^RUT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "RUT.prev_chg_pct": {
+   "id": "RUT.prev_chg_pct",
+   "label": "罗素 2000 前一交易日涨跌幅",
+   "value": -2.992112,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^RUT",
+   "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^RUT/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "RUT.wtd_pct": {
+   "id": "RUT.wtd_pct",
+   "label": "罗素 2000 本周累计涨跌幅",
+   "value": -4.57101,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^RUT",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^RUT/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "RUT.mtd_pct": {
+   "id": "RUT.mtd_pct",
+   "label": "罗素 2000 本月累计涨跌幅",
+   "value": -3.820071,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^RUT",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^RUT/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "VIX.close": {
    "id": "VIX.close",
@@ -252,7 +432,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^VIX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "VIX.chg_pct": {
    "id": "VIX.chg_pct",
@@ -264,7 +444,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^VIX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "VIX.low_pct": {
    "id": "VIX.low_pct",
@@ -276,7 +456,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^VIX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "VIX.high_pct": {
    "id": "VIX.high_pct",
@@ -288,7 +468,43 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^VIX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "VIX.prev_chg_pct": {
+   "id": "VIX.prev_chg_pct",
+   "label": "VIX 波动率 前一交易日涨跌幅",
+   "value": 26.531597,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^VIX",
+   "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^VIX/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "VIX.wtd_pct": {
+   "id": "VIX.wtd_pct",
+   "label": "VIX 波动率 本周累计涨跌幅",
+   "value": 7.291186,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^VIX",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^VIX/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "VIX.mtd_pct": {
+   "id": "VIX.mtd_pct",
+   "label": "VIX 波动率 本月累计涨跌幅",
+   "value": 5.874321,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^VIX",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^VIX/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLK.close": {
    "id": "XLK.close",
@@ -300,7 +516,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLK/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLK.chg_pct": {
    "id": "XLK.chg_pct",
@@ -312,7 +528,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLK/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLK.low_pct": {
    "id": "XLK.low_pct",
@@ -324,7 +540,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLK/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLK.high_pct": {
    "id": "XLK.high_pct",
@@ -336,7 +552,43 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLK/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLK.prev_chg_pct": {
+   "id": "XLK.prev_chg_pct",
+   "label": "信息技术 前一交易日涨跌幅",
+   "value": -4.146204,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLK",
+   "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLK/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLK.wtd_pct": {
+   "id": "XLK.wtd_pct",
+   "label": "信息技术 本周累计涨跌幅",
+   "value": -2.947572,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLK",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLK/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLK.mtd_pct": {
+   "id": "XLK.mtd_pct",
+   "label": "信息技术 本月累计涨跌幅",
+   "value": -3.571207,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLK",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLK/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLC.close": {
    "id": "XLC.close",
@@ -348,7 +600,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLC.chg_pct": {
    "id": "XLC.chg_pct",
@@ -360,7 +612,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLC.low_pct": {
    "id": "XLC.low_pct",
@@ -372,7 +624,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLC.high_pct": {
    "id": "XLC.high_pct",
@@ -384,7 +636,43 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLC.prev_chg_pct": {
+   "id": "XLC.prev_chg_pct",
+   "label": "通信服务 前一交易日涨跌幅",
+   "value": -1.625649,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLC",
+   "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLC/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLC.wtd_pct": {
+   "id": "XLC.wtd_pct",
+   "label": "通信服务 本周累计涨跌幅",
+   "value": 2.730727,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLC",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLC/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLC.mtd_pct": {
+   "id": "XLC.mtd_pct",
+   "label": "通信服务 本月累计涨跌幅",
+   "value": 1.574228,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLC",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLC/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLY.close": {
    "id": "XLY.close",
@@ -396,7 +684,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLY/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLY.chg_pct": {
    "id": "XLY.chg_pct",
@@ -408,7 +696,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLY/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLY.low_pct": {
    "id": "XLY.low_pct",
@@ -420,7 +708,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLY/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLY.high_pct": {
    "id": "XLY.high_pct",
@@ -432,7 +720,43 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLY/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLY.prev_chg_pct": {
+   "id": "XLY.prev_chg_pct",
+   "label": "可选消费 前一交易日涨跌幅",
+   "value": -2.013537,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLY",
+   "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLY/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLY.wtd_pct": {
+   "id": "XLY.wtd_pct",
+   "label": "可选消费 本周累计涨跌幅",
+   "value": -3.901626,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLY",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLY/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLY.mtd_pct": {
+   "id": "XLY.mtd_pct",
+   "label": "可选消费 本月累计涨跌幅",
+   "value": -4.173252,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLY",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLY/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLP.close": {
    "id": "XLP.close",
@@ -444,7 +768,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLP/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLP.chg_pct": {
    "id": "XLP.chg_pct",
@@ -456,7 +780,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLP/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLP.low_pct": {
    "id": "XLP.low_pct",
@@ -468,7 +792,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLP/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLP.high_pct": {
    "id": "XLP.high_pct",
@@ -480,7 +804,43 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLP/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLP.prev_chg_pct": {
+   "id": "XLP.prev_chg_pct",
+   "label": "必需消费 前一交易日涨跌幅",
+   "value": -1.619429,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLP",
+   "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLP/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLP.wtd_pct": {
+   "id": "XLP.wtd_pct",
+   "label": "必需消费 本周累计涨跌幅",
+   "value": -3.606137,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLP",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLP/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLP.mtd_pct": {
+   "id": "XLP.mtd_pct",
+   "label": "必需消费 本月累计涨跌幅",
+   "value": -2.115996,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLP",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLP/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLF.close": {
    "id": "XLF.close",
@@ -492,7 +852,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLF/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLF.chg_pct": {
    "id": "XLF.chg_pct",
@@ -504,7 +864,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLF/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLF.low_pct": {
    "id": "XLF.low_pct",
@@ -516,7 +876,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLF/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLF.high_pct": {
    "id": "XLF.high_pct",
@@ -528,7 +888,43 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLF/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLF.prev_chg_pct": {
+   "id": "XLF.prev_chg_pct",
+   "label": "金融 前一交易日涨跌幅",
+   "value": -2.722425,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLF",
+   "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLF/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLF.wtd_pct": {
+   "id": "XLF.wtd_pct",
+   "label": "金融 本周累计涨跌幅",
+   "value": -3.790964,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLF",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLF/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLF.mtd_pct": {
+   "id": "XLF.mtd_pct",
+   "label": "金融 本月累计涨跌幅",
+   "value": -4.50149,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLF",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLF/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLV.close": {
    "id": "XLV.close",
@@ -540,7 +936,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLV/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLV.chg_pct": {
    "id": "XLV.chg_pct",
@@ -552,7 +948,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLV/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLV.low_pct": {
    "id": "XLV.low_pct",
@@ -564,7 +960,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLV/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLV.high_pct": {
    "id": "XLV.high_pct",
@@ -576,7 +972,43 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLV/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLV.prev_chg_pct": {
+   "id": "XLV.prev_chg_pct",
+   "label": "医疗保健 前一交易日涨跌幅",
+   "value": -2.268646,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLV",
+   "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLV/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLV.wtd_pct": {
+   "id": "XLV.wtd_pct",
+   "label": "医疗保健 本周累计涨跌幅",
+   "value": -3.193439,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLV",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLV/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLV.mtd_pct": {
+   "id": "XLV.mtd_pct",
+   "label": "医疗保健 本月累计涨跌幅",
+   "value": -2.094924,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLV",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLV/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLI.close": {
    "id": "XLI.close",
@@ -588,7 +1020,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLI/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLI.chg_pct": {
    "id": "XLI.chg_pct",
@@ -600,7 +1032,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLI/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLI.low_pct": {
    "id": "XLI.low_pct",
@@ -612,7 +1044,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLI/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLI.high_pct": {
    "id": "XLI.high_pct",
@@ -624,7 +1056,43 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLI/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLI.prev_chg_pct": {
+   "id": "XLI.prev_chg_pct",
+   "label": "工业 前一交易日涨跌幅",
+   "value": -3.630321,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLI",
+   "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLI/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLI.wtd_pct": {
+   "id": "XLI.wtd_pct",
+   "label": "工业 本周累计涨跌幅",
+   "value": -4.17228,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLI",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLI/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLI.mtd_pct": {
+   "id": "XLI.mtd_pct",
+   "label": "工业 本月累计涨跌幅",
+   "value": -2.048516,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLI",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLI/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLE.close": {
    "id": "XLE.close",
@@ -636,7 +1104,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLE/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLE.chg_pct": {
    "id": "XLE.chg_pct",
@@ -648,7 +1116,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLE/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLE.low_pct": {
    "id": "XLE.low_pct",
@@ -660,7 +1128,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLE/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLE.high_pct": {
    "id": "XLE.high_pct",
@@ -672,7 +1140,43 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLE/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLE.prev_chg_pct": {
+   "id": "XLE.prev_chg_pct",
+   "label": "能源 前一交易日涨跌幅",
+   "value": -1.639603,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLE",
+   "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLE/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLE.wtd_pct": {
+   "id": "XLE.wtd_pct",
+   "label": "能源 本周累计涨跌幅",
+   "value": -6.501351,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLE",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLE/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLE.mtd_pct": {
+   "id": "XLE.mtd_pct",
+   "label": "能源 本月累计涨跌幅",
+   "value": -5.464483,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLE",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLE/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLB.close": {
    "id": "XLB.close",
@@ -684,7 +1188,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLB/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLB.chg_pct": {
    "id": "XLB.chg_pct",
@@ -696,7 +1200,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLB/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLB.low_pct": {
    "id": "XLB.low_pct",
@@ -708,7 +1212,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLB/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLB.high_pct": {
    "id": "XLB.high_pct",
@@ -720,7 +1224,43 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLB/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLB.prev_chg_pct": {
+   "id": "XLB.prev_chg_pct",
+   "label": "原材料 前一交易日涨跌幅",
+   "value": -3.92043,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLB",
+   "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLB/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLB.wtd_pct": {
+   "id": "XLB.wtd_pct",
+   "label": "原材料 本周累计涨跌幅",
+   "value": -5.1911,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLB",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLB/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLB.mtd_pct": {
+   "id": "XLB.mtd_pct",
+   "label": "原材料 本月累计涨跌幅",
+   "value": -3.819444,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLB",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLB/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLU.close": {
    "id": "XLU.close",
@@ -732,7 +1272,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLU/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLU.chg_pct": {
    "id": "XLU.chg_pct",
@@ -744,7 +1284,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLU/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLU.low_pct": {
    "id": "XLU.low_pct",
@@ -756,7 +1296,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLU/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLU.high_pct": {
    "id": "XLU.high_pct",
@@ -768,7 +1308,43 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLU/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLU.prev_chg_pct": {
+   "id": "XLU.prev_chg_pct",
+   "label": "公用事业 前一交易日涨跌幅",
+   "value": -1.921318,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLU",
+   "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLU/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLU.wtd_pct": {
+   "id": "XLU.wtd_pct",
+   "label": "公用事业 本周累计涨跌幅",
+   "value": -5.854534,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLU",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLU/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLU.mtd_pct": {
+   "id": "XLU.mtd_pct",
+   "label": "公用事业 本月累计涨跌幅",
+   "value": -4.017447,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLU",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLU/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLRE.close": {
    "id": "XLRE.close",
@@ -780,7 +1356,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLRE/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLRE.chg_pct": {
    "id": "XLRE.chg_pct",
@@ -792,7 +1368,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLRE/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLRE.low_pct": {
    "id": "XLRE.low_pct",
@@ -804,7 +1380,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLRE/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XLRE.high_pct": {
    "id": "XLRE.high_pct",
@@ -816,7 +1392,43 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLRE/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLRE.prev_chg_pct": {
+   "id": "XLRE.prev_chg_pct",
+   "label": "房地产 前一交易日涨跌幅",
+   "value": -1.877832,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLRE",
+   "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLRE/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLRE.wtd_pct": {
+   "id": "XLRE.wtd_pct",
+   "label": "房地产 本周累计涨跌幅",
+   "value": -1.780886,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLRE",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLRE/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "XLRE.mtd_pct": {
+   "id": "XLRE.mtd_pct",
+   "label": "房地产 本月累计涨跌幅",
+   "value": -0.27466,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "XLRE",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/XLRE/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "SMH.close": {
    "id": "SMH.close",
@@ -828,7 +1440,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/SMH/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "SMH.chg_pct": {
    "id": "SMH.chg_pct",
@@ -840,7 +1452,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/SMH/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "SMH.low_pct": {
    "id": "SMH.low_pct",
@@ -852,7 +1464,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/SMH/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "SMH.high_pct": {
    "id": "SMH.high_pct",
@@ -864,7 +1476,43 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/SMH/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "SMH.prev_chg_pct": {
+   "id": "SMH.prev_chg_pct",
+   "label": "半导体 前一交易日涨跌幅",
+   "value": -5.110616,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "SMH",
+   "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/SMH/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "SMH.wtd_pct": {
+   "id": "SMH.wtd_pct",
+   "label": "半导体 本周累计涨跌幅",
+   "value": -3.12167,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "SMH",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/SMH/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "SMH.mtd_pct": {
+   "id": "SMH.mtd_pct",
+   "label": "半导体 本月累计涨跌幅",
+   "value": -4.939674,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "SMH",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/SMH/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "IGV.close": {
    "id": "IGV.close",
@@ -876,7 +1524,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/IGV/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "IGV.chg_pct": {
    "id": "IGV.chg_pct",
@@ -888,7 +1536,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/IGV/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "IGV.low_pct": {
    "id": "IGV.low_pct",
@@ -900,7 +1548,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/IGV/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "IGV.high_pct": {
    "id": "IGV.high_pct",
@@ -912,7 +1560,43 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/IGV/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "IGV.prev_chg_pct": {
+   "id": "IGV.prev_chg_pct",
+   "label": "软件 前一交易日涨跌幅",
+   "value": -3.457473,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "IGV",
+   "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/IGV/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "IGV.wtd_pct": {
+   "id": "IGV.wtd_pct",
+   "label": "软件 本周累计涨跌幅",
+   "value": -3.795087,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "IGV",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/IGV/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "IGV.mtd_pct": {
+   "id": "IGV.mtd_pct",
+   "label": "软件 本月累计涨跌幅",
+   "value": -1.681016,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "IGV",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/IGV/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "SPREAD.SMH_IGV": {
    "id": "SPREAD.SMH_IGV",
@@ -924,7 +1608,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/SMH/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "SPREAD.SECTOR": {
    "id": "SPREAD.SECTOR",
@@ -936,7 +1620,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XLK/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "IRX.close": {
    "id": "IRX.close",
@@ -948,7 +1632,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^IRX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "IRX.chg_bp": {
    "id": "IRX.chg_bp",
@@ -960,7 +1644,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^IRX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "FVX.close": {
    "id": "FVX.close",
@@ -972,7 +1656,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^FVX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "FVX.chg_bp": {
    "id": "FVX.chg_bp",
@@ -984,7 +1668,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^FVX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "TNX.close": {
    "id": "TNX.close",
@@ -996,7 +1680,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^TNX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "TNX.chg_bp": {
    "id": "TNX.chg_bp",
@@ -1008,7 +1692,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^TNX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "TYX.close": {
    "id": "TYX.close",
@@ -1020,7 +1704,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^TYX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "TYX.chg_bp": {
    "id": "TYX.chg_bp",
@@ -1032,7 +1716,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^TYX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "DX_Y_NYB.close": {
    "id": "DX_Y_NYB.close",
@@ -1044,7 +1728,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "DX_Y_NYB.chg_pct": {
    "id": "DX_Y_NYB.chg_pct",
@@ -1056,7 +1740,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GCF.close": {
    "id": "GCF.close",
@@ -1068,7 +1752,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GC=F/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GCF.chg_pct": {
    "id": "GCF.chg_pct",
@@ -1080,7 +1764,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GC=F/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CLF.close": {
    "id": "CLF.close",
@@ -1092,7 +1776,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CL=F/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CLF.chg_pct": {
    "id": "CLF.chg_pct",
@@ -1104,7 +1788,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CL=F/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "BTC_USD.close": {
    "id": "BTC_USD.close",
@@ -1116,7 +1800,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/BTC-USD/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "BTC_USD.chg_pct": {
    "id": "BTC_USD.chg_pct",
@@ -1128,7 +1812,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/BTC-USD/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CURVE.10Y_3M": {
    "id": "CURVE.10Y_3M",
@@ -1140,7 +1824,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^TNX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "STOXX50E.close": {
    "id": "STOXX50E.close",
@@ -1152,7 +1836,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^STOXX50E/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "STOXX50E.chg_pct": {
    "id": "STOXX50E.chg_pct",
@@ -1164,7 +1848,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^STOXX50E/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "STOXX50E.low_pct": {
    "id": "STOXX50E.low_pct",
@@ -1176,7 +1860,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^STOXX50E/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "STOXX50E.high_pct": {
    "id": "STOXX50E.high_pct",
@@ -1188,7 +1872,43 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^STOXX50E/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "STOXX50E.prev_chg_pct": {
+   "id": "STOXX50E.prev_chg_pct",
+   "label": "欧洲斯托克 50 前一交易日涨跌幅",
+   "value": -1.438575,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^STOXX50E",
+   "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^STOXX50E/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "STOXX50E.wtd_pct": {
+   "id": "STOXX50E.wtd_pct",
+   "label": "欧洲斯托克 50 本周累计涨跌幅",
+   "value": -2.033525,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^STOXX50E",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^STOXX50E/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "STOXX50E.mtd_pct": {
+   "id": "STOXX50E.mtd_pct",
+   "label": "欧洲斯托克 50 本月累计涨跌幅",
+   "value": -0.273464,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^STOXX50E",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^STOXX50E/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GDAXI.close": {
    "id": "GDAXI.close",
@@ -1200,7 +1920,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^GDAXI/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GDAXI.chg_pct": {
    "id": "GDAXI.chg_pct",
@@ -1212,7 +1932,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^GDAXI/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GDAXI.low_pct": {
    "id": "GDAXI.low_pct",
@@ -1224,7 +1944,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^GDAXI/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GDAXI.high_pct": {
    "id": "GDAXI.high_pct",
@@ -1236,7 +1956,43 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^GDAXI/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "GDAXI.prev_chg_pct": {
+   "id": "GDAXI.prev_chg_pct",
+   "label": "德国 DAX 前一交易日涨跌幅",
+   "value": -1.425237,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^GDAXI",
+   "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^GDAXI/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "GDAXI.wtd_pct": {
+   "id": "GDAXI.wtd_pct",
+   "label": "德国 DAX 本周累计涨跌幅",
+   "value": -2.320678,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^GDAXI",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^GDAXI/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "GDAXI.mtd_pct": {
+   "id": "GDAXI.mtd_pct",
+   "label": "德国 DAX 本月累计涨跌幅",
+   "value": -0.228899,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^GDAXI",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^GDAXI/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "FTSE.close": {
    "id": "FTSE.close",
@@ -1248,7 +2004,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^FTSE/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "FTSE.chg_pct": {
    "id": "FTSE.chg_pct",
@@ -1260,7 +2016,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^FTSE/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "FTSE.low_pct": {
    "id": "FTSE.low_pct",
@@ -1272,7 +2028,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^FTSE/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "FTSE.high_pct": {
    "id": "FTSE.high_pct",
@@ -1284,7 +2040,43 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^FTSE/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "FTSE.prev_chg_pct": {
+   "id": "FTSE.prev_chg_pct",
+   "label": "英国富时 100 前一交易日涨跌幅",
+   "value": -0.919098,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^FTSE",
+   "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^FTSE/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "FTSE.wtd_pct": {
+   "id": "FTSE.wtd_pct",
+   "label": "英国富时 100 本周累计涨跌幅",
+   "value": -1.689088,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^FTSE",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^FTSE/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "FTSE.mtd_pct": {
+   "id": "FTSE.mtd_pct",
+   "label": "英国富时 100 本月累计涨跌幅",
+   "value": 0.894796,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^FTSE",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^FTSE/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "N225.close": {
    "id": "N225.close",
@@ -1296,7 +2088,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^N225/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "N225.chg_pct": {
    "id": "N225.chg_pct",
@@ -1308,7 +2100,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^N225/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "N225.low_pct": {
    "id": "N225.low_pct",
@@ -1320,7 +2112,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^N225/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "N225.high_pct": {
    "id": "N225.high_pct",
@@ -1332,7 +2124,43 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^N225/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "N225.prev_chg_pct": {
+   "id": "N225.prev_chg_pct",
+   "label": "日经 225 前一交易日涨跌幅",
+   "value": 0.773399,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^N225",
+   "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^N225/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "N225.wtd_pct": {
+   "id": "N225.wtd_pct",
+   "label": "日经 225 本周累计涨跌幅",
+   "value": -3.970526,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^N225",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^N225/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "N225.mtd_pct": {
+   "id": "N225.mtd_pct",
+   "label": "日经 225 本月累计涨跌幅",
+   "value": -4.171982,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^N225",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^N225/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "HSI.close": {
    "id": "HSI.close",
@@ -1344,7 +2172,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^HSI/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "HSI.chg_pct": {
    "id": "HSI.chg_pct",
@@ -1356,7 +2184,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^HSI/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "HSI.low_pct": {
    "id": "HSI.low_pct",
@@ -1368,7 +2196,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^HSI/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "HSI.high_pct": {
    "id": "HSI.high_pct",
@@ -1380,7 +2208,43 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^HSI/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "HSI.prev_chg_pct": {
+   "id": "HSI.prev_chg_pct",
+   "label": "恒生指数 前一交易日涨跌幅",
+   "value": -0.084031,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^HSI",
+   "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^HSI/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "HSI.wtd_pct": {
+   "id": "HSI.wtd_pct",
+   "label": "恒生指数 本周累计涨跌幅",
+   "value": -0.202534,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^HSI",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^HSI/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "HSI.mtd_pct": {
+   "id": "HSI.mtd_pct",
+   "label": "恒生指数 本月累计涨跌幅",
+   "value": -2.947371,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^HSI",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^HSI/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "000001_SS.close": {
    "id": "000001_SS.close",
@@ -1392,7 +2256,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/000001.SS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "000001_SS.chg_pct": {
    "id": "000001_SS.chg_pct",
@@ -1404,7 +2268,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/000001.SS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "000001_SS.low_pct": {
    "id": "000001_SS.low_pct",
@@ -1416,7 +2280,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/000001.SS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "000001_SS.high_pct": {
    "id": "000001_SS.high_pct",
@@ -1428,7 +2292,43 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/000001.SS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "000001_SS.prev_chg_pct": {
+   "id": "000001_SS.prev_chg_pct",
+   "label": "上证综指 前一交易日涨跌幅",
+   "value": 0.485189,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "000001.SS",
+   "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/000001.SS/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "000001_SS.wtd_pct": {
+   "id": "000001_SS.wtd_pct",
+   "label": "上证综指 本周累计涨跌幅",
+   "value": 0.287644,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "000001.SS",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/000001.SS/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "000001_SS.mtd_pct": {
+   "id": "000001_SS.mtd_pct",
+   "label": "上证综指 本月累计涨跌幅",
+   "value": -1.235383,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "000001.SS",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/000001.SS/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "KS11.close": {
    "id": "KS11.close",
@@ -1440,7 +2340,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^KS11/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "KS11.chg_pct": {
    "id": "KS11.chg_pct",
@@ -1452,7 +2352,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^KS11/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "KS11.low_pct": {
    "id": "KS11.low_pct",
@@ -1464,7 +2364,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^KS11/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "KS11.high_pct": {
    "id": "KS11.high_pct",
@@ -1476,7 +2376,43 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^KS11/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "KS11.prev_chg_pct": {
+   "id": "KS11.prev_chg_pct",
+   "label": "韩国综合 前一交易日涨跌幅",
+   "value": 1.714731,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^KS11",
+   "date": "2026-12-10",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^KS11/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "KS11.wtd_pct": {
+   "id": "KS11.wtd_pct",
+   "label": "韩国综合 本周累计涨跌幅",
+   "value": -3.381251,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^KS11",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^KS11/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "KS11.mtd_pct": {
+   "id": "KS11.mtd_pct",
+   "label": "韩国综合 本月累计涨跌幅",
+   "value": -3.004118,
+   "unit": "pct",
+   "decimals": 2,
+   "symbol": "^KS11",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/^KS11/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AAPL.close": {
    "id": "AAPL.close",
@@ -1488,7 +2424,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AAPL/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AAPL.chg_pct": {
    "id": "AAPL.chg_pct",
@@ -1500,7 +2436,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AAPL/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AAPL.abn_pp": {
    "id": "AAPL.abn_pp",
@@ -1512,7 +2448,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AAPL/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AAPL.beta": {
    "id": "AAPL.beta",
@@ -1524,7 +2460,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AAPL/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AAPL.vol_ratio": {
    "id": "AAPL.vol_ratio",
@@ -1536,7 +2472,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AAPL/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AAPL.off_high": {
    "id": "AAPL.off_high",
@@ -1548,7 +2484,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AAPL/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "MSFT.close": {
    "id": "MSFT.close",
@@ -1560,7 +2496,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/MSFT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "MSFT.chg_pct": {
    "id": "MSFT.chg_pct",
@@ -1572,7 +2508,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/MSFT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "MSFT.abn_pp": {
    "id": "MSFT.abn_pp",
@@ -1584,7 +2520,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/MSFT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "MSFT.beta": {
    "id": "MSFT.beta",
@@ -1596,7 +2532,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/MSFT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "MSFT.vol_ratio": {
    "id": "MSFT.vol_ratio",
@@ -1608,7 +2544,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/MSFT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "MSFT.off_high": {
    "id": "MSFT.off_high",
@@ -1620,7 +2556,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/MSFT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "NVDA.close": {
    "id": "NVDA.close",
@@ -1632,7 +2568,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/NVDA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "NVDA.chg_pct": {
    "id": "NVDA.chg_pct",
@@ -1644,7 +2580,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/NVDA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "NVDA.abn_pp": {
    "id": "NVDA.abn_pp",
@@ -1656,7 +2592,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/NVDA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "NVDA.beta": {
    "id": "NVDA.beta",
@@ -1668,7 +2604,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/NVDA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "NVDA.vol_ratio": {
    "id": "NVDA.vol_ratio",
@@ -1680,7 +2616,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/NVDA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "NVDA.off_high": {
    "id": "NVDA.off_high",
@@ -1692,7 +2628,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/NVDA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AVGO.close": {
    "id": "AVGO.close",
@@ -1704,7 +2640,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AVGO.chg_pct": {
    "id": "AVGO.chg_pct",
@@ -1716,7 +2652,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AVGO.abn_pp": {
    "id": "AVGO.abn_pp",
@@ -1728,7 +2664,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AVGO.beta": {
    "id": "AVGO.beta",
@@ -1740,7 +2676,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AVGO.vol_ratio": {
    "id": "AVGO.vol_ratio",
@@ -1752,7 +2688,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AVGO.off_high": {
    "id": "AVGO.off_high",
@@ -1764,7 +2700,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AMD.close": {
    "id": "AMD.close",
@@ -1776,7 +2712,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AMD/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AMD.chg_pct": {
    "id": "AMD.chg_pct",
@@ -1788,7 +2724,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AMD/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AMD.abn_pp": {
    "id": "AMD.abn_pp",
@@ -1800,7 +2736,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AMD/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AMD.beta": {
    "id": "AMD.beta",
@@ -1812,7 +2748,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AMD/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AMD.vol_ratio": {
    "id": "AMD.vol_ratio",
@@ -1824,7 +2760,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AMD/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AMD.off_high": {
    "id": "AMD.off_high",
@@ -1836,7 +2772,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AMD/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "MU.close": {
    "id": "MU.close",
@@ -1848,7 +2784,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/MU/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "MU.chg_pct": {
    "id": "MU.chg_pct",
@@ -1860,7 +2796,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/MU/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "MU.abn_pp": {
    "id": "MU.abn_pp",
@@ -1872,7 +2808,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/MU/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "MU.beta": {
    "id": "MU.beta",
@@ -1884,7 +2820,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/MU/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "MU.vol_ratio": {
    "id": "MU.vol_ratio",
@@ -1896,7 +2832,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/MU/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "MU.off_high": {
    "id": "MU.off_high",
@@ -1908,7 +2844,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/MU/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "INTC.close": {
    "id": "INTC.close",
@@ -1920,7 +2856,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/INTC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "INTC.chg_pct": {
    "id": "INTC.chg_pct",
@@ -1932,7 +2868,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/INTC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "INTC.abn_pp": {
    "id": "INTC.abn_pp",
@@ -1944,7 +2880,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/INTC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "INTC.beta": {
    "id": "INTC.beta",
@@ -1956,7 +2892,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/INTC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "INTC.vol_ratio": {
    "id": "INTC.vol_ratio",
@@ -1968,7 +2904,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/INTC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "INTC.off_high": {
    "id": "INTC.off_high",
@@ -1980,7 +2916,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/INTC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "QCOM.close": {
    "id": "QCOM.close",
@@ -1992,7 +2928,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/QCOM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "QCOM.chg_pct": {
    "id": "QCOM.chg_pct",
@@ -2004,7 +2940,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/QCOM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "QCOM.abn_pp": {
    "id": "QCOM.abn_pp",
@@ -2016,7 +2952,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/QCOM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "QCOM.beta": {
    "id": "QCOM.beta",
@@ -2028,7 +2964,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/QCOM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "QCOM.vol_ratio": {
    "id": "QCOM.vol_ratio",
@@ -2040,7 +2976,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/QCOM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "QCOM.off_high": {
    "id": "QCOM.off_high",
@@ -2052,7 +2988,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/QCOM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "TXN.close": {
    "id": "TXN.close",
@@ -2064,7 +3000,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/TXN/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "TXN.chg_pct": {
    "id": "TXN.chg_pct",
@@ -2076,7 +3012,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/TXN/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "TXN.abn_pp": {
    "id": "TXN.abn_pp",
@@ -2088,7 +3024,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/TXN/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "TXN.beta": {
    "id": "TXN.beta",
@@ -2100,7 +3036,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/TXN/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "TXN.vol_ratio": {
    "id": "TXN.vol_ratio",
@@ -2112,7 +3048,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/TXN/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "TXN.off_high": {
    "id": "TXN.off_high",
@@ -2124,7 +3060,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/TXN/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AMAT.close": {
    "id": "AMAT.close",
@@ -2136,7 +3072,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AMAT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AMAT.chg_pct": {
    "id": "AMAT.chg_pct",
@@ -2148,7 +3084,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AMAT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AMAT.abn_pp": {
    "id": "AMAT.abn_pp",
@@ -2160,7 +3096,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AMAT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AMAT.beta": {
    "id": "AMAT.beta",
@@ -2172,7 +3108,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AMAT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AMAT.vol_ratio": {
    "id": "AMAT.vol_ratio",
@@ -2184,7 +3120,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AMAT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AMAT.off_high": {
    "id": "AMAT.off_high",
@@ -2196,7 +3132,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AMAT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "LRCX.close": {
    "id": "LRCX.close",
@@ -2208,7 +3144,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/LRCX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "LRCX.chg_pct": {
    "id": "LRCX.chg_pct",
@@ -2220,7 +3156,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/LRCX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "LRCX.abn_pp": {
    "id": "LRCX.abn_pp",
@@ -2232,7 +3168,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/LRCX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "LRCX.beta": {
    "id": "LRCX.beta",
@@ -2244,7 +3180,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/LRCX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "LRCX.vol_ratio": {
    "id": "LRCX.vol_ratio",
@@ -2256,7 +3192,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/LRCX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "LRCX.off_high": {
    "id": "LRCX.off_high",
@@ -2268,7 +3204,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/LRCX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "KLAC.close": {
    "id": "KLAC.close",
@@ -2280,7 +3216,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/KLAC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "KLAC.chg_pct": {
    "id": "KLAC.chg_pct",
@@ -2292,7 +3228,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/KLAC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "KLAC.abn_pp": {
    "id": "KLAC.abn_pp",
@@ -2304,7 +3240,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/KLAC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "KLAC.beta": {
    "id": "KLAC.beta",
@@ -2316,7 +3252,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/KLAC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "KLAC.vol_ratio": {
    "id": "KLAC.vol_ratio",
@@ -2328,7 +3264,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/KLAC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "KLAC.off_high": {
    "id": "KLAC.off_high",
@@ -2340,7 +3276,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/KLAC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "TSM.close": {
    "id": "TSM.close",
@@ -2352,7 +3288,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/TSM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "TSM.chg_pct": {
    "id": "TSM.chg_pct",
@@ -2364,7 +3300,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/TSM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "TSM.abn_pp": {
    "id": "TSM.abn_pp",
@@ -2376,7 +3312,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/TSM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "TSM.beta": {
    "id": "TSM.beta",
@@ -2388,7 +3324,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/TSM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "TSM.vol_ratio": {
    "id": "TSM.vol_ratio",
@@ -2400,7 +3336,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/TSM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "TSM.off_high": {
    "id": "TSM.off_high",
@@ -2412,7 +3348,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/TSM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "ARM.close": {
    "id": "ARM.close",
@@ -2424,7 +3360,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ARM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "ARM.chg_pct": {
    "id": "ARM.chg_pct",
@@ -2436,7 +3372,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ARM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "ARM.abn_pp": {
    "id": "ARM.abn_pp",
@@ -2448,7 +3384,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ARM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "ARM.beta": {
    "id": "ARM.beta",
@@ -2460,7 +3396,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ARM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "ARM.vol_ratio": {
    "id": "ARM.vol_ratio",
@@ -2472,7 +3408,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ARM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "ARM.off_high": {
    "id": "ARM.off_high",
@@ -2484,7 +3420,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ARM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "SNPS.close": {
    "id": "SNPS.close",
@@ -2496,7 +3432,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/SNPS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "SNPS.chg_pct": {
    "id": "SNPS.chg_pct",
@@ -2508,7 +3444,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/SNPS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "SNPS.abn_pp": {
    "id": "SNPS.abn_pp",
@@ -2520,7 +3456,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/SNPS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "SNPS.beta": {
    "id": "SNPS.beta",
@@ -2532,7 +3468,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/SNPS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "SNPS.vol_ratio": {
    "id": "SNPS.vol_ratio",
@@ -2544,7 +3480,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/SNPS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "SNPS.off_high": {
    "id": "SNPS.off_high",
@@ -2556,7 +3492,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/SNPS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CDNS.close": {
    "id": "CDNS.close",
@@ -2568,7 +3504,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CDNS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CDNS.chg_pct": {
    "id": "CDNS.chg_pct",
@@ -2580,7 +3516,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CDNS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CDNS.abn_pp": {
    "id": "CDNS.abn_pp",
@@ -2592,7 +3528,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CDNS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CDNS.beta": {
    "id": "CDNS.beta",
@@ -2604,7 +3540,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CDNS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CDNS.vol_ratio": {
    "id": "CDNS.vol_ratio",
@@ -2616,7 +3552,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CDNS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CDNS.off_high": {
    "id": "CDNS.off_high",
@@ -2628,7 +3564,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CDNS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "ORCL.close": {
    "id": "ORCL.close",
@@ -2640,7 +3576,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "ORCL.chg_pct": {
    "id": "ORCL.chg_pct",
@@ -2652,7 +3588,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "ORCL.abn_pp": {
    "id": "ORCL.abn_pp",
@@ -2664,7 +3600,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "ORCL.beta": {
    "id": "ORCL.beta",
@@ -2676,7 +3612,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "ORCL.vol_ratio": {
    "id": "ORCL.vol_ratio",
@@ -2688,7 +3624,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "ORCL.off_high": {
    "id": "ORCL.off_high",
@@ -2700,7 +3636,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CRM.close": {
    "id": "CRM.close",
@@ -2712,7 +3648,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CRM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CRM.chg_pct": {
    "id": "CRM.chg_pct",
@@ -2724,7 +3660,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CRM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CRM.abn_pp": {
    "id": "CRM.abn_pp",
@@ -2736,7 +3672,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CRM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CRM.beta": {
    "id": "CRM.beta",
@@ -2748,7 +3684,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CRM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CRM.vol_ratio": {
    "id": "CRM.vol_ratio",
@@ -2760,7 +3696,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CRM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CRM.off_high": {
    "id": "CRM.off_high",
@@ -2772,7 +3708,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CRM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "ADBE.close": {
    "id": "ADBE.close",
@@ -2784,7 +3720,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ADBE/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "ADBE.chg_pct": {
    "id": "ADBE.chg_pct",
@@ -2796,7 +3732,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ADBE/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "ADBE.abn_pp": {
    "id": "ADBE.abn_pp",
@@ -2808,7 +3744,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ADBE/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "ADBE.beta": {
    "id": "ADBE.beta",
@@ -2820,7 +3756,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ADBE/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "ADBE.vol_ratio": {
    "id": "ADBE.vol_ratio",
@@ -2832,7 +3768,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ADBE/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "ADBE.off_high": {
    "id": "ADBE.off_high",
@@ -2844,7 +3780,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ADBE/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "NOW.close": {
    "id": "NOW.close",
@@ -2856,7 +3792,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/NOW/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "NOW.chg_pct": {
    "id": "NOW.chg_pct",
@@ -2868,7 +3804,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/NOW/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "NOW.abn_pp": {
    "id": "NOW.abn_pp",
@@ -2880,7 +3816,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/NOW/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "NOW.beta": {
    "id": "NOW.beta",
@@ -2892,7 +3828,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/NOW/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "NOW.vol_ratio": {
    "id": "NOW.vol_ratio",
@@ -2904,7 +3840,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/NOW/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "NOW.off_high": {
    "id": "NOW.off_high",
@@ -2916,7 +3852,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/NOW/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "INTU.close": {
    "id": "INTU.close",
@@ -2928,7 +3864,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/INTU/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "INTU.chg_pct": {
    "id": "INTU.chg_pct",
@@ -2940,7 +3876,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/INTU/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "INTU.abn_pp": {
    "id": "INTU.abn_pp",
@@ -2952,7 +3888,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/INTU/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "INTU.beta": {
    "id": "INTU.beta",
@@ -2964,7 +3900,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/INTU/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "INTU.vol_ratio": {
    "id": "INTU.vol_ratio",
@@ -2976,7 +3912,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/INTU/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "INTU.off_high": {
    "id": "INTU.off_high",
@@ -2988,7 +3924,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/INTU/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "PLTR.close": {
    "id": "PLTR.close",
@@ -3000,7 +3936,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/PLTR/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "PLTR.chg_pct": {
    "id": "PLTR.chg_pct",
@@ -3012,7 +3948,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/PLTR/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "PLTR.abn_pp": {
    "id": "PLTR.abn_pp",
@@ -3024,7 +3960,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/PLTR/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "PLTR.beta": {
    "id": "PLTR.beta",
@@ -3036,7 +3972,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/PLTR/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "PLTR.vol_ratio": {
    "id": "PLTR.vol_ratio",
@@ -3048,7 +3984,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/PLTR/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "PLTR.off_high": {
    "id": "PLTR.off_high",
@@ -3060,7 +3996,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/PLTR/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "OKTA.close": {
    "id": "OKTA.close",
@@ -3072,7 +4008,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/OKTA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "OKTA.chg_pct": {
    "id": "OKTA.chg_pct",
@@ -3084,7 +4020,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/OKTA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "OKTA.abn_pp": {
    "id": "OKTA.abn_pp",
@@ -3096,7 +4032,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/OKTA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "OKTA.beta": {
    "id": "OKTA.beta",
@@ -3108,7 +4044,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/OKTA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "OKTA.vol_ratio": {
    "id": "OKTA.vol_ratio",
@@ -3120,7 +4056,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/OKTA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "OKTA.off_high": {
    "id": "OKTA.off_high",
@@ -3132,7 +4068,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/OKTA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CRWD.close": {
    "id": "CRWD.close",
@@ -3144,7 +4080,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CRWD/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CRWD.chg_pct": {
    "id": "CRWD.chg_pct",
@@ -3156,7 +4092,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CRWD/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CRWD.abn_pp": {
    "id": "CRWD.abn_pp",
@@ -3168,7 +4104,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CRWD/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CRWD.beta": {
    "id": "CRWD.beta",
@@ -3180,7 +4116,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CRWD/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CRWD.vol_ratio": {
    "id": "CRWD.vol_ratio",
@@ -3192,7 +4128,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CRWD/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CRWD.off_high": {
    "id": "CRWD.off_high",
@@ -3204,7 +4140,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CRWD/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "PANW.close": {
    "id": "PANW.close",
@@ -3216,7 +4152,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/PANW/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "PANW.chg_pct": {
    "id": "PANW.chg_pct",
@@ -3228,7 +4164,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/PANW/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "PANW.abn_pp": {
    "id": "PANW.abn_pp",
@@ -3240,7 +4176,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/PANW/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "PANW.beta": {
    "id": "PANW.beta",
@@ -3252,7 +4188,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/PANW/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "PANW.vol_ratio": {
    "id": "PANW.vol_ratio",
@@ -3264,7 +4200,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/PANW/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "PANW.off_high": {
    "id": "PANW.off_high",
@@ -3276,7 +4212,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/PANW/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "IBM.close": {
    "id": "IBM.close",
@@ -3288,7 +4224,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/IBM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "IBM.chg_pct": {
    "id": "IBM.chg_pct",
@@ -3300,7 +4236,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/IBM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "IBM.abn_pp": {
    "id": "IBM.abn_pp",
@@ -3312,7 +4248,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/IBM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "IBM.beta": {
    "id": "IBM.beta",
@@ -3324,7 +4260,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/IBM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "IBM.vol_ratio": {
    "id": "IBM.vol_ratio",
@@ -3336,7 +4272,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/IBM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "IBM.off_high": {
    "id": "IBM.off_high",
@@ -3348,7 +4284,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/IBM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CSCO.close": {
    "id": "CSCO.close",
@@ -3360,7 +4296,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CSCO/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CSCO.chg_pct": {
    "id": "CSCO.chg_pct",
@@ -3372,7 +4308,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CSCO/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CSCO.abn_pp": {
    "id": "CSCO.abn_pp",
@@ -3384,7 +4320,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CSCO/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CSCO.beta": {
    "id": "CSCO.beta",
@@ -3396,7 +4332,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CSCO/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CSCO.vol_ratio": {
    "id": "CSCO.vol_ratio",
@@ -3408,7 +4344,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CSCO/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CSCO.off_high": {
    "id": "CSCO.off_high",
@@ -3420,7 +4356,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CSCO/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GOOGL.close": {
    "id": "GOOGL.close",
@@ -3432,7 +4368,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GOOGL/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GOOGL.chg_pct": {
    "id": "GOOGL.chg_pct",
@@ -3444,7 +4380,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GOOGL/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GOOGL.abn_pp": {
    "id": "GOOGL.abn_pp",
@@ -3456,7 +4392,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GOOGL/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GOOGL.beta": {
    "id": "GOOGL.beta",
@@ -3468,7 +4404,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GOOGL/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GOOGL.vol_ratio": {
    "id": "GOOGL.vol_ratio",
@@ -3480,7 +4416,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GOOGL/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GOOGL.off_high": {
    "id": "GOOGL.off_high",
@@ -3492,7 +4428,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GOOGL/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "META.close": {
    "id": "META.close",
@@ -3504,7 +4440,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/META/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "META.chg_pct": {
    "id": "META.chg_pct",
@@ -3516,7 +4452,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/META/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "META.abn_pp": {
    "id": "META.abn_pp",
@@ -3528,7 +4464,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/META/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "META.beta": {
    "id": "META.beta",
@@ -3540,7 +4476,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/META/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "META.vol_ratio": {
    "id": "META.vol_ratio",
@@ -3552,7 +4488,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/META/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "META.off_high": {
    "id": "META.off_high",
@@ -3564,7 +4500,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/META/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "NFLX.close": {
    "id": "NFLX.close",
@@ -3576,7 +4512,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/NFLX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "NFLX.chg_pct": {
    "id": "NFLX.chg_pct",
@@ -3588,7 +4524,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/NFLX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "NFLX.abn_pp": {
    "id": "NFLX.abn_pp",
@@ -3600,7 +4536,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/NFLX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "NFLX.beta": {
    "id": "NFLX.beta",
@@ -3612,7 +4548,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/NFLX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "NFLX.vol_ratio": {
    "id": "NFLX.vol_ratio",
@@ -3624,7 +4560,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/NFLX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "NFLX.off_high": {
    "id": "NFLX.off_high",
@@ -3636,7 +4572,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/NFLX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "DIS.close": {
    "id": "DIS.close",
@@ -3648,7 +4584,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/DIS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "DIS.chg_pct": {
    "id": "DIS.chg_pct",
@@ -3660,7 +4596,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/DIS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "DIS.abn_pp": {
    "id": "DIS.abn_pp",
@@ -3672,7 +4608,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/DIS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "DIS.beta": {
    "id": "DIS.beta",
@@ -3684,7 +4620,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/DIS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "DIS.vol_ratio": {
    "id": "DIS.vol_ratio",
@@ -3696,7 +4632,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/DIS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "DIS.off_high": {
    "id": "DIS.off_high",
@@ -3708,7 +4644,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/DIS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AMZN.close": {
    "id": "AMZN.close",
@@ -3720,7 +4656,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AMZN/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AMZN.chg_pct": {
    "id": "AMZN.chg_pct",
@@ -3732,7 +4668,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AMZN/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AMZN.abn_pp": {
    "id": "AMZN.abn_pp",
@@ -3744,7 +4680,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AMZN/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AMZN.beta": {
    "id": "AMZN.beta",
@@ -3756,7 +4692,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AMZN/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AMZN.vol_ratio": {
    "id": "AMZN.vol_ratio",
@@ -3768,7 +4704,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AMZN/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "AMZN.off_high": {
    "id": "AMZN.off_high",
@@ -3780,7 +4716,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/AMZN/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "TSLA.close": {
    "id": "TSLA.close",
@@ -3792,7 +4728,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/TSLA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "TSLA.chg_pct": {
    "id": "TSLA.chg_pct",
@@ -3804,7 +4740,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/TSLA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "TSLA.abn_pp": {
    "id": "TSLA.abn_pp",
@@ -3816,7 +4752,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/TSLA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "TSLA.beta": {
    "id": "TSLA.beta",
@@ -3828,7 +4764,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/TSLA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "TSLA.vol_ratio": {
    "id": "TSLA.vol_ratio",
@@ -3840,7 +4776,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/TSLA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "TSLA.off_high": {
    "id": "TSLA.off_high",
@@ -3852,7 +4788,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/TSLA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "HD.close": {
    "id": "HD.close",
@@ -3864,7 +4800,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/HD/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "HD.chg_pct": {
    "id": "HD.chg_pct",
@@ -3876,7 +4812,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/HD/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "HD.abn_pp": {
    "id": "HD.abn_pp",
@@ -3888,7 +4824,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/HD/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "HD.beta": {
    "id": "HD.beta",
@@ -3900,7 +4836,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/HD/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "HD.vol_ratio": {
    "id": "HD.vol_ratio",
@@ -3912,7 +4848,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/HD/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "HD.off_high": {
    "id": "HD.off_high",
@@ -3924,7 +4860,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/HD/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "MCD.close": {
    "id": "MCD.close",
@@ -3936,7 +4872,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/MCD/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "MCD.chg_pct": {
    "id": "MCD.chg_pct",
@@ -3948,7 +4884,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/MCD/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "MCD.abn_pp": {
    "id": "MCD.abn_pp",
@@ -3960,7 +4896,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/MCD/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "MCD.beta": {
    "id": "MCD.beta",
@@ -3972,7 +4908,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/MCD/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "MCD.vol_ratio": {
    "id": "MCD.vol_ratio",
@@ -3984,7 +4920,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/MCD/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "MCD.off_high": {
    "id": "MCD.off_high",
@@ -3996,7 +4932,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/MCD/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CHWY.close": {
    "id": "CHWY.close",
@@ -4008,7 +4944,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CHWY/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CHWY.chg_pct": {
    "id": "CHWY.chg_pct",
@@ -4020,7 +4956,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CHWY/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CHWY.abn_pp": {
    "id": "CHWY.abn_pp",
@@ -4032,7 +4968,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CHWY/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CHWY.beta": {
    "id": "CHWY.beta",
@@ -4044,7 +4980,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CHWY/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CHWY.vol_ratio": {
    "id": "CHWY.vol_ratio",
@@ -4056,7 +4992,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CHWY/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CHWY.off_high": {
    "id": "CHWY.off_high",
@@ -4068,7 +5004,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CHWY/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "UBER.close": {
    "id": "UBER.close",
@@ -4080,7 +5016,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/UBER/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "UBER.chg_pct": {
    "id": "UBER.chg_pct",
@@ -4092,7 +5028,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/UBER/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "UBER.abn_pp": {
    "id": "UBER.abn_pp",
@@ -4104,7 +5040,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/UBER/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "UBER.beta": {
    "id": "UBER.beta",
@@ -4116,7 +5052,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/UBER/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "UBER.vol_ratio": {
    "id": "UBER.vol_ratio",
@@ -4128,7 +5064,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/UBER/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "UBER.off_high": {
    "id": "UBER.off_high",
@@ -4140,7 +5076,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/UBER/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "COST.close": {
    "id": "COST.close",
@@ -4152,7 +5088,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/COST/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "COST.chg_pct": {
    "id": "COST.chg_pct",
@@ -4164,7 +5100,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/COST/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "COST.abn_pp": {
    "id": "COST.abn_pp",
@@ -4176,7 +5112,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/COST/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "COST.beta": {
    "id": "COST.beta",
@@ -4188,7 +5124,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/COST/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "COST.vol_ratio": {
    "id": "COST.vol_ratio",
@@ -4200,7 +5136,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/COST/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "COST.off_high": {
    "id": "COST.off_high",
@@ -4212,7 +5148,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/COST/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "WMT.close": {
    "id": "WMT.close",
@@ -4224,7 +5160,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/WMT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "WMT.chg_pct": {
    "id": "WMT.chg_pct",
@@ -4236,7 +5172,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/WMT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "WMT.abn_pp": {
    "id": "WMT.abn_pp",
@@ -4248,7 +5184,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/WMT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "WMT.beta": {
    "id": "WMT.beta",
@@ -4260,7 +5196,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/WMT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "WMT.vol_ratio": {
    "id": "WMT.vol_ratio",
@@ -4272,7 +5208,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/WMT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "WMT.off_high": {
    "id": "WMT.off_high",
@@ -4284,7 +5220,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/WMT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "PG.close": {
    "id": "PG.close",
@@ -4296,7 +5232,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/PG/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "PG.chg_pct": {
    "id": "PG.chg_pct",
@@ -4308,7 +5244,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/PG/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "PG.abn_pp": {
    "id": "PG.abn_pp",
@@ -4320,7 +5256,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/PG/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "PG.beta": {
    "id": "PG.beta",
@@ -4332,7 +5268,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/PG/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "PG.vol_ratio": {
    "id": "PG.vol_ratio",
@@ -4344,7 +5280,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/PG/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "PG.off_high": {
    "id": "PG.off_high",
@@ -4356,7 +5292,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/PG/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "KO.close": {
    "id": "KO.close",
@@ -4368,7 +5304,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/KO/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "KO.chg_pct": {
    "id": "KO.chg_pct",
@@ -4380,7 +5316,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/KO/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "KO.abn_pp": {
    "id": "KO.abn_pp",
@@ -4392,7 +5328,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/KO/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "KO.beta": {
    "id": "KO.beta",
@@ -4404,7 +5340,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/KO/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "KO.vol_ratio": {
    "id": "KO.vol_ratio",
@@ -4416,7 +5352,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/KO/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "KO.off_high": {
    "id": "KO.off_high",
@@ -4428,7 +5364,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/KO/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "PEP.close": {
    "id": "PEP.close",
@@ -4440,7 +5376,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/PEP/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "PEP.chg_pct": {
    "id": "PEP.chg_pct",
@@ -4452,7 +5388,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/PEP/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "PEP.abn_pp": {
    "id": "PEP.abn_pp",
@@ -4464,7 +5400,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/PEP/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "PEP.beta": {
    "id": "PEP.beta",
@@ -4476,7 +5412,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/PEP/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "PEP.vol_ratio": {
    "id": "PEP.vol_ratio",
@@ -4488,7 +5424,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/PEP/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "PEP.off_high": {
    "id": "PEP.off_high",
@@ -4500,7 +5436,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/PEP/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "JPM.close": {
    "id": "JPM.close",
@@ -4512,7 +5448,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/JPM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "JPM.chg_pct": {
    "id": "JPM.chg_pct",
@@ -4524,7 +5460,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/JPM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "JPM.abn_pp": {
    "id": "JPM.abn_pp",
@@ -4536,7 +5472,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/JPM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "JPM.beta": {
    "id": "JPM.beta",
@@ -4548,7 +5484,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/JPM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "JPM.vol_ratio": {
    "id": "JPM.vol_ratio",
@@ -4560,7 +5496,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/JPM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "JPM.off_high": {
    "id": "JPM.off_high",
@@ -4572,7 +5508,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/JPM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "BAC.close": {
    "id": "BAC.close",
@@ -4584,7 +5520,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/BAC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "BAC.chg_pct": {
    "id": "BAC.chg_pct",
@@ -4596,7 +5532,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/BAC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "BAC.abn_pp": {
    "id": "BAC.abn_pp",
@@ -4608,7 +5544,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/BAC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "BAC.beta": {
    "id": "BAC.beta",
@@ -4620,7 +5556,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/BAC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "BAC.vol_ratio": {
    "id": "BAC.vol_ratio",
@@ -4632,7 +5568,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/BAC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "BAC.off_high": {
    "id": "BAC.off_high",
@@ -4644,7 +5580,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/BAC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GS.close": {
    "id": "GS.close",
@@ -4656,7 +5592,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GS.chg_pct": {
    "id": "GS.chg_pct",
@@ -4668,7 +5604,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GS.abn_pp": {
    "id": "GS.abn_pp",
@@ -4680,7 +5616,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GS.beta": {
    "id": "GS.beta",
@@ -4692,7 +5628,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GS.vol_ratio": {
    "id": "GS.vol_ratio",
@@ -4704,7 +5640,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GS.off_high": {
    "id": "GS.off_high",
@@ -4716,7 +5652,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GS/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "V.close": {
    "id": "V.close",
@@ -4728,7 +5664,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/V/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "V.chg_pct": {
    "id": "V.chg_pct",
@@ -4740,7 +5676,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/V/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "V.abn_pp": {
    "id": "V.abn_pp",
@@ -4752,7 +5688,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/V/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "V.beta": {
    "id": "V.beta",
@@ -4764,7 +5700,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/V/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "V.vol_ratio": {
    "id": "V.vol_ratio",
@@ -4776,7 +5712,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/V/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "V.off_high": {
    "id": "V.off_high",
@@ -4788,7 +5724,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/V/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "MA.close": {
    "id": "MA.close",
@@ -4800,7 +5736,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/MA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "MA.chg_pct": {
    "id": "MA.chg_pct",
@@ -4812,7 +5748,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/MA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "MA.abn_pp": {
    "id": "MA.abn_pp",
@@ -4824,7 +5760,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/MA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "MA.beta": {
    "id": "MA.beta",
@@ -4836,7 +5772,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/MA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "MA.vol_ratio": {
    "id": "MA.vol_ratio",
@@ -4848,7 +5784,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/MA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "MA.off_high": {
    "id": "MA.off_high",
@@ -4860,7 +5796,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/MA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "BRK_B.close": {
    "id": "BRK_B.close",
@@ -4872,7 +5808,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/BRK-B/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "BRK_B.chg_pct": {
    "id": "BRK_B.chg_pct",
@@ -4884,7 +5820,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/BRK-B/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "BRK_B.abn_pp": {
    "id": "BRK_B.abn_pp",
@@ -4896,7 +5832,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/BRK-B/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "BRK_B.beta": {
    "id": "BRK_B.beta",
@@ -4908,7 +5844,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/BRK-B/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "BRK_B.vol_ratio": {
    "id": "BRK_B.vol_ratio",
@@ -4920,7 +5856,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/BRK-B/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "BRK_B.off_high": {
    "id": "BRK_B.off_high",
@@ -4932,7 +5868,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/BRK-B/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "COIN.close": {
    "id": "COIN.close",
@@ -4944,7 +5880,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/COIN/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "COIN.chg_pct": {
    "id": "COIN.chg_pct",
@@ -4956,7 +5892,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/COIN/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "COIN.abn_pp": {
    "id": "COIN.abn_pp",
@@ -4968,7 +5904,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/COIN/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "COIN.beta": {
    "id": "COIN.beta",
@@ -4980,7 +5916,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/COIN/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "COIN.vol_ratio": {
    "id": "COIN.vol_ratio",
@@ -4992,7 +5928,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/COIN/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "COIN.off_high": {
    "id": "COIN.off_high",
@@ -5004,7 +5940,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/COIN/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "LLY.close": {
    "id": "LLY.close",
@@ -5016,7 +5952,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/LLY/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "LLY.chg_pct": {
    "id": "LLY.chg_pct",
@@ -5028,7 +5964,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/LLY/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "LLY.abn_pp": {
    "id": "LLY.abn_pp",
@@ -5040,7 +5976,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/LLY/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "LLY.beta": {
    "id": "LLY.beta",
@@ -5052,7 +5988,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/LLY/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "LLY.vol_ratio": {
    "id": "LLY.vol_ratio",
@@ -5064,7 +6000,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/LLY/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "LLY.off_high": {
    "id": "LLY.off_high",
@@ -5076,7 +6012,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/LLY/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "UNH.close": {
    "id": "UNH.close",
@@ -5088,7 +6024,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/UNH/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "UNH.chg_pct": {
    "id": "UNH.chg_pct",
@@ -5100,7 +6036,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/UNH/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "UNH.abn_pp": {
    "id": "UNH.abn_pp",
@@ -5112,7 +6048,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/UNH/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "UNH.beta": {
    "id": "UNH.beta",
@@ -5124,7 +6060,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/UNH/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "UNH.vol_ratio": {
    "id": "UNH.vol_ratio",
@@ -5136,7 +6072,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/UNH/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "UNH.off_high": {
    "id": "UNH.off_high",
@@ -5148,7 +6084,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/UNH/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "JNJ.close": {
    "id": "JNJ.close",
@@ -5160,7 +6096,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/JNJ/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "JNJ.chg_pct": {
    "id": "JNJ.chg_pct",
@@ -5172,7 +6108,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/JNJ/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "JNJ.abn_pp": {
    "id": "JNJ.abn_pp",
@@ -5184,7 +6120,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/JNJ/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "JNJ.beta": {
    "id": "JNJ.beta",
@@ -5196,7 +6132,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/JNJ/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "JNJ.vol_ratio": {
    "id": "JNJ.vol_ratio",
@@ -5208,7 +6144,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/JNJ/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "JNJ.off_high": {
    "id": "JNJ.off_high",
@@ -5220,7 +6156,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/JNJ/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "ABBV.close": {
    "id": "ABBV.close",
@@ -5232,7 +6168,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ABBV/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "ABBV.chg_pct": {
    "id": "ABBV.chg_pct",
@@ -5244,7 +6180,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ABBV/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "ABBV.abn_pp": {
    "id": "ABBV.abn_pp",
@@ -5256,7 +6192,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ABBV/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "ABBV.beta": {
    "id": "ABBV.beta",
@@ -5268,7 +6204,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ABBV/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "ABBV.vol_ratio": {
    "id": "ABBV.vol_ratio",
@@ -5280,7 +6216,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ABBV/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "ABBV.off_high": {
    "id": "ABBV.off_high",
@@ -5292,7 +6228,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/ABBV/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XOM.close": {
    "id": "XOM.close",
@@ -5304,7 +6240,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XOM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XOM.chg_pct": {
    "id": "XOM.chg_pct",
@@ -5316,7 +6252,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XOM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XOM.abn_pp": {
    "id": "XOM.abn_pp",
@@ -5328,7 +6264,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XOM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XOM.beta": {
    "id": "XOM.beta",
@@ -5340,7 +6276,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XOM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XOM.vol_ratio": {
    "id": "XOM.vol_ratio",
@@ -5352,7 +6288,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XOM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "XOM.off_high": {
    "id": "XOM.off_high",
@@ -5364,7 +6300,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/XOM/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CVX.close": {
    "id": "CVX.close",
@@ -5376,7 +6312,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CVX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CVX.chg_pct": {
    "id": "CVX.chg_pct",
@@ -5388,7 +6324,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CVX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CVX.abn_pp": {
    "id": "CVX.abn_pp",
@@ -5400,7 +6336,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CVX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CVX.beta": {
    "id": "CVX.beta",
@@ -5412,7 +6348,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CVX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CVX.vol_ratio": {
    "id": "CVX.vol_ratio",
@@ -5424,7 +6360,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CVX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CVX.off_high": {
    "id": "CVX.off_high",
@@ -5436,7 +6372,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CVX/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CAT.close": {
    "id": "CAT.close",
@@ -5448,7 +6384,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CAT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CAT.chg_pct": {
    "id": "CAT.chg_pct",
@@ -5460,7 +6396,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CAT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CAT.abn_pp": {
    "id": "CAT.abn_pp",
@@ -5472,7 +6408,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CAT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CAT.beta": {
    "id": "CAT.beta",
@@ -5484,7 +6420,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CAT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CAT.vol_ratio": {
    "id": "CAT.vol_ratio",
@@ -5496,7 +6432,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CAT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "CAT.off_high": {
    "id": "CAT.off_high",
@@ -5508,7 +6444,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/CAT/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "BA.close": {
    "id": "BA.close",
@@ -5520,7 +6456,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/BA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "BA.chg_pct": {
    "id": "BA.chg_pct",
@@ -5532,7 +6468,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/BA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "BA.abn_pp": {
    "id": "BA.abn_pp",
@@ -5544,7 +6480,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/BA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "BA.beta": {
    "id": "BA.beta",
@@ -5556,7 +6492,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/BA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "BA.vol_ratio": {
    "id": "BA.vol_ratio",
@@ -5568,7 +6504,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/BA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "BA.off_high": {
    "id": "BA.off_high",
@@ -5580,7 +6516,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/BA/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GE.close": {
    "id": "GE.close",
@@ -5592,7 +6528,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GE/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GE.chg_pct": {
    "id": "GE.chg_pct",
@@ -5604,7 +6540,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GE/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GE.abn_pp": {
    "id": "GE.abn_pp",
@@ -5616,7 +6552,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GE/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GE.beta": {
    "id": "GE.beta",
@@ -5628,7 +6564,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GE/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GE.vol_ratio": {
    "id": "GE.vol_ratio",
@@ -5640,7 +6576,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GE/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "GE.off_high": {
    "id": "GE.off_high",
@@ -5652,7 +6588,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/GE/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "BREADTH.up": {
    "id": "BREADTH.up",
@@ -5664,7 +6600,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^GSPC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "BREADTH.down": {
    "id": "BREADTH.down",
@@ -5676,7 +6612,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^GSPC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "BREADTH.total": {
    "id": "BREADTH.total",
@@ -5688,7 +6624,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^GSPC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "HIST.base.fwd5_win": {
    "id": "HIST.base.fwd5_win",
@@ -5700,7 +6636,7 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^GSPC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   },
   "HIST.base.fwd5_mean": {
    "id": "HIST.base.fwd5_mean",
@@ -5712,7 +6648,103 @@
    "date": "2026-12-11",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/quote/^GSPC/history",
-   "fetched_at": "2026-12-13T14:26:55+00:00"
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "MU.eps_est": {
+   "id": "MU.eps_est",
+   "label": "美光 本季 EPS 一致预期",
+   "value": 38.3243,
+   "unit": "usd",
+   "decimals": 2,
+   "symbol": "MU",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MU/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "MU.eps_n": {
+   "id": "MU.eps_n",
+   "label": "美光 EPS 预期分析师人数",
+   "value": 29.0,
+   "unit": "count",
+   "decimals": 0,
+   "symbol": "MU",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MU/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "MU.rev_est": {
+   "id": "MU.rev_est",
+   "label": "美光 本季收入一致预期",
+   "value": 619.874532,
+   "unit": "usd_yi",
+   "decimals": 0,
+   "symbol": "MU",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MU/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "MU.implied_move": {
+   "id": "MU.implied_move",
+   "label": "美光 财报期权隐含波动（平值跨式 / 股价）",
+   "value": 11.463495,
+   "unit": "pct_plain",
+   "decimals": 1,
+   "symbol": "MU",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MU/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "ORCL.eps_est": {
+   "id": "ORCL.eps_est",
+   "label": "甲骨文 本季 EPS 一致预期",
+   "value": 1.88956,
+   "unit": "usd",
+   "decimals": 2,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/ORCL/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "ORCL.eps_n": {
+   "id": "ORCL.eps_n",
+   "label": "甲骨文 EPS 预期分析师人数",
+   "value": 34.0,
+   "unit": "count",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/ORCL/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "ORCL.rev_est": {
+   "id": "ORCL.rev_est",
+   "label": "甲骨文 本季收入一致预期",
+   "value": 213.154735,
+   "unit": "usd_yi",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/ORCL/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
+  },
+  "ORCL.implied_move": {
+   "id": "ORCL.implied_move",
+   "label": "甲骨文 财报期权隐含波动（平值跨式 / 股价）",
+   "value": 14.997942,
+   "unit": "pct_plain",
+   "decimals": 1,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/ORCL/history",
+   "fetched_at": "2026-12-13T15:39:53+00:00"
   }
  }
 }

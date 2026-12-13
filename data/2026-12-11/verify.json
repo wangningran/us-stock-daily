@@ -1,0 +1,56 @@
+{
+ "counts": {
+  "已核": 2,
+  "部分核到": 0,
+  "原文未找到": 0,
+  "无可核原文": 1
+ },
+ "items": [
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "213",
+    "208",
+    "1"
+   ],
+   "where": ".macro[0]",
+   "sentence": "【事实】众议院以 213 票对 208 票通过要求结束对伊朗敌对行动的决议，参议院预计 1 月再处理，总统仍可否决 [S5]。",
+   "companies": []
+  },
+  {
+   "status": "已核",
+   "found": [
+    "223亿美元",
+    "245%",
+    "387亿美元"
+   ],
+   "missing": [],
+   "primary": {
+    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
+    "label": "AVGO 8-K EX-99.1（2026-12-09）"
+   },
+   "where": ".movers.AVGO.why",
+   "sentence": "周三盘后公布第四财季业绩：AI 半导体收入 223 亿美元、同比增长 245%，下季收入指引约 387 亿美元 [S16]；叠加前一天芯片股大跌后的反弹 [S7]",
+   "companies": [
+    "AVGO"
+   ]
+  },
+  {
+   "status": "已核",
+   "found": [
+    "245%"
+   ],
+   "missing": [],
+   "primary": {
+    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
+    "label": "AVGO 8-K EX-99.1（2026-12-09）"
+   },
+   "where": ".bull_bear[1][1]",
+   "sentence": "博通 AI 半导体收入同比增长 245% [S16]，硬件需求有收入支撑",
+   "companies": [
+    "AVGO"
+   ]
+  }
+ ]
+}

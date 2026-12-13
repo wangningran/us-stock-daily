@@ -12,7 +12,10 @@
    "close": "GSPC.close",
    "chg_pct": "GSPC.chg_pct",
    "low_pct": "GSPC.low_pct",
-   "high_pct": "GSPC.high_pct"
+   "high_pct": "GSPC.high_pct",
+   "prev_chg_pct": "GSPC.prev_chg_pct",
+   "wtd_pct": "GSPC.wtd_pct",
+   "mtd_pct": "GSPC.mtd_pct"
   },
   {
    "symbol": "^DJI",
@@ -24,7 +27,10 @@
    "close": "DJI.close",
    "chg_pct": "DJI.chg_pct",
    "low_pct": "DJI.low_pct",
-   "high_pct": "DJI.high_pct"
+   "high_pct": "DJI.high_pct",
+   "prev_chg_pct": "DJI.prev_chg_pct",
+   "wtd_pct": "DJI.wtd_pct",
+   "mtd_pct": "DJI.mtd_pct"
   },
   {
    "symbol": "^IXIC",
@@ -36,7 +42,10 @@
    "close": "IXIC.close",
    "chg_pct": "IXIC.chg_pct",
    "low_pct": "IXIC.low_pct",
-   "high_pct": "IXIC.high_pct"
+   "high_pct": "IXIC.high_pct",
+   "prev_chg_pct": "IXIC.prev_chg_pct",
+   "wtd_pct": "IXIC.wtd_pct",
+   "mtd_pct": "IXIC.mtd_pct"
   },
   {
    "symbol": "^NDX",
@@ -48,7 +57,10 @@
    "close": "NDX.close",
    "chg_pct": "NDX.chg_pct",
    "low_pct": "NDX.low_pct",
-   "high_pct": "NDX.high_pct"
+   "high_pct": "NDX.high_pct",
+   "prev_chg_pct": "NDX.prev_chg_pct",
+   "wtd_pct": "NDX.wtd_pct",
+   "mtd_pct": "NDX.mtd_pct"
   },
   {
    "symbol": "^RUT",
@@ -60,7 +72,10 @@
    "close": "RUT.close",
    "chg_pct": "RUT.chg_pct",
    "low_pct": "RUT.low_pct",
-   "high_pct": "RUT.high_pct"
+   "high_pct": "RUT.high_pct",
+   "prev_chg_pct": "RUT.prev_chg_pct",
+   "wtd_pct": "RUT.wtd_pct",
+   "mtd_pct": "RUT.mtd_pct"
   },
   {
    "symbol": "^VIX",
@@ -72,7 +87,10 @@
    "close": "VIX.close",
    "chg_pct": "VIX.chg_pct",
    "low_pct": "VIX.low_pct",
-   "high_pct": "VIX.high_pct"
+   "high_pct": "VIX.high_pct",
+   "prev_chg_pct": "VIX.prev_chg_pct",
+   "wtd_pct": "VIX.wtd_pct",
+   "mtd_pct": "VIX.mtd_pct"
   }
  ],
  "sectors": [
@@ -86,7 +104,10 @@
    "close": "XLC.close",
    "chg_pct": "XLC.chg_pct",
    "low_pct": "XLC.low_pct",
-   "high_pct": "XLC.high_pct"
+   "high_pct": "XLC.high_pct",
+   "prev_chg_pct": "XLC.prev_chg_pct",
+   "wtd_pct": "XLC.wtd_pct",
+   "mtd_pct": "XLC.mtd_pct"
   },
   {
    "symbol": "XLK",
@@ -98,7 +119,10 @@
    "close": "XLK.close",
    "chg_pct": "XLK.chg_pct",
    "low_pct": "XLK.low_pct",
-   "high_pct": "XLK.high_pct"
+   "high_pct": "XLK.high_pct",
+   "prev_chg_pct": "XLK.prev_chg_pct",
+   "wtd_pct": "XLK.wtd_pct",
+   "mtd_pct": "XLK.mtd_pct"
   },
   {
    "symbol": "XLY",
@@ -110,7 +134,10 @@
    "close": "XLY.close",
    "chg_pct": "XLY.chg_pct",
    "low_pct": "XLY.low_pct",
-   "high_pct": "XLY.high_pct"
+   "high_pct": "XLY.high_pct",
+   "prev_chg_pct": "XLY.prev_chg_pct",
+   "wtd_pct": "XLY.wtd_pct",
+   "mtd_pct": "XLY.mtd_pct"
   },
   {
    "symbol": "XLI",
@@ -122,7 +149,10 @@
    "close": "XLI.close",
    "chg_pct": "XLI.chg_pct",
    "low_pct": "XLI.low_pct",
-   "high_pct": "XLI.high_pct"
+   "high_pct": "XLI.high_pct",
+   "prev_chg_pct": "XLI.prev_chg_pct",
+   "wtd_pct": "XLI.wtd_pct",
+   "mtd_pct": "XLI.mtd_pct"
   },
   {
    "symbol": "XLRE",
@@ -134,7 +164,10 @@
    "close": "XLRE.close",
    "chg_pct": "XLRE.chg_pct",
    "low_pct": "XLRE.low_pct",
-   "high_pct": "XLRE.high_pct"
+   "high_pct": "XLRE.high_pct",
+   "prev_chg_pct": "XLRE.prev_chg_pct",
+   "wtd_pct": "XLRE.wtd_pct",
+   "mtd_pct": "XLRE.mtd_pct"
   },
   {
    "symbol": "XLB",
@@ -146,7 +179,10 @@
    "close": "XLB.close",
    "chg_pct": "XLB.chg_pct",
    "low_pct": "XLB.low_pct",
-   "high_pct": "XLB.high_pct"
+   "high_pct": "XLB.high_pct",
+   "prev_chg_pct": "XLB.prev_chg_pct",
+   "wtd_pct": "XLB.wtd_pct",
+   "mtd_pct": "XLB.mtd_pct"
   },
   {
    "symbol": "XLV",
@@ -158,7 +194,10 @@
    "close": "XLV.close",
    "chg_pct": "XLV.chg_pct",
    "low_pct": "XLV.low_pct",
-   "high_pct": "XLV.high_pct"
+   "high_pct": "XLV.high_pct",
+   "prev_chg_pct": "XLV.prev_chg_pct",
+   "wtd_pct": "XLV.wtd_pct",
+   "mtd_pct": "XLV.mtd_pct"
   },
   {
    "symbol": "XLF",
@@ -170,7 +209,10 @@
    "close": "XLF.close",
    "chg_pct": "XLF.chg_pct",
    "low_pct": "XLF.low_pct",
-   "high_pct": "XLF.high_pct"
+   "high_pct": "XLF.high_pct",
+   "prev_chg_pct": "XLF.prev_chg_pct",
+   "wtd_pct": "XLF.wtd_pct",
+   "mtd_pct": "XLF.mtd_pct"
   },
   {
    "symbol": "XLP",
@@ -182,7 +224,10 @@
    "close": "XLP.close",
    "chg_pct": "XLP.chg_pct",
    "low_pct": "XLP.low_pct",
-   "high_pct": "XLP.high_pct"
+   "high_pct": "XLP.high_pct",
+   "prev_chg_pct": "XLP.prev_chg_pct",
+   "wtd_pct": "XLP.wtd_pct",
+   "mtd_pct": "XLP.mtd_pct"
   },
   {
    "symbol": "XLU",
@@ -194,7 +239,10 @@
    "close": "XLU.close",
    "chg_pct": "XLU.chg_pct",
    "low_pct": "XLU.low_pct",
-   "high_pct": "XLU.high_pct"
+   "high_pct": "XLU.high_pct",
+   "prev_chg_pct": "XLU.prev_chg_pct",
+   "wtd_pct": "XLU.wtd_pct",
+   "mtd_pct": "XLU.mtd_pct"
   },
   {
    "symbol": "XLE",
@@ -206,7 +254,10 @@
    "close": "XLE.close",
    "chg_pct": "XLE.chg_pct",
    "low_pct": "XLE.low_pct",
-   "high_pct": "XLE.high_pct"
+   "high_pct": "XLE.high_pct",
+   "prev_chg_pct": "XLE.prev_chg_pct",
+   "wtd_pct": "XLE.wtd_pct",
+   "mtd_pct": "XLE.mtd_pct"
   }
  ],
  "themes": [
@@ -220,7 +271,10 @@
    "close": "SMH.close",
    "chg_pct": "SMH.chg_pct",
    "low_pct": "SMH.low_pct",
-   "high_pct": "SMH.high_pct"
+   "high_pct": "SMH.high_pct",
+   "prev_chg_pct": "SMH.prev_chg_pct",
+   "wtd_pct": "SMH.wtd_pct",
+   "mtd_pct": "SMH.mtd_pct"
   },
   {
    "symbol": "IGV",
@@ -232,7 +286,10 @@
    "close": "IGV.close",
    "chg_pct": "IGV.chg_pct",
    "low_pct": "IGV.low_pct",
-   "high_pct": "IGV.high_pct"
+   "high_pct": "IGV.high_pct",
+   "prev_chg_pct": "IGV.prev_chg_pct",
+   "wtd_pct": "IGV.wtd_pct",
+   "mtd_pct": "IGV.mtd_pct"
   }
  ],
  "chip_vs_software": "SPREAD.SMH_IGV",
@@ -323,7 +380,10 @@
    "close": "STOXX50E.close",
    "chg_pct": "STOXX50E.chg_pct",
    "low_pct": "STOXX50E.low_pct",
-   "high_pct": "STOXX50E.high_pct"
+   "high_pct": "STOXX50E.high_pct",
+   "prev_chg_pct": "STOXX50E.prev_chg_pct",
+   "wtd_pct": "STOXX50E.wtd_pct",
+   "mtd_pct": "STOXX50E.mtd_pct"
   },
   {
    "symbol": "^GDAXI",
@@ -335,7 +395,10 @@
    "close": "GDAXI.close",
    "chg_pct": "GDAXI.chg_pct",
    "low_pct": "GDAXI.low_pct",
-   "high_pct": "GDAXI.high_pct"
+   "high_pct": "GDAXI.high_pct",
+   "prev_chg_pct": "GDAXI.prev_chg_pct",
+   "wtd_pct": "GDAXI.wtd_pct",
+   "mtd_pct": "GDAXI.mtd_pct"
   },
   {
    "symbol": "^FTSE",
@@ -347,7 +410,10 @@
    "close": "FTSE.close",
    "chg_pct": "FTSE.chg_pct",
    "low_pct": "FTSE.low_pct",
-   "high_pct": "FTSE.high_pct"
+   "high_pct": "FTSE.high_pct",
+   "prev_chg_pct": "FTSE.prev_chg_pct",
+   "wtd_pct": "FTSE.wtd_pct",
+   "mtd_pct": "FTSE.mtd_pct"
   },
   {
    "symbol": "^N225",
@@ -359,7 +425,10 @@
    "close": "N225.close",
    "chg_pct": "N225.chg_pct",
    "low_pct": "N225.low_pct",
-   "high_pct": "N225.high_pct"
+   "high_pct": "N225.high_pct",
+   "prev_chg_pct": "N225.prev_chg_pct",
+   "wtd_pct": "N225.wtd_pct",
+   "mtd_pct": "N225.mtd_pct"
   },
   {
    "symbol": "^HSI",
@@ -371,7 +440,10 @@
    "close": "HSI.close",
    "chg_pct": "HSI.chg_pct",
    "low_pct": "HSI.low_pct",
-   "high_pct": "HSI.high_pct"
+   "high_pct": "HSI.high_pct",
+   "prev_chg_pct": "HSI.prev_chg_pct",
+   "wtd_pct": "HSI.wtd_pct",
+   "mtd_pct": "HSI.mtd_pct"
   },
   {
    "symbol": "000001.SS",
@@ -383,7 +455,10 @@
    "close": "000001_SS.close",
    "chg_pct": "000001_SS.chg_pct",
    "low_pct": "000001_SS.low_pct",
-   "high_pct": "000001_SS.high_pct"
+   "high_pct": "000001_SS.high_pct",
+   "prev_chg_pct": "000001_SS.prev_chg_pct",
+   "wtd_pct": "000001_SS.wtd_pct",
+   "mtd_pct": "000001_SS.mtd_pct"
   },
   {
    "symbol": "^KS11",
@@ -395,7 +470,10 @@
    "close": "KS11.close",
    "chg_pct": "KS11.chg_pct",
    "low_pct": "KS11.low_pct",
-   "high_pct": "KS11.high_pct"
+   "high_pct": "KS11.high_pct",
+   "prev_chg_pct": "KS11.prev_chg_pct",
+   "wtd_pct": "KS11.wtd_pct",
+   "mtd_pct": "KS11.mtd_pct"
   }
  ],
  "breadth": {
@@ -481,15 +559,19 @@
    "symbol": "ORCL",
    "name": "甲骨文",
    "date": "2026-12-14",
-   "eps_est": 1.88956,
-   "rev_est": 21315473520
+   "eps_est": "ORCL.eps_est",
+   "eps_n": "ORCL.eps_n",
+   "rev_est": "ORCL.rev_est",
+   "implied_move": "ORCL.implied_move"
   },
   {
    "symbol": "MU",
    "name": "美光",
    "date": "2026-12-17",
-   "eps_est": 38.3243,
-   "rev_est": 61987453200
+   "eps_est": "MU.eps_est",
+   "eps_n": "MU.eps_n",
+   "rev_est": "MU.rev_est",
+   "implied_move": "MU.implied_move"
   }
  ],
  "stale": []
