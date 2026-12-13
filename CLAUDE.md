@@ -16,7 +16,7 @@
    - 美联储、经济数据等宏观事件；盘后重要财报；
    - 下一交易日的经济数据和财报预期。
    每个用到的网页编进 `sources`（S1、S2…），标明类型：一手官方 / 媒体 / 聚合站。
-5. 写解读稿 `data/<日期>/narrative.json`。结构照抄 `data/2026-12-09/narrative.json`（字段：headline、key_points、indices、sectors、macro、fx、commodities、global、crypto、movers、earnings、history、bull_bear、pivot、next_day、watchlist、sources；没有内容的字段可以省略）。
+5. 写解读稿 `data/<日期>/narrative.json`。结构照抄 `data/2026-12-09/narrative.json`（字段：headline、key_points、indices、sectors、macro、fx、commodities、global、crypto、movers、earnings、history、bull_bear、pivot、next_day、watchlist、watchlist_actions、sources；没有内容的字段可以省略）。
 6. 校验：`python validate.py data/<日期> --record`。
    - 第一次运行的结果会被记为“首轮”，用于统计错误率，**不要为了好看而跳过或删除 validation.json**。
    - 有错误就修改 narrative.json 后再跑（每次都带 `--record`），最多 3 轮。
@@ -26,10 +26,14 @@
      按原文改写（来源换成原文，标“一手官方”）；数字确实来自电话会或媒体，改成【解读】并写明“据媒体报道”；查不实就删掉。
      不论哪种，都在 issues.md 记一行：原句 → 处理方式。改完重新跑第 6 步和本步。
    - 无可核原文（国会、宏观、未在个股池的公司）：保留来源，照常显示为待核。
+6c. 观察池：`python watchlist.py data/<日期>`。更新每只股票的指标和财报日期，到期的判断自动检验（结果只追加进 `watchlist/log.jsonl`，不许改写），
+   并把 narrative.json 里的 `watchlist_actions` 记入调整记录。
+   - 新加入的股票：先在 `watchlist/pool.json` 补完整条目（行业、主题、入选理由、催化、风险；有把握的话加一条带检验日期和检验方法的 thesis），再写 `加入`。
+   - 已有条目的入选理由、催化、风险可以更新；thesis 写下后不许改，判断变了就写一条新的 `更新判断`。
 7. 出稿：`python render.py data/<日期>`，然后 `python scorecard.py`。
 8. 问题记录：遇到来源互相矛盾、数据异常（如某品种没有数据、涨跌幅异常大）、查不到原因、校验器误判等情况，写进 `data/<日期>/issues.md`，一条一行。
 9. 提交并推送到 `shadow-run`：`git add data && git commit -m "Daily report <日期>" && git push -u origin shadow-run`。
-10. 更新在线网页（每天都更新同一个网页，不要新建）：
+10. 更新在线网页（每天都更新同一个网页，不要新建）。观察池页面同理：slug `cb38d661-4d0d-4079-a85e-b88d772f968b`，内容是 `watchlist/index.html`。
     - 网页 slug：`60be9559-daea-43d6-a7d2-aab9ff1b8fdb`，地址 https://claude.ai/artifact/CwtkjbujfQWEP4wNCU9Pjp
     - 先用 get_artifact 取当前 version，再用 publish_version（slug + base_version + content = `data/<日期>/report.html` 的全文，label = 日期）发布；不要传 title。
     - 本会话没有网页发布工具、或发布失败时，跳过此步，在回复里改用 GitHub 链接，并把失败原因写进 issues.md。
@@ -52,7 +56,7 @@
 - **来源矛盾时**：列出分歧、写“本报暂不归因”，不要挑一个说法当结论。
 - **查不到原因时**：写“未查到公司层面消息”，再用板块或大盘联动做判断，不要编原因。
 - **相关不是因果**：归因用“与…有关”“市场普遍认为”，不要把同一天发生的事直接写成因果。
-- **不构成投资建议**：不写买入、卖出、目标价、仓位建议。观察池只写“保留 / 复盘 / 加入主题”。
+- **不构成投资建议**：不写买入、卖出、目标价、仓位建议。观察池只用“加入 / 保留 / 复盘 / 移出 / 更新判断”这几个动作，写在 `watchlist_actions` 里。
 - **篇幅**：headline 一句；key_points 3 条；每条异动股的原因和判断各一句。
 - 先给结论再给依据；句子短；数字带单位。
 
@@ -62,5 +66,6 @@
 | --- | --- |
 | `pipeline.py` / `validate.py` / `verify.py` / `render.py` / `scorecard.py` | 采集分析 / 校验 / 对照原始公告 / 出稿 / 试运行成绩单 |
 | `config.py` | 观察范围和阈值 |
+| `watchlist.py`、`watchlist/` | 观察池：pool.json（条目）、log.jsonl（调整记录，只追加）、index.html（页面） |
 | `data/<日期>/` | facts.json、analysis.json、narrative.json、validation.json、verify.json、report.html、report.md、issues.md |
 | `data/scorecard.md` | 试运行成绩单：连续 10 个交易日首轮 0 错误即达标 |

@@ -293,6 +293,22 @@ def build(ctx: Ctx) -> Doc:
     rows += [[F(c) for c in r] for r in N.get("next_day", [])]
     rows.sort(key=lambda r: r[0])
     D.table(["日期", "事项", "预期", "看点"], rows)
+
+    # 观察池
+    wp = ctx.dir / "watchlist.json"
+    if wp.exists() or N.get("watchlist"):
+        D.h(2, "观察池")
+    if wp.exists():
+        W = json.loads(wp.read_text())
+        flagged = [r for r in W["rows"] if r["alerts"]]
+        if flagged:
+            D.table(["股票", "主题", "状态", "当日", "本周", "本月", "提示"],
+                    [[f"{r['name']}（{r['symbol']}）", "、".join(r["themes"]), r["status"], colored(ctx, r["facts"]["chg_pct"]),
+                      colored(ctx, r["facts"]["wtd_pct"]), colored(ctx, r["facts"]["mtd_pct"]), "、".join(r["alerts"])] for r in flagged],
+                    ["l", "l", "l", "r", "r", "r", "l"])
+        D.p(f"观察池共 {len(W['rows'])} 只，上表只列今天有提示的（财报临近、超额涨跌异常、放量、判断到期）。完整名单、入选理由、判断检验和调整记录见<a href='https://claude.ai/artifact/S6VeK8EpzUGo1aK4eXx5ox'>观察池页面</a>。", "note")
+        for l in W.get("log_today", []):
+            D.p(f"【观察池调整】{l['symbol']} {l['action']}：{l.get('note', '')}")
     if N.get("watchlist"):
         D.p(F(N["watchlist"]))
 

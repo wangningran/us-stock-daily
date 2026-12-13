@@ -286,6 +286,7 @@ def build(day_arg: str | None, skip_existing: bool = False):
             "beta": fs.add(fid(s, "beta"), f"{n} 一年贝塔", beta, "x", s, ds),
             "vol_ratio": fs.add(fid(s, "vol_ratio"), f"{n} 成交量 / 20 日均量", vol_ratio, "x", s, ds, 1),
             "off_high": fs.add(fid(s, "off_high"), f"{n} 距 52 周高点", (df.loc[day, "Close"] / hi52 - 1) * 100, "pct", s, ds),
+            **period_facts(fs, df, s, n, day),
         }
         stocks.append(row)
     up = sum(1 for r in stocks if r["chg"] > 0)

@@ -745,6 +745,9 @@
    "beta": "AVGO.beta",
    "vol_ratio": "AVGO.vol_ratio",
    "off_high": "AVGO.off_high",
+   "prev_chg_pct": "AVGO.prev_chg_pct",
+   "wtd_pct": "AVGO.wtd_pct",
+   "mtd_pct": "AVGO.mtd_pct",
    "why_listed": "绝对涨跌"
   },
   {
@@ -759,6 +762,9 @@
    "beta": "MU.beta",
    "vol_ratio": "MU.vol_ratio",
    "off_high": "MU.off_high",
+   "prev_chg_pct": "MU.prev_chg_pct",
+   "wtd_pct": "MU.wtd_pct",
+   "mtd_pct": "MU.mtd_pct",
    "why_listed": "绝对涨跌"
   },
   {
@@ -773,6 +779,9 @@
    "beta": "MSTR.beta",
    "vol_ratio": "MSTR.vol_ratio",
    "off_high": "MSTR.off_high",
+   "prev_chg_pct": "MSTR.prev_chg_pct",
+   "wtd_pct": "MSTR.wtd_pct",
+   "mtd_pct": "MSTR.mtd_pct",
    "why_listed": "绝对涨跌"
   },
   {
@@ -787,6 +796,9 @@
    "beta": "META.beta",
    "vol_ratio": "META.vol_ratio",
    "off_high": "META.off_high",
+   "prev_chg_pct": "META.prev_chg_pct",
+   "wtd_pct": "META.wtd_pct",
+   "mtd_pct": "META.mtd_pct",
    "why_listed": "绝对涨跌"
   },
   {
@@ -801,6 +813,9 @@
    "beta": "CVX.beta",
    "vol_ratio": "CVX.vol_ratio",
    "off_high": "CVX.off_high",
+   "prev_chg_pct": "CVX.prev_chg_pct",
+   "wtd_pct": "CVX.wtd_pct",
+   "mtd_pct": "CVX.mtd_pct",
    "why_listed": "绝对涨跌"
   },
   {
@@ -815,6 +830,9 @@
    "beta": "NOW.beta",
    "vol_ratio": "NOW.vol_ratio",
    "off_high": "NOW.off_high",
+   "prev_chg_pct": "NOW.prev_chg_pct",
+   "wtd_pct": "NOW.wtd_pct",
+   "mtd_pct": "NOW.mtd_pct",
    "why_listed": "超额涨跌"
   }
  ],

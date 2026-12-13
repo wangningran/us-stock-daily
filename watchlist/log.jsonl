@@ -1,0 +1,12 @@
+{"date": "2026-12-10", "symbol": "AVGO", "action": "保留", "note": "大跌日逆势上涨，有实际收入支撑的 AI 公司仍被区别对待。", "source": "data/2026-12-10 日报"}
+{"date": "2026-12-10", "symbol": "CAT", "action": "加入", "theme": "AI 基建融资", "note": "新建“AI 基建融资”主题，跟踪 Nscale 等 AI 云服务商的融资进展。", "source": "data/2026-12-10 日报"}
+{"date": "2026-12-10", "symbol": "ORCL", "action": "加入", "theme": "AI 基建融资", "note": "12-14 财报列为本周最重要事件。", "source": "data/2026-12-10 日报"}
+{"date": "2026-12-11", "symbol": "AVGO", "action": "保留", "note": "业绩提供支撑，能否收复高点取决于 AI 融资担忧是否缓解。", "source": "data/2026-12-11 日报"}
+{"date": "2026-12-11", "symbol": "NOW", "action": "复盘", "note": "放量下跌创新低，未查到公司层面消息，暂按软件板块联动处理。", "source": "data/2026-12-11 日报"}
+{"date": "2026-12-11", "symbol": "XOM", "action": "加入", "theme": "油价回落", "note": "WTI 单日大跌，能源股集体下跌。", "source": "data/2026-12-11 日报"}
+{"date": "2026-12-11", "symbol": "CVX", "action": "加入", "theme": "油价回落", "note": "WTI 单日大跌，能源股集体下跌。", "source": "data/2026-12-11 日报"}
+{"date": "2026-12-13", "symbol": "MU", "action": "加入", "theme": "AI 硬件", "note": "建池时加入：12-17 财报前跟踪。", "source": "建池"}
+{"date": "2026-12-13", "symbol": "NVDA", "action": "加入", "theme": "AI 硬件", "note": "建池时加入：AI 硬件基准股。", "source": "建池"}
+{"date": "2026-12-13", "symbol": "COIN", "action": "加入", "theme": "加密资产", "note": "建池时加入。", "source": "建池"}
+{"date": "2026-12-13", "symbol": "MSTR", "action": "加入", "theme": "加密资产", "note": "建池时加入。", "source": "建池"}
+{"date": "2026-12-13", "symbol": "FCX", "action": "加入", "theme": "铜与电网", "note": "建池时加入。", "source": "建池"}
