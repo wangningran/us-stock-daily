@@ -1,6 +1,20 @@
 {
  "cited": [
   {
+   "where": ".key_points[3]",
+   "sentence": "财报前一周八家机构集中下调目标价，但没人下调评级；分歧在估值倍数（RBC 约 9 倍，Mizuho 约 23 倍 [S21][S26]），不在盈利预测。",
+   "sources": [
+    "S21",
+    "S26"
+   ],
+   "status": "引文一致",
+   "found": [
+    "9",
+    "23"
+   ],
+   "missing": []
+  },
+  {
    "where": ".sections[0].blocks[0].p",
    "sentence": "公司当时表示，按新合同的结构，不会额外增加融资计划 [S1]。",
    "sources": [
@@ -8,6 +22,30 @@
    ],
    "status": "定性陈述",
    "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[0].blocks[2].table.rows[1][2]",
+   "sentence": "67.9% [S29]",
+   "sources": [
+    "S29"
+   ],
+   "status": "引文一致",
+   "found": [
+    "67.9%"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[0].blocks[2].table.rows[1][3]",
+   "sentence": "一致预期云收入 133.9 亿美元 [S29]；上季云基础设施增长 {{Q1.iaas_g}}",
+   "sources": [
+    "S29"
+   ],
+   "status": "引文一致",
+   "found": [
+    "133.9亿美元"
+   ],
    "missing": []
   },
   {
@@ -184,9 +222,29 @@
   },
   {
    "where": ".sections[1].blocks[11].p",
-   "sentence": "上季公司披露新交付数据中心容量 {{Q1.mw}} 兆瓦、交付超过 {{Q1.gpus}} 万块 GPU [S1]，本季交付进度是验证这一点的直接证据。",
+   "sentence": "项目延期：9 月 24 日，媒体报道甲骨文向新墨西哥州 Project Jupiter 数据中心园区（星际之门项目的一部分）的开发方发出“不可抗力”通知 [S28]。",
    "sources": [
-    "S1"
+    "S28"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[1].blocks[11].p",
+   "sentence": "据报道，这份通知的作用是：如果园区因供电问题赶不上 2028 年启用，甲骨文可以把正式租金推迟最多三年 [S27]。",
+   "sources": [
+    "S27"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[1].blocks[11].p",
+   "sentence": "甲骨文表示项目仍按原计划推进，开发方也称这类通知在大型项目中很常见，本身不等于项目延期 [S27]。",
+   "sources": [
+    "S27"
    ],
    "status": "定性陈述",
    "found": [],
@@ -331,13 +389,219 @@
    "missing": []
   },
   {
-   "where": ".sections[3].blocks[2].p",
+   "where": ".sections[3].blocks[3].note",
+   "sentence": "另据媒体统计，华尔街平均目标价已从一年前的 336 美元降到 12 月 4 日的 236 美元 [S21]。",
+   "sources": [
+    "S21"
+   ],
+   "status": "引文一致",
+   "found": [
+    "336美元",
+    "236美元"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[3].blocks[5].table.rows[10][3]",
+   "sentence": "284 → 207 美元 [S19]",
+   "sources": [
+    "S19"
+   ],
+   "status": "引文一致",
+   "found": [
+    "284",
+    "207美元"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[3].blocks[5].table.rows[11][3]",
+   "sentence": "330 → 270 美元 [S20]",
+   "sources": [
+    "S20"
+   ],
+   "status": "引文一致",
+   "found": [
+    "330",
+    "270美元"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[3].blocks[5].table.rows[12][3]",
+   "sentence": "165 → 100 美元 [S21]",
+   "sources": [
+    "S21"
+   ],
+   "status": "引文一致",
+   "found": [
+    "165",
+    "100美元"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[3].blocks[5].table.rows[13][3]",
+   "sentence": "290 → 225 美元 [S22]",
+   "sources": [
+    "S22"
+   ],
+   "status": "引文一致",
+   "found": [
+    "290",
+    "225美元"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[3].blocks[5].table.rows[14][3]",
+   "sentence": "275 → 225 美元 [S23]",
+   "sources": [
+    "S23"
+   ],
+   "status": "引文一致",
+   "found": [
+    "275",
+    "225美元"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[3].blocks[5].table.rows[15][3]",
+   "sentence": "210 → 180 美元 [S24]",
+   "sources": [
+    "S24"
+   ],
+   "status": "引文一致",
+   "found": [
+    "210",
+    "180美元"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[3].blocks[5].table.rows[16][3]",
+   "sentence": "240 → 180 美元 [S25]",
+   "sources": [
+    "S25"
+   ],
+   "status": "引文一致",
+   "found": [
+    "240",
+    "180美元"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[3].blocks[5].table.rows[17][3]",
+   "sentence": "320 → 250 美元 [S26]",
+   "sources": [
+    "S26"
+   ],
+   "status": "引文一致",
+   "found": [
+    "320",
+    "250美元"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[3].blocks[9].p",
+   "sentence": "据媒体分析，按 2028 财年 EPS 预期计算，现价约 8.8 倍，RBC 的 100 美元目标价约 9.0 倍 [S21]；Mizuho 的 250 美元目标价约 23 倍 [S26]。",
+   "sources": [
+    "S21",
+    "S26"
+   ],
+   "status": "引文一致",
+   "found": [
+    "8.8",
+    "100美元",
+    "9.0",
+    "250美元",
+    "23"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[3].blocks[9].p",
+   "sentence": "Mizuho 和 RBC 都把下调归因于同业估值下降，而不是盈利预测变化 [S21][S26]。",
+   "sources": [
+    "S21",
+    "S26"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[3].blocks[12].ul[0]",
+   "sentence": "Mizuho 预计本季业绩会超预期，理由是新容量上线会带动云基础设施增长加快，但仍把目标价从 320 美元下调到 250 美元 [S26]。",
+   "sources": [
+    "S26"
+   ],
+   "status": "引文一致",
+   "found": [
+    "320美元",
+    "250美元"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[3].blocks[12].ul[1]",
+   "sentence": "一致预期：本季云收入约 133.9 亿美元，增长 67.9% [S29]，在公司指引区间 {{G.cloud_lo}}—{{G.cloud_hi}} 的中部；收入和 EPS 一致预期见第一部分。",
+   "sources": [
+    "S29"
+   ],
+   "status": "引文一致",
+   "found": [
+    "133.9亿美元",
+    "67.9%"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[3].blocks[12].ul[2]",
+   "sentence": "期权市场预计财报后波动约 {{O.implied}}，有媒体称这是 2011 年以来甲骨文财报前最大的隐含波动 [S30]。",
+   "sources": [
+    "S30"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[4].blocks[2].p",
    "sentence": "信用和股票是同一个故事：信用违约互换创纪录 [S10]，股价跌幅和 CoreWeave、Nebius 放在一起。",
    "sources": [
     "S10"
    ],
    "status": "定性陈述",
    "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[5].blocks[0].table.rows[0][3]",
+   "sentence": "定价参照：向卖方的成长股估值靠拢，例如 Mizuho 的目标价约为 2028 财年 EPS 的 23 倍 [S26]",
+   "sources": [
+    "S26"
+   ],
+   "status": "引文一致",
+   "found": [
+    "23"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[5].blocks[0].table.rows[1][3]",
+   "sentence": "定价参照：维持现在的定价：约 9 倍 2028 财年 EPS，与 RBC 的 100 美元目标价相当 [S21]",
+   "sources": [
+    "S21"
+   ],
+   "status": "引文一致",
+   "found": [
+    "9",
+    "100美元"
+   ],
    "missing": []
   },
   {
@@ -369,17 +633,29 @@
   "S15": "一手官方",
   "S16": "一手官方",
   "S17": "一手官方",
-  "S18": "一手官方"
+  "S18": "一手官方",
+  "S19": "引文已核对",
+  "S20": "引文已核对",
+  "S21": "引文已核对",
+  "S22": "引文已核对",
+  "S23": "引文已核对",
+  "S24": "引文已核对",
+  "S25": "引文已核对",
+  "S26": "引文已核对",
+  "S27": "仅定性引用",
+  "S28": "仅定性引用",
+  "S29": "引文已核对",
+  "S30": "仅定性引用"
  },
  "counts": {
   "一手已核": 2,
-  "引文一致": 4,
-  "定性陈述": 27,
+  "引文一致": 21,
+  "定性陈述": 31,
   "原文未找到": 0
  },
  "gate": {
   "passed": true,
   "blocking": [],
-  "narrative_sha": "878e4c627b98a82add8c203dde36dcd5510fa0ae8cfccd891a95c36c2dba3acd"
+  "narrative_sha": "94ef584f37f5803b626fbffc48336937a3555456344b5e3e1d81dadad7dcaf33"
  }
 }

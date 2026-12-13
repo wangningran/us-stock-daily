@@ -1,0 +1,162 @@
+[
+ {
+  "i": 0,
+  "date": "2026-09-11",
+  "firm": "Cantor Fitzgerald",
+  "grade": "Overweight",
+  "from_grade": "Overweight",
+  "action": "Maintains"
+ },
+ {
+  "i": 1,
+  "date": "2026-09-11",
+  "firm": "Stephens & Co.",
+  "grade": "Equal-Weight",
+  "from_grade": "Equal-Weight",
+  "action": "Raises"
+ },
+ {
+  "i": 2,
+  "date": "2026-09-11",
+  "firm": "BMO Capital",
+  "grade": "Outperform",
+  "from_grade": "Outperform",
+  "action": "Lowers"
+ },
+ {
+  "i": 3,
+  "date": "2026-09-11",
+  "firm": "Guggenheim",
+  "grade": "Buy",
+  "from_grade": "Buy",
+  "action": "Maintains"
+ },
+ {
+  "i": 4,
+  "date": "2026-09-11",
+  "firm": "Barclays",
+  "grade": "Overweight",
+  "from_grade": "Overweight",
+  "action": "Raises"
+ },
+ {
+  "i": 5,
+  "date": "2026-09-11",
+  "firm": "RBC Capital",
+  "grade": "Sector Perform",
+  "from_grade": "Sector Perform",
+  "action": "Lowers"
+ },
+ {
+  "i": 6,
+  "date": "2026-09-11",
+  "firm": "DA Davidson",
+  "grade": "Buy",
+  "from_grade": "Buy",
+  "action": "Maintains"
+ },
+ {
+  "i": 7,
+  "date": "2026-09-11",
+  "firm": "UBS",
+  "grade": "Buy",
+  "from_grade": "Buy",
+  "action": "Raises"
+ },
+ {
+  "i": 8,
+  "date": "2026-09-11",
+  "firm": "TD Cowen",
+  "grade": "Buy",
+  "from_grade": "Buy",
+  "action": "Maintains"
+ },
+ {
+  "i": 9,
+  "date": "2026-09-11",
+  "firm": "Stifel",
+  "grade": "Buy",
+  "from_grade": "Buy",
+  "action": "Lowers"
+ },
+ {
+  "i": 10,
+  "date": "2026-09-14",
+  "firm": "Argus Research",
+  "grade": "Buy",
+  "from_grade": "Buy",
+  "action": "Maintains"
+ },
+ {
+  "i": 11,
+  "date": "2026-09-14",
+  "firm": "Freedom Broker",
+  "grade": "Buy",
+  "from_grade": "Buy",
+  "action": "Lowers"
+ },
+ {
+  "i": 12,
+  "date": "2026-10-02",
+  "firm": "Citizens",
+  "grade": "Market Outperform",
+  "from_grade": "Market Outperform",
+  "action": "Maintains"
+ },
+ {
+  "i": 13,
+  "date": "2026-10-22",
+  "firm": "Cantor Fitzgerald",
+  "grade": "Overweight",
+  "from_grade": "Overweight",
+  "action": "Maintains"
+ },
+ {
+  "i": 14,
+  "date": "2026-10-23",
+  "firm": "Goldman Sachs",
+  "grade": "Buy",
+  "from_grade": "Buy",
+  "action": "Lowers"
+ },
+ {
+  "i": 15,
+  "date": "2026-10-26",
+  "firm": "Wells Fargo",
+  "grade": "Overweight",
+  "from_grade": "Overweight",
+  "action": "Lowers"
+ },
+ {
+  "i": 16,
+  "date": "2026-10-29",
+  "firm": "Piper Sandler",
+  "grade": "Overweight",
+  "from_grade": "Overweight",
+  "action": "Maintains"
+ },
+ {
+  "i": 17,
+  "date": "2026-10-29",
+  "firm": "Oppenheimer",
+  "grade": "Outperform",
+  "from_grade": "Outperform",
+  "action": "Maintains"
+ },
+ {
+  "i": 18,
+  "date": "2026-10-29",
+  "firm": "TD Cowen",
+  "grade": "Buy",
+  "from_grade": "Buy",
+  "action": "Maintains"
+ },
+ {
+  "i": 19,
+  "date": "2026-11-02",
+  "firm": "Stephens & Co.",
+  "grade": "Overweight",
+  "from_grade": "Equal-Weight",
+  "action": "Raises"
+ }
+]

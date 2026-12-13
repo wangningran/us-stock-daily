@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-11",
- "fetched_at": "2026-12-13T19:07:44+00:00",
+ "fetched_at": "2026-12-13T19:23:00+00:00",
  "facts": {
   "Q1.rev": {
    "id": "Q1.rev",
@@ -12,7 +12,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：Total Revenues up \\d+% in USD and constant currency to \\$(\\d"
   },
   "Q1.rev_g": {
@@ -25,7 +25,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：Total Revenues up (\\d+)% in USD"
   },
   "Q1.iaas": {
@@ -38,7 +38,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：Cloud Infra \\(IaaS\\) Revenue up \\d+% in USD & up \\d+% in con"
   },
   "Q1.iaas_g": {
@@ -51,7 +51,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：Cloud Infra \\(IaaS\\) Revenue up (\\d+)% in USD"
   },
   "Q1.rpo": {
@@ -64,7 +64,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：increasing its RPO to \\$(\\d+) billion"
   },
   "Q1.new_contracts": {
@@ -77,7 +77,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：booked more than \\$(\\d+) billion of additional AI cloud cont"
   },
   "G.rev_lo": {
@@ -90,7 +90,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：Total revenues are expected to grow between (\\d+)% and (\\d+)"
   },
   "G.rev_hi": {
@@ -103,7 +103,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：Total revenues are expected to grow between (\\d+)% and (\\d+)"
   },
   "G.cloud_lo": {
@@ -116,7 +116,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：between (\\d+)% and (\\d+)% in USD\\. • Non-GAAP"
   },
   "G.cloud_hi": {
@@ -129,7 +129,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：between (\\d+)% and (\\d+)% in USD\\. • Non-GAAP"
   },
   "G.eps_lo": {
@@ -142,7 +142,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：between \\$(\\d+(?:\\.\\d+)?) and \\$(\\d+(?:\\.\\d+)?) in USD"
   },
   "G.eps_hi": {
@@ -155,7 +155,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：between \\$(\\d+(?:\\.\\d+)?) and \\$(\\d+(?:\\.\\d+)?) in USD"
   },
   "G.fy_rev": {
@@ -168,7 +168,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：total revenue to be at least \\$(\\d+) billion"
   },
   "G.fy_eps": {
@@ -181,7 +181,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：non-GAAP EPS to be at \\$(\\d+(?:\\.\\d+)?)"
   },
   "Q1.ocf": {
@@ -194,7 +194,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "Q1.capex": {
@@ -207,7 +207,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "Q1.fcf": {
@@ -220,7 +220,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "Q1.prepay": {
@@ -233,7 +233,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "Q1.fcf_ex": {
@@ -246,7 +246,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "经营现金流 − 资本开支 − 客户为资本开支预付的款项（公告表格三项相减）"
   },
   "TTM.ocf": {
@@ -259,7 +259,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "2026 财年合计 − 2026 财年第一季度 + 2027 财年第一季度"
   },
   "TTM.capex": {
@@ -272,7 +272,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "同上"
   },
   "TTM.fcf": {
@@ -285,7 +285,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "TTM.fcf_ex": {
@@ -298,7 +298,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "Q1.debt": {
@@ -311,7 +311,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "Q1.cash": {
@@ -324,7 +324,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "Q1.atm": {
@@ -337,7 +337,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：at-the-market program, net of issuance costs (\\(?[\\d,]+(?:\\."
   },
   "ID.fy30_rev": {
@@ -350,7 +350,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 投资者日新闻稿（2026-10-28）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526435853/d75538dex991.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：FY30 of \\$(\\d+) billion\\+ in total revenue"
   },
   "ID.fy30_eps": {
@@ -363,7 +363,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 投资者日新闻稿（2026-10-28）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526435853/d75538dex991.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：non-GAAP EPS \\$(\\d+)\\+"
   },
   "Q1.mw": {
@@ -376,7 +376,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "Q1.gpus": {
@@ -389,7 +389,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "ID.fy29_fcf": {
@@ -402,7 +402,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 投资者日新闻稿（2026-10-28）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526435853/d75538dex991.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：free cash flow target of \\$(\\d+) billion\\+ for FY29"
   },
   "ID.cap": {
@@ -415,7 +415,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 投资者日新闻稿（2026-10-28）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526435853/d75538dex991.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：capital raises through FY30 to \\$(\\d+) billion"
   },
   "ID.lev": {
@@ -428,7 +428,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 投资者日新闻稿（2026-10-28）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526435853/d75538dex991.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：adjusted EBITDA will be below (\\d+(?:\\.\\d+)?) times"
   },
   "OF.shares_m": {
@@ -441,7 +441,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 增发股票与发行债券（2026-11-04）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526447507/d131790d8k.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "OF.t2029.amt": {
@@ -454,7 +454,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 增发股票与发行债券（2026-11-04）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526447507/d131790d8k.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "OF.t2029.rate": {
@@ -467,7 +467,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 增发股票与发行债券（2026-11-04）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526447507/d131790d8k.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "OF.t2031.amt": {
@@ -480,7 +480,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 增发股票与发行债券（2026-11-04）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526447507/d131790d8k.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "OF.t2031.rate": {
@@ -493,7 +493,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 增发股票与发行债券（2026-11-04）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526447507/d131790d8k.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "OF.t2033.amt": {
@@ -506,7 +506,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 增发股票与发行债券（2026-11-04）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526447507/d131790d8k.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "OF.t2033.rate": {
@@ -519,7 +519,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 增发股票与发行债券（2026-11-04）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526447507/d131790d8k.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "OF.t2037.amt": {
@@ -532,7 +532,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 增发股票与发行债券（2026-11-04）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526447507/d131790d8k.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "OF.t2037.rate": {
@@ -545,7 +545,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 增发股票与发行债券（2026-11-04）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526447507/d131790d8k.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "OF.t2046.amt": {
@@ -558,7 +558,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 增发股票与发行债券（2026-11-04）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526447507/d131790d8k.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "OF.t2046.rate": {
@@ -571,7 +571,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 增发股票与发行债券（2026-11-04）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526447507/d131790d8k.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "OF.price": {
@@ -584,7 +584,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 增发股票与发行债券（2026-11-04）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526447507/d131790d8k.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告标题为 $10 Billion of Common Stock，除以公告中的股数"
   },
   "OF.dilution": {
@@ -597,7 +597,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 增发股票与发行债券（2026-11-04）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526447507/d131790d8k.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "OF.notes": {
@@ -610,7 +610,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 增发股票与发行债券（2026-11-04）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526447507/d131790d8k.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "OF.rate_min": {
@@ -623,7 +623,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 增发股票与发行债券（2026-11-04）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526447507/d131790d8k.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "OF.rate_max": {
@@ -636,7 +636,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 增发股票与发行债券（2026-11-04）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526447507/d131790d8k.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "OF.rate_avg": {
@@ -649,7 +649,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 增发股票与发行债券（2026-11-04）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526447507/d131790d8k.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "P.aws": {
@@ -662,7 +662,7 @@
    "date": "2026-12-11",
    "source": "亚马逊 8-K 2026 年第三季度业绩公告（2026-10-29）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000038/amzn-20260930xex991.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：AWS segment sales increased \\d+% year-over-year to \\$(\\d+(?:"
   },
   "P.aws_g": {
@@ -675,7 +675,7 @@
    "date": "2026-12-11",
    "source": "亚马逊 8-K 2026 年第三季度业绩公告（2026-10-29）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000038/amzn-20260930xex991.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：AWS segment sales increased (\\d+)% year-over-year"
   },
   "P.amzn_capex": {
@@ -688,7 +688,7 @@
    "date": "2026-12-11",
    "source": "亚马逊 8-K 2026 年第三季度业绩公告（2026-10-29）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000038/amzn-20260930xex991.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：net of proceeds from sales and incentives -- TTM \\$ \\(?[\\d,]"
   },
   "P.amzn_fcf": {
@@ -701,7 +701,7 @@
    "date": "2026-12-11",
    "source": "亚马逊 8-K 2026 年第三季度业绩公告（2026-10-29）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000038/amzn-20260930xex991.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：Free cash flow -- TTM \\(1\\) \\$ \\(?[\\d,]+(?:\\.\\d+)? ?\\)? \\$ \\"
   },
   "P.gcp": {
@@ -714,7 +714,7 @@
    "date": "2026-12-11",
    "source": "Alphabet 8-K 2026 年第三季度业绩公告（2026-10-28）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204426000080/googexhibit991q32026.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：Google Cloud delivered record growth as revenues increased \\"
   },
   "P.gcp_g": {
@@ -727,7 +727,7 @@
    "date": "2026-12-11",
    "source": "Alphabet 8-K 2026 年第三季度业绩公告（2026-10-28）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204426000080/googexhibit991q32026.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：Google Cloud delivered record growth as revenues increased ("
   },
   "P.goog_capex": {
@@ -740,7 +740,7 @@
    "date": "2026-12-11",
    "source": "Alphabet 8-K 2026 年第三季度业绩公告（2026-10-28）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204426000080/googexhibit991q32026.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：Less: purchases of property and equipment \\(?[\\d,]+(?:\\.\\d+)"
   },
   "P.goog_fcf": {
@@ -753,7 +753,7 @@
    "date": "2026-12-11",
    "source": "Alphabet 8-K 2026 年第三季度业绩公告（2026-10-28）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204426000080/googexhibit991q32026.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：Free cash flow \\$ \\(?[\\d,]+(?:\\.\\d+)? ?\\)? \\$ \\(?[\\d,]+(?:\\."
   },
   "P.azure_g": {
@@ -766,7 +766,7 @@
    "date": "2026-12-11",
    "source": "微软 8-K 2026 财年重编财务报表（2026-10-28）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000789019/000119312526436149/msft-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：Azure revenue increased (\\d+)%"
   },
   "P.msft_rpo": {
@@ -779,7 +779,7 @@
    "date": "2026-12-11",
    "source": "微软 8-K 2026 财年重编财务报表（2026-10-28）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000789019/000119312526436149/msft-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：Commercial remaining performance obligation increased \\d+% t"
   },
   "P.msft_rev": {
@@ -792,7 +792,7 @@
    "date": "2026-12-11",
    "source": "微软 8-K 2026 财年重编财务报表（2026-10-28）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000789019/000119312526436149/msft-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：Total revenue (\\(?[\\d,]+(?:\\.\\d+)? ?\\)?) "
   },
   "P.msft_capex": {
@@ -805,7 +805,7 @@
    "date": "2026-12-11",
    "source": "微软 8-K 2026 财年重编财务报表（2026-10-28）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000789019/000119312526436149/msft-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：Additions to property and equipment \\( (\\(?[\\d,]+(?:\\.\\d+)? "
   },
   "P.avgo_ai": {
@@ -818,7 +818,7 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：AI semiconductor revenue of \\$(\\d+(?:\\.\\d+)?) billion"
   },
   "P.avgo_ai_g": {
@@ -831,7 +831,7 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：AI semiconductor revenue of \\$\\d+(?:\\.\\d+)? billion increase"
   },
   "P.avgo_ai_next": {
@@ -844,7 +844,7 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：we expect AI semiconductor revenue of \\$(\\d+(?:\\.\\d+)?) bill"
   },
   "W.ORCL": {
@@ -857,7 +857,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "W.GSPC": {
@@ -870,7 +870,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "W.IGV": {
@@ -883,7 +883,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "W.SMH": {
@@ -896,7 +896,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "W.CRWV": {
@@ -909,7 +909,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "W.NBIS": {
@@ -922,7 +922,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "W.MSFT": {
@@ -935,7 +935,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "W.AMZN": {
@@ -948,7 +948,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "W.GOOGL": {
@@ -961,7 +961,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "M.close": {
@@ -974,7 +974,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "M.vs_offer": {
@@ -987,7 +987,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "M.big_days": {
@@ -1000,7 +1000,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "M.r_iday": {
@@ -1013,7 +1013,7 @@
    "date": "2026-10-28",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "M.spx_iday": {
@@ -1026,7 +1026,7 @@
    "date": "2026-10-28",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "M.r_offer_ann": {
@@ -1039,7 +1039,7 @@
    "date": "2026-11-02",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "M.spx_offer_ann": {
@@ -1052,7 +1052,7 @@
    "date": "2026-11-02",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "M.r_dec4": {
@@ -1065,7 +1065,7 @@
    "date": "2026-12-04",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "M.spx_dec4": {
@@ -1078,7 +1078,7 @@
    "date": "2026-12-04",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "M.r_nov23": {
@@ -1091,7 +1091,7 @@
    "date": "2026-11-23",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "M.spx_nov23": {
@@ -1104,7 +1104,7 @@
    "date": "2026-11-23",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "M.off_hi": {
@@ -1117,7 +1117,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "M.fpe": {
@@ -1130,7 +1130,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "C.eps": {
@@ -1143,7 +1143,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "C.eps_n": {
@@ -1156,7 +1156,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "C.rev": {
@@ -1169,7 +1169,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "C.rev_g": {
@@ -1182,7 +1182,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "C.guide_lo": {
@@ -1195,7 +1195,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "C.guide_hi": {
@@ -1208,7 +1208,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "C.rev_pos": {
@@ -1221,7 +1221,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "C.eps_pos": {
@@ -1234,7 +1234,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "C.down30": {
@@ -1247,7 +1247,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "C.up30": {
@@ -1260,7 +1260,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "C.fy_rev": {
@@ -1273,7 +1273,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "C.fy_eps": {
@@ -1286,7 +1286,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "M.rev_ttm": {
@@ -1299,7 +1299,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "O.implied": {
@@ -1312,7 +1312,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "O.hist_mean": {
@@ -1325,7 +1325,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/ORCL/history",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "X.rpo_years": {
@@ -1338,7 +1338,7 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "上季末 RPO ÷ 过去 12 个月收入"
   },
   "X.msft_rpo_years": {
@@ -1351,7 +1351,7 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "X.capex_int": {
@@ -1364,7 +1364,7 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "X.msft_capex_int": {
@@ -1377,7 +1377,7 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "X.amzn_capex_int": {
@@ -1390,7 +1390,7 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "X.goog_capex_int": {
@@ -1403,7 +1403,7 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "H.fy26q1.rev": {
@@ -1416,7 +1416,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2026 财年第一季度业绩公告（2025-09-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312525199175/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：Total Revenues? \\$(\\d+(?:\\.\\d+)?) billion"
   },
   "H.fy26q1.iaas": {
@@ -1429,7 +1429,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2026 财年第一季度业绩公告（2025-09-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312525199175/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：(?:\\(IaaS\\) Revenue|Revenue \\(IaaS\\)) \\$(\\d+(?:\\.\\d+)?) bill"
   },
   "H.fy26q1.iaas_g": {
@@ -1442,7 +1442,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2026 财年第一季度业绩公告（2025-09-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312525199175/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：(?:\\(IaaS\\) Revenue|Revenue \\(IaaS\\)) \\$(\\d+(?:\\.\\d+)?) bill"
   },
   "H.fy26q1.rpo": {
@@ -1455,7 +1455,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2026 财年第一季度业绩公告（2025-09-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312525199175/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：Remaining Performance Obligations (?:grew \\$\\d+ billion in Q"
   },
   "H.fy26q1.ocf": {
@@ -1468,7 +1468,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "2027 财年第一季度公告的自由现金流表"
   },
   "H.fy26q1.capex": {
@@ -1481,7 +1481,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "同上"
   },
   "H.fy26q1.fcf": {
@@ -1494,7 +1494,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "H.fy26q2.rev": {
@@ -1507,7 +1507,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2026 财年第二季度业绩公告（2025-12-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312525314207/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：Total Revenues? \\$(\\d+(?:\\.\\d+)?) billion"
   },
   "H.fy26q2.iaas": {
@@ -1520,7 +1520,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2026 财年第二季度业绩公告（2025-12-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312525314207/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：(?:\\(IaaS\\) Revenue|Revenue \\(IaaS\\)) \\$(\\d+(?:\\.\\d+)?) bill"
   },
   "H.fy26q2.iaas_g": {
@@ -1533,7 +1533,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2026 财年第二季度业绩公告（2025-12-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312525314207/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：(?:\\(IaaS\\) Revenue|Revenue \\(IaaS\\)) \\$(\\d+(?:\\.\\d+)?) bill"
   },
   "H.fy26q2.rpo": {
@@ -1546,7 +1546,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2026 财年第二季度业绩公告（2025-12-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312525314207/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：Remaining Performance Obligations (?:grew \\$\\d+ billion in Q"
   },
   "H.fy26q2.ocf": {
@@ -1559,7 +1559,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "2027 财年第一季度公告的自由现金流表"
   },
   "H.fy26q2.capex": {
@@ -1572,7 +1572,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "同上"
   },
   "H.fy26q2.fcf": {
@@ -1585,7 +1585,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "H.fy26q3.rev": {
@@ -1598,7 +1598,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2026 财年第三季度业绩公告（2026-03-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526100148/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：Total Revenues? \\$(\\d+(?:\\.\\d+)?) billion"
   },
   "H.fy26q3.iaas": {
@@ -1611,7 +1611,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2026 财年第三季度业绩公告（2026-03-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526100148/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：(?:\\(IaaS\\) Revenue|Revenue \\(IaaS\\)) \\$(\\d+(?:\\.\\d+)?) bill"
   },
   "H.fy26q3.iaas_g": {
@@ -1624,7 +1624,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2026 财年第三季度业绩公告（2026-03-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526100148/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：(?:\\(IaaS\\) Revenue|Revenue \\(IaaS\\)) \\$(\\d+(?:\\.\\d+)?) bill"
   },
   "H.fy26q3.rpo": {
@@ -1637,7 +1637,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2026 财年第三季度业绩公告（2026-03-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526100148/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：Remaining Performance Obligations (?:grew \\$\\d+ billion in Q"
   },
   "H.fy26q3.ocf": {
@@ -1650,7 +1650,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "2027 财年第一季度公告的自由现金流表"
   },
   "H.fy26q3.capex": {
@@ -1663,7 +1663,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "同上"
   },
   "H.fy26q3.fcf": {
@@ -1676,7 +1676,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "H.fy26q4.rev": {
@@ -1689,7 +1689,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2026 财年第四季度业绩公告（2026-06-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526265848/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：Total Revenues? \\$(\\d+(?:\\.\\d+)?) billion"
   },
   "H.fy26q4.iaas": {
@@ -1702,7 +1702,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2026 财年第四季度业绩公告（2026-06-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526265848/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：(?:\\(IaaS\\) Revenue|Revenue \\(IaaS\\)) \\$(\\d+(?:\\.\\d+)?) bill"
   },
   "H.fy26q4.iaas_g": {
@@ -1715,7 +1715,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2026 财年第四季度业绩公告（2026-06-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526265848/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：(?:\\(IaaS\\) Revenue|Revenue \\(IaaS\\)) \\$(\\d+(?:\\.\\d+)?) bill"
   },
   "H.fy26q4.rpo": {
@@ -1728,7 +1728,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2026 财年第四季度业绩公告（2026-06-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526265848/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：Remaining Performance Obligations (?:grew \\$\\d+ billion in Q"
   },
   "H.fy26q4.ocf": {
@@ -1741,7 +1741,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "2027 财年第一季度公告的自由现金流表"
   },
   "H.fy26q4.capex": {
@@ -1754,7 +1754,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "同上"
   },
   "H.fy26q4.fcf": {
@@ -1767,7 +1767,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "H.fy26q4.prepay": {
@@ -1780,7 +1780,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "H.prepaid_hw": {
@@ -1793,7 +1793,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2026 财年第四季度业绩公告（2026-06-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526265848/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：prepaid and customer supplied hardware portions of our large"
   },
   "Q1.oi_ng": {
@@ -1806,7 +1806,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 2027 财年第一季度业绩公告（2026-09-10）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526387905/orcl-ex99_1.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "公告原文抓取：non-GAAP operating income rose to \\$(\\d+(?:\\.\\d+)?) billion"
   },
   "H.fy26q2.rpo_inc": {
@@ -1819,7 +1819,7 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "H.fy26q3.rpo_inc": {
@@ -1832,7 +1832,7 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "H.fy26q4.rpo_inc": {
@@ -1845,7 +1845,7 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "Q1.rpo_inc": {
@@ -1858,7 +1858,7 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "Q1.fcf_ex_pos": {
@@ -1871,7 +1871,7 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "X.margin": {
@@ -1884,7 +1884,7 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "X.prepay_share": {
@@ -1897,7 +1897,7 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "X.raise": {
@@ -1910,7 +1910,7 @@
    "date": "2026-12-11",
    "source": "甲骨文 8-K 增发股票与发行债券（2026-11-04）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526447507/d131790d8k.htm",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": "增发股票 100 亿美元（公告标题）+ 发行债券合计"
   },
   "X.cover_q": {
@@ -1923,7 +1923,7 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "X.interest": {
@@ -1936,7 +1936,7 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "X.interest_q_share": {
@@ -1949,7 +1949,7 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "X.pe_fy30": {
@@ -1962,7 +1962,7 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "O.implied_usd": {
@@ -1975,7 +1975,7 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "X.rev_q1_to_c": {
@@ -1988,7 +1988,7 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "X.capex_x": {
@@ -2001,7 +2001,982 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T19:07:44+00:00",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AT.mean": {
+   "id": "AT.mean",
+   "label": "卖方目标价平均（雅虎）",
+   "value": 224.32585,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AT.mean_up": {
+   "id": "AT.mean_up",
+   "label": "卖方目标价平均相对现价",
+   "value": 130.835409,
+   "unit": "pct",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "计算",
+   "url": "",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AT.median": {
+   "id": "AT.median",
+   "label": "卖方目标价中位数（雅虎）",
+   "value": 225.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AT.median_up": {
+   "id": "AT.median_up",
+   "label": "卖方目标价中位数相对现价",
+   "value": 131.529121,
+   "unit": "pct",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "计算",
+   "url": "",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AT.high": {
+   "id": "AT.high",
+   "label": "卖方目标价最高（雅虎）",
+   "value": 400.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AT.high_up": {
+   "id": "AT.high_up",
+   "label": "卖方目标价最高相对现价",
+   "value": 311.607327,
+   "unit": "pct",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "计算",
+   "url": "",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AT.low": {
+   "id": "AT.low",
+   "label": "卖方目标价最低（雅虎）",
+   "value": 100.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AT.low_up": {
+   "id": "AT.low_up",
+   "label": "卖方目标价最低相对现价",
+   "value": 2.901832,
+   "unit": "pct",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "计算",
+   "url": "",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "REC.strongBuy": {
+   "id": "REC.strongBuy",
+   "label": "评级为强烈买入的分析师数（雅虎）",
+   "value": 7.0,
+   "unit": "count",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "REC.buy": {
+   "id": "REC.buy",
+   "label": "评级为买入的分析师数（雅虎）",
+   "value": 30.0,
+   "unit": "count",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "REC.hold": {
+   "id": "REC.hold",
+   "label": "评级为持有的分析师数（雅虎）",
+   "value": 5.0,
+   "unit": "count",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "REC.sell": {
+   "id": "REC.sell",
+   "label": "评级为卖出的分析师数（雅虎）",
+   "value": 1.0,
+   "unit": "count",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "REC.strongSell": {
+   "id": "REC.strongSell",
+   "label": "评级为强烈卖出的分析师数（雅虎）",
+   "value": 0.0,
+   "unit": "count",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "REC.total": {
+   "id": "REC.total",
+   "label": "给出评级的分析师总数（雅虎）",
+   "value": 43.0,
+   "unit": "count",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "REC.buy_share": {
+   "id": "REC.buy_share",
+   "label": "买入及强烈买入占比",
+   "value": 86.046512,
+   "unit": "pct_plain",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "计算",
+   "url": "",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.0.to": {
+   "id": "AR.0.to",
+   "label": "Cantor Fitzgerald 2026-09-11 目标价",
+   "value": 284.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.0.from": {
+   "id": "AR.0.from",
+   "label": "Cantor Fitzgerald 此前目标价",
+   "value": 284.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.0.chg": {
+   "id": "AR.0.chg",
+   "label": "Cantor Fitzgerald 目标价调整幅度",
+   "value": 0.0,
+   "unit": "pct",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "计算",
+   "url": "",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.1.to": {
+   "id": "AR.1.to",
+   "label": "Stephens & Co. 2026-09-11 目标价",
+   "value": 185.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.1.from": {
+   "id": "AR.1.from",
+   "label": "Stephens & Co. 此前目标价",
+   "value": 175.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.1.chg": {
+   "id": "AR.1.chg",
+   "label": "Stephens & Co. 目标价调整幅度",
+   "value": 5.714286,
+   "unit": "pct",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "计算",
+   "url": "",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.2.to": {
+   "id": "AR.2.to",
+   "label": "BMO Capital 2026-09-11 目标价",
+   "value": 195.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.2.from": {
+   "id": "AR.2.from",
+   "label": "BMO Capital 此前目标价",
+   "value": 220.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.2.chg": {
+   "id": "AR.2.chg",
+   "label": "BMO Capital 目标价调整幅度",
+   "value": -11.363636,
+   "unit": "pct",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "计算",
+   "url": "",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.3.to": {
+   "id": "AR.3.to",
+   "label": "Guggenheim 2026-09-11 目标价",
+   "value": 400.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.3.from": {
+   "id": "AR.3.from",
+   "label": "Guggenheim 此前目标价",
+   "value": 400.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.3.chg": {
+   "id": "AR.3.chg",
+   "label": "Guggenheim 目标价调整幅度",
+   "value": 0.0,
+   "unit": "pct",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "计算",
+   "url": "",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.4.to": {
+   "id": "AR.4.to",
+   "label": "Barclays 2026-09-11 目标价",
+   "value": 252.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.4.from": {
+   "id": "AR.4.from",
+   "label": "Barclays 此前目标价",
+   "value": 250.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.4.chg": {
+   "id": "AR.4.chg",
+   "label": "Barclays 目标价调整幅度",
+   "value": 0.8,
+   "unit": "pct",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "计算",
+   "url": "",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.5.to": {
+   "id": "AR.5.to",
+   "label": "RBC Capital 2026-09-11 目标价",
+   "value": 165.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.5.from": {
+   "id": "AR.5.from",
+   "label": "RBC Capital 此前目标价",
+   "value": 190.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.5.chg": {
+   "id": "AR.5.chg",
+   "label": "RBC Capital 目标价调整幅度",
+   "value": -13.157895,
+   "unit": "pct",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "计算",
+   "url": "",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.6.to": {
+   "id": "AR.6.to",
+   "label": "DA Davidson 2026-09-11 目标价",
+   "value": 225.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.6.from": {
+   "id": "AR.6.from",
+   "label": "DA Davidson 此前目标价",
+   "value": 225.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.6.chg": {
+   "id": "AR.6.chg",
+   "label": "DA Davidson 目标价调整幅度",
+   "value": 0.0,
+   "unit": "pct",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "计算",
+   "url": "",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.7.to": {
+   "id": "AR.7.to",
+   "label": "UBS 2026-09-11 目标价",
+   "value": 250.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.7.from": {
+   "id": "AR.7.from",
+   "label": "UBS 此前目标价",
+   "value": 245.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.7.chg": {
+   "id": "AR.7.chg",
+   "label": "UBS 目标价调整幅度",
+   "value": 2.040816,
+   "unit": "pct",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "计算",
+   "url": "",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.8.to": {
+   "id": "AR.8.to",
+   "label": "TD Cowen 2026-09-11 目标价",
+   "value": 240.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.8.from": {
+   "id": "AR.8.from",
+   "label": "TD Cowen 此前目标价",
+   "value": 240.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.8.chg": {
+   "id": "AR.8.chg",
+   "label": "TD Cowen 目标价调整幅度",
+   "value": 0.0,
+   "unit": "pct",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "计算",
+   "url": "",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.9.to": {
+   "id": "AR.9.to",
+   "label": "Stifel 2026-09-11 目标价",
+   "value": 200.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.9.from": {
+   "id": "AR.9.from",
+   "label": "Stifel 此前目标价",
+   "value": 220.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.9.chg": {
+   "id": "AR.9.chg",
+   "label": "Stifel 目标价调整幅度",
+   "value": -9.090909,
+   "unit": "pct",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "计算",
+   "url": "",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.10.to": {
+   "id": "AR.10.to",
+   "label": "Argus Research 2026-09-14 目标价",
+   "value": 225.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.10.from": {
+   "id": "AR.10.from",
+   "label": "Argus Research 此前目标价",
+   "value": 225.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.10.chg": {
+   "id": "AR.10.chg",
+   "label": "Argus Research 目标价调整幅度",
+   "value": 0.0,
+   "unit": "pct",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "计算",
+   "url": "",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.11.to": {
+   "id": "AR.11.to",
+   "label": "Freedom Broker 2026-09-14 目标价",
+   "value": 205.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.11.from": {
+   "id": "AR.11.from",
+   "label": "Freedom Broker 此前目标价",
+   "value": 210.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.11.chg": {
+   "id": "AR.11.chg",
+   "label": "Freedom Broker 目标价调整幅度",
+   "value": -2.380952,
+   "unit": "pct",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "计算",
+   "url": "",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.12.to": {
+   "id": "AR.12.to",
+   "label": "Citizens 2026-10-02 目标价",
+   "value": 285.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.12.from": {
+   "id": "AR.12.from",
+   "label": "Citizens 此前目标价",
+   "value": 285.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.12.chg": {
+   "id": "AR.12.chg",
+   "label": "Citizens 目标价调整幅度",
+   "value": 0.0,
+   "unit": "pct",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "计算",
+   "url": "",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.13.to": {
+   "id": "AR.13.to",
+   "label": "Cantor Fitzgerald 2026-10-22 目标价",
+   "value": 284.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.13.from": {
+   "id": "AR.13.from",
+   "label": "Cantor Fitzgerald 此前目标价",
+   "value": 284.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.13.chg": {
+   "id": "AR.13.chg",
+   "label": "Cantor Fitzgerald 目标价调整幅度",
+   "value": 0.0,
+   "unit": "pct",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "计算",
+   "url": "",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.14.to": {
+   "id": "AR.14.to",
+   "label": "Goldman Sachs 2026-10-23 目标价",
+   "value": 206.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.14.from": {
+   "id": "AR.14.from",
+   "label": "Goldman Sachs 此前目标价",
+   "value": 240.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.14.chg": {
+   "id": "AR.14.chg",
+   "label": "Goldman Sachs 目标价调整幅度",
+   "value": -14.166667,
+   "unit": "pct",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "计算",
+   "url": "",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.15.to": {
+   "id": "AR.15.to",
+   "label": "Wells Fargo 2026-10-26 目标价",
+   "value": 250.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.15.from": {
+   "id": "AR.15.from",
+   "label": "Wells Fargo 此前目标价",
+   "value": 280.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.15.chg": {
+   "id": "AR.15.chg",
+   "label": "Wells Fargo 目标价调整幅度",
+   "value": -10.714286,
+   "unit": "pct",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "计算",
+   "url": "",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.16.to": {
+   "id": "AR.16.to",
+   "label": "Piper Sandler 2026-10-29 目标价",
+   "value": 225.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.16.from": {
+   "id": "AR.16.from",
+   "label": "Piper Sandler 此前目标价",
+   "value": 225.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.16.chg": {
+   "id": "AR.16.chg",
+   "label": "Piper Sandler 目标价调整幅度",
+   "value": 0.0,
+   "unit": "pct",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "计算",
+   "url": "",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.17.to": {
+   "id": "AR.17.to",
+   "label": "Oppenheimer 2026-10-29 目标价",
+   "value": 275.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.17.from": {
+   "id": "AR.17.from",
+   "label": "Oppenheimer 此前目标价",
+   "value": 275.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.17.chg": {
+   "id": "AR.17.chg",
+   "label": "Oppenheimer 目标价调整幅度",
+   "value": 0.0,
+   "unit": "pct",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "计算",
+   "url": "",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.18.to": {
+   "id": "AR.18.to",
+   "label": "TD Cowen 2026-10-29 目标价",
+   "value": 240.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.18.from": {
+   "id": "AR.18.from",
+   "label": "TD Cowen 此前目标价",
+   "value": 240.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.18.chg": {
+   "id": "AR.18.chg",
+   "label": "TD Cowen 目标价调整幅度",
+   "value": 0.0,
+   "unit": "pct",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "计算",
+   "url": "",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.19.to": {
+   "id": "AR.19.to",
+   "label": "Stephens & Co. 2026-11-02 目标价",
+   "value": 213.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.19.from": {
+   "id": "AR.19.from",
+   "label": "Stephens & Co. 此前目标价",
+   "value": 185.0,
+   "unit": "usd",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "雅虎财经",
+   "url": "https://finance.yahoo.com/quote/ORCL/analysis",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
+   "how": ""
+  },
+  "AR.19.chg": {
+   "id": "AR.19.chg",
+   "label": "Stephens & Co. 目标价调整幅度",
+   "value": 15.135135,
+   "unit": "pct",
+   "decimals": 0,
+   "symbol": "ORCL",
+   "date": "2026-12-11",
+   "source": "计算",
+   "url": "",
+   "fetched_at": "2026-12-13T19:23:00+00:00",
    "how": ""
   },
   "FED.target_lo": {

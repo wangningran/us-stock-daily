@@ -7,6 +7,7 @@
   "考题没变，市场变了：上次财报给出的指引没有变（本季收入增长 {{G.rev_lo}}—{{G.rev_hi}}，全年收入至少 {{G.fy_rev}} 并在投资者日重申），但股价下跌 {{W.ORCL|abs}}，跌幅和 CoreWeave、Nebius 这类靠举债建算力的公司站在一起，而不是和微软、亚马逊这些云厂商。",
   "融资上限已经用完：10 月 28 日承诺到 2030 财年额外融资不超过 {{ID.cap}}，11 月初就增发股票并发行债券把额度全部用掉；现价比增发价还低 {{M.vs_offer|abs}}。剩下的资金缺口只能靠供应商融资、客户自带硬件和客户预付。",
   "现金流的实际情况比公司口径差：上季公司口径自由现金流 {{Q1.fcf}}，扣除客户为资本开支预付的款项后是 {{Q1.fcf_ex}}；过去 12 个月资本开支相当于收入的 {{X.capex_int}}，微软约为 {{X.msft_capex_int}}。",
+  "机构定价：{{REC.total}} 位分析师中 {{REC.buy_share}} 给买入，目标价中位数 {{AT.median}}，最低 {{AT.low}} 也只比现价高 {{AT.low_up|abs}}。财报前一周八家机构集中下调目标价，但没人下调评级；分歧在估值倍数（RBC 约 9 倍，Mizuho 约 23 倍 [S21][S26]），不在盈利预测。",
   "一致预期在指引区间内（收入在区间 {{C.rev_pos}} 的位置，EPS 在 {{C.eps_pos}} 的位置），收入达标本身很难决定股价方向；期权隐含财报后波动 {{O.implied}}，高于过去八次的平均 {{O.hist_mean}}。"
  ],
  "sections": [
@@ -43,8 +44,8 @@
        [
         "本季云收入增速（美元口径）",
         "{{G.cloud_lo}}—{{G.cloud_hi}}",
-        "未查到",
-        "上季云基础设施增长 {{Q1.iaas_g}}"
+        "67.9% [S29]",
+        "一致预期云收入 133.9 亿美元 [S29]；上季云基础设施增长 {{Q1.iaas_g}}"
        ],
        [
         "本季调整后 EPS",
@@ -251,7 +252,7 @@
      "p": "新合同：窗口期内未查到甲骨文发布新的大额合同公告。有媒体称投资者日披露了一笔 800 亿美元的 AI 基础设施合同价值 [S14]，公司投资者日新闻稿里没有这一项，本报未能核实。"
     },
     {
-     "p": "项目延期：未查到 10 月以来关于甲骨文数据中心项目延期的报道（检索到的延期报道都发生在本窗口期之前）。上季公司披露新交付数据中心容量 {{Q1.mw}} 兆瓦、交付超过 {{Q1.gpus}} 万块 GPU [S1]，本季交付进度是验证这一点的直接证据。"
+     "p": "项目延期：9 月 24 日，媒体报道甲骨文向新墨西哥州 Project Jupiter 数据中心园区（星际之门项目的一部分）的开发方发出“不可抗力”通知 [S28]。据报道，这份通知的作用是：如果园区因供电问题赶不上 2028 年启用，甲骨文可以把正式租金推迟最多三年 [S27]。甲骨文表示项目仍按原计划推进，开发方也称这类通知在大型项目中很常见，本身不等于项目延期 [S27]。通知原文没有公开。10 月以来未查到其他项目延期报道。这件事的意义在于，供电和工期风险开始以合同条款的形式出现，交付节奏是本季要验证的重点。"
     },
     {
      "h3": "外部环境：同业、上游和利率"
@@ -526,7 +527,241 @@
    ]
   },
   {
-   "h": "四、市场定价了什么",
+   "h": "四、机构定价与价格预期",
+   "blocks": [
+    {
+     "p": "先看结论：卖方的评级几乎没动，目标价在财报前集中下调，但调完之后仍然远高于现价。卖方和市场的分歧不在盈利预测，而在给多少倍估值。"
+    },
+    {
+     "h3": "评级与目标价分布"
+    },
+    {
+     "table": {
+      "head": [
+       "指标",
+       "数值",
+       "说明"
+      ],
+      "align": [
+       "l",
+       "r",
+       "l"
+      ],
+      "rows": [
+       [
+        "给出评级的分析师",
+        "{{REC.total}}",
+        "强烈买入 {{REC.strongBuy}}，买入 {{REC.buy}}，持有 {{REC.hold}}，卖出 {{REC.sell}}"
+       ],
+       [
+        "买入及强烈买入占比",
+        "{{REC.buy_share}}",
+        "过去三个月几乎没有变化"
+       ],
+       [
+        "目标价中位数",
+        "{{AT.median}}",
+        "相对现价 {{AT.median_up}}"
+       ],
+       [
+        "目标价平均",
+        "{{AT.mean}}",
+        "相对现价 {{AT.mean_up}}"
+       ],
+       [
+        "目标价最高",
+        "{{AT.high}}",
+        "相对现价 {{AT.high_up}}"
+       ],
+       [
+        "目标价最低",
+        "{{AT.low}}",
+        "相对现价 {{AT.low_up}}；即 RBC 12 月 8 日下调后的目标价"
+       ]
+      ]
+     }
+    },
+    {
+     "note": "评级和目标价分布来自雅虎财经（12 月 11 日）。雅虎汇总的平均目标价可能尚未完全反映 12 月的下调。另据媒体统计，华尔街平均目标价已从一年前的 336 美元降到 12 月 4 日的 236 美元 [S21]。"
+    },
+    {
+     "h3": "窗口期的目标价调整"
+    },
+    {
+     "table": {
+      "head": [
+       "日期",
+       "机构",
+       "评级",
+       "目标价（前 → 后）",
+       "数据来源"
+      ],
+      "align": [
+       "l",
+       "l",
+       "l",
+       "r",
+       "l"
+      ],
+      "rows": [
+       [
+        "09-11",
+        "Stephens & Co.",
+        "中性",
+        "{{AR.1.from}} → {{AR.1.to}}（{{AR.1.chg}}）",
+        "雅虎"
+       ],
+       [
+        "09-11",
+        "BMO Capital",
+        "跑赢大盘",
+        "{{AR.2.from}} → {{AR.2.to}}（{{AR.2.chg}}）",
+        "雅虎"
+       ],
+       [
+        "09-11",
+        "Barclays",
+        "增持",
+        "{{AR.4.from}} → {{AR.4.to}}（{{AR.4.chg}}）",
+        "雅虎"
+       ],
+       [
+        "09-11",
+        "RBC Capital",
+        "与行业持平",
+        "{{AR.5.from}} → {{AR.5.to}}（{{AR.5.chg}}）",
+        "雅虎"
+       ],
+       [
+        "09-11",
+        "UBS",
+        "买入",
+        "{{AR.7.from}} → {{AR.7.to}}（{{AR.7.chg}}）",
+        "雅虎"
+       ],
+       [
+        "09-11",
+        "Stifel",
+        "买入",
+        "{{AR.9.from}} → {{AR.9.to}}（{{AR.9.chg}}）",
+        "雅虎"
+       ],
+       [
+        "09-14",
+        "Freedom Broker",
+        "买入",
+        "{{AR.11.from}} → {{AR.11.to}}（{{AR.11.chg}}）",
+        "雅虎"
+       ],
+       [
+        "10-23",
+        "Goldman Sachs",
+        "买入",
+        "{{AR.14.from}} → {{AR.14.to}}（{{AR.14.chg}}）",
+        "雅虎"
+       ],
+       [
+        "10-26",
+        "Wells Fargo",
+        "增持",
+        "{{AR.15.from}} → {{AR.15.to}}（{{AR.15.chg}}）",
+        "雅虎"
+       ],
+       [
+        "11-02",
+        "Stephens & Co.",
+        "中性 → 增持",
+        "{{AR.19.from}} → {{AR.19.to}}（{{AR.19.chg}}）",
+        "雅虎"
+       ],
+       [
+        "12-07",
+        "Cantor Fitzgerald",
+        "增持",
+        "284 → 207 美元 [S19]",
+        "媒体"
+       ],
+       [
+        "12-08",
+        "Citigroup",
+        "买入",
+        "330 → 270 美元 [S20]",
+        "媒体"
+       ],
+       [
+        "12-08",
+        "RBC Capital",
+        "与行业持平",
+        "165 → 100 美元 [S21]",
+        "媒体"
+       ],
+       [
+        "12-09",
+        "Jefferies",
+        "买入",
+        "290 → 225 美元 [S22]",
+        "媒体"
+       ],
+       [
+        "12-09",
+        "Oppenheimer",
+        "跑赢大盘",
+        "275 → 225 美元 [S23]",
+        "媒体"
+       ],
+       [
+        "12-09",
+        "Morgan Stanley",
+        "中性",
+        "210 → 180 美元 [S24]",
+        "媒体"
+       ],
+       [
+        "12-10",
+        "TD Cowen",
+        "买入",
+        "240 → 180 美元 [S25]",
+        "媒体"
+       ],
+       [
+        "12-11",
+        "Mizuho",
+        "跑赢大盘",
+        "320 → 250 美元 [S26]",
+        "媒体"
+       ]
+      ]
+     }
+    },
+    {
+     "note": "9 月至 11 月 2 日的记录来自雅虎财经的机构评级变动表，只列调整了目标价或评级的机构；雅虎在 11 月 2 日之后没有新记录，12 月的调整来自媒体报道，逐条注明出处。"
+    },
+    {
+     "p": "三个阶段很清楚。上次财报后（9 月 11 日至 9 月 14 日），机构看法分化，有的上调、有的下调。10 月下旬，高盛和富国在投资者日之前下调目标价。12 月 7 日至 12 月 11 日，也就是这次财报前的一周，媒体报道的八家机构全部下调目标价，没有一家上调，而且没有一家调低评级：Morgan Stanley 原本就是中性，RBC 原本就是与行业持平。"
+    },
+    {
+     "h3": "分歧在估值倍数，不在盈利预测"
+    },
+    {
+     "p": "据媒体分析，按 2028 财年 EPS 预期计算，现价约 8.8 倍，RBC 的 100 美元目标价约 9.0 倍 [S21]；Mizuho 的 250 美元目标价约 23 倍 [S26]。两家用的盈利预测差不多，差别几乎全在倍数上。Mizuho 和 RBC 都把下调归因于同业估值下降，而不是盈利预测变化 [S21][S26]。这和前文的事实一致：近一个月本季 EPS 预期只有 {{C.down30}} 位分析师下调。"
+    },
+    {
+     "p": "这意味着：多数卖方仍按“成长型云厂商”给估值，市场现价则更接近“高杠杆、有信用风险的公司”。目标价中位数比现价高 {{AT.median_up|abs}}，这个差距本身不是上涨空间，而是两种定价方式的分歧。卖方目标价普遍滞后于价格，财报后如果资金问题没有新答案，大概率还会有一轮下调；如果给出了可信的融资路径，现价和目标价之间的距离会是修复的空间。"
+    },
+    {
+     "h3": "财报前机构的预期"
+    },
+    {
+     "ul": [
+      "Mizuho 预计本季业绩会超预期，理由是新容量上线会带动云基础设施增长加快，但仍把目标价从 320 美元下调到 250 美元 [S26]。",
+      "一致预期：本季云收入约 133.9 亿美元，增长 67.9% [S29]，在公司指引区间 {{G.cloud_lo}}—{{G.cloud_hi}} 的中部；收入和 EPS 一致预期见第一部分。",
+      "期权市场预计财报后波动约 {{O.implied}}，有媒体称这是 2011 年以来甲骨文财报前最大的隐含波动 [S30]。"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "五、市场定价了什么：期权与估值",
    "blocks": [
     {
      "table": {
@@ -588,7 +823,7 @@
    ]
   },
   {
-   "h": "五、情景分析",
+   "h": "六、情景分析",
    "blocks": [
     {
      "table": {
@@ -609,19 +844,19 @@
         "偏好",
         "收入和云收入在指引上沿；RPO 环比增加超过上季的 {{Q1.rpo_inc}}；云基础设施增速不低于 {{Q1.iaas_g}}；营业利润率稳定",
         "披露客户预付、供应商融资的具体规模，并重申不再进入资本市场；回应 OpenAI 合同执行情况",
-        "资金链担忧缓解，股价和信用利差一起修复，股价向增发价 {{OF.price}} 靠拢"
+        "资金链担忧缓解，股价和信用利差一起修复，股价向增发价 {{OF.price}} 靠拢。定价参照：向卖方的成长股估值靠拢，例如 Mizuho 的目标价约为 2028 财年 EPS 的 23 倍 [S26]"
        ],
        [
         "基准",
         "收入接近一致预期 {{C.rev}}，EPS 在指引区间内；RPO 小幅增长；资本开支继续上升",
         "融资说法与投资者日一致，没有新的细节",
-        "数字达标但没有回答资金问题，股价方向由电话会上的融资表述决定，波动可能小于期权定价"
+        "数字达标但没有回答资金问题，股价方向由电话会上的融资表述决定，波动可能小于期权定价。定价参照：维持现在的定价：约 9 倍 2028 财年 EPS，与 RBC 的 100 美元目标价相当 [S21]"
        ],
        [
         "偏差",
         "收入低于指引中值，或全年收入指引下调；RPO 环比下降；资本开支大幅超过上季 {{Q1.capex}} 而预付没有同步增加",
         "暗示需要额度以外的融资，或对 OpenAI 的问题回避",
-        "融资上限的可信度受质疑，信用利差继续走阔，股价可能跌破近期低点"
+        "融资上限的可信度受质疑，信用利差继续走阔，股价可能跌破近期低点。定价参照：继续按信用风险定价，卖方会再下调目标价"
        ]
       ]
      }
@@ -632,7 +867,7 @@
    ]
   },
   {
-   "h": "六、财报当晚的阅读顺序",
+   "h": "七、财报当晚的阅读顺序",
    "blocks": [
     {
      "table": {
@@ -671,6 +906,11 @@
         "第五步",
         "电话会",
         "OpenAI 合同进度、供应商融资规模、是否还需要进入资本市场"
+       ],
+       [
+        "第六步",
+        "财报后两三天",
+        "卖方是否下调评级（而不只是目标价）：目前只有少数机构不是买入评级，评级下调会比目标价下调更有信号意义"
        ]
       ]
      }
@@ -818,7 +1058,103 @@
    "type": "一手官方",
    "title": "甲骨文 8-K：2026 财年第一季度业绩公告（2025-09-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312525199175/orcl-ex99_1.htm"
+  },
+  {
+   "id": "S19",
+   "type": "媒体",
+   "title": "MarketBeat：Oracle Stock Falls 2.7% on Analyst Downgrade（2026-12-07）",
+   "url": "https://www.marketbeat.com/instant-alerts/price-oracle-nyse-orcl-stock-falls-27-on-analyst-downgrade-2026-12-07/",
+   "quote_kind": "搜索摘要",
+   "quote": "Shares fell 2.7% on Monday after Cantor Fitzgerald lowered their price target on the stock from $284.00 to $207.00. Cantor Fitzgerald currently has an overweight rating on the stock."
+  },
+  {
+   "id": "S20",
+   "type": "媒体",
+   "title": "GuruFocus：ORCL Price Target Lowered by Citigroup to $270",
+   "url": "https://www.gurufocus.com/news/9245628/orcl-price-target-lowered-by-citigroup-to-270",
+   "quote_kind": "搜索摘要",
+   "quote": "Citigroup cut its target to $270 from $330 on December 8 and kept a Buy rating."
+  },
+  {
+   "id": "S21",
+   "type": "媒体",
+   "title": "TIKR：RBC Just Cut Its Oracle Target From $165 to $100. Is the Bad News Priced In?",
+   "url": "https://www.tikr.com/blog/rbc-just-cut-its-oracle-target-from-165-to-100-is-the-bad-news-priced-in",
+   "quote_kind": "搜索摘要",
+   "quote": "RBC Capital cut its Oracle price target to $100 from $165 on December 8, 2026, and kept its Sector Perform rating. RBC blames lower peer multiples. On the same fiscal 2028 estimate, the stock trades at 8.8x, and RBC's $100 works out to 9.0x. Wall Street's average target has fallen from $336 a year ago to $236 as of Dec. 4."
+  },
+  {
+   "id": "S22",
+   "type": "媒体",
+   "title": "GuruFocus：ORCL Price Target Cut to $225 by Jefferies, Buy Rating Maintained",
+   "url": "https://www.gurufocus.com/news/9248566/orcl-price-target-cut-to-225-by-jefferies-buy-rating-maintained",
+   "quote_kind": "搜索摘要",
+   "quote": "Jefferies maintained a Buy rating and lowered its target to $225.00 from $290.00 on December 9."
+  },
+  {
+   "id": "S23",
+   "type": "媒体",
+   "title": "GuruFocus：ORCL Price Target Lowered by Oppenheimer to $225",
+   "url": "https://www.gurufocus.com/news/9248293/orcl-price-target-lowered-by-oppenheimer-to-225",
+   "quote_kind": "搜索摘要",
+   "quote": "Oppenheimer maintained an Outperform rating and lowered its target to $225.00 from $275.00 on December 9."
+  },
+  {
+   "id": "S24",
+   "type": "媒体",
+   "title": "price-target.com：Morgan Stanley Lowers Oracle Price Target to $180（2026-12-09）",
+   "url": "https://price-target.com/2026/12/09/180644/",
+   "quote_kind": "搜索摘要",
+   "quote": "Morgan Stanley cut its target from $210 to $180 on December 9, keeping an Equal-Weight rating."
+  },
+  {
+   "id": "S25",
+   "type": "媒体",
+   "title": "price-target.com：TD Cowen Lowers Oracle Price Target to $180（2026-12-10）",
+   "url": "https://price-target.com/2026/12/10/180675/",
+   "quote_kind": "搜索摘要",
+   "quote": "TD Cowen reduced its target to $180 from $240 on Dec 10, 2026, keeping a Buy rating."
+  },
+  {
+   "id": "S26",
+   "type": "媒体",
+   "title": "TIKR：Mizuho Cut Its Oracle Target to $250 From $320. It Still Sees 158% Upside",
+   "url": "https://www.tikr.com/blog/mizuho-cut-its-oracle-target-to-250-from-320-it-still-sees-158-upside",
+   "quote_kind": "搜索摘要",
+   "quote": "Mizuho cut its Oracle price target to $250 from $320 and kept an Outperform rating on Dec. 11. Siti Panigrahi blamed falling valuations across Oracle's peers, and he still expects a beat on Dec. 14 as new capacity speeds up cloud infrastructure growth. Earnings estimates have held steady. $250 is about 23x fiscal 2028 EPS, against about 9x today on the same earnings."
+  },
+  {
+   "id": "S27",
+   "type": "媒体",
+   "title": "Capacity：$165bn Project Jupiter: What Oracle's force majeure notice means for AI data centre risk",
+   "url": "https://capacityglobal.com/news/165bn-project-jupiter-what-oracles-force-majeure-notice-means-for-ai-data-centre-risk/",
+   "quote_kind": "搜索摘要",
+   "quote": "Oracle is seeking to defer payments if the data center misses its 2028 start; a power-related force majeure event could secure a three-year rent delay. Project Jupiter remains on our planned schedule, Oracle said. Force-majeure notices are commonplace in developments of this scale; they do not, by themselves, establish a project delay."
+  },
+  {
+   "id": "S28",
+   "type": "媒体",
+   "title": "TechCrunch：Oracle sends force majeure notice on its New Mexico Stargate data center（2026-09-24）",
+   "url": "https://techcrunch.com/2026/09/24/oracle-sends-force-majeure-notice-on-its-new-mexico-stargate-data-center/",
+   "quote_kind": "标题",
+   "quote": "Oracle sends force majeure notice on its New Mexico Stargate data center"
+  },
+  {
+   "id": "S29",
+   "type": "媒体",
+   "title": "富途：One Chart Preview — Oracle's earnings report to be released",
+   "url": "https://news.futunn.com/en/post/1007001857/one-chart-preview-oracle-s-earnings-report-to-be-released",
+   "quote_kind": "搜索摘要",
+   "quote": "Cloud revenue is the most closely watched metric, with the market forecasts at $13.39 billion, up 67.9% year over year."
+  },
+  {
+   "id": "S30",
+   "type": "媒体",
+   "title": "Chip Dispatch：Oracle Earnings Preview: 15% Stock Swing Expected",
+   "url": "https://chipdispatch.com/articles/oracle-braces-for-biggest-earnings-swing",
+   "quote_kind": "搜索摘要",
+   "quote": "Options markets expect Oracle shares to move about 15 percent after fiscal Q2 2027 results, the largest implied swing for the stock since 2011."
   }
  ],
- "summary_zh": "甲骨文 12 月 14 日美股盘后公布 2027 财年第二季度财报。上次财报以来股价下跌 {{W.ORCL|abs}}，标普 500 下跌 {{W.GSPC|abs}}，而公司指引一直没变：市场定价的重点已经从增长速度转向资金风险。窗口期内，公司在投资者日给出到 2030 财年的额外融资上限 {{ID.cap}}，一周后就增发股票、发行债券把额度用完，新债票息 {{OF.rate_min}} 到 {{OF.rate_max}}；纽约州法院让债券持有人诉讼继续审理；OpenAI 收入低于计划的报道让股价单日下跌 {{M.r_dec4|abs}}；信用违约互换创纪录。按上季的速度，扣除客户预付后每季度资金缺口约 {{Q1.fcf_ex_pos}}，11 月这笔融资只够覆盖约 {{X.cover_q}} 个季度。一致预期落在指引区间内，收入达标本身不太会决定股价。真正要看的是三件事：RPO（已签未确认的合同收入）还在不在涨、OpenAI 以外的客户占多少；额度用完后资本开支高峰靠什么钱撑（供应商融资、客户自带硬件、客户预付）；数据中心交付和利润率能不能跟上。期权隐含财报后波动约 {{O.implied}}，高于过去八次的平均 {{O.hist_mean}}。文末列出三条可检验的判断。"
+ "summary_zh": "甲骨文 12 月 14 日美股盘后公布 2027 财年第二季度财报。上次财报以来股价下跌 {{W.ORCL|abs}}，标普 500 下跌 {{W.GSPC|abs}}，而公司指引一直没变：市场定价的重点已经从增长速度转向资金风险。窗口期内，公司在投资者日给出到 2030 财年的额外融资上限 {{ID.cap}}，一周后就增发股票、发行债券把额度用完，新债票息 {{OF.rate_min}} 到 {{OF.rate_max}}；纽约州法院让债券持有人诉讼继续审理；OpenAI 收入低于计划的报道让股价单日下跌 {{M.r_dec4|abs}}；信用违约互换创纪录。按上季的速度，扣除客户预付后每季度资金缺口约 {{Q1.fcf_ex_pos}}，11 月这笔融资只够覆盖约 {{X.cover_q}} 个季度。一致预期落在指引区间内，收入达标本身不太会决定股价。真正要看的是三件事：RPO（已签未确认的合同收入）还在不在涨、OpenAI 以外的客户占多少；额度用完后资本开支高峰靠什么钱撑（供应商融资、客户自带硬件、客户预付）；数据中心交付和利润率能不能跟上。期权隐含财报后波动约 {{O.implied}}，高于过去八次的平均 {{O.hist_mean}}。机构方面，{{REC.total}} 位分析师里 {{REC.buy_share}} 给买入，目标价中位数 {{AT.median}}，比现价高 {{AT.median_up|abs}}；但财报前一周媒体报道的八家机构全部下调了目标价，且下调理由都是估值倍数而不是盈利预测。卖方和市场的分歧在于给多少倍估值。文末列出三条可检验的判断。"
 }

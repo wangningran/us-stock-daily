@@ -264,6 +264,29 @@ add("O.implied_usd", "期权隐含波动折合每股", facts["M.close"]["value"]
 add("X.rev_q1_to_c", "本季收入一致预期较上季增加", facts["C.rev"]["value"] - facts["Q1.rev"]["value"], "usd_yi", "计算", "", decimals=1)
 add("X.capex_x", "上季资本开支是一年前同季的倍数", facts["Q1.capex"]["value"] / facts["H.fy26q1.capex"]["value"], "x", "计算", "", decimals=1)
 
+# ---------------------------------------------------------------- 卖方评级与目标价（雅虎）
+tk = yf.Ticker("ORCL")
+apt = tk.analyst_price_targets
+aurl = "https://finance.yahoo.com/quote/ORCL/analysis"
+for k, lab in (("mean", "平均"), ("median", "中位数"), ("high", "最高"), ("low", "最低")):
+    add(f"AT.{k}", f"卖方目标价{lab}（雅虎）", apt[k], "usd", Y, aurl, decimals=0 if k != "mean" else 0)
+    add(f"AT.{k}_up", f"卖方目标价{lab}相对现价", (apt[k] / facts["M.close"]["value"] - 1) * 100, "pct", "计算", "", decimals=0)
+rs = tk.recommendations_summary.set_index("period").loc["0m"]
+for k, lab in (("strongBuy", "强烈买入"), ("buy", "买入"), ("hold", "持有"), ("sell", "卖出"), ("strongSell", "强烈卖出")):
+    add(f"REC.{k}", f"评级为{lab}的分析师数（雅虎）", rs[k], "count", Y, aurl, decimals=0)
+tot = sum(int(rs[k]) for k in ("strongBuy", "buy", "hold", "sell", "strongSell"))
+add("REC.total", "给出评级的分析师总数（雅虎）", tot, "count", Y, aurl, decimals=0)
+add("REC.buy_share", "买入及强烈买入占比", (rs["strongBuy"] + rs["buy"]) / tot * 100, "pct_plain", "计算", "", decimals=0)
+ud = tk.upgrades_downgrades.reset_index()
+ud = ud[(ud.GradeDate >= LAST_EARN) & (ud.GradeDate <= ASOF + " 23:59")].sort_values("GradeDate")
+AR = []
+for i, r in enumerate(ud.itertuples()):
+    add(f"AR.{i}.to", f"{r.Firm} {r.GradeDate:%Y-%m-%d} 目标价", r.currentPriceTarget, "usd", Y, aurl, decimals=0)
+    add(f"AR.{i}.from", f"{r.Firm} 此前目标价", r.priorPriceTarget, "usd", Y, aurl, decimals=0)
+    add(f"AR.{i}.chg", f"{r.Firm} 目标价调整幅度", (r.currentPriceTarget / r.priorPriceTarget - 1) * 100 if r.priorPriceTarget else 0, "pct", "计算", "", decimals=0)
+    AR.append({"i": i, "date": f"{r.GradeDate:%Y-%m-%d}", "firm": r.Firm, "grade": r.ToGrade, "from_grade": r.FromGrade, "action": r.priceTargetAction})
+(HERE / "analyst_actions.json").write_text(json.dumps(AR, ensure_ascii=False, indent=1))
+
 # 美联储（日报事实库）
 day = json.loads((ROOT / "data" / ASOF / "facts.json").read_text())["facts"]
 for k in ("FED.target_lo", "FED.target_hi", "FED.last_move_bp", "FED.m1.prob", "FED.m4.cum_bp"):
