@@ -81,6 +81,8 @@ add("R.nonai", "本季非 AI 半导体收入", semi / 100 - facts["R.ai"]["value
     how="半导体业务收入 − AI 半导体收入")
 rev_q4, rev_q3, rev_q4p = grab("q4", rf"Revenue \$ ({N}) \$ ({N}) \$ ({N}) \$ {N} \$ {N} Cost of revenue", 3)
 add("R.rev", "本季收入", rev_q4 / 100, "usd_yi", *q("q4"), decimals=1)
+add("R.rev_q3", "上季收入（表格精确值）", rev_q3 / 100, "usd_yi", *q("q4"), decimals=1)
+add("R.rev_p", "去年同期收入（表格精确值）", rev_q4p / 100, "usd_yi", *q("q4"), decimals=1)
 cor_q4, cor_q3, cor_q4p = grab("q4", rf"Cost of revenue: Cost of revenue ({N}) ({N}) ({N}) ", 3)
 for k, rv, cr, nm in (("q4", rev_q4, cor_q4, "本季"), ("q3", rev_q3, cor_q3, "上季"), ("q4p", rev_q4p, cor_q4p, "去年同期")):
     add(f"GM.{k}", f"{nm}毛利率（不含无形资产摊销和重组费用）", (1 - cr / rv) * 100, "pct_plain", *q("q4"), decimals=1,
@@ -276,8 +278,8 @@ for r_ in (0, 20, 40, 60):
     loss = max(0.0, facts["BK.oct_pct"]["value"] / 100 - r_ / 100) * lease
     add(f"ST.loss{r_}", f"残值率 {r_}% 时的担保损失", loss, "usd_yi", "计算", "", decimals=0,
         how=f"(72.5% − {r_}%) × 租赁未偿金额")
-    add(f"ST.fcf{r_}", f"残值率 {r_}% 时损失占 2026 财年自由现金流", loss / (fcf26 / 100) * 100, "pct_plain", "计算", "", decimals=0)
-    add(f"ST.cash{r_}", f"残值率 {r_}% 时损失占本季末现金", loss / facts["BS.cash"]["value"] * 100, "pct_plain", "计算", "", decimals=0)
+    add(f"ST.fcf{r_}", f"担保损失 ÷ 2026 财年自由现金流（残值假设 {r_}%）", loss / (fcf26 / 100) * 100, "pct_plain", "计算", "", decimals=0)
+    add(f"ST.cash{r_}", f"担保损失 ÷ 本季末现金（残值假设 {r_}%）", loss / facts["BS.cash"]["value"] * 100, "pct_plain", "计算", "", decimals=0)
 
 # ---- 五、同业估值（雅虎一致预期；统一取约对应 2027 日历年的财年）
 PEERS = {"AVGO": ("博通", "0y", "2027 财年（至 2027 年 11 月）"), "NVDA": ("英伟达", "+1y", "2028 财年（至 2028 年 1 月）"),
@@ -324,8 +326,107 @@ add("HC.ai_share", "博通第三季度 AI 收入 ÷ 四家云厂商同期资本�
 
 (HERE / "analyst_actions.json").write_text(json.dumps(AR, ensure_ascii=False, indent=1))
 
+
+# ================================================================ 口径元数据（供 basis.py 检验）
+PERIOD = [  # (id 正则, 统计期)；按顺序匹配第一条
+    (r"^R\.(rev_q3)$", "FY26Q3"), (r"^R\.rev_p$", "FY25Q4"), (r"^R\.(div|div_g|buyback)$", None),
+    (r"^R\.", "FY26Q4"), (r"^G\.", "FY27Q1"), (r"^P\.(rev_guide|ai_guide)$", "FY26Q4"), (r"^P\.", "FY26Q3"),
+    (r"\.q4p$|^CF\.q4p\.", "FY25Q4"), (r"^GM\.q4$|^CF\.q4\.|_q4$", "FY26Q4"), (r"^GM\.q3$|^CF\.q3\.|^WC\..*_q3$", "FY26Q3"),
+    (r"^BS\.(ar|inv|dso|cash)$", "FY26Q4"), (r"^BS\.(ar_p|inv_p|dso_p)$", "FY25Q4"),
+    (r"^H\.fy26q(\d)\.", lambda m: f"FY26Q{m.group(1)}"), (r"^T\.(ai_fy26|avg_beat)$|^ST\.fcf26$", "FY26"),
+    (r"^(CC|SG)\..*_q3p$", "FY25Q3"), (r"^(CC|SG)\..*_q3$|^SG\.soft_(share|rev_share)$", "FY26Q3"),
+    (r"^HC\.\w+\.p$|^HC\.sum_p$", "CY25Q3"), (r"^HC\.(MSFT|GOOGL|META|AMZN|sum)$", "CY26Q3"),
+]
+for fid, f in facts.items():
+    for rx, p in PERIOD:
+        m = re.search(rx, fid)
+        if m:
+            f["period"] = p(m) if callable(p) else p
+            break
+    if not f.get("period"):
+        f.pop("period", None)
+KIND = {"yoy": r"^(R\.(rev_g|ai_g|soft_g|div_g)|G\.rev_g|HC\.\w+\.g|HC\.sum_g|X\.gm_chg|X\.ar_x)$", "qoq": r"^X\.(ai_qoq|gai_qoq)$"}
+for fid, f in facts.items():
+    for k, rx in KIND.items():
+        if re.search(rx, fid):
+            f["kind"] = k
+
+
+def calc(fid, expr, align="same", note=None):
+    facts[fid]["calc"] = {"expr": expr, "align": align, **({"note": note} if note else {})}
+
+
+calc("X.rev_vs_guide", "({R.rev}/{P.rev_guide}-1)*100")
+calc("X.ai_vs_guide", "({R.ai}/{P.ai_guide}-1)*100")
+calc("X.ai_qoq", "({R.ai}/{P.ai}-1)*100", "qoq")
+calc("X.gai_qoq", "({G.ai}/{R.ai}-1)*100", "qoq")
+calc("X.ai_share", "{R.ai}/{R.rev}*100")
+calc("X.gm_chg", "{GM.q4}-{GM.q4p}", "yoy")
+calc("X.ar_x", "{BS.ar}/{BS.ar_p}", "yoy")
+calc("R.nonai", "{R.semi}-{R.ai}")
+calc("BS.dso", "{BS.ar}/{R.rev}*91")
+calc("BS.dso_p", "{BS.ar_p}/{R.rev_p}*91")
+calc("CF.q4.fcf_m", "{CF.q4.fcf}/{R.rev}*100")
+calc("CF.q3.fcf_m", "{CF.q3.fcf}/{R.rev_q3}*100")
+calc("CF.q4p.fcf_m", "{CF.q4p.fcf}/{R.rev_p}*100")
+calc("BK.oct_x_cash", "{BK.oct_max}/{BS.cash}")
+for k in ("fy26q1", "fy26q2", "fy26q3", "fy26q4"):
+    calc(f"H.{k}.ai_beat", f"({{H.{k}.ai}}/{{H.{k}.ai_g}}-1)*100")
+    calc(f"H.{k}.rev_beat", f"({{H.{k}.rev}}/{{H.{k}.rev_g}}-1)*100")
+calc("T.ai_fy26", "{H.fy26q1.ai}+{H.fy26q2.ai}+{H.fy26q3.ai}+{H.fy26q4.ai}", "span")
+calc("T.fy27_g", "(1250/{T.ai_fy26}-1)*100")
+calc("T.rest", "1250-{G.ai}")
+calc("T.rest_avg", "{T.rest}/3")
+calc("T.rest_vs_q1", "({T.rest_avg}/{G.ai}-1)*100")
+calc("T.q4_27", "{G.ai}*(1+{T.qoq}/100)**3")
+calc("T.avg_beat", "({H.fy26q1.ai_beat}+{H.fy26q2.ai_beat}+{H.fy26q3.ai_beat}+{H.fy26q4.ai_beat})/4", "span")
+calc("ST.lease", "{BK.oct_max}/({BK.oct_pct}/100)")
+for r_ in (0, 20, 40, 60):
+    calc(f"ST.loss{r_}", f"max(0,{{BK.oct_pct}}/100-{{A.r{r_}}}/100)*{{ST.lease}}")
+    calc(f"ST.fcf{r_}", f"{{ST.loss{r_}}}/{{ST.fcf26}}*100")
+    calc(f"ST.cash{r_}", f"{{ST.loss{r_}}}/{{BS.cash}}*100")
+for s_ in ("MSFT", "GOOGL", "META", "AMZN"):
+    calc(f"HC.{s_}.g", f"({{HC.{s_}}}/{{HC.{s_}.p}}-1)*100", "yoy")
+calc("HC.sum", "{HC.MSFT}+{HC.GOOGL}+{HC.META}+{HC.AMZN}")
+calc("HC.sum_p", "{HC.MSFT.p}+{HC.GOOGL.p}+{HC.META.p}+{HC.AMZN.p}")
+calc("HC.sum_g", "({HC.sum}/{HC.sum_p}-1)*100", "yoy")
+calc("HC.ai_share", "{H.fy26q3.ai}/{HC.sum}*100", "mixed", "博通财年第三季度（5—7 月）与自然年三季度（7—9 月）统计期错开一个月")
+calc("X.rel_smh", "{W.AVGO}-{W.SMH}")
+calc("X.rel_e2", "{E2.AVGO}-{E2.SMH}")
+calc("X.pe_fy27", "{M.close}/{C.eps_0y}")
+calc("X.pe_fy28", "{M.close}/{C.eps_1y}")
+for per in ("0q", "0y"):
+    calc(f"C.eps_{per}_rev", f"({{C.eps_{per}}}/{{C.eps_{per}_7d}}-1)*100")
+for k in ("mean", "median", "high", "low"):
+    calc(f"AT.{k}_up", f"({{AT.{k}}}/{{M.close}}-1)*100")
+for k in ("low", "median", "high"):
+    calc(f"VX.{k}", f"{{AT.{k}}}/{{C.eps_1y}}")
+for ek, ef in (("m20", 0.8), ("base", 1.0), ("p10", 1.1)):
+    for m_ in (11, 14, 17):
+        calc(f"VS.{ek}.{m_}", f"{{C.eps_1y}}*{ef}*{{A.m{m_}}}")
+        calc(f"VS.{ek}.{m_}.up", f"({{VS.{ek}.{m_}}}/{{M.close}}-1)*100")
+calc("PV.AVGO.g28", "({C.eps_1y}/{C.eps_0y}-1)*100")
+
+# 恒等式与双源核对
+fcf_stated = grab("q4", rf"Free cash flow \$ ({N})")[0] / 100
+yq = yf.Ticker("AVGO")
+yi, ycf = yq.quarterly_income_stmt, yq.quarterly_cashflow
+yi.columns = ycf.columns = [f"{c:%Y-%m}" for c in yi.columns]
+yc = "2026-07"  # 雅虎季度报表最新一列 = 2026 财年第三季度（截至 8 月 2 日）
+CHECKS = [
+    {"desc": "半导体 + 软件 = 总收入", "lhs": "{R.semi}+{R.soft}", "rhs": "{R.rev}", "tol": 0.02, "source": "业绩公告"},
+    {"desc": "计算的本季自由现金流 = 公告列示的自由现金流", "lhs": "{CF.q4.fcf}", "rhs": str(fcf_stated), "tol": 0.02, "source": "业绩公告"},
+    {"desc": "公告文字中的本季收入 = 表格收入", "lhs": "{H.fy26q4.rev}", "rhs": "{R.rev}", "tol_pct": 0.3, "source": "业绩公告文字与表格"},
+    {"desc": "上季 AI 收入：上季公告 = 本季公告引用", "lhs": "{H.fy26q3.ai}", "rhs": "{P.ai}", "tol": 0.01, "source": "两份业绩公告"},
+    {"desc": "本季收入同比增速：公告值 = 按表格计算", "lhs": "{R.rev_g}", "rhs": "({R.rev}/{R.rev_p}-1)*100", "tol": 0.6, "source": "业绩公告"},
+    {"desc": "下季收入指引同比增速：公告值 = 按上年同季实际计算", "lhs": "{G.rev_g}", "rhs": "({G.rev}/{H.fy26q1.rev}-1)*100", "tol": 1.0, "source": "业绩公告"},
+    {"desc": "双源：上季收入（公告 vs 雅虎季度利润表）", "lhs": "{R.rev_q3}", "rhs": str(yi.loc["Operating Revenue", yc] / 1e8), "tol_pct": 0.1, "source": Y},
+    {"desc": "双源：上季经营现金流（公告 vs 雅虎）", "lhs": "{CF.q3.ocf}", "rhs": str(ycf.loc["Operating Cash Flow", yc] / 1e8), "tol_pct": 0.1, "source": Y},
+    {"desc": "双源：上季自由现金流（公告 vs 雅虎）", "lhs": "{CF.q3.fcf}", "rhs": str(ycf.loc["Free Cash Flow", yc] / 1e8), "tol_pct": 0.1, "source": Y},
+]
+
 (HERE / "facts.json").write_text(json.dumps({"asof": ASOF, "fetched_at": NOW, "facts": facts,
-                                            "coverage": {"雅虎机构评级变动表": {"last": AR[-1]["date"], "max_gap_days": 14}}},
+                                            "checks": CHECKS, "coverage": {"雅虎机构评级变动表": {"last": AR[-1]["date"], "max_gap_days": 14}}},
                                            ensure_ascii=False, indent=1))
 print(f"[build] {len(facts)} 条事实")
 for k, v in facts.items():

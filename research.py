@@ -228,7 +228,10 @@ def build_html(d: Path, v: dict, vr: dict, sc: dict) -> str:
             f"<li>事实库 {len(F['facts'])} 条：公告数字由程序按表格标签从 SEC 公告原文抓取，行情与一致预期来自雅虎财经，派生数字在取数脚本中计算（见 build.py）。正文引用事实 {v['tokens']} 处，全部由程序填数。</li>"
             f"<li>引用来源的句子 {len(vr['cited'])} 句：对照公司公告原文已核 {c['一手已核']} 句，与媒体原文片段一致 {c['引文一致']} 句，定性陈述 {c['定性陈述']} 句，找不到 {c['原文未找到']} 句。</li>"
             f"<li>发布前自查（自动）：渲染错误、书面语规范、“未查到”须有覆盖整个窗口期（{html.escape(N.get('window', {}).get('start', ''))} 至 {html.escape(N.get('window', {}).get('end', ''))}）的检索记录、概括性表述须有依据、数据集时效。阻断项 {len(sc['blocking'])} 处，提示 {len(sc['warnings'])} 处；检索记录见 search_log.json。</li>"
-            "<li>标签：<span class='tag fact'>事实</span>可核对的数据或公告；<span class='tag view'>解读</span>机构或媒体观点，必有来源；<span class='tag ours'>本报判断</span>本报推断，写成日后可检验的句子。</li>"
+            + (f"<li>口径检验（自动）：{sc['basis']['标注统计期']} 条事实标注统计期，{sc['basis']['带算式的派生数字']} 个派生数字按算式重算，"
+               f"{sc['basis']['恒等式与双源核对']} 项恒等式与双源核对（公告与雅虎财务报表）；同时检查同比与环比用语、财年与自然年口径披露、表头期间与数字是否一致。</li>"
+               if sc.get('basis', {}).get('标注统计期') else "")
+            + "<li>标签：<span class='tag fact'>事实</span>可核对的数据或公告；<span class='tag view'>解读</span>机构或媒体观点，必有来源；<span class='tag ours'>本报判断</span>本报推断，写成日后可检验的句子。</li>"
             "<li>本报告为研究样本，仅做信息整理与分析，不构成投资建议。</li></ul></footer>")
     css = R.CSS + EXTRA_CSS + C.brand_css()
     page = (f"<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"

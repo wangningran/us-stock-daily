@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-11",
- "fetched_at": "2026-12-13T20:08:11+00:00",
+ "fetched_at": "2026-12-13T20:13:27+00:00",
  "facts": {
   "R.rev_g": {
    "id": "R.rev_g",
@@ -12,8 +12,10 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：for the fourth quarter, up (\\d+) percent"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：for the fourth quarter, up (\\d+) percent",
+   "period": "FY26Q4",
+   "kind": "yoy"
   },
   "R.ai": {
    "id": "R.ai",
@@ -25,8 +27,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：AI semiconductor revenue of \\$(\\d+(?:\\.\\d+)?) billion increa"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：AI semiconductor revenue of \\$(\\d+(?:\\.\\d+)?) billion increa",
+   "period": "FY26Q4"
   },
   "R.ai_g": {
    "id": "R.ai_g",
@@ -38,8 +41,10 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：AI semiconductor revenue of \\$[\\d.]+ billion increased (\\d+)"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：AI semiconductor revenue of \\$[\\d.]+ billion increased (\\d+)",
+   "period": "FY26Q4",
+   "kind": "yoy"
   },
   "R.eps": {
    "id": "R.eps",
@@ -51,8 +56,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：Non-GAAP diluted EPS of \\$(\\d+(?:\\.\\d+)?) for the fourth qua"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：Non-GAAP diluted EPS of \\$(\\d+(?:\\.\\d+)?) for the fourth qua",
+   "period": "FY26Q4"
   },
   "R.semi": {
    "id": "R.semi",
@@ -64,8 +70,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26Q4"
   },
   "R.soft": {
    "id": "R.soft",
@@ -77,8 +84,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26Q4"
   },
   "R.soft_g": {
    "id": "R.soft_g",
@@ -90,8 +98,10 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：Infrastructure software \\(?[\\d,]+(?:\\.\\d+)? ?\\)? \\d+ \\(?[\\d,"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：Infrastructure software \\(?[\\d,]+(?:\\.\\d+)? ?\\)? \\d+ \\(?[\\d,",
+   "period": "FY26Q4",
+   "kind": "yoy"
   },
   "R.nonai": {
    "id": "R.nonai",
@@ -103,8 +113,13 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "半导体业务收入 − AI 半导体收入"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "半导体业务收入 − AI 半导体收入",
+   "period": "FY26Q4",
+   "calc": {
+    "expr": "{R.semi}-{R.ai}",
+    "align": "same"
+   }
   },
   "R.rev": {
    "id": "R.rev",
@@ -116,8 +131,37 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26Q4"
+  },
+  "R.rev_q3": {
+   "id": "R.rev_q3",
+   "label": "上季收入（表格精确值）",
+   "value": 295.91,
+   "unit": "usd_yi",
+   "decimals": 1,
+   "symbol": "AVGO",
+   "date": "2026-12-11",
+   "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
+   "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26Q3"
+  },
+  "R.rev_p": {
+   "id": "R.rev_p",
+   "label": "去年同期收入（表格精确值）",
+   "value": 180.15,
+   "unit": "usd_yi",
+   "decimals": 1,
+   "symbol": "AVGO",
+   "date": "2026-12-11",
+   "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
+   "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY25Q4"
   },
   "GM.q4": {
    "id": "GM.q4",
@@ -129,8 +173,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "1 − 营业成本（不含收购无形资产摊销、重组费用）÷ 收入"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "1 − 营业成本（不含收购无形资产摊销、重组费用）÷ 收入",
+   "period": "FY26Q4"
   },
   "GM.q3": {
    "id": "GM.q3",
@@ -142,8 +187,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "1 − 营业成本（不含收购无形资产摊销、重组费用）÷ 收入"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "1 − 营业成本（不含收购无形资产摊销、重组费用）÷ 收入",
+   "period": "FY26Q3"
   },
   "GM.q4p": {
    "id": "GM.q4p",
@@ -155,8 +201,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "1 − 营业成本（不含收购无形资产摊销、重组费用）÷ 收入"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "1 − 营业成本（不含收购无形资产摊销、重组费用）÷ 收入",
+   "period": "FY25Q4"
   },
   "R.opm": {
    "id": "R.opm",
@@ -168,8 +215,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26Q4"
   },
   "CF.q4.ocf": {
    "id": "CF.q4.ocf",
@@ -181,8 +229,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26Q4"
   },
   "CF.q4.fcf": {
    "id": "CF.q4.fcf",
@@ -194,8 +243,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26Q4"
   },
   "CF.q4.fcf_m": {
    "id": "CF.q4.fcf_m",
@@ -207,8 +257,13 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26Q4",
+   "calc": {
+    "expr": "{CF.q4.fcf}/{R.rev}*100",
+    "align": "same"
+   }
   },
   "CF.q3.ocf": {
    "id": "CF.q3.ocf",
@@ -220,8 +275,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26Q3"
   },
   "CF.q3.fcf": {
    "id": "CF.q3.fcf",
@@ -233,8 +289,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26Q3"
   },
   "CF.q3.fcf_m": {
    "id": "CF.q3.fcf_m",
@@ -246,8 +303,13 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26Q3",
+   "calc": {
+    "expr": "{CF.q3.fcf}/{R.rev_q3}*100",
+    "align": "same"
+   }
   },
   "CF.q4p.ocf": {
    "id": "CF.q4p.ocf",
@@ -259,8 +321,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY25Q4"
   },
   "CF.q4p.fcf": {
    "id": "CF.q4p.fcf",
@@ -272,8 +335,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY25Q4"
   },
   "CF.q4p.fcf_m": {
    "id": "CF.q4p.fcf_m",
@@ -285,8 +349,13 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY25Q4",
+   "calc": {
+    "expr": "{CF.q4p.fcf}/{R.rev_p}*100",
+    "align": "same"
+   }
   },
   "WC.ar_chg_q4": {
    "id": "WC.ar_chg_q4",
@@ -298,8 +367,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26Q4"
   },
   "WC.ar_chg_q3": {
    "id": "WC.ar_chg_q3",
@@ -311,8 +381,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26Q3"
   },
   "WC.inv_chg_q4": {
    "id": "WC.inv_chg_q4",
@@ -324,8 +395,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26Q4"
   },
   "BS.ar": {
    "id": "BS.ar",
@@ -337,8 +409,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26Q4"
   },
   "BS.ar_p": {
    "id": "BS.ar_p",
@@ -350,8 +423,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY25Q4"
   },
   "BS.inv": {
    "id": "BS.inv",
@@ -363,8 +437,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26Q4"
   },
   "BS.inv_p": {
    "id": "BS.inv_p",
@@ -376,8 +451,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY25Q4"
   },
   "BS.dso": {
    "id": "BS.dso",
@@ -389,8 +465,13 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "期末应收账款 ÷ 季度收入 × 91"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "期末应收账款 ÷ 季度收入 × 91",
+   "period": "FY26Q4",
+   "calc": {
+    "expr": "{BS.ar}/{R.rev}*91",
+    "align": "same"
+   }
   },
   "BS.dso_p": {
    "id": "BS.dso_p",
@@ -402,8 +483,13 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY25Q4",
+   "calc": {
+    "expr": "{BS.ar_p}/{R.rev_p}*91",
+    "align": "same"
+   }
   },
   "BS.cash": {
    "id": "BS.cash",
@@ -415,8 +501,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：cash and cash equivalents at the end of the fiscal quarter w"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：cash and cash equivalents at the end of the fiscal quarter w",
+   "period": "FY26Q4"
   },
   "R.div": {
    "id": "R.div",
@@ -428,7 +515,7 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": "公告原文抓取：to \\$(\\d+(?:\\.\\d+)?) per share"
   },
   "R.div_g": {
@@ -441,8 +528,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：dividend increased by (\\d+) percent"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：dividend increased by (\\d+) percent",
+   "kind": "yoy"
   },
   "R.buyback": {
    "id": "R.buyback",
@@ -454,7 +542,7 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": "公告原文抓取：share repurchases of up to \\$(\\d+) billion"
   },
   "G.rev": {
@@ -467,8 +555,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：revenue guidance of approximately \\$(\\d+(?:\\.\\d+)?) billion,"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：revenue guidance of approximately \\$(\\d+(?:\\.\\d+)?) billion,",
+   "period": "FY27Q1"
   },
   "G.rev_g": {
    "id": "G.rev_g",
@@ -480,8 +569,10 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：an increase of (\\d+) percent from the prior year period • Fi"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：an increase of (\\d+) percent from the prior year period • Fi",
+   "period": "FY27Q1",
+   "kind": "yoy"
   },
   "G.ai": {
    "id": "G.ai",
@@ -493,8 +584,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：we expect AI semiconductor revenue of \\$(\\d+(?:\\.\\d+)?) bill"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：we expect AI semiconductor revenue of \\$(\\d+(?:\\.\\d+)?) bill",
+   "period": "FY27Q1"
   },
   "G.opm": {
    "id": "G.opm",
@@ -506,8 +598,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：operating income guidance of approximately (\\d+) percent"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：operating income guidance of approximately (\\d+) percent",
+   "period": "FY27Q1"
   },
   "P.rev_guide": {
    "id": "P.rev_guide",
@@ -519,8 +612,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第三季度业绩公告（2026-09-02）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000076/avgo-08022026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：Fourth quarter fiscal year 2026 revenue guidance of approxim"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：Fourth quarter fiscal year 2026 revenue guidance of approxim",
+   "period": "FY26Q4"
   },
   "P.ai_guide": {
    "id": "P.ai_guide",
@@ -532,8 +626,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第三季度业绩公告（2026-09-02）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000076/avgo-08022026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：expect AI semiconductor revenue to accelerate to \\$(\\d+(?:\\."
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：expect AI semiconductor revenue to accelerate to \\$(\\d+(?:\\.",
+   "period": "FY26Q4"
   },
   "P.rev": {
    "id": "P.rev",
@@ -545,8 +640,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第三季度业绩公告（2026-09-02）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000076/avgo-08022026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：Revenue of \\$(\\d+(?:\\.\\d+)?) billion for the third quarter"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：Revenue of \\$(\\d+(?:\\.\\d+)?) billion for the third quarter",
+   "period": "FY26Q3"
   },
   "P.ai": {
    "id": "P.ai",
@@ -558,8 +654,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第三季度业绩公告（2026-09-02）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000076/avgo-08022026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：Q3 AI semiconductor revenue of \\$(\\d+(?:\\.\\d+)?) billion"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：Q3 AI semiconductor revenue of \\$(\\d+(?:\\.\\d+)?) billion",
+   "period": "FY26Q3"
   },
   "P.cash": {
    "id": "P.cash",
@@ -571,8 +668,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第三季度业绩公告（2026-09-02）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000076/avgo-08022026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：cash and cash equivalents at the end of the fiscal quarter w"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：cash and cash equivalents at the end of the fiscal quarter w",
+   "period": "FY26Q3"
   },
   "X.rev_vs_guide": {
    "id": "X.rev_vs_guide",
@@ -584,8 +682,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "({R.rev}/{P.rev_guide}-1)*100",
+    "align": "same"
+   }
   },
   "X.ai_vs_guide": {
    "id": "X.ai_vs_guide",
@@ -597,8 +699,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "({R.ai}/{P.ai_guide}-1)*100",
+    "align": "same"
+   }
   },
   "X.ai_qoq": {
    "id": "X.ai_qoq",
@@ -610,8 +716,13 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "kind": "qoq",
+   "calc": {
+    "expr": "({R.ai}/{P.ai}-1)*100",
+    "align": "qoq"
+   }
   },
   "X.gai_qoq": {
    "id": "X.gai_qoq",
@@ -623,8 +734,13 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "kind": "qoq",
+   "calc": {
+    "expr": "({G.ai}/{R.ai}-1)*100",
+    "align": "qoq"
+   }
   },
   "X.ai_share": {
    "id": "X.ai_share",
@@ -636,8 +752,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{R.ai}/{R.rev}*100",
+    "align": "same"
+   }
   },
   "X.gm_chg": {
    "id": "X.gm_chg",
@@ -649,8 +769,13 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "kind": "yoy",
+   "calc": {
+    "expr": "{GM.q4}-{GM.q4p}",
+    "align": "yoy"
+   }
   },
   "X.ar_x": {
    "id": "X.ar_x",
@@ -662,8 +787,13 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "kind": "yoy",
+   "calc": {
+    "expr": "{BS.ar}/{BS.ar_p}",
+    "align": "yoy"
+   }
   },
   "BK.q3_max": {
    "id": "BK.q3_max",
@@ -675,7 +805,7 @@
    "date": "2026-12-11",
    "source": "博通 10-Q 2026 财年第三季度（2026-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000080/avgo-20260802.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": "公告原文抓取：maximum potential liability under the Backstop upon the depl"
   },
   "BK.q3_pct": {
@@ -688,7 +818,7 @@
    "date": "2026-12-11",
    "source": "博通 10-Q 2026 财年第三季度（2026-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000080/avgo-20260802.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": "公告原文抓取：difference between (\\d+) ?% of the outstanding amounts owed"
   },
   "BK.notes": {
@@ -701,7 +831,7 @@
    "date": "2026-12-11",
    "source": "博通 10-Q 2026 财年第三季度（2026-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000080/avgo-20260802.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": "公告原文抓取：aggregate principal amount of \\$ ?(\\d+) billion"
   },
   "BK.oct_max": {
@@ -714,7 +844,7 @@
    "date": "2026-12-11",
    "source": "博通 8-K 设立 AI 机架租赁担保（2026-10-27）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000119312526434271/d148323d8k.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": "公告原文抓取：Backstop upon the deployment of the AI racks, on an undiscou"
   },
   "BK.oct_pct": {
@@ -727,7 +857,7 @@
    "date": "2026-12-11",
    "source": "博通 8-K 设立 AI 机架租赁担保（2026-10-27）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000119312526434271/d148323d8k.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": "公告原文抓取：difference between (\\d+(?:\\.\\d+)?)% of the outstanding amoun"
   },
   "BK.oct_x_cash": {
@@ -740,8 +870,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{BK.oct_max}/{BS.cash}",
+    "align": "same"
+   }
   },
   "W.AVGO": {
    "id": "W.AVGO",
@@ -753,7 +887,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "W0.AVGO": {
@@ -766,7 +900,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.AVGO.0903": {
@@ -779,7 +913,7 @@
    "date": "2026-09-03",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.AVGO.1105": {
@@ -792,7 +926,7 @@
    "date": "2026-11-05",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.AVGO.1120": {
@@ -805,7 +939,7 @@
    "date": "2026-11-20",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.AVGO.1204": {
@@ -818,7 +952,7 @@
    "date": "2026-12-04",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.AVGO.1210": {
@@ -831,7 +965,7 @@
    "date": "2026-12-10",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.AVGO.1211": {
@@ -844,7 +978,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "E2.AVGO": {
@@ -857,7 +991,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "W.NVDA": {
@@ -870,7 +1004,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "W0.NVDA": {
@@ -883,7 +1017,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.NVDA.0903": {
@@ -896,7 +1030,7 @@
    "date": "2026-09-03",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.NVDA.1105": {
@@ -909,7 +1043,7 @@
    "date": "2026-11-05",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.NVDA.1120": {
@@ -922,7 +1056,7 @@
    "date": "2026-11-20",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.NVDA.1204": {
@@ -935,7 +1069,7 @@
    "date": "2026-12-04",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.NVDA.1210": {
@@ -948,7 +1082,7 @@
    "date": "2026-12-10",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.NVDA.1211": {
@@ -961,7 +1095,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "E2.NVDA": {
@@ -974,7 +1108,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "W.MRVL": {
@@ -987,7 +1121,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "W0.MRVL": {
@@ -1000,7 +1134,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.MRVL.0903": {
@@ -1013,7 +1147,7 @@
    "date": "2026-09-03",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.MRVL.1105": {
@@ -1026,7 +1160,7 @@
    "date": "2026-11-05",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.MRVL.1120": {
@@ -1039,7 +1173,7 @@
    "date": "2026-11-20",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.MRVL.1204": {
@@ -1052,7 +1186,7 @@
    "date": "2026-12-04",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.MRVL.1210": {
@@ -1065,7 +1199,7 @@
    "date": "2026-12-10",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.MRVL.1211": {
@@ -1078,7 +1212,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "E2.MRVL": {
@@ -1091,7 +1225,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "W.SMH": {
@@ -1104,7 +1238,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "W0.SMH": {
@@ -1117,7 +1251,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.SMH.0903": {
@@ -1130,7 +1264,7 @@
    "date": "2026-09-03",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.SMH.1105": {
@@ -1143,7 +1277,7 @@
    "date": "2026-11-05",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.SMH.1120": {
@@ -1156,7 +1290,7 @@
    "date": "2026-11-20",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.SMH.1204": {
@@ -1169,7 +1303,7 @@
    "date": "2026-12-04",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.SMH.1210": {
@@ -1182,7 +1316,7 @@
    "date": "2026-12-10",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.SMH.1211": {
@@ -1195,7 +1329,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "E2.SMH": {
@@ -1208,7 +1342,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "W.GSPC": {
@@ -1221,7 +1355,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "W0.GSPC": {
@@ -1234,7 +1368,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.GSPC.0903": {
@@ -1247,7 +1381,7 @@
    "date": "2026-09-03",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.GSPC.1105": {
@@ -1260,7 +1394,7 @@
    "date": "2026-11-05",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.GSPC.1120": {
@@ -1273,7 +1407,7 @@
    "date": "2026-11-20",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.GSPC.1204": {
@@ -1286,7 +1420,7 @@
    "date": "2026-12-04",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.GSPC.1210": {
@@ -1299,7 +1433,7 @@
    "date": "2026-12-10",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.GSPC.1211": {
@@ -1312,7 +1446,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "E2.GSPC": {
@@ -1325,7 +1459,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "W.ORCL": {
@@ -1338,7 +1472,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "W0.ORCL": {
@@ -1351,7 +1485,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.ORCL.0903": {
@@ -1364,7 +1498,7 @@
    "date": "2026-09-03",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.ORCL.1105": {
@@ -1377,7 +1511,7 @@
    "date": "2026-11-05",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.ORCL.1120": {
@@ -1390,7 +1524,7 @@
    "date": "2026-11-20",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.ORCL.1204": {
@@ -1403,7 +1537,7 @@
    "date": "2026-12-04",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.ORCL.1210": {
@@ -1416,7 +1550,7 @@
    "date": "2026-12-10",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "D.ORCL.1211": {
@@ -1429,7 +1563,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "E2.ORCL": {
@@ -1442,7 +1576,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "M.close": {
@@ -1455,7 +1589,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "M.pre": {
@@ -1468,7 +1602,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "M.hi": {
@@ -1481,7 +1615,7 @@
    "date": "2026-10-07",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "M.lo": {
@@ -1494,7 +1628,7 @@
    "date": "2026-11-05",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "M.big_days": {
@@ -1507,7 +1641,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "X.rel_smh": {
@@ -1520,8 +1654,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{W.AVGO}-{W.SMH}",
+    "align": "same"
+   }
   },
   "X.rel_e2": {
    "id": "X.rel_e2",
@@ -1533,8 +1671,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{E2.AVGO}-{E2.SMH}",
+    "align": "same"
+   }
   },
   "M.off_hi": {
    "id": "M.off_hi",
@@ -1546,7 +1688,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/history",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "C.eps_0q": {
@@ -1559,7 +1701,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "C.eps_0q_7d": {
@@ -1572,7 +1714,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "C.eps_0q_rev": {
@@ -1585,8 +1727,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "({C.eps_0q}/{C.eps_0q_7d}-1)*100",
+    "align": "same"
+   }
   },
   "C.eps_0y": {
    "id": "C.eps_0y",
@@ -1598,7 +1744,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "C.eps_0y_7d": {
@@ -1611,7 +1757,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "C.eps_0y_rev": {
@@ -1624,8 +1770,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "({C.eps_0y}/{C.eps_0y_7d}-1)*100",
+    "align": "same"
+   }
   },
   "C.eps_1y": {
    "id": "C.eps_1y",
@@ -1637,7 +1787,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "X.pe_fy27": {
@@ -1650,8 +1800,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{M.close}/{C.eps_0y}",
+    "align": "same"
+   }
   },
   "X.pe_fy28": {
    "id": "X.pe_fy28",
@@ -1663,8 +1817,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{M.close}/{C.eps_1y}",
+    "align": "same"
+   }
   },
   "C.eps_q4_est": {
    "id": "C.eps_q4_est",
@@ -1676,7 +1834,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "C.eps_q4_sur": {
@@ -1689,7 +1847,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AT.mean": {
@@ -1702,7 +1860,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AT.mean_up": {
@@ -1715,8 +1873,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "({AT.mean}/{M.close}-1)*100",
+    "align": "same"
+   }
   },
   "AT.median": {
    "id": "AT.median",
@@ -1728,7 +1890,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AT.median_up": {
@@ -1741,8 +1903,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "({AT.median}/{M.close}-1)*100",
+    "align": "same"
+   }
   },
   "AT.high": {
    "id": "AT.high",
@@ -1754,7 +1920,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AT.high_up": {
@@ -1767,8 +1933,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "({AT.high}/{M.close}-1)*100",
+    "align": "same"
+   }
   },
   "AT.low": {
    "id": "AT.low",
@@ -1780,7 +1950,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AT.low_up": {
@@ -1793,8 +1963,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "({AT.low}/{M.close}-1)*100",
+    "align": "same"
+   }
   },
   "REC.total": {
    "id": "REC.total",
@@ -1806,7 +1980,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "REC.buy": {
@@ -1819,7 +1993,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "REC.hold": {
@@ -1832,7 +2006,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "REC.sell": {
@@ -1845,7 +2019,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "REC.total_3m": {
@@ -1858,7 +2032,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "REC.buy_3m": {
@@ -1871,7 +2045,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "REC.hold_3m": {
@@ -1884,7 +2058,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "REC.sell_3m": {
@@ -1897,7 +2071,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.0.to": {
@@ -1910,7 +2084,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.0.from": {
@@ -1923,7 +2097,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.1.to": {
@@ -1936,7 +2110,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.1.from": {
@@ -1949,7 +2123,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.2.to": {
@@ -1962,7 +2136,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.2.from": {
@@ -1975,7 +2149,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.3.to": {
@@ -1988,7 +2162,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.3.from": {
@@ -2001,7 +2175,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.4.to": {
@@ -2014,7 +2188,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.4.from": {
@@ -2027,7 +2201,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.5.to": {
@@ -2040,7 +2214,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.5.from": {
@@ -2053,7 +2227,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.6.to": {
@@ -2066,7 +2240,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.6.from": {
@@ -2079,7 +2253,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.7.to": {
@@ -2092,7 +2266,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.7.from": {
@@ -2105,7 +2279,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.8.to": {
@@ -2118,7 +2292,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.8.from": {
@@ -2131,7 +2305,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.9.to": {
@@ -2144,7 +2318,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.9.from": {
@@ -2157,7 +2331,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.10.to": {
@@ -2170,7 +2344,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.10.from": {
@@ -2183,7 +2357,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.11.to": {
@@ -2196,7 +2370,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.11.from": {
@@ -2209,7 +2383,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.12.to": {
@@ -2222,7 +2396,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.12.from": {
@@ -2235,7 +2409,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.13.to": {
@@ -2248,7 +2422,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.13.from": {
@@ -2261,7 +2435,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.14.to": {
@@ -2274,7 +2448,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.14.from": {
@@ -2287,7 +2461,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.15.to": {
@@ -2300,7 +2474,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.15.from": {
@@ -2313,7 +2487,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.16.to": {
@@ -2326,7 +2500,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.16.from": {
@@ -2339,7 +2513,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.17.to": {
@@ -2352,7 +2526,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "AR.17.from": {
@@ -2365,7 +2539,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "H.fy26q1.ai_g": {
@@ -2378,8 +2552,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2025 财年第四季度业绩公告（2025-12-11）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016825000116/avgo-11022025x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：expect AI semiconductor revenue to double year-over-year to "
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：expect AI semiconductor revenue to double year-over-year to ",
+   "period": "FY26Q1"
   },
   "H.fy26q1.ai": {
    "id": "H.fy26q1.ai",
@@ -2391,8 +2566,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第一季度业绩公告（2026-03-04）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000011/avgo-02012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：Q1 AI revenue of \\$(\\d+\\.\\d) billion"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：Q1 AI revenue of \\$(\\d+\\.\\d) billion",
+   "period": "FY26Q1"
   },
   "H.fy26q1.rev_g": {
    "id": "H.fy26q1.rev_g",
@@ -2404,8 +2580,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2025 财年第四季度业绩公告（2025-12-11）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016825000116/avgo-11022025x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：We forecast Q1.26 total revenue of \\$(\\d+\\.\\d) billion"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：We forecast Q1.26 total revenue of \\$(\\d+\\.\\d) billion",
+   "period": "FY26Q1"
   },
   "H.fy26q1.rev": {
    "id": "H.fy26q1.rev",
@@ -2417,8 +2594,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第一季度业绩公告（2026-03-04）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000011/avgo-02012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：Consolidated revenue grew \\d+% year-over-year to a record \\$"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：Consolidated revenue grew \\d+% year-over-year to a record \\$",
+   "period": "FY26Q1"
   },
   "H.fy26q1.ai_beat": {
    "id": "H.fy26q1.ai_beat",
@@ -2430,8 +2608,13 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26Q1",
+   "calc": {
+    "expr": "({H.fy26q1.ai}/{H.fy26q1.ai_g}-1)*100",
+    "align": "same"
+   }
   },
   "H.fy26q1.rev_beat": {
    "id": "H.fy26q1.rev_beat",
@@ -2443,8 +2626,13 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26Q1",
+   "calc": {
+    "expr": "({H.fy26q1.rev}/{H.fy26q1.rev_g}-1)*100",
+    "align": "same"
+   }
   },
   "H.fy26q2.ai_g": {
    "id": "H.fy26q2.ai_g",
@@ -2456,8 +2644,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第一季度业绩公告（2026-03-04）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000011/avgo-02012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：expect AI semiconductor revenue to be \\$(\\d+\\.\\d) billion in"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：expect AI semiconductor revenue to be \\$(\\d+\\.\\d) billion in",
+   "period": "FY26Q2"
   },
   "H.fy26q2.ai": {
    "id": "H.fy26q2.ai",
@@ -2469,8 +2658,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第二季度业绩公告（2026-06-03）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000051/avgo-05032026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：Q2 semiconductor revenue from AI of \\$(\\d+\\.\\d) billion"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：Q2 semiconductor revenue from AI of \\$(\\d+\\.\\d) billion",
+   "period": "FY26Q2"
   },
   "H.fy26q2.rev_g": {
    "id": "H.fy26q2.rev_g",
@@ -2482,8 +2672,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第一季度业绩公告（2026-03-04）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000011/avgo-02012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：In Q2 we expect revenue growth to increase \\d+% year-over-ye"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：In Q2 we expect revenue growth to increase \\d+% year-over-ye",
+   "period": "FY26Q2"
   },
   "H.fy26q2.rev": {
    "id": "H.fy26q2.rev",
@@ -2495,8 +2686,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第二季度业绩公告（2026-06-03）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000051/avgo-05032026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：Q2 consolidated revenue grew \\d+% year-over-year to a record"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：Q2 consolidated revenue grew \\d+% year-over-year to a record",
+   "period": "FY26Q2"
   },
   "H.fy26q2.ai_beat": {
    "id": "H.fy26q2.ai_beat",
@@ -2508,8 +2700,13 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26Q2",
+   "calc": {
+    "expr": "({H.fy26q2.ai}/{H.fy26q2.ai_g}-1)*100",
+    "align": "same"
+   }
   },
   "H.fy26q2.rev_beat": {
    "id": "H.fy26q2.rev_beat",
@@ -2521,8 +2718,13 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26Q2",
+   "calc": {
+    "expr": "({H.fy26q2.rev}/{H.fy26q2.rev_g}-1)*100",
+    "align": "same"
+   }
   },
   "H.fy26q3.ai_g": {
    "id": "H.fy26q3.ai_g",
@@ -2534,8 +2736,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第二季度业绩公告（2026-06-03）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000051/avgo-05032026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：in Q3 we expect semiconductor revenue from AI to grow over 2"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：in Q3 we expect semiconductor revenue from AI to grow over 2",
+   "period": "FY26Q3"
   },
   "H.fy26q3.ai": {
    "id": "H.fy26q3.ai",
@@ -2547,8 +2750,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第三季度业绩公告（2026-09-02）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000076/avgo-08022026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：Q3 AI semiconductor revenue of \\$(\\d+\\.\\d) billion"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：Q3 AI semiconductor revenue of \\$(\\d+\\.\\d) billion",
+   "period": "FY26Q3"
   },
   "H.fy26q3.rev_g": {
    "id": "H.fy26q3.rev_g",
@@ -2560,8 +2764,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第二季度业绩公告（2026-06-03）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000051/avgo-05032026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：In Q3 we expect consolidated revenue growth to increase \\d+%"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：In Q3 we expect consolidated revenue growth to increase \\d+%",
+   "period": "FY26Q3"
   },
   "H.fy26q3.rev": {
    "id": "H.fy26q3.rev",
@@ -2573,8 +2778,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第三季度业绩公告（2026-09-02）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000076/avgo-08022026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：consolidated revenue grew \\d+% year-over-year to \\$(\\d+\\.\\d)"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：consolidated revenue grew \\d+% year-over-year to \\$(\\d+\\.\\d)",
+   "period": "FY26Q3"
   },
   "H.fy26q3.ai_beat": {
    "id": "H.fy26q3.ai_beat",
@@ -2586,8 +2792,13 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26Q3",
+   "calc": {
+    "expr": "({H.fy26q3.ai}/{H.fy26q3.ai_g}-1)*100",
+    "align": "same"
+   }
   },
   "H.fy26q3.rev_beat": {
    "id": "H.fy26q3.rev_beat",
@@ -2599,8 +2810,13 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26Q3",
+   "calc": {
+    "expr": "({H.fy26q3.rev}/{H.fy26q3.rev_g}-1)*100",
+    "align": "same"
+   }
   },
   "H.fy26q4.ai_g": {
    "id": "H.fy26q4.ai_g",
@@ -2612,8 +2828,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第三季度业绩公告（2026-09-02）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000076/avgo-08022026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：expect AI semiconductor revenue to accelerate to \\$(\\d+\\.\\d)"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：expect AI semiconductor revenue to accelerate to \\$(\\d+\\.\\d)",
+   "period": "FY26Q4"
   },
   "H.fy26q4.ai": {
    "id": "H.fy26q4.ai",
@@ -2625,8 +2842,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：In Q4, AI semiconductor revenue of \\$(\\d+\\.\\d) billion"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：In Q4, AI semiconductor revenue of \\$(\\d+\\.\\d) billion",
+   "period": "FY26Q4"
   },
   "H.fy26q4.rev_g": {
    "id": "H.fy26q4.rev_g",
@@ -2638,8 +2856,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第三季度业绩公告（2026-09-02）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000076/avgo-08022026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：Q4 consolidated revenue growth is forecasted to increase \\d+"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：Q4 consolidated revenue growth is forecasted to increase \\d+",
+   "period": "FY26Q4"
   },
   "H.fy26q4.rev": {
    "id": "H.fy26q4.rev",
@@ -2651,8 +2870,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：Consolidated revenue grew \\d+% year-over-year to \\$(\\d+\\.\\d)"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：Consolidated revenue grew \\d+% year-over-year to \\$(\\d+\\.\\d)",
+   "period": "FY26Q4"
   },
   "H.fy26q4.ai_beat": {
    "id": "H.fy26q4.ai_beat",
@@ -2664,8 +2884,13 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26Q4",
+   "calc": {
+    "expr": "({H.fy26q4.ai}/{H.fy26q4.ai_g}-1)*100",
+    "align": "same"
+   }
   },
   "H.fy26q4.rev_beat": {
    "id": "H.fy26q4.rev_beat",
@@ -2677,8 +2902,13 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26Q4",
+   "calc": {
+    "expr": "({H.fy26q4.rev}/{H.fy26q4.rev_g}-1)*100",
+    "align": "same"
+   }
   },
   "T.ai_fy26": {
    "id": "T.ai_fy26",
@@ -2690,8 +2920,13 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "各季业绩公告 AI 收入相加"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "各季业绩公告 AI 收入相加",
+   "period": "FY26",
+   "calc": {
+    "expr": "{H.fy26q1.ai}+{H.fy26q2.ai}+{H.fy26q3.ai}+{H.fy26q4.ai}",
+    "align": "span"
+   }
   },
   "T.fy27_g": {
    "id": "T.fy27_g",
@@ -2703,8 +2938,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "1250 亿美元（电话会报道）÷ 2026 财年 AI 收入合计 − 1"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "1250 亿美元（电话会报道）÷ 2026 财年 AI 收入合计 − 1",
+   "calc": {
+    "expr": "(1250/{T.ai_fy26}-1)*100",
+    "align": "same"
+   }
   },
   "T.rest": {
    "id": "T.rest",
@@ -2716,8 +2955,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "1250-{G.ai}",
+    "align": "same"
+   }
   },
   "T.rest_avg": {
    "id": "T.rest_avg",
@@ -2729,8 +2972,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{T.rest}/3",
+    "align": "same"
+   }
   },
   "T.rest_vs_q1": {
    "id": "T.rest_vs_q1",
@@ -2742,8 +2989,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "({T.rest_avg}/{G.ai}-1)*100",
+    "align": "same"
+   }
   },
   "T.qoq": {
    "id": "T.qoq",
@@ -2755,7 +3006,7 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": "二分法求解 26×Σ(1+x)^i (i=0..3) = 1250"
   },
   "T.q4_27": {
@@ -2768,8 +3019,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{G.ai}*(1+{T.qoq}/100)**3",
+    "align": "same"
+   }
   },
   "T.avg_beat": {
    "id": "T.avg_beat",
@@ -2781,8 +3036,13 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26",
+   "calc": {
+    "expr": "({H.fy26q1.ai_beat}+{H.fy26q2.ai_beat}+{H.fy26q3.ai_beat}+{H.fy26q4.ai_beat})/4",
+    "align": "span"
+   }
   },
   "CC.dist_q3": {
    "id": "CC.dist_q3",
@@ -2794,8 +3054,9 @@
    "date": "2026-12-11",
    "source": "博通 10-Q 2026 财年第三季度（2026-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000080/avgo-20260802.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：accounted for (\\d+)% and \\d+% of our net revenue for the fis"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：accounted for (\\d+)% and \\d+% of our net revenue for the fis",
+   "period": "FY26Q3"
   },
   "CC.dist_q3p": {
    "id": "CC.dist_q3p",
@@ -2807,8 +3068,9 @@
    "date": "2026-12-11",
    "source": "博通 10-Q 2026 财年第三季度（2026-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000080/avgo-20260802.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：and (\\d+)% and \\d+% of our net revenue for the fiscal quarte"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：and (\\d+)% and \\d+% of our net revenue for the fiscal quarte",
+   "period": "FY25Q3"
   },
   "CC.top5_q3": {
    "id": "CC.top5_q3",
@@ -2820,8 +3082,9 @@
    "date": "2026-12-11",
    "source": "博通 10-Q 2026 财年第三季度（2026-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000080/avgo-20260802.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：accounted for approximately (\\d+)% and \\d+% of our net reven"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：accounted for approximately (\\d+)% and \\d+% of our net reven",
+   "period": "FY26Q3"
   },
   "CC.top5_q3p": {
    "id": "CC.top5_q3p",
@@ -2833,8 +3096,9 @@
    "date": "2026-12-11",
    "source": "博通 10-Q 2026 财年第三季度（2026-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000080/avgo-20260802.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：and approximately (\\d+)% of our net revenue for each of the "
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：and approximately (\\d+)% of our net revenue for each of the ",
+   "period": "FY25Q3"
   },
   "CC.fact_q3": {
    "id": "CC.fact_q3",
@@ -2846,8 +3110,9 @@
    "date": "2026-12-11",
    "source": "博通 10-Q 2026 财年第三季度（2026-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000080/avgo-20260802.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：sold under the factoring arrangements were \\$ (\\(?[\\d,]+(?:\\"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：sold under the factoring arrangements were \\$ (\\(?[\\d,]+(?:\\",
+   "period": "FY26Q3"
   },
   "CC.fact_q3p": {
    "id": "CC.fact_q3p",
@@ -2859,8 +3124,9 @@
    "date": "2026-12-11",
    "source": "博通 10-Q 2026 财年第三季度（2026-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000080/avgo-20260802.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "公告原文抓取：respectively, and \\$ (\\(?[\\d,]+(?:\\.\\d+)? ?\\)?) million and "
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "公告原文抓取：respectively, and \\$ (\\(?[\\d,]+(?:\\.\\d+)? ?\\)?) million and ",
+   "period": "FY25Q3"
   },
   "SG.semi_q3": {
    "id": "SG.semi_q3",
@@ -2872,8 +3138,9 @@
    "date": "2026-12-11",
    "source": "博通 10-Q 2026 财年第三季度（2026-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000080/avgo-20260802.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "分部营业利润 ÷ 分部收入"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "分部营业利润 ÷ 分部收入",
+   "period": "FY26Q3"
   },
   "SG.soft_q3": {
    "id": "SG.soft_q3",
@@ -2885,8 +3152,9 @@
    "date": "2026-12-11",
    "source": "博通 10-Q 2026 财年第三季度（2026-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000080/avgo-20260802.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "分部营业利润 ÷ 分部收入"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "分部营业利润 ÷ 分部收入",
+   "period": "FY26Q3"
   },
   "SG.semi_q3p": {
    "id": "SG.semi_q3p",
@@ -2898,8 +3166,9 @@
    "date": "2026-12-11",
    "source": "博通 10-Q 2026 财年第三季度（2026-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000080/avgo-20260802.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY25Q3"
   },
   "SG.soft_q3p": {
    "id": "SG.soft_q3p",
@@ -2911,8 +3180,9 @@
    "date": "2026-12-11",
    "source": "博通 10-Q 2026 财年第三季度（2026-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000080/avgo-20260802.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY25Q3"
   },
   "SG.soft_share": {
    "id": "SG.soft_share",
@@ -2924,8 +3194,9 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26Q3"
   },
   "SG.soft_rev_share": {
    "id": "SG.soft_rev_share",
@@ -2937,8 +3208,9 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26Q3"
   },
   "ST.lease": {
    "id": "ST.lease",
@@ -2950,8 +3222,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "最大潜在负债 ÷ 72.5%（最大负债对应处置价值为零的情形）"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "最大潜在负债 ÷ 72.5%（最大负债对应处置价值为零的情形）",
+   "calc": {
+    "expr": "{BK.oct_max}/({BK.oct_pct}/100)",
+    "align": "same"
+   }
   },
   "ST.fcf26": {
    "id": "ST.fcf26",
@@ -2963,8 +3239,9 @@
    "date": "2026-12-11",
    "source": "博通 8-K 2026 财年第四季度业绩公告（2026-12-09）",
    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "FY26"
   },
   "A.r0": {
    "id": "A.r0",
@@ -2976,7 +3253,7 @@
    "date": "2026-12-11",
    "source": "本报假设",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "ST.loss0": {
@@ -2989,12 +3266,16 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "(72.5% − 0%) × 租赁未偿金额"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "(72.5% − 0%) × 租赁未偿金额",
+   "calc": {
+    "expr": "max(0,{BK.oct_pct}/100-{A.r0}/100)*{ST.lease}",
+    "align": "same"
+   }
   },
   "ST.fcf0": {
    "id": "ST.fcf0",
-   "label": "残值率 0% 时损失占 2026 财年自由现金流",
+   "label": "担保损失 ÷ 2026 财年自由现金流（残值假设 0%）",
    "value": 94.962567,
    "unit": "pct_plain",
    "decimals": 0,
@@ -3002,12 +3283,16 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{ST.loss0}/{ST.fcf26}*100",
+    "align": "same"
+   }
   },
   "ST.cash0": {
    "id": "ST.cash0",
-   "label": "残值率 0% 时损失占本季末现金",
+   "label": "担保损失 ÷ 本季末现金（残值假设 0%）",
    "value": 150.34965,
    "unit": "pct_plain",
    "decimals": 0,
@@ -3015,8 +3300,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{ST.loss0}/{BS.cash}*100",
+    "align": "same"
+   }
   },
   "A.r20": {
    "id": "A.r20",
@@ -3028,7 +3317,7 @@
    "date": "2026-12-11",
    "source": "本报假设",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "ST.loss20": {
@@ -3041,12 +3330,16 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "(72.5% − 20%) × 租赁未偿金额"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "(72.5% − 20%) × 租赁未偿金额",
+   "calc": {
+    "expr": "max(0,{BK.oct_pct}/100-{A.r20}/100)*{ST.lease}",
+    "align": "same"
+   }
   },
   "ST.fcf20": {
    "id": "ST.fcf20",
-   "label": "残值率 20% 时损失占 2026 财年自由现金流",
+   "label": "担保损失 ÷ 2026 财年自由现金流（残值假设 20%）",
    "value": 68.765997,
    "unit": "pct_plain",
    "decimals": 0,
@@ -3054,12 +3347,16 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{ST.loss20}/{ST.fcf26}*100",
+    "align": "same"
+   }
   },
   "ST.cash20": {
    "id": "ST.cash20",
-   "label": "残值率 20% 时损失占本季末现金",
+   "label": "担保损失 ÷ 本季末现金（残值假设 20%）",
    "value": 108.873885,
    "unit": "pct_plain",
    "decimals": 0,
@@ -3067,8 +3364,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{ST.loss20}/{BS.cash}*100",
+    "align": "same"
+   }
   },
   "A.r40": {
    "id": "A.r40",
@@ -3080,7 +3381,7 @@
    "date": "2026-12-11",
    "source": "本报假设",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "ST.loss40": {
@@ -3093,12 +3394,16 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "(72.5% − 40%) × 租赁未偿金额"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "(72.5% − 40%) × 租赁未偿金额",
+   "calc": {
+    "expr": "max(0,{BK.oct_pct}/100-{A.r40}/100)*{ST.lease}",
+    "align": "same"
+   }
   },
   "ST.fcf40": {
    "id": "ST.fcf40",
-   "label": "残值率 40% 时损失占 2026 财年自由现金流",
+   "label": "担保损失 ÷ 2026 财年自由现金流（残值假设 40%）",
    "value": 42.569427,
    "unit": "pct_plain",
    "decimals": 0,
@@ -3106,12 +3411,16 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{ST.loss40}/{ST.fcf26}*100",
+    "align": "same"
+   }
   },
   "ST.cash40": {
    "id": "ST.cash40",
-   "label": "残值率 40% 时损失占本季末现金",
+   "label": "担保损失 ÷ 本季末现金（残值假设 40%）",
    "value": 67.398119,
    "unit": "pct_plain",
    "decimals": 0,
@@ -3119,8 +3428,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{ST.loss40}/{BS.cash}*100",
+    "align": "same"
+   }
   },
   "A.r60": {
    "id": "A.r60",
@@ -3132,7 +3445,7 @@
    "date": "2026-12-11",
    "source": "本报假设",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "ST.loss60": {
@@ -3145,12 +3458,16 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "(72.5% − 60%) × 租赁未偿金额"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "(72.5% − 60%) × 租赁未偿金额",
+   "calc": {
+    "expr": "max(0,{BK.oct_pct}/100-{A.r60}/100)*{ST.lease}",
+    "align": "same"
+   }
   },
   "ST.fcf60": {
    "id": "ST.fcf60",
-   "label": "残值率 60% 时损失占 2026 财年自由现金流",
+   "label": "担保损失 ÷ 2026 财年自由现金流（残值假设 60%）",
    "value": 16.372856,
    "unit": "pct_plain",
    "decimals": 0,
@@ -3158,12 +3475,16 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{ST.loss60}/{ST.fcf26}*100",
+    "align": "same"
+   }
   },
   "ST.cash60": {
    "id": "ST.cash60",
-   "label": "残值率 60% 时损失占本季末现金",
+   "label": "担保损失 ÷ 本季末现金（残值假设 60%）",
    "value": 25.922354,
    "unit": "pct_plain",
    "decimals": 0,
@@ -3171,8 +3492,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{ST.loss60}/{BS.cash}*100",
+    "align": "same"
+   }
   },
   "PV.AVGO.pe": {
    "id": "PV.AVGO.pe",
@@ -3184,7 +3509,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "PV.AVGO.rev90": {
@@ -3197,7 +3522,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AVGO/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "PV.NVDA.pe": {
@@ -3210,7 +3535,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/NVDA/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "PV.NVDA.rev90": {
@@ -3223,7 +3548,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/NVDA/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "PV.MRVL.pe": {
@@ -3236,7 +3561,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/MRVL/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "PV.MRVL.rev90": {
@@ -3249,7 +3574,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/MRVL/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "PV.AMD.pe": {
@@ -3262,7 +3587,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AMD/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "PV.AMD.rev90": {
@@ -3275,7 +3600,7 @@
    "date": "2026-12-11",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AMD/analysis",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "PV.AVGO.g28": {
@@ -3288,8 +3613,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "({C.eps_1y}/{C.eps_0y}-1)*100",
+    "align": "same"
+   }
   },
   "VX.low": {
    "id": "VX.low",
@@ -3301,8 +3630,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{AT.low}/{C.eps_1y}",
+    "align": "same"
+   }
   },
   "VX.median": {
    "id": "VX.median",
@@ -3314,8 +3647,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{AT.median}/{C.eps_1y}",
+    "align": "same"
+   }
   },
   "VX.high": {
    "id": "VX.high",
@@ -3327,8 +3664,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{AT.high}/{C.eps_1y}",
+    "align": "same"
+   }
   },
   "A.m11": {
    "id": "A.m11",
@@ -3340,7 +3681,7 @@
    "date": "2026-12-11",
    "source": "本报假设",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "A.m14": {
@@ -3353,7 +3694,7 @@
    "date": "2026-12-11",
    "source": "本报假设",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "A.m17": {
@@ -3366,7 +3707,7 @@
    "date": "2026-12-11",
    "source": "本报假设",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "A.e_m20": {
@@ -3379,7 +3720,7 @@
    "date": "2026-12-11",
    "source": "本报假设",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "A.e_p10": {
@@ -3392,7 +3733,7 @@
    "date": "2026-12-11",
    "source": "本报假设",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
+   "fetched_at": "2026-12-13T20:13:27+00:00",
    "how": ""
   },
   "VS.m20.11": {
@@ -3405,8 +3746,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{C.eps_1y}*0.8*{A.m11}",
+    "align": "same"
+   }
   },
   "VS.m20.11.up": {
    "id": "VS.m20.11.up",
@@ -3418,8 +3763,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "({VS.m20.11}/{M.close}-1)*100",
+    "align": "same"
+   }
   },
   "VS.m20.14": {
    "id": "VS.m20.14",
@@ -3431,8 +3780,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{C.eps_1y}*0.8*{A.m14}",
+    "align": "same"
+   }
   },
   "VS.m20.14.up": {
    "id": "VS.m20.14.up",
@@ -3444,8 +3797,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "({VS.m20.14}/{M.close}-1)*100",
+    "align": "same"
+   }
   },
   "VS.m20.17": {
    "id": "VS.m20.17",
@@ -3457,8 +3814,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{C.eps_1y}*0.8*{A.m17}",
+    "align": "same"
+   }
   },
   "VS.m20.17.up": {
    "id": "VS.m20.17.up",
@@ -3470,8 +3831,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "({VS.m20.17}/{M.close}-1)*100",
+    "align": "same"
+   }
   },
   "VS.base.11": {
    "id": "VS.base.11",
@@ -3483,8 +3848,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{C.eps_1y}*1.0*{A.m11}",
+    "align": "same"
+   }
   },
   "VS.base.11.up": {
    "id": "VS.base.11.up",
@@ -3496,8 +3865,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "({VS.base.11}/{M.close}-1)*100",
+    "align": "same"
+   }
   },
   "VS.base.14": {
    "id": "VS.base.14",
@@ -3509,8 +3882,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{C.eps_1y}*1.0*{A.m14}",
+    "align": "same"
+   }
   },
   "VS.base.14.up": {
    "id": "VS.base.14.up",
@@ -3522,8 +3899,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "({VS.base.14}/{M.close}-1)*100",
+    "align": "same"
+   }
   },
   "VS.base.17": {
    "id": "VS.base.17",
@@ -3535,8 +3916,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{C.eps_1y}*1.0*{A.m17}",
+    "align": "same"
+   }
   },
   "VS.base.17.up": {
    "id": "VS.base.17.up",
@@ -3548,8 +3933,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "({VS.base.17}/{M.close}-1)*100",
+    "align": "same"
+   }
   },
   "VS.p10.11": {
    "id": "VS.p10.11",
@@ -3561,8 +3950,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{C.eps_1y}*1.1*{A.m11}",
+    "align": "same"
+   }
   },
   "VS.p10.11.up": {
    "id": "VS.p10.11.up",
@@ -3574,8 +3967,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "({VS.p10.11}/{M.close}-1)*100",
+    "align": "same"
+   }
   },
   "VS.p10.14": {
    "id": "VS.p10.14",
@@ -3587,8 +3984,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{C.eps_1y}*1.1*{A.m14}",
+    "align": "same"
+   }
   },
   "VS.p10.14.up": {
    "id": "VS.p10.14.up",
@@ -3600,8 +4001,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "({VS.p10.14}/{M.close}-1)*100",
+    "align": "same"
+   }
   },
   "VS.p10.17": {
    "id": "VS.p10.17",
@@ -3613,8 +4018,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "{C.eps_1y}*1.1*{A.m17}",
+    "align": "same"
+   }
   },
   "VS.p10.17.up": {
    "id": "VS.p10.17.up",
@@ -3626,8 +4035,12 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "calc": {
+    "expr": "({VS.p10.17}/{M.close}-1)*100",
+    "align": "same"
+   }
   },
   "HC.MSFT": {
    "id": "HC.MSFT",
@@ -3639,8 +4052,9 @@
    "date": "2026-09-30",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/MSFT/cash-flow",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "CY26Q3"
   },
   "HC.MSFT.p": {
    "id": "HC.MSFT.p",
@@ -3652,8 +4066,9 @@
    "date": "2025-09-30",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/MSFT/cash-flow",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "CY25Q3"
   },
   "HC.MSFT.g": {
    "id": "HC.MSFT.g",
@@ -3665,8 +4080,13 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "kind": "yoy",
+   "calc": {
+    "expr": "({HC.MSFT}/{HC.MSFT.p}-1)*100",
+    "align": "yoy"
+   }
   },
   "HC.GOOGL": {
    "id": "HC.GOOGL",
@@ -3678,8 +4098,9 @@
    "date": "2026-09-30",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/GOOGL/cash-flow",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "CY26Q3"
   },
   "HC.GOOGL.p": {
    "id": "HC.GOOGL.p",
@@ -3691,8 +4112,9 @@
    "date": "2025-09-30",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/GOOGL/cash-flow",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "CY25Q3"
   },
   "HC.GOOGL.g": {
    "id": "HC.GOOGL.g",
@@ -3704,8 +4126,13 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "kind": "yoy",
+   "calc": {
+    "expr": "({HC.GOOGL}/{HC.GOOGL.p}-1)*100",
+    "align": "yoy"
+   }
   },
   "HC.META": {
    "id": "HC.META",
@@ -3717,8 +4144,9 @@
    "date": "2026-09-30",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/META/cash-flow",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "CY26Q3"
   },
   "HC.META.p": {
    "id": "HC.META.p",
@@ -3730,8 +4158,9 @@
    "date": "2025-09-30",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/META/cash-flow",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "CY25Q3"
   },
   "HC.META.g": {
    "id": "HC.META.g",
@@ -3743,8 +4172,13 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "kind": "yoy",
+   "calc": {
+    "expr": "({HC.META}/{HC.META.p}-1)*100",
+    "align": "yoy"
+   }
   },
   "HC.AMZN": {
    "id": "HC.AMZN",
@@ -3756,8 +4190,9 @@
    "date": "2026-09-30",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AMZN/cash-flow",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "CY26Q3"
   },
   "HC.AMZN.p": {
    "id": "HC.AMZN.p",
@@ -3769,8 +4204,9 @@
    "date": "2025-09-30",
    "source": "雅虎财经",
    "url": "https://finance.yahoo.com/quote/AMZN/cash-flow",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "CY25Q3"
   },
   "HC.AMZN.g": {
    "id": "HC.AMZN.g",
@@ -3782,8 +4218,13 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "kind": "yoy",
+   "calc": {
+    "expr": "({HC.AMZN}/{HC.AMZN.p}-1)*100",
+    "align": "yoy"
+   }
   },
   "HC.sum": {
    "id": "HC.sum",
@@ -3795,8 +4236,13 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "CY26Q3",
+   "calc": {
+    "expr": "{HC.MSFT}+{HC.GOOGL}+{HC.META}+{HC.AMZN}",
+    "align": "same"
+   }
   },
   "HC.sum_p": {
    "id": "HC.sum_p",
@@ -3808,8 +4254,13 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "period": "CY25Q3",
+   "calc": {
+    "expr": "{HC.MSFT.p}+{HC.GOOGL.p}+{HC.META.p}+{HC.AMZN.p}",
+    "align": "same"
+   }
   },
   "HC.sum_g": {
    "id": "HC.sum_g",
@@ -3821,8 +4272,13 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": ""
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "",
+   "kind": "yoy",
+   "calc": {
+    "expr": "({HC.sum}/{HC.sum_p}-1)*100",
+    "align": "yoy"
+   }
   },
   "HC.ai_share": {
    "id": "HC.ai_share",
@@ -3834,10 +4290,80 @@
    "date": "2026-12-11",
    "source": "计算",
    "url": "",
-   "fetched_at": "2026-12-13T20:08:11+00:00",
-   "how": "博通 2026 财年第三季度（5—7 月）AI 收入 ÷ 四家 2026 年三季度（7—9 月）资本开支，口径错开一个月，仅作量级参考"
+   "fetched_at": "2026-12-13T20:13:27+00:00",
+   "how": "博通 2026 财年第三季度（5—7 月）AI 收入 ÷ 四家 2026 年三季度（7—9 月）资本开支，口径错开一个月，仅作量级参考",
+   "calc": {
+    "expr": "{H.fy26q3.ai}/{HC.sum}*100",
+    "align": "mixed",
+    "note": "博通财年第三季度（5—7 月）与自然年三季度（7—9 月）统计期错开一个月"
+   }
   }
  },
+ "checks": [
+  {
+   "desc": "半导体 + 软件 = 总收入",
+   "lhs": "{R.semi}+{R.soft}",
+   "rhs": "{R.rev}",
+   "tol": 0.02,
+   "source": "业绩公告"
+  },
+  {
+   "desc": "计算的本季自由现金流 = 公告列示的自由现金流",
+   "lhs": "{CF.q4.fcf}",
+   "rhs": "133.44",
+   "tol": 0.02,
+   "source": "业绩公告"
+  },
+  {
+   "desc": "公告文字中的本季收入 = 表格收入",
+   "lhs": "{H.fy26q4.rev}",
+   "rhs": "{R.rev}",
+   "tol_pct": 0.3,
+   "source": "业绩公告文字与表格"
+  },
+  {
+   "desc": "上季 AI 收入：上季公告 = 本季公告引用",
+   "lhs": "{H.fy26q3.ai}",
+   "rhs": "{P.ai}",
+   "tol": 0.01,
+   "source": "两份业绩公告"
+  },
+  {
+   "desc": "本季收入同比增速：公告值 = 按表格计算",
+   "lhs": "{R.rev_g}",
+   "rhs": "({R.rev}/{R.rev_p}-1)*100",
+   "tol": 0.6,
+   "source": "业绩公告"
+  },
+  {
+   "desc": "下季收入指引同比增速：公告值 = 按上年同季实际计算",
+   "lhs": "{G.rev_g}",
+   "rhs": "({G.rev}/{H.fy26q1.rev}-1)*100",
+   "tol": 1.0,
+   "source": "业绩公告"
+  },
+  {
+   "desc": "双源：上季收入（公告 vs 雅虎季度利润表）",
+   "lhs": "{R.rev_q3}",
+   "rhs": "295.91",
+   "tol_pct": 0.1,
+   "source": "雅虎财经"
+  },
+  {
+   "desc": "双源：上季经营现金流（公告 vs 雅虎）",
+   "lhs": "{CF.q3.ocf}",
+   "rhs": "141.97",
+   "tol_pct": 0.1,
+   "source": "雅虎财经"
+  },
+  {
+   "desc": "双源：上季自由现金流（公告 vs 雅虎）",
+   "lhs": "{CF.q3.fcf}",
+   "rhs": "136.65",
+   "tol_pct": 0.1,
+   "source": "雅虎财经"
+  }
+ ],
  "coverage": {
   "雅虎机构评级变动表": {
    "last": "2026-10-27",

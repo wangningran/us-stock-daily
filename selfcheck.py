@@ -10,6 +10,7 @@
   R5 时效   数据集最后一条记录距报告日期过久时，正文须写明截止日期
            （雅虎机构评级记录止于 11 月 2 日）
   R6 版式   表格列数、段落长度（警告）
+  R7—R12 口径（见 basis.py）：派生数字重算、期间对齐、正文与表格口径、恒等式与双源核对、比率范围
 
 研究报告：R1—R5 为阻断项，进入发布门槛；R6 为警告。
 日报：verify.py 调用 R2、R4，作为警告记录，不阻断定时任务。
@@ -24,6 +25,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
+import basis
 from validate import walk
 
 TOKEN = re.compile(r"\{\{[^}]+\}\}")
@@ -162,9 +164,13 @@ def run(d: Path, rendered_text: str | None = None) -> dict:
     log = json.loads(logp.read_text()) if logp.exists() else []
     blocking = (style_issues(nar) + sweeping_issues(nar) + notfound_issues(nar, log, window)
                 + freshness_issues(nar, F, F["asof"]) + (render_issues(rendered_text) if rendered_text else []))
+    bi, bstats = basis.run(nar, F)
+    blocking += bi
     warnings = layout_issues(nar)
     res = {"passed": not blocking, "blocking": blocking, "warnings": warnings,
-           "rules": ["R1 渲染", "R2 书面语", "R3 检索覆盖", "R4 概括性表述", "R5 数据时效", "R6 版式（警告）"]}
+           "rules": ["R1 渲染", "R2 书面语", "R3 检索覆盖", "R4 概括性表述", "R5 数据时效", "R6 版式（警告）",
+                     "R7 重算", "R8 期间对齐", "R9 正文口径", "R10 表格口径", "R11 恒等式与双源", "R12 范围"],
+           "basis": bstats}
     (d / "selfcheck.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
     return res
 

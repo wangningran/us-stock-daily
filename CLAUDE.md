@@ -111,4 +111,12 @@
    - R4 概括性表述：“多数”“全部”“没有一家”等须带来源、事实 id 或指向表格；
    - R5 数据时效：facts.json 的 `coverage` 中某数据集最后记录距报告日超过阈值时，正文须写明截止日期；
    - R6 版式（提示）：表格不超过 5 列，段落不超过 280 字。
-3. 发现新的错误类型时，先在 selfcheck.py 加规则并写明来源，再改稿。
+3. 口径检验（basis.py，经 selfcheck 调用，阻断项）。build.py 须为事实写入口径元数据：
+   - `period`：FY26Q4（财年季度）/ CY26Q3（自然季度）/ FY26（财年）；行情与一致预期不标；
+   - `kind`：yoy / qoq；
+   - 派生数字用 `calc(fid, expr, align, note)` 登记算式，align 取 same / yoy / qoq / span / mixed，mixed 必须写 note；
+   - facts.json 顶层 `checks`：恒等式（分部之和 = 总收入等）与双源核对（公告 vs 雅虎财务报表）。
+   规则：R7 派生数字按算式重算；R8 输入期间对齐；R9 同比/环比用语、混合口径须在句中或表注披露、财年与自然季度同句须披露；
+   R10 表头/行首期间与单元格数字一致；R11 恒等式与双源；R12 比率范围。
+   反向测试：`python tests/test_basis.py`（逐条植入错误，确认能拦下）；改 basis.py 后必须跑。
+4. 发现新的错误类型时，先在 selfcheck.py 或 basis.py 加规则并写明来源，再改稿。
