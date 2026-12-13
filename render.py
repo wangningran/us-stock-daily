@@ -600,7 +600,8 @@ def render(day_dir: Path, force: bool = False) -> Path:
         return (f"<li style='margin-left:16px'><b>[{tag}]</b> {html.escape(strip(ctx.fill(x['sentence'])))}{extra}</li>")
     mode = "AI 解读版" if ctx.N else "纯数据版"
     head = (f"<header><div class='kicker'>美股深度日报 · {mode} · 自动生成</div>"
-            f"<h1>{A['date'][:4]} 年 {int(A['date'][5:7])} 月 {int(A['date'][8:])} 日（周{A['weekday']}）</h1>{status}</header>")
+            f"<h1>{A['date'][:4]} 年 {int(A['date'][5:7])} 月 {int(A['date'][8:])} 日（周{A['weekday']}）</h1>"
+            f"<p class='byline'>{html.escape(C.BYLINE)}</p>{status}</header>")
     foot = ("<footer><strong>校验报告</strong><ul>"
             f"<li>事实库 {len(ctx.facts)} 条；正文引用事实 {v['tokens']} 处，全部由程序填数。</li>"
             + ("<li>来源门槛：通过（没有与公告原文或来源原文不符的数字和说法，所有媒体来源均存有原文片段）。</li>" if VJ.get("gate", {}).get("passed") else "")
@@ -616,14 +617,14 @@ def render(day_dir: Path, force: bool = False) -> Path:
     page = (f"<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
             f"<title>美股深度日报 {A['date']}</title>"
             "<meta name='claude:search' content='每日自动生成的中文美股深度日报：指数与板块表现、美联储与跨资产联动、个股异动归因、历史对照统计和下一交易日关注清单。"
-            "每个数字来自事实库并经程序校验，事实、解读与本报判断分开标注。类似财经媒体的收盘日报或券商晨报。'>" f"<style>{CSS}</style></head><body><main>{head}{D.html()}{foot}</main></body></html>")
+            "每个数字来自事实库并经程序校验，事实、解读与本报判断分开标注。类似财经媒体的收盘日报或券商晨报。'>" f"<style>{CSS}{C.brand_css()}</style></head><body><main>{head}{D.html()}{foot}</main></body></html>")
     # 自检：模板占位符未替换或页面过小，说明渲染出错，拒绝写出
     if len(page) < 5000 or "{CSS}" in page or "{{" in page:
         print("✗ 渲染自检失败：页面过小或含未替换的占位符")
         sys.exit(2)
     out_html = day_dir / "report.html"
     out_html.write_text(page)
-    (day_dir / "report.md").write_text(f"# 美股深度日报 · {A['date']}（{mode}）\n\n" + D.md())
+    (day_dir / "report.md").write_text(f"# 美股深度日报 · {A['date']}（{mode}）\n\n*{C.BYLINE}*\n\n" + D.md())
     print(f"[render] {out_html}  （{mode}；错误 {len(v['errors'])}，待核 {ext}）")
     return out_html
 

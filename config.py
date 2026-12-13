@@ -3,6 +3,24 @@
 方案 A（免费）：全部行情来自雅虎财经公开接口（yfinance）。
 """
 
+# 署名与水印（日报和观察池页面）
+WATERMARK = "echoindahouse"
+BYLINE = "made by Echo Wang"
+
+
+def brand_css() -> str:
+    """整页斜向平铺的浅色文字水印，不挡点击、不影响打印外的阅读。"""
+    import urllib.parse
+    svg = ("<svg xmlns='http://www.w3.org/2000/svg' width='320' height='200'>"
+           "<text x='160' y='100' text-anchor='middle' dominant-baseline='middle' transform='rotate(-24 160 100)' "
+           "font-family='Helvetica,Arial,sans-serif' font-size='22' font-weight='600' fill='#1f2328' fill-opacity='0.07'>"
+           f"{WATERMARK}</text></svg>")
+    url = "data:image/svg+xml," + urllib.parse.quote(svg)
+    return (f"body::after{{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;"
+            f"background-image:url(\"{url}\");background-repeat:repeat}}"
+            ".byline{margin:2px 0 8px;color:#656d76;font-size:13px;letter-spacing:.04em}")
+
+
 SOURCE_NAME = "Yahoo Finance"
 SOURCE_URL = "https://finance.yahoo.com/quote/{symbol}/history"
 

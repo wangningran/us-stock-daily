@@ -23,6 +23,8 @@ from pathlib import Path
 import pandas as pd
 import yfinance as yf
 
+import config as C
+
 ROOT = Path(__file__).parent
 W = ROOT / "watchlist"
 ACTIONS = ("加入", "保留", "复盘", "移出", "更新判断")
@@ -333,8 +335,8 @@ th{background:#f6f8fa}td.r,th.r{text-align:right;white-space:nowrap}.tw{overflow
 .复盘中{background:#fef7e0;color:#8a6100}.已移出{background:#eee;color:#666}.ok{color:#137333;font-weight:600}.no{color:#c5221f;font-weight:600}
 .al{display:inline-block;font-size:11.5px;background:#fef3e0;color:#a15c00;border-radius:4px;padding:0 5px;margin:1px 2px}"""
     out = [f"<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
-           f"<title>美股观察池</title><style>{css}</style></head><body><main>",
-           f"<h1>美股观察池</h1><p class='muted'>更新到 {ds}。按投资主题分组；指标由程序从雅虎财经取数，入选理由、催化、风险和判断由研究员撰写并人工确认。</p>"]
+           f"<title>美股观察池</title><style>{css}{C.brand_css()}</style></head><body><main>",
+           f"<h1>美股观察池</h1><p class='byline'>{H.escape(C.BYLINE)}</p><p class='muted'>更新到 {ds}。按投资主题分组；指标由程序从雅虎财经取数，入选理由、催化、风险和判断由研究员撰写并人工确认。</p>"]
     if R:
         out.append(review_html(R))
     # 主题表
