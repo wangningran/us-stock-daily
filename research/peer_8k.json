@@ -1,0 +1,14 @@
+{
+ "AMZN": {
+  "date": "2026-10-29",
+  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001018724/000101872426000038/amzn-20260930xex991.htm"
+ },
+ "MSFT": {
+  "date": "2026-10-28",
+  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000789019/000119312526436149/msft-ex99_1.htm"
+ },
+ "GOOG": {
+  "date": "2026-10-28",
+  "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001652044/000165204426000080/googexhibit991q32026.htm"
+ }
+}

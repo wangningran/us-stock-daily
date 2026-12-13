@@ -1,0 +1,252 @@
+"""个股研究报告（财报前瞻 / 点评）：校验 → 核对来源 → 出稿。与日报共用同一套规则。
+
+目录 research/<报告>/ 下：
+    build.py        取数脚本：公告数字按标签从原文抓取，行情和预期来自雅虎，派生数字在脚本里计算
+    facts.json      事实库（build.py 生成）
+    narrative.json  正文：数字写 {{事实 id}}；来自公告或媒体的数字带 [S1] 这类来源编号
+    report.html     成品（本脚本生成）
+    verify.json     来源核对结果（本脚本生成）
+
+发布门槛（不满足就拒绝出稿，--force 只能出草稿）
+    1. 数字校验（validate.py）：没有来源的裸数字、不存在的事实 id、没有来源的【解读】都是错误；
+    2. 引用公司公告（一手官方）的句子：句中每个数字都要能在公告原文里找到（允许正常四舍五入）；
+    3. 引用媒体的句子：数字和英文关键词要出现在存下的原文片段（quote）里；每个媒体来源都必须有 quote。
+
+用法：python research.py research/orcl-fy27q2-preview [--force]
+"""
+from __future__ import annotations
+
+import hashlib
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+import config as C
+import render as R
+from validate import SENT_SPLIT, WL, validate, walk
+from verify import CITE, anchors, fetch, quote_has, variants
+
+DOC_NUM = re.compile(r"(\$)?\s?\(?(\d[\d,]*(?:\.\d+)?)\s?\)?\s*(billion|million|%|percent|times|x\b)?", re.I)
+
+
+# ---------------------------------------------------------------- 公告原文核对（允许四舍五入）
+def doc_numbers(text: str) -> list[tuple[float, str, bool]]:
+    out = []
+    for m in DOC_NUM.finditer(text):
+        try:
+            v = float(m.group(2).replace(",", ""))
+        except ValueError:
+            continue
+        out.append((v, (m.group(3) or "").lower(), bool(m.group(1))))
+    return out
+
+
+def in_doc(raw: str, unit: str | None, text: str, nums: list) -> bool:
+    low = text.lower()
+    if any(re.search(rf"(?<![\d.,]){re.escape(x.lower())}(?![\d])", low) for x in variants(raw, unit) + [raw]):
+        return True
+    v = float(raw.replace(",", ""))
+    d = len(raw.split(".")[1]) if "." in raw else 0
+    tol = 0.5 * 10 ** -d + 1e-9
+    for x, u, dollar in nums:
+        if unit in ("亿美元", "亿"):
+            if u == "billion" and abs(x - v / 10) <= tol / 10:
+                return True
+            if u in ("million", "") and x >= 100 and abs(x - v * 100) <= tol * 100:
+                return True
+        elif unit in ("%", "个百分点"):
+            if u in ("%", "percent") and abs(x - v) <= tol:
+                return True
+        elif unit == "美元":
+            if dollar and abs(x - v) <= tol:
+                return True
+    return False
+
+
+def verify_report(d: Path) -> dict:
+    nar = json.loads((d / "narrative.json").read_text())
+    sources = {s["id"]: s for s in nar.get("sources", [])}
+    docs = {}
+    for sid, s in sources.items():
+        if s.get("type") == "一手官方" and s.get("url"):
+            try:
+                t = fetch(s["url"])
+                docs[sid] = (t, doc_numbers(t))
+            except Exception as e:  # noqa: BLE001
+                s["fetch_error"] = str(e)[:100]
+    cited, blocking = [], []
+    for path, text in walk({k: v for k, v in nar.items() if k != "sources"}):
+        for sent in (x for chunk in SENT_SPLIT.split(text) for x in re.split(r"(?<=[a-z0-9\]]\.)\s+", chunk)):
+            ids = CITE.findall(sent)
+            if not ids:
+                continue
+            nums = anchors(WL.sub("", sent))[0]
+            found_p, found_q, missing = [], [], []
+            for raw, unit in nums:
+                label = raw + (unit or "")
+                if any(in_doc(raw, unit, *docs[i]) for i in ids if i in docs):
+                    found_p.append(label)
+                elif any(sources.get(i, {}).get("quote") and not quote_has(sources[i]["quote"].lower(), [(raw, unit)], [])[1]
+                         for i in ids):
+                    found_q.append(label)
+                else:
+                    missing.append(label)
+            if not nums:
+                st = "定性陈述"
+            elif missing:
+                st = "原文未找到"
+            elif found_q:
+                st = "引文一致"
+            else:
+                st = "一手已核"
+            r = {"where": path, "sentence": sent.strip(), "sources": ids, "status": st,
+                 "found": found_p + found_q, "missing": missing}
+            cited.append(r)
+            if missing:
+                blocking.append(f"{path}：{missing} 在所引来源 {ids} 的原文里找不到 ——「{sent.strip()[:50]}」")
+    for sid, s in sources.items():
+        if s.get("type") != "一手官方" and not s.get("quote"):
+            blocking.append(f"来源 {sid} 没有原文片段（quote）")
+        if s.get("fetch_error"):
+            blocking.append(f"来源 {sid} 原文打不开：{s['fetch_error']}")
+    per = {}
+    for sid, s in sources.items():
+        rs = [r for r in cited if sid in r["sources"]]
+        if s.get("type") == "一手官方":
+            per[sid] = "公告原文已核" if any(r["status"] == "一手已核" for r in rs) else "一手官方"
+        elif any(r["status"] == "原文未找到" for r in rs):
+            per[sid] = "引文不符"
+        else:
+            per[sid] = "引文已核对" if any(r["status"] == "引文一致" for r in rs) else "仅定性引用"
+    res = {"cited": cited, "sources": per,
+           "counts": {k: sum(r["status"] == k for r in cited) for k in ("一手已核", "引文一致", "定性陈述", "原文未找到")},
+           "gate": {"passed": not blocking, "blocking": blocking,
+                    "narrative_sha": hashlib.sha256((d / "narrative.json").read_bytes()).hexdigest()}}
+    (d / "verify.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+    return res
+
+
+# ---------------------------------------------------------------- 排版
+class Ctx(R.Ctx):
+    def __init__(self, facts):  # noqa: D401  只需要事实库
+        self.facts = facts
+
+
+def bars(ctx: Ctx, items: list, title: str = "") -> str:
+    vals = [(lab, ctx.facts[f]["value"], f) for lab, f in items if f in ctx.facts]
+    mx = max(abs(v) for _, v, _ in vals) or 1
+    out = [f"<div class='bars'>" + (f"<div class='bt-title'>{html.escape(title)}</div>" if title else "")]
+    for lab, v, f in vals:
+        w = abs(v) / mx * 48
+        color = R.UP_COLOR if v > 0 else R.DOWN_COLOR
+        left = 50 if v >= 0 else 50 - w
+        out.append(f"<div class='bar'><span class='bl'>{html.escape(lab)}</span><span class='bt'>"
+                   f"<i style='left:{left}%;width:{w}%;background:{color}'></i><b class='axis'></b></span>"
+                   f"<span class='bv' style='color:{color}'>{ctx.fmt(f)}</span></div>")
+    return "".join(out) + "</div>"
+
+
+EXTRA_CSS = """
+.meta{color:var(--muted);font-size:13px;margin:4px 0 0}
+.en{background:#f6f8fa;border-left:3px solid #8c959f;padding:10px 14px;font-size:14px;color:#33393f;margin:14px 0}
+.en b{display:block;font-size:12px;letter-spacing:.06em;color:#656d76;margin-bottom:2px}
+.kp{background:#fff8e6;border:1px solid #f0dca8;border-radius:6px;padding:10px 16px;margin:12px 0}
+.kp li{margin:4px 0}
+.bt-title{font-size:13px;color:#656d76;margin:0 0 4px}
+.bars .bl{width:110px}
+table.judge td:first-child{width:52%}
+table:not(.judge) td:first-child,table.judge td:nth-child(2){white-space:nowrap}
+"""
+
+
+def build_html(d: Path, v: dict, vr: dict) -> str:
+    F = json.loads((d / "facts.json").read_text())
+    ctx = Ctx(F["facts"])
+    N = json.loads((d / "narrative.json").read_text())
+    fill = ctx.fill
+    D = R.Doc()
+    if N.get("summary_en"):
+        en = R.strip(fill(N["summary_en"]))
+        D.raw(f"<div class='en'><b>SUMMARY</b>{html.escape(en)}</div>", "> " + en)
+    if N.get("key_points"):
+        D.raw("<div class='kp'><strong>核心结论</strong><ul>" + "".join(f"<li>{R.tags(fill(x))}</li>" for x in N["key_points"]) + "</ul></div>",
+              "**核心结论**\n\n" + "\n".join(f"- {R.strip(fill(x))}" for x in N["key_points"]))
+    for sec in N.get("sections", []):
+        D.h(2, html.escape(sec["h"]))
+        for b in sec.get("blocks", []):
+            if "h3" in b:
+                D.h(3, html.escape(b["h3"]))
+            elif "p" in b:
+                D.p(fill(b["p"]))
+            elif "note" in b:
+                D.p(fill(b["note"]), "note")
+            elif "ul" in b:
+                D.ul([fill(x) for x in b["ul"]])
+            elif "table" in b:
+                t = b["table"]
+                D.table(t["head"], [[fill(c) for c in r] for r in t["rows"]], t.get("align"))
+            elif "bars" in b:
+                D.raw(bars(ctx, b["bars"], b.get("title", "")), "")
+    if N.get("judgments"):
+        D.h(2, "本报判断（财报后检验）")
+        D.p("每条判断写下时就定好检验方法和日期，财报后按实际结果打分，不事后修改。", "note")
+        rows = [[fill(j["text"]), j["check_by"], fill(j["method"]), j.get("result", "待检验")] for j in N["judgments"]]
+        D.raw("<div class='tw'><table class='judge'><thead><tr><th>判断</th><th>检验日</th><th>检验方法</th><th>结果</th></tr></thead><tbody>"
+              + "".join("<tr>" + "".join(f"<td>{R.tags(c)}</td>" for c in r) + "</tr>" for r in rows) + "</tbody></table></div>",
+              "\n".join(f"- {R.strip(r[0])}（{r[1]} 检验：{R.strip(r[2])}）" for r in rows))
+    # 来源
+    D.h(2, "来源")
+    labels = {"公告原文已核": "，正文数字已与原文核对", "引文已核对": "，引文已核对", "仅定性引用": "，定性引用", "引文不符": "，引文不符"}
+    src = []
+    for s in N.get("sources", []):
+        st = vr["sources"].get(s["id"], "")
+        src.append(f"<span id='{s['id']}'>{s['id']}</span> <a href='{html.escape(s['url'])}'>{html.escape(s['title'])}</a>"
+                   f"（{s.get('type', '媒体')}{labels.get(st, '')}）")
+    used = {}
+    for f in F["facts"].values():
+        used.setdefault(f["source"], f["url"])
+    src.append("事实库数字出处：" + "；".join(f"<a href='{html.escape(u)}'>{html.escape(k)}</a>" if u else html.escape(k) for k, u in used.items()))
+    D.ul(src)
+
+    c = vr["counts"]
+    badges = ["<span class='status ok'>数字校验通过</span>" if not v["errors"] else f"<span class='status bad'>校验未通过 {len(v['errors'])} 处 · 草稿</span>"]
+    if c["一手已核"]:
+        badges.append(f"<span class='status ok'>对照公司公告已核 {c['一手已核']} 句</span>")
+    if c["引文一致"]:
+        badges.append(f"<span class='status ok'>与媒体原文核对一致 {c['引文一致']} 句</span>")
+    badges.append("<span class='status ok'>来源门槛通过</span>" if vr["gate"]["passed"] else "<span class='status bad'>来源门槛未通过 · 草稿</span>")
+    head = (f"<header><div class='kicker'>{html.escape(N['kicker'])}</div><h1>{html.escape(N['title'])}</h1>"
+            f"<p class='byline'>{html.escape(C.BYLINE)}</p>{''.join(badges)}"
+            f"<p class='meta'>{html.escape(N.get('meta', ''))}</p></header>")
+    lead = f"<p class='lead'><strong>{R.tags(fill(N['headline']))}</strong></p>" if N.get("headline") else ""
+    foot = ("<footer><strong>校验报告</strong><ul>"
+            f"<li>事实库 {len(F['facts'])} 条：公告数字由程序按表格标签从 SEC 公告原文抓取，行情与一致预期来自雅虎财经，派生数字在取数脚本中计算（见 build.py）。正文引用事实 {v['tokens']} 处，全部由程序填数。</li>"
+            f"<li>引用来源的句子 {len(vr['cited'])} 句：对照公司公告原文已核 {c['一手已核']} 句，与媒体原文片段一致 {c['引文一致']} 句，定性陈述 {c['定性陈述']} 句，找不到 {c['原文未找到']} 句。</li>"
+            "<li>标签：<span class='tag fact'>事实</span>可核对的数据或公告；<span class='tag view'>解读</span>机构或媒体观点，必有来源；<span class='tag ours'>本报判断</span>本报推断，写成日后可检验的句子。</li>"
+            "<li>本报告为研究样本，仅做信息整理与分析，不构成投资建议。</li></ul></footer>")
+    css = R.CSS + EXTRA_CSS + C.brand_css()
+    page = (f"<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
+            f"<title>{html.escape(N['title'])}</title><style>{css}</style></head><body><main>{head}{lead}{D.html()}{foot}</main></body></html>")
+    (d / "report.md").write_text(f"# {N['title']}\n\n*{C.BYLINE}*\n\n" + (R.strip(fill(N.get('headline', ''))) + "\n\n") + D.md())
+    return page
+
+
+def main(d: Path, force: bool) -> None:
+    v = validate(d)
+    vr = verify_report(d)
+    print(f"[research] 事实引用 {v['tokens']} 处；数字校验错误 {len(v['errors'])} 条；来源核对 {vr['counts']}")
+    for e in v["errors"]:
+        print("  ✗", e)
+    for b in vr["gate"]["blocking"]:
+        print("  ✗ 来源：", b)
+    if (v["errors"] or not vr["gate"]["passed"]) and not force:
+        print("✗ 未通过发布门槛，拒绝出稿")
+        sys.exit(1)
+    (d / "report.html").write_text(build_html(d, v, vr))
+    print(f"[research] → {d / 'report.html'}")
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]), "--force" in sys.argv)

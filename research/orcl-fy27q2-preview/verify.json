@@ -1,0 +1,288 @@
+{
+ "cited": [
+  {
+   "where": ".summary_en",
+   "sentence": "In the window Oracle capped new capital-markets funding through FY30 at an equal split of equity and debt, then used the entire cap within a week, with new notes priced at coupons of {{OF.rate_min}} to {{OF.rate_max}} [S3]; a New York judge let a bondholder suit over the 2025 notes proceed [S9]; a report that OpenAI's revenue was running below plan hit the stock {{M.r_dec4|abs}} in a day [S11]; and Oracle's five-year CDS reached a record [S10].",
+   "sources": [
+    "S3",
+    "S9",
+    "S11",
+    "S10"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[0].blocks[0].p",
+   "sentence": "公司当时表示，按新合同的结构，不会额外增加融资计划 [S1]。",
+   "sources": [
+    "S1"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[0].blocks[3].note",
+   "sentence": "去年同期 EPS 含出售 Ampere 股权的一次性收益，所以本季 EPS 同比会是负增长，这是公司已经提示过的，不算意外 [S1]。",
+   "sources": [
+    "S1"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[1].blocks[4].table.rows[0][4]",
+   "sentence": "公司公告 [S4]",
+   "sources": [
+    "S4"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[1].blocks[4].table.rows[1][4]",
+   "sentence": "公司公告 [S2]；市场反应 [S13]",
+   "sources": [
+    "S2",
+    "S13"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[1].blocks[4].table.rows[2][1]",
+   "sentence": "宣布并完成增发股票 100 亿美元 [S3]（约 {{OF.shares_m}} 百万股，每股 {{OF.price}}）和发行债券 {{OF.notes}}，把融资上限一次用完",
+   "sources": [
+    "S3"
+   ],
+   "status": "一手已核",
+   "found": [
+    "100亿美元"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[1].blocks[4].table.rows[2][4]",
+   "sentence": "公司公告 [S3]",
+   "sources": [
+    "S3"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[1].blocks[4].table.rows[3][4]",
+   "sentence": "媒体 [S12]",
+   "sources": [
+    "S12"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[1].blocks[4].table.rows[4][4]",
+   "sentence": "媒体 [S9]",
+   "sources": [
+    "S9"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[1].blocks[4].table.rows[5][4]",
+   "sentence": "媒体 [S11]",
+   "sources": [
+    "S11"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[1].blocks[4].table.rows[6][1]",
+   "sentence": "5 年期信用违约互换突破 400 个基点，创纪录 [S10]",
+   "sources": [
+    "S10"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[1].blocks[4].table.rows[6][4]",
+   "sentence": "媒体 [S10]",
+   "sources": [
+    "S10"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[1].blocks[5].p",
+   "sentence": "融资：投资者日承诺的融资上限，是在第一季度已经通过“按市价增发”卖出 {{Q1.atm}} 股票之外的额度 [S2]。",
+   "sources": [
+    "S2"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[1].blocks[7].p",
+   "sentence": "债券持有人诉讼：起诉方认为甲骨文在 2025 年 9 月发行 180 亿美元债券时，没有如实说明为 AI 基础设施还需要借多少钱 [S9]。",
+   "sources": [
+    "S9"
+   ],
+   "status": "引文一致",
+   "found": [
+    "180亿美元"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[1].blocks[8].p",
+   "sentence": "信用市场：【解读】有机构人士表示，信用违约互换突破 400 个基点意味着市场认为未来五年违约概率约 30% [S10]。",
+   "sources": [
+    "S10"
+   ],
+   "status": "引文一致",
+   "found": [
+    "30%"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[1].blocks[9].p",
+   "sentence": "OpenAI：媒体援引《华尔街日报》称，OpenAI 11 月底年化收入约 500 亿美元，比内部第四季度目标低近 20% [S11]。",
+   "sources": [
+    "S11"
+   ],
+   "status": "引文一致",
+   "found": [
+    "500亿美元",
+    "20%"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[1].blocks[9].p",
+   "sentence": "报道同时指出 OpenAI 没有削减与甲骨文的合同 [S11]。",
+   "sources": [
+    "S11"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[1].blocks[10].p",
+   "sentence": "有媒体称投资者日披露了一笔 800 亿美元的 AI 基础设施合同价值 [S14]，公司投资者日新闻稿里没有这一项，本报未能核实。",
+   "sources": [
+    "S14"
+   ],
+   "status": "引文一致",
+   "found": [
+    "800亿美元"
+   ],
+   "missing": []
+  },
+  {
+   "where": ".sections[1].blocks[11].p",
+   "sentence": "上季公司披露新交付数据中心容量 {{Q1.mw}} 兆瓦、交付超过 {{Q1.gpus}} 万块 GPU [S1]，本季交付进度是验证这一点的直接证据。",
+   "sources": [
+    "S1"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[1].blocks[13].p",
+   "sentence": "AWS 第三季度收入 {{P.aws}}（增长 {{P.aws_g}}）[S5]，谷歌云 {{P.gcp}}（增长 {{P.gcp_g}}）[S6]，Azure 2026 财年增长 {{P.azure_g}} [S7]。",
+   "sources": [
+    "S5",
+    "S6",
+    "S7"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[1].blocks[15].p",
+   "sentence": "上游：博通 12 月 9 日公布的 AI 半导体收入 {{P.avgo_ai}}（增长 {{P.avgo_ai_g}}），并指引下季 {{P.avgo_ai_next}} [S8]。",
+   "sources": [
+    "S8"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[4].p",
+   "sentence": "公司说资本开支在 2027 财年至 2028 财年见顶 [S2]。",
+   "sources": [
+    "S2"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[4].p",
+   "sentence": "资本市场的额度已经用完，剩下靠供应商融资、客户自带硬件和客户预付 [S2]。",
+   "sources": [
+    "S2"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[6].p",
+   "sentence": "上季交付 {{Q1.mw}} 兆瓦 [S1]。",
+   "sources": [
+    "S1"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  }
+ ],
+ "sources": {
+  "S1": "一手官方",
+  "S2": "一手官方",
+  "S3": "公告原文已核",
+  "S4": "一手官方",
+  "S5": "一手官方",
+  "S6": "一手官方",
+  "S7": "一手官方",
+  "S8": "一手官方",
+  "S9": "引文已核对",
+  "S10": "引文已核对",
+  "S11": "引文已核对",
+  "S12": "仅定性引用",
+  "S13": "仅定性引用",
+  "S14": "引文已核对"
+ },
+ "counts": {
+  "一手已核": 1,
+  "引文一致": 4,
+  "定性陈述": 19,
+  "原文未找到": 0
+ },
+ "gate": {
+  "passed": true,
+  "blocking": [],
+  "narrative_sha": "531d876e8ebd9dd578802559a538263a4b65cec4262cff73f45caac736b90849"
+ }
+}

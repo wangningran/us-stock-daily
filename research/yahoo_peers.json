@@ -1,0 +1,304 @@
+{
+ "ORCL": {
+  "currentPrice": 97.18,
+  "marketCap": 302978859008,
+  "enterpriseValue": 431290679296,
+  "forwardPE": 8.802608,
+  "trailingPE": 15.231975,
+  "priceToSalesTrailing12Months": 4.2211723,
+  "enterpriseToRevenue": 6.009,
+  "enterpriseToEbitda": 12.526,
+  "fiftyTwoWeekHigh": 250.25,
+  "fiftyTwoWeekLow": 92.27,
+  "totalDebt": 169142992896,
+  "totalCash": 37077000192,
+  "freeCashflow": -45853626368,
+  "operatingCashflow": 46940000256,
+  "revenueGrowth": 0.296,
+  "sharesOutstanding": 3117708046,
+  "targetMeanPrice": 224.32585,
+  "numberOfAnalystOpinions": 41,
+  "recommendationKey": "strong_buy",
+  "totalRevenue": 71776002048,
+  "debtToEquity": 251.716,
+  "earningsTimestamp": 1797282000,
+  "cf_err": "'Total Revenue'",
+  "earnings_estimate": [
+   {
+    "period": "0q",
+    "avg": "1.88956",
+    "low": "1.81",
+    "high": "2.04",
+    "yearAgoEps": "2.26",
+    "numberOfAnalysts": "34",
+    "growth": "-0.16389999",
+    "currency": "USD",
+    "methodology": "normalized"
+   },
+   {
+    "period": "+1q",
+    "avg": "2.02122",
+    "low": "1.85",
+    "high": "2.11",
+    "yearAgoEps": "1.79",
+    "numberOfAnalysts": "33",
+    "growth": "0.1292",
+    "currency": "USD",
+    "methodology": "normalized"
+   },
+   {
+    "period": "0y",
+    "avg": "8.15156",
+    "low": "8.0",
+    "high": "8.6",
+    "yearAgoEps": "7.63",
+    "numberOfAnalysts": "39",
+    "growth": "0.0684",
+    "currency": "USD",
+    "methodology": "normalized"
+   },
+   {
+    "period": "+1y",
+    "avg": "11.03991",
+    "low": "9.0",
+    "high": "12.77",
+    "yearAgoEps": "8.15156",
+    "numberOfAnalysts": "40",
+    "growth": "0.3543",
+    "currency": "USD",
+    "methodology": "normalized"
+   }
+  ],
+  "revenue_estimate": [
+   {
+    "period": "0q",
+    "avg": "21315473520",
+    "low": "21173016780",
+    "high": "21518000000",
+    "numberOfAnalysts": "30",
+    "yearAgoRevenue": "16058000000",
+    "growth": "0.32740003",
+    "currency": "USD"
+   },
+   {
+    "period": "+1q",
+    "avg": "23360487980",
+    "low": "22970798000",
+    "high": "23774022000",
+    "numberOfAnalysts": "29",
+    "yearAgoRevenue": "17190000000",
+    "growth": "0.35900003",
+    "currency": "USD"
+   },
+   {
+    "period": "0y",
+    "avg": "90458927780",
+    "low": "89098457000",
+    "high": "91688285000",
+    "numberOfAnalysts": "38",
+    "yearAgoRevenue": "67357000000",
+    "growth": "0.343",
+    "currency": "USD"
+   },
+   {
+    "period": "+1y",
+    "avg": "131476788030",
+    "low": "122209000000",
+    "high": "139642430110",
+    "numberOfAnalysts": "38",
+    "yearAgoRevenue": "90458927780",
+    "growth": "0.45340002",
+    "currency": "USD"
+   }
+  ],
+  "earnings_history": [
+   {
+    "quarter": "2025-11-30",
+    "epsActual": "2.26",
+    "epsEstimate": "1.6372",
+    "epsDifference": "0.62",
+    "surprisePercent": "0.3804",
+    "methodology": "normalized"
+   },
+   {
+    "quarter": "2026-02-28",
+    "epsActual": "1.79",
+    "epsEstimate": "1.69362",
+    "epsDifference": "0.1",
+    "surprisePercent": "0.056900002",
+    "methodology": "normalized"
+   },
+   {
+    "quarter": "2026-05-31",
+    "epsActual": "2.11",
+    "epsEstimate": "1.96241",
+    "epsDifference": "0.15",
+    "surprisePercent": "0.0752",
+    "methodology": "normalized"
+   },
+   {
+    "quarter": "2026-08-31",
+    "epsActual": "1.92",
+    "epsEstimate": "1.73834",
+    "epsDifference": "0.18",
+    "surprisePercent": "0.104499996",
+    "methodology": "normalized"
+   }
+  ],
+  "eps_trend": [
+   {
+    "period": "0q",
+    "current": "1.88956",
+    "7daysAgo": "1.88999",
+    "30daysAgo": "1.89",
+    "60daysAgo": "1.8933",
+    "90daysAgo": "1.89059",
+    "currency": "USD",
+    "methodology": "normalized"
+   },
+   {
+    "period": "+1q",
+    "current": "2.02122",
+    "7daysAgo": "2.02078",
+    "30daysAgo": "2.02081",
+    "60daysAgo": "2.02263",
+    "90daysAgo": "2.02388",
+    "currency": "USD",
+    "methodology": "normalized"
+   },
+   {
+    "period": "0y",
+    "current": "8.15156",
+    "7daysAgo": "8.15047",
+    "30daysAgo": "8.15047",
+    "60daysAgo": "8.14059",
+    "90daysAgo": "8.14019",
+    "currency": "USD",
+    "methodology": "normalized"
+   },
+   {
+    "period": "+1y",
+    "current": "11.03991",
+    "7daysAgo": "11.05881",
+    "30daysAgo": "11.05881",
+    "60daysAgo": "10.99899",
+    "90daysAgo": "10.99362",
+    "currency": "USD",
+    "methodology": "normalized"
+   }
+  ],
+  "eps_revisions": [
+   {
+    "period": "0q",
+    "upLast7days": "0",
+    "upLast30days": "1",
+    "downLast30days": "4",
+    "downLast7Days": "4",
+    "currency": "USD",
+    "methodology": "normalized"
+   },
+   {
+    "period": "+1q",
+    "upLast7days": "3",
+    "upLast30days": "4",
+    "downLast30days": "5",
+    "downLast7Days": "5",
+    "currency": "USD",
+    "methodology": "normalized"
+   },
+   {
+    "period": "0y",
+    "upLast7days": "5",
+    "upLast30days": "6",
+    "downLast30days": "7",
+    "downLast7Days": "6",
+    "currency": "USD",
+    "methodology": "normalized"
+   },
+   {
+    "period": "+1y",
+    "upLast7days": "7",
+    "upLast30days": "8",
+    "downLast30days": "7",
+    "downLast7Days": "6",
+    "currency": "USD",
+    "methodology": "normalized"
+   }
+  ]
+ },
+ "MSFT": {
+  "currentPrice": 439.91,
+  "marketCap": 3266857140224,
+  "enterpriseValue": 3336279162880,
+  "forwardPE": 18.157234,
+  "trailingPE": 22.959812,
+  "priceToSalesTrailing12Months": 9.429656,
+  "enterpriseToRevenue": 9.63,
+  "enterpriseToEbitda": 16.22,
+  "fiftyTwoWeekHigh": 559.15,
+  "fiftyTwoWeekLow": 349.2,
+  "totalDebt": 133930999808,
+  "totalCash": 64509001728,
+  "freeCashflow": 2994125056,
+  "operatingCashflow": 195877994496,
+  "revenueGrowth": 0.188,
+  "sharesOutstanding": 7426194552,
+  "targetMeanPrice": 636.5469,
+  "numberOfAnalystOpinions": 54,
+  "recommendationKey": "strong_buy",
+  "totalRevenue": 346444988416,
+  "debtToEquity": 28.465,
+  "earningsTimestamp": 1793217600,
+  "cf_err": "'Total Revenue'"
+ },
+ "AMZN": {
+  "currentPrice": 252.39,
+  "marketCap": 2729127968768,
+  "enterpriseValue": 2919743094784,
+  "forwardPE": 23.08864,
+  "trailingPE": 20.07876,
+  "priceToSalesTrailing12Months": 3.422297,
+  "enterpriseToRevenue": 3.661,
+  "enterpriseToEbitda": 15.892,
+  "fiftyTwoWeekHigh": 287.2,
+  "fiftyTwoWeekLow": 196.0,
+  "totalDebt": 304840998912,
+  "totalCash": 114226003968,
+  "freeCashflow": -34731749376,
+  "operatingCashflow": 168300003328,
+  "revenueGrowth": 0.121,
+  "sharesOutstanding": 10813138306,
+  "targetMeanPrice": 326.64624,
+  "numberOfAnalystOpinions": 61,
+  "recommendationKey": "strong_buy",
+  "totalRevenue": 797455024128,
+  "debtToEquity": 49.681,
+  "earningsTimestamp": 1793304000,
+  "cf_err": "'Total Revenue'"
+ },
+ "GOOGL": {
+  "currentPrice": 268.85,
+  "marketCap": 3305241837568,
+  "enterpriseValue": 3208497856512,
+  "forwardPE": 17.449646,
+  "trailingPE": 14.194826,
+  "priceToSalesTrailing12Months": 7.016039,
+  "enterpriseToRevenue": 6.811,
+  "enterpriseToEbitda": 17.295,
+  "fiftyTwoWeekHigh": 408.61,
+  "fiftyTwoWeekLow": 262.07,
+  "totalDebt": 150330998784,
+  "totalCash": 265098002432,
+  "freeCashflow": -1162499968,
+  "operatingCashflow": 179550994432,
+  "revenueGrowth": 0.247,
+  "sharesOutstanding": 5888000000,
+  "targetMeanPrice": 392.16037,
+  "numberOfAnalystOpinions": 55,
+  "recommendationKey": "strong_buy",
+  "totalRevenue": 471097999360,
+  "debtToEquity": 22.187,
+  "earningsTimestamp": 1793217600,
+  "cf_err": "'Total Revenue'"
+ }
+}
