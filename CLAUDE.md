@@ -44,6 +44,8 @@
      公告原文未找到 / 部分核到、引文不符、缺引文、任何非一手来源没有 quote；
      verify.json 不存在，或 narrative.json 在核对之后又改过（程序比对稿件指纹）。
      最多改 3 轮；3 轮后仍不通过，删掉有问题的句子和来源，在 issues.md 写明，不许用 `--force` 出正式稿。
+   - 自查提示：verify.py 同时运行 selfcheck.py 的书面语（R2）和概括性表述（R4）规则，结果写入 verify.json 的 `selfcheck`。
+     日报不因此阻断，但应在门槛内的改稿轮次里顺手改掉；改不掉的在 issues.md 记一行。
 6c. 观察池：`python watchlist.py data/<日期>`。更新每只股票的指标和财报日期，到期的判断自动检验（结果只追加进 `watchlist/log.jsonl`，不许改写），
    并把 narrative.json 里的 `watchlist_actions` 记入调整记录。
    - 新加入的股票：先在 `watchlist/pool.json` 补完整条目（行业、主题、入选理由、催化、风险；有把握的话加一条带检验日期和检验方法的 thesis），再写 `加入`。
@@ -93,3 +95,20 @@
 | `watchlist.py`、`watchlist/` | 观察池：pool.json（条目）、log.jsonl（调整记录，只追加）、index.html（页面） |
 | `data/<日期>/` | facts.json、analysis.json、narrative.json、validation.json、verify.json、report.html、report.md、issues.md |
 | `data/scorecard.md` | 试运行成绩单：连续 10 个交易日首轮 0 错误即达标 |
+
+
+## 研究报告（个股前瞻 / 点评）
+
+目录 `research/<报告>/`：`build.py` 取数 → `facts.json`；手写 `narrative.json`（含 `window: {start, end}`，即上次财报日至数据截止日）；
+`search_log.json` 登记每个主题的检索（keywords、from、to、method、result）。出稿：`python research.py research/<报告>`。
+
+发布门槛（全部为阻断项，不许用 `--force` 出正式稿）：
+1. 数字校验（validate.py）与来源核对：公告原文按四舍五入核对，媒体按 quote 核对。
+2. 自查（selfcheck.py），规则均来自实际出过的错误：
+   - R1 渲染：正负号重复、单位重复、未替换的事实 id（检查成品文字）；
+   - R2 书面语：口语化表述按词表给出替换建议，必须改为书面语；
+   - R3 检索覆盖：每处“未查到 / 未能核实”须在 search_log.json 有对应条目，检索区间须覆盖整个窗口期（针对具体说法的核实可标 `scope: claim`）；
+   - R4 概括性表述：“多数”“全部”“没有一家”等须带来源、事实 id 或指向表格；
+   - R5 数据时效：facts.json 的 `coverage` 中某数据集最后记录距报告日超过阈值时，正文须写明截止日期；
+   - R6 版式（提示）：表格不超过 5 列，段落不超过 280 字。
+3. 发现新的错误类型时，先在 selfcheck.py 加规则并写明来源，再改稿。

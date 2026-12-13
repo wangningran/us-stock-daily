@@ -219,5 +219,19 @@
   "passed": true,
   "blocking": [],
   "narrative_sha": "2bc69ff920b9a67c9622ff9cdbc7bdc203073b94e99e137da059ba6016eccd58"
- }
+ },
+ "selfcheck": [
+  {
+   "rule": "R2",
+   "where": ".key_points[0]",
+   "text": "一起",
+   "suggest": "同步/共同"
+  },
+  {
+   "rule": "R2",
+   "where": ".fed[0]",
+   "text": "没动",
+   "suggest": "基本未变"
+  }
+ ]
 }

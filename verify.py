@@ -265,7 +265,15 @@ def verify(day_dir: Path) -> dict:
     import hashlib
     res["gate"] = {"passed": not blocking, "blocking": sorted(set(blocking)),
                    "narrative_sha": hashlib.sha256((day_dir / "narrative.json").read_bytes()).hexdigest()}
+    # 自查（selfcheck.py）：日报只记录书面语与概括性表述提示，不阻断定时任务
+    import selfcheck as SC
+    nar = json.loads((day_dir / "narrative.json").read_text())
+    res["selfcheck"] = SC.style_issues(nar) + SC.sweeping_issues(nar)
     (day_dir / "verify.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+    if res["selfcheck"]:
+        print(f"[自查] 书面语 / 概括性表述提示 {len(res['selfcheck'])} 处（不阻断，建议改写）：")
+        for x in res["selfcheck"][:15]:
+            print(f"  · {x['rule']} {x['where']}：「{x['text']}」 → {x['suggest']}")
     return res
 
 

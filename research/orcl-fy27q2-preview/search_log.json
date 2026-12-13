@@ -1,0 +1,14 @@
+[
+ {"topic": "公司公告（融资、合同、人事等）", "keywords": ["新的大额合同", "公司公告"], "from": "2026-09-10", "to": "2026-12-13",
+  "method": "雅虎财经 SEC 公告列表：甲骨文窗口期内全部 8-K、10-Q、DEF 14A（research/orcl_window_filings.json），逐份阅读",
+  "result": "8-K 共四份：9 月 14 日（埃里森取消减持计划）、10 月 28 日（投资者日）、11 月 4 日（增发股票与发行债券）、11 月 20 日（年度股东大会表决结果）；无新合同公告"},
+ {"topic": "新合同（媒体）", "keywords": ["新的大额合同"], "from": "2026-09-10", "to": "2026-12-13",
+  "method": "网页检索：Oracle new contract / AI cloud deal，2026 年 9 月至 12 月", "result": "仅 Crypto Briefing 一篇称投资者日披露 800 亿美元合同价值，见下一条"},
+ {"topic": "800 亿美元合同价值的核实", "keywords": ["800 亿美元"], "scope": "claim", "from": "2026-10-28", "to": "2026-10-28",
+  "method": "对照甲骨文投资者日新闻稿（8-K 附件 99.1）全文", "result": "新闻稿中无此数字，列为未能核实"},
+ {"topic": "项目延期", "keywords": ["项目延期", "延期报道"], "from": "2026-09-10", "to": "2026-12-13",
+  "method": "网页检索：Oracle data center delay；Oracle Project Jupiter force majeure；Oracle Abilene / Stargate delay，不限日期后按窗口期筛选",
+  "result": "9 月 24 日 Project Jupiter 不可抗力通知（TechCrunch、Capacity 等）；窗口期内无其他延期报道；更早的延期报道发生在 2025 年 12 月、2026 年 3 月"},
+ {"topic": "AI 云业务毛利率", "keywords": ["毛利率"], "scope": "claim", "from": "2026-09-10", "to": "2026-09-10",
+  "method": "在 2027 财年第一季度业绩公告全文中检索 gross margin", "result": "无单独披露"}
+]

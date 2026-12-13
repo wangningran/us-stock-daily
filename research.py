@@ -25,6 +25,7 @@ from pathlib import Path
 
 import config as C
 import render as R
+import selfcheck as SC
 from validate import SENT_SPLIT, WL, validate, walk
 from verify import CITE, anchors, fetch, quote_has, variants
 
@@ -160,7 +161,7 @@ table.judge td:first-child{width:30%}table.judge td:nth-child(2){width:34%}\ntab
 """
 
 
-def build_html(d: Path, v: dict, vr: dict) -> str:
+def build_html(d: Path, v: dict, vr: dict, sc: dict) -> str:
     F = json.loads((d / "facts.json").read_text())
     ctx = Ctx(F["facts"])
     N = json.loads((d / "narrative.json").read_text())
@@ -192,7 +193,7 @@ def build_html(d: Path, v: dict, vr: dict) -> str:
                 D.raw(bars(ctx, b["bars"], b.get("title", "")), "")
     if N.get("judgments"):
         D.h(2, "本报判断（财报后检验）")
-        D.p("每条判断写下时就定好检验方法和日期，财报后按实际结果打分，不事后修改。", "note")
+        D.p("各项判断在发布时即确定检验方法与日期，财报后依据实际结果评定，不作事后修改。", "note")
         rows = [[fill(j["text"]), fill(j.get("why", "")), j["check_by"], fill(j["method"]), j.get("result", "待检验")] for j in N["judgments"]]
         D.raw("<div class='tw'><table class='judge'><thead><tr><th>判断</th><th>理由</th><th>检验日</th><th>检验方法</th><th>结果</th></tr></thead><tbody>"
               + "".join("<tr>" + "".join(f"<td>{R.tags(c)}</td>" for c in r) + "</tr>" for r in rows) + "</tbody></table></div>",
@@ -218,6 +219,7 @@ def build_html(d: Path, v: dict, vr: dict) -> str:
     if c["引文一致"]:
         badges.append(f"<span class='status ok'>与媒体原文核对一致 {c['引文一致']} 句</span>")
     badges.append("<span class='status ok'>来源门槛通过</span>" if vr["gate"]["passed"] else "<span class='status bad'>来源门槛未通过 · 草稿</span>")
+    badges.append("<span class='status ok'>自查通过</span>" if sc["passed"] else f"<span class='status bad'>自查未通过 {len(sc['blocking'])} 处 · 草稿</span>")
     head = (f"<header><div class='kicker'>{html.escape(N['kicker'])}</div><h1>{html.escape(N['title'])}</h1>"
             f"<p class='byline'>{html.escape(C.BYLINE)}</p>{''.join(badges)}"
             f"<p class='meta'>{html.escape(N.get('meta', ''))}</p></header>")
@@ -225,6 +227,7 @@ def build_html(d: Path, v: dict, vr: dict) -> str:
     foot = ("<footer><strong>校验报告</strong><ul>"
             f"<li>事实库 {len(F['facts'])} 条：公告数字由程序按表格标签从 SEC 公告原文抓取，行情与一致预期来自雅虎财经，派生数字在取数脚本中计算（见 build.py）。正文引用事实 {v['tokens']} 处，全部由程序填数。</li>"
             f"<li>引用来源的句子 {len(vr['cited'])} 句：对照公司公告原文已核 {c['一手已核']} 句，与媒体原文片段一致 {c['引文一致']} 句，定性陈述 {c['定性陈述']} 句，找不到 {c['原文未找到']} 句。</li>"
+            f"<li>发布前自查（自动）：渲染错误、书面语规范、“未查到”须有覆盖整个窗口期（{html.escape(N.get('window', {}).get('start', ''))} 至 {html.escape(N.get('window', {}).get('end', ''))}）的检索记录、概括性表述须有依据、数据集时效。阻断项 {len(sc['blocking'])} 处，提示 {len(sc['warnings'])} 处；检索记录见 search_log.json。</li>"
             "<li>标签：<span class='tag fact'>事实</span>可核对的数据或公告；<span class='tag view'>解读</span>机构或媒体观点，必有来源；<span class='tag ours'>本报判断</span>本报推断，写成日后可检验的句子。</li>"
             "<li>本报告为研究样本，仅做信息整理与分析，不构成投资建议。</li></ul></footer>")
     css = R.CSS + EXTRA_CSS + C.brand_css()
@@ -237,15 +240,18 @@ def build_html(d: Path, v: dict, vr: dict) -> str:
 def main(d: Path, force: bool) -> None:
     v = validate(d)
     vr = verify_report(d)
+    page = build_html(d, v, vr, {"passed": True, "blocking": [], "warnings": []})
+    sc = SC.run(d, html.unescape(re.sub(r"<[^>]+>", "\n", page)))     # 自查：成品文字 + 正文规则
+    SC.show(sc)
     print(f"[research] 事实引用 {v['tokens']} 处；数字校验错误 {len(v['errors'])} 条；来源核对 {vr['counts']}")
     for e in v["errors"]:
         print("  ✗", e)
     for b in vr["gate"]["blocking"]:
         print("  ✗ 来源：", b)
-    if (v["errors"] or not vr["gate"]["passed"]) and not force:
+    if (v["errors"] or not vr["gate"]["passed"] or not sc["passed"]) and not force:
         print("✗ 未通过发布门槛，拒绝出稿")
         sys.exit(1)
-    (d / "report.html").write_text(build_html(d, v, vr))
+    (d / "report.html").write_text(build_html(d, v, vr, sc))
     print(f"[research] → {d / 'report.html'}")
 
 

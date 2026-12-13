@@ -277,6 +277,9 @@ for k, lab in (("strongBuy", "强烈买入"), ("buy", "买入"), ("hold", "持�
 tot = sum(int(rs[k]) for k in ("strongBuy", "buy", "hold", "sell", "strongSell"))
 add("REC.total", "给出评级的分析师总数（雅虎）", tot, "count", Y, aurl, decimals=0)
 add("REC.buy_share", "买入及强烈买入占比", (rs["strongBuy"] + rs["buy"]) / tot * 100, "pct_plain", "计算", "", decimals=0)
+r3 = tk.recommendations_summary.set_index("period").loc["-3m"]
+tot3 = sum(int(r3[k]) for k in ("strongBuy", "buy", "hold", "sell", "strongSell"))
+add("REC.buy_share_3m", "三个月前买入及强烈买入占比", (r3["strongBuy"] + r3["buy"]) / tot3 * 100, "pct_plain", "计算", "", decimals=0)
 ud = tk.upgrades_downgrades.reset_index()
 ud = ud[(ud.GradeDate >= LAST_EARN) & (ud.GradeDate <= ASOF + " 23:59")].sort_values("GradeDate")
 AR = []
@@ -292,7 +295,8 @@ day = json.loads((ROOT / "data" / ASOF / "facts.json").read_text())["facts"]
 for k in ("FED.target_lo", "FED.target_hi", "FED.last_move_bp", "FED.m1.prob", "FED.m4.cum_bp"):
     facts[k] = day[k]
 
-(HERE / "facts.json").write_text(json.dumps({"asof": ASOF, "fetched_at": NOW, "facts": facts, "tranches": TRANCHES},
+(HERE / "facts.json").write_text(json.dumps({"asof": ASOF, "fetched_at": NOW, "facts": facts, "tranches": TRANCHES,
+                                            "coverage": {"雅虎机构评级变动表": {"last": AR[-1]["date"], "max_gap_days": 14}}},
                                             ensure_ascii=False, indent=1))
 print(f"[build] {len(facts)} 条事实 → {HERE / 'facts.json'}")
 for k, v in facts.items():
