@@ -11,9 +11,11 @@
    - 输出 `SKIP` → 今天休市或已生成，直接结束，回复一句“今日休市/已生成，跳过”。
    - 报错 → 把错误写进 `data/run_errors.md`（日期 + 错误摘要），提交推送，结束。
 3. 读材料：`data/<日期>/analysis.json` 和 `facts.json`。
+   - `fed`：政策利率、下几次议息会议的期货隐含路径（加息 / 降息概率、累计幅度、较前一日变化）；`macro`：最新 CPI / PCE / 就业，以及未来两周的数据发布和议息会议；
+     `gold`：黄金位置、美元和利率对当日金价的贡献、以其他货币计价的金价、实际利率。这三块取数失败时会在 `errors` 里写明，照实写进 issues.md。
 4. 查原因：用网页搜索查当天的
    - 每只异动股（`analysis.json` 的 `movers`）的直接原因；
-   - 美联储、经济数据等宏观事件；盘后重要财报；
+   - 美联储官员讲话、经济数据（`macro.upcoming` 里当天或前一天发布的数据，查实际值与预期）；盘后重要财报；
    - 下一交易日的经济数据和财报预期。
    每个用到的网页编进 `sources`（S1、S2…），标明类型：一手官方 / 媒体 / 聚合站。
    **每个媒体来源都要存原文片段**：`quote` 填搜索结果里你实际依据的那段英文原文（照抄，不翻译、不改写），
@@ -26,7 +28,7 @@
    - `今晚盘后` 的公司：多半还没有公告，只写一句 `view` 说明看点；公告已出就照上面写。
    - 公告里没有的数字（电话会内容、媒体估算）不要写进 results / guidance。
    - 日程表 `data/earnings_schedule.json` 由程序维护，不要手改；漏记的财报可以补录，并在 note 里写明依据。
-5. 写解读稿 `data/<日期>/narrative.json`。结构照抄 `data/2026-12-09/narrative.json`（字段：headline、key_points、indices、sectors、macro、fx、commodities、global、crypto、movers、earnings_today、earnings、history、bull_bear、pivot、next_day、watchlist、watchlist_actions、sources；没有内容的字段可以省略）。
+5. 写解读稿 `data/<日期>/narrative.json`。结构照抄 `data/2026-12-09/narrative.json`（字段：headline、key_points、indices、sectors、macro、fed、macro_data、fx、commodities、gold、global、crypto、movers、earnings_today、earnings、history、bull_bear、pivot、next_day、watchlist、watchlist_actions、sources；没有内容的字段可以省略）。
 6. 校验：`python validate.py data/<日期> --record`。
    - 第一次运行的结果会被记为“首轮”，用于统计错误率，**不要为了好看而跳过或删除 validation.json**。
    - 有错误就修改 narrative.json 后再跑（每次都带 `--record`），最多 3 轮。
@@ -67,6 +69,12 @@
 - **外汇、商品、加密资产**各写一两句：先【事实】（当日 / 本周 / 本月，用 `{{JPYX.mtd_pct}}`、`{{BZF.chg_pct}}`、`{{BTC_USD.chg_pct}}` 这类 id），
   再【本报判断】说明它和美股的关系。联动是否正常看 `analysis.json` 里 `linked` 的 60 日相关系数（`{{LINK.CLF.XLE.corr60}}`）：
   相关系数高而今天方向相反，才值得写成“异常”。外汇和加密资产取的是美东 16:00 的报价，与美股同一时点。
+- **美联储**（`fed`）写一两句：先【事实】当前利率和下次会议的市场定价（`{{FED.m1.prob}}`、`{{FED.m1.cum_bp}}`、较前一日 `{{FED.m1.cum_chg_1d}}`），
+  再【本报判断】说明定价变化和美股（尤其是成长股、小盘股、美元）的关系。宏观数据（`macro_data`）只写当天或前一天发布的数据，数值用 `{{MACRO.cpi_yoy}}` 这类 id；市场预期值来自新闻，要带来源。
+- **黄金**（`gold`）写一两句：用 `GOLD.contrib_dxy`、`GOLD.contrib_tnx`、`GOLD.resid` 说明今天的金价是美元、利率还是其他因素推动；
+  “其他因素”占大头时，再去新闻里找避险事件或央行购金的消息，查不到就写“未查到明确原因”。
+- **观察池复盘**：数字用 `{{WL.excess}}`、`{{WL.excess_wtd}}`、`{{WL.<代码>.excess_since_added}}`（这些在第 6c 步之后才有，写稿时先运行一次 `python watchlist.py data/<日期>`）。
+  每周最后一个交易日在 `watchlist` 里写一段周复盘：哪些主题跑赢、哪些判断到期、要不要调整。
 - **新闻里的数字**（加息幅度、财报收入、指引、回购金额等）可以直接写，但同一句话必须带来源编号 `[S1]`。
 - **三种标签**：【事实】可核对的数据或公告；【解读】机构或媒体的观点，必须带来源；【本报判断】日报自己的推断，要写成日后能验证对错的句子。
 - **来源矛盾时**：列出分歧、写“本报暂不归因”，不要挑一个说法当结论。

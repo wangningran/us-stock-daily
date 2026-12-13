@@ -62,7 +62,7 @@ LINKED = {
     "CL=F": ["XLE", "XOM", "CVX"],
     "BZ=F": ["XLE"],
     "NG=F": ["EQT"],
-    "GC=F": ["GDX"],
+    "GC=F": ["GLD", "GDX"],
     "SI=F": ["GDX"],
     "HG=F": ["FCX", "COPX"],
     "BTC-USD": ["IBIT", "COIN", "MSTR"],
@@ -70,6 +70,7 @@ LINKED = {
 }
 # 联动标的里不在指数、板块和个股池中的 ETF 和个股
 LINKED_ETF = {
+    "GLD": "SPDR 黄金 ETF",
     "GDX": "黄金矿业 ETF",
     "COPX": "铜矿股 ETF",
     "IBIT": "贝莱德现货比特币 ETF",

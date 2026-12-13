@@ -35,7 +35,8 @@ class FactStore:
         self.fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
         self.facts: dict[str, dict] = {}
 
-    def add(self, fid: str, label: str, value: float, unit: str, symbol: str, date: str, decimals: int = 2):
+    def add(self, fid: str, label: str, value: float, unit: str, symbol: str, date: str, decimals: int = 2,
+            source: str | None = None, url: str | None = None):
         if value is None or (isinstance(value, float) and math.isnan(value)):
             return None
         self.facts[fid] = {
@@ -46,8 +47,8 @@ class FactStore:
             "decimals": decimals,
             "symbol": symbol,
             "date": date,
-            "source": C.SOURCE_NAME,
-            "url": C.SOURCE_URL.format(symbol=symbol),
+            "source": source or C.SOURCE_NAME,
+            "url": url or C.SOURCE_URL.format(symbol=symbol),
             "fetched_at": self.fetched_at,
         }
         return fid
@@ -95,7 +96,7 @@ def us_close_snapshot(symbols: list[str], sessions: pd.DatetimeIndex) -> dict[st
             continue
         idx = df.index.tz_convert(ET) if df.index.tz else df.index.tz_localize("UTC").tz_convert(ET)
         df = df.set_axis(idx)
-        df = df[df.index.time <= time(16, 0)]
+        df = df[df.index.time < time(16, 0)]   # 小时线按开始时间标记：15:00 那根收在 16:00
         daily = df.groupby(df.index.date).agg({"Close": "last", "High": "max", "Low": "min", "Volume": "sum"})
         daily.index = pd.to_datetime(daily.index)
         daily = daily[daily.index.isin(sessions)]
@@ -141,7 +142,8 @@ def period_facts(fs: "FactStore", df: pd.DataFrame, sym: str, name: str, day: pd
 def linked_facts(fs: "FactStore", data: dict, sym: str, name: str, day: pd.Timestamp) -> list[dict]:
     """联动标的当天涨跌，以及与该品种过去 60 个交易日日收益的相关系数。"""
     out = []
-    base = data[sym][data[sym].index <= day].Close.pct_change()
+    src = data.get(f"{sym}@16", data[sym])          # 有 16:00 时点价格就用它，和美股同一时点
+    base = src[src.index <= day].Close.pct_change()
     for t in C.LINKED.get(sym, []):
         if t not in data:
             continue
@@ -196,6 +198,8 @@ def build(day_arg: str | None, skip_existing: bool = False):
     spx = data["^GSPC"]
     snap = [s for s, v in C.CROSS_ASSET.items() if v[2] in ("fx", "crypto") and s.endswith(("=X", "-USD"))]
     data.update(us_close_snapshot(snap, spx.index))
+    # 黄金：雅虎日线是 13:30 的结算价；分析黄金和美元、美债、GLD 的关系时改用美东 16:00 的价格
+    data.update({f"{k}@16": v for k, v in us_close_snapshot(["GC=F"], spx.index).items()})
     day = pd.Timestamp(day_arg) if day_arg else last_closed_session(spx)
     if day not in spx.index:
         raise SystemExit(f"{day.date()} 不是美股交易日，或数据尚未更新")
@@ -253,6 +257,15 @@ def build(day_arg: str | None, skip_existing: bool = False):
         xa.append(row)
     A["cross_asset"] = xa
     A["ratios"] = ratio_facts(fs, data, day)
+    # 美联储政策、宏观数据、黄金（macro.py）
+    import macro
+    for key, fn in (("fed", lambda: macro.fed_facts(fs, day)), ("macro", lambda: macro.macro_facts(fs, day)),
+                    ("gold", lambda: macro.gold_facts(fs, data, day, bar))):
+        try:
+            A[key] = fn()
+        except Exception as e:  # noqa: BLE001  单个模块失败不影响日报其余部分
+            A[key] = {"errors": [f"{key}：{e}"]}
+            print(f"[pipeline] ! {key} 模块失败：{e}")
     if "^TNX" in data and "^IRX" in data:
         t10, _ = bar(data["^TNX"], day)
         t3m, _ = bar(data["^IRX"], day)

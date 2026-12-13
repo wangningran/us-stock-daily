@@ -405,6 +405,14 @@
    "mtd_pct": "GCF.mtd_pct",
    "linked": [
     {
+     "symbol": "GLD",
+     "name": "SPDR 黄金 ETF",
+     "chg_pct": "GLD.chg_pct",
+     "corr60": "LINK.GCF.GLD.corr60",
+     "vol_ratio": "GLD.vol_ratio",
+     "turnover": "GLD.turnover"
+    },
+    {
      "symbol": "GDX",
      "name": "黄金矿业 ETF",
      "chg_pct": "GDX.chg_pct",
@@ -618,6 +626,199 @@
   "brent_wti": "RATIO.brent_wti",
   "gold_silver": "RATIO.gold_silver",
   "copper_gold": "RATIO.copper_gold"
+ },
+ "fed": {
+  "errors": [],
+  "target_lo": "FED.target_lo",
+  "target_hi": "FED.target_hi",
+  "effr": "FED.effr",
+  "effr_date": "2026-12-10",
+  "last_move": {
+   "date": "2026-12-10",
+   "bp": 25
+  },
+  "last_move_bp": "FED.last_move_bp",
+  "next_meetings": [
+   {
+    "start": "2027-01-26",
+    "end": "2027-01-27",
+    "sep": false
+   },
+   {
+    "start": "2027-03-16",
+    "end": "2027-03-17",
+    "sep": true
+   },
+   {
+    "start": "2027-04-27",
+    "end": "2027-04-28",
+    "sep": false
+   },
+   {
+    "start": "2027-06-08",
+    "end": "2027-06-09",
+    "sep": true
+   }
+  ],
+  "days_to_next": "FED.days_to_next",
+  "path": [
+   {
+    "date": "2027-01-27",
+    "dir": "加息",
+    "sep": false,
+    "rate": "FED.m1.rate",
+    "chg_bp": "FED.m1.chg_bp",
+    "cum_bp": "FED.m1.cum_bp",
+    "prob": "FED.m1.prob",
+    "cum_chg_1d": "FED.m1.cum_chg_1d"
+   },
+   {
+    "date": "2027-03-17",
+    "dir": "加息",
+    "sep": true,
+    "rate": "FED.m2.rate",
+    "chg_bp": "FED.m2.chg_bp",
+    "cum_bp": "FED.m2.cum_bp",
+    "prob": "FED.m2.prob",
+    "cum_chg_1d": "FED.m2.cum_chg_1d"
+   },
+   {
+    "date": "2027-04-28",
+    "dir": "加息",
+    "sep": false,
+    "rate": "FED.m3.rate",
+    "chg_bp": "FED.m3.chg_bp",
+    "cum_bp": "FED.m3.cum_bp",
+    "prob": "FED.m3.prob",
+    "cum_chg_1d": "FED.m3.cum_chg_1d"
+   },
+   {
+    "date": "2027-06-09",
+    "dir": "加息",
+    "sep": true,
+    "rate": "FED.m4.rate",
+    "chg_bp": "FED.m4.chg_bp",
+    "cum_bp": "FED.m4.cum_bp",
+    "prob": "FED.m4.prob",
+    "cum_chg_1d": "FED.m4.cum_chg_1d"
+   }
+  ]
+ },
+ "macro": {
+  "latest": [
+   {
+    "name": "CPI 同比",
+    "period": "2026-11",
+    "value": "MACRO.cpi_yoy",
+    "prev": "MACRO.cpi_yoy_prev"
+   },
+   {
+    "name": "核心 CPI 同比",
+    "period": "2026-11",
+    "value": "MACRO.core_cpi_yoy",
+    "prev": "MACRO.core_cpi_yoy_prev"
+   },
+   {
+    "name": "核心 PCE 物价同比",
+    "period": "2026-10",
+    "value": "MACRO.core_pce_yoy",
+    "prev": "MACRO.core_pce_yoy_prev"
+   },
+   {
+    "name": "失业率",
+    "period": "2026-11",
+    "value": "MACRO.unrate",
+    "prev": "MACRO.unrate_prev"
+   },
+   {
+    "name": "非农新增就业",
+    "period": "2026-11",
+    "value": "MACRO.nfp_chg",
+    "prev": "MACRO.nfp_chg_prev"
+   }
+  ],
+  "upcoming": [
+   {
+    "date": "2026-12-15",
+    "time": "08:30",
+    "event": "PPI 生产者物价指数",
+    "url": "https://fred.stlouisfed.org/releases/calendar?rid=46"
+   },
+   {
+    "date": "2026-12-16",
+    "time": "08:30",
+    "event": "零售销售",
+    "url": "https://fred.stlouisfed.org/releases/calendar?rid=9"
+   },
+   {
+    "date": "2026-12-23",
+    "time": "08:30",
+    "event": "PCE 物价与个人收支",
+    "url": "https://fred.stlouisfed.org/releases/calendar?rid=54"
+   },
+   {
+    "date": "2026-12-23",
+    "time": "08:30",
+    "event": "GDP",
+    "url": "https://fred.stlouisfed.org/releases/calendar?rid=53"
+   }
+  ],
+  "errors": [],
+  "calendar_through": {
+   "CPI 消费者物价指数": "2026-12-10",
+   "非农就业报告": "2026-12-04",
+   "PCE 物价与个人收支": "2026-12-23",
+   "GDP": "2026-12-23",
+   "PPI 生产者物价指数": "2026-12-15",
+   "零售销售": "2026-12-16",
+   "JOLTS 职位空缺": "2026-12-01"
+  }
+ },
+ "gold": {
+  "ytd": "GOLD.ytd_pct",
+  "off_52w": "GOLD.off_52w",
+  "off_ath": "GOLD.off_ath",
+  "ath_date": "2026-01-29",
+  "vs_ma50": "GOLD.vs_ma50",
+  "vs_ma200": "GOLD.vs_ma200",
+  "chg16": "GOLD.chg16_pct",
+  "ccy": [
+   {
+    "name": "以欧元计价",
+    "chg_pct": "GOLD.in_eur.chg_pct",
+    "ytd": "GOLD.in_eur.ytd_pct"
+   },
+   {
+    "name": "以日元计价",
+    "chg_pct": "GOLD.in_jpy.chg_pct",
+    "ytd": "GOLD.in_jpy.ytd_pct"
+   },
+   {
+    "name": "以人民币计价",
+    "chg_pct": "GOLD.in_cny.chg_pct",
+    "ytd": "GOLD.in_cny.ytd_pct"
+   }
+  ],
+  "model": {
+   "beta_dxy": "GOLD.beta_dxy",
+   "beta_tnx": "GOLD.beta_tnx",
+   "r2": "GOLD.r2",
+   "c_dxy": "GOLD.contrib_dxy",
+   "c_tnx": "GOLD.contrib_tnx",
+   "resid": "GOLD.resid"
+  },
+  "corr_dxy": "GOLD.corr_dxy60",
+  "corr_tnx": "GOLD.corr_tnx60",
+  "real10": {
+   "date": "2026-12-10",
+   "level": "GOLD.real10",
+   "chg20": "GOLD.real10_chg20"
+  },
+  "be10": {
+   "date": "2026-12-11",
+   "level": "GOLD.be10",
+   "chg20": "GOLD.be10_chg20"
+  }
  },
  "curve": "CURVE.10Y_3M",
  "global": [
@@ -845,7 +1046,8 @@
    "eps_est": "ORCL.eps_est",
    "eps_n": "ORCL.eps_n",
    "rev_est": "ORCL.rev_est",
-   "implied_move": "ORCL.implied_move"
+   "implied_move": "ORCL.implied_move",
+   "timing": "盘后"
   },
   {
    "symbol": "MU",
@@ -854,8 +1056,10 @@
    "eps_est": "MU.eps_est",
    "eps_n": "MU.eps_n",
    "rev_est": "MU.rev_est",
-   "implied_move": "MU.implied_move"
+   "implied_move": "MU.implied_move",
+   "timing": "盘后"
   }
  ],
+ "earnings_today": [],
  "stale": []
 }

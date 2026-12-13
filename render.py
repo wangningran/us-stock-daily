@@ -57,6 +57,8 @@ class Ctx:
             return f"{v:,.{dec}f}"
         if u == "x":
             return f"{v:.{dec}f} 倍"
+        if u == "wanren":
+            return f"{sign_w(v)}{v:.{dec}f} 万人"
         if u == "count":
             return f"{v:,.0f}"
         return f"{v:,.{dec}f}"
@@ -112,6 +114,10 @@ class Doc:
             elif b[0] == "raw":
                 out.append(b[1])
         return "\n".join(out)
+
+
+def sign_w(v: float) -> str:
+    return "+" if v > 0 else ""
 
 
 def strip(s: str) -> str:
@@ -175,6 +181,7 @@ def build(ctx: Ctx) -> Doc:
     D.h(2, "宏观与全球联动")
     for t in N.get("macro", []):
         D.p(F(t))
+    fed_section(ctx, D)
     stale = lambda x: f"<br><span class='todo'>数据停在 {x['date'][5:]}</span>" if x.get("stale") else ""
     grp = lambda g: [x for x in A["cross_asset"] if x.get("group", "rates" if x.get("kind") == "yield" else "commodity") == g]
     # 旧数据（没有 group 字段）只有一张表，保持原样
@@ -213,6 +220,7 @@ def build(ctx: Ctx) -> Doc:
             D.p("【事实】" + "；".join(b for b in bits if b) + "。金银比走高、铜金比走低通常对应避险情绪升温和增长预期转弱。", "note")
         for t in N.get("commodities", []):
             D.p(F(t))
+        gold_section(ctx, D)
     D.h(3, "海外市场")
     if any(g.get("stale") for g in A["global"]):
         D.p("<span class='todo'>部分海外市场尚未取到当天收盘，下表显示的是最近一个交易日的数据。</span>", "note")
@@ -327,6 +335,9 @@ def build(ctx: Ctx) -> Doc:
         f"期权隐含波动 ±{ctx.fmt(e['implied_move'])}" if e.get("implied_move") in ctx.facts else "") if x) or "—"
     rows = [[e["date"][5:], f"{e['name']}（{e['symbol']}）财报", exp(e) + "<sup class='src'><a href='#Y'>Y</a></sup>",
              e.get("note", "—")] for e in A["earnings"]]
+    for m in A.get("macro", {}).get("upcoming", []):
+        if (pd_days(m["date"], A["date"])) <= 7:
+            rows.append([m["date"][5:], f"{m['event']}（美东 {m['time']}）", "—", "<span class='todo'>宏观日程</span>"])
     named = {r[1] for r in N.get("next_day", [])}
     rows = [r for r in rows if r[1] not in named]
     rows += [[F(c) for c in r] for r in N.get("next_day", [])]
@@ -345,6 +356,13 @@ def build(ctx: Ctx) -> Doc:
                     [[f"{r['name']}（{r['symbol']}）", "、".join(r["themes"]), r["status"], colored(ctx, r["facts"]["chg_pct"]),
                       colored(ctx, r["facts"]["wtd_pct"]), colored(ctx, r["facts"]["mtd_pct"]), "、".join(r["alerts"])] for r in flagged],
                     ["l", "l", "l", "r", "r", "r", "l"])
+        if W.get("review") and "WL.excess" in ctx.facts:
+            R = W["review"]
+            T = R["theses"]
+            D.p(f"【事实】复盘：观察池等权组合自 {R['start']} 以来 {colored(ctx, 'WL.pool_ret')}，同期标普 500 {colored(ctx, 'WL.spx_ret')}，"
+                f"超额 {colored(ctx, 'WL.excess')}；本周超额 {colored(ctx, 'WL.excess_wtd')}。"
+                f"判断已检验 {ctx.fmt('WL.thesis_checked')} 条、成立 {ctx.fmt('WL.thesis_hit')} 条"
+                + (f"，下一条 {T['pending'][0][0]} 到期" if T["pending"] else "") + "。")
         D.p(f"观察池共 {len(W['rows'])} 只，上表只列今天有提示的（财报临近、超额涨跌异常、放量、判断到期）。完整名单、入选理由、判断检验和调整记录见<a href='https://claude.ai/artifact/S6VeK8EpzUGo1aK4eXx5ox'>观察池页面</a>。", "note")
         for l in W.get("log_today", []):
             D.p(f"【观察池调整】{l['symbol']} {l['action']}：{l.get('note', '')}")
@@ -354,12 +372,106 @@ def build(ctx: Ctx) -> Doc:
     # 来源
     D.h(2, "来源")
     src = [f"<span id='Y'>Y</span> 行情与财报日历：雅虎财经（{len(ctx.facts)} 条事实，取数时间 {next(iter(ctx.facts.values()))['fetched_at']} UTC）"]
+    if A.get("fed", {}).get("effr") or A.get("macro", {}).get("latest"):
+        src.append("<span id='F'>F</span> 政策利率、宏观数据、实际利率：<a href='https://fred.stlouisfed.org/'>FRED（圣路易斯联储）</a>；"
+                   "议息会议日期：<a href='https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm'>美联储官网</a>；"
+                   "数据发布日期：<a href='https://fred.stlouisfed.org/releases/calendar'>FRED 发布日历</a>")
     for s in N.get("sources", []):
         vs = SRC_STATUS.get(s["id"])
         label = {"一手官方": "", "引文已核对": "，引文已核对", "仅定性引用": "，定性引用", "引文不符": "，引文不符", "缺引文": "，缺引文"}.get(vs, "" if s.get("type") == "一手官方" else "，待核")
         src.append(f"<span id='{s['id']}'>{s['id']}</span> <a href='{html.escape(s['url'])}'>{html.escape(s['title'])}</a>（{s.get('type', '媒体')}{label}）")
     D.ul(src)
     return D
+
+
+def pd_days(a: str, b: str) -> int:
+    from datetime import date
+    return (date.fromisoformat(a) - date.fromisoformat(b)).days
+
+
+def fed_section(ctx: Ctx, D: Doc) -> None:
+    A, N, F = ctx.A, ctx.N, ctx.fill
+    fed, mac = A.get("fed") or {}, A.get("macro") or {}
+    if not fed.get("effr") and not mac.get("latest"):
+        return
+    D.h(3, "美联储政策")
+    if fed.get("effr"):
+        lm = fed.get("last_move")
+        last = (f"；最近一次调整：{lm['date']} 起{'上调' if lm['bp'] > 0 else '下调'} {ctx.fmt(fed['last_move_bp'], 'abs')}"
+                if lm else "")
+        D.p(f"【事实】联邦基金目标区间 {ctx.fmt(fed['target_lo'])}–{ctx.fmt(fed['target_hi'])}，"
+            f"有效联邦基金利率 {ctx.fmt(fed['effr'])}（{fed.get('effr_date', '')[5:]}）{last}。"
+            + (f"距下次议息会议决议 {ctx.fmt(fed['days_to_next'])} 天。" if fed.get("days_to_next") else "")
+            + "<sup class='src'><a href='#F'>F</a></sup>")
+    if fed.get("path"):
+        rows = []
+        for p in fed["path"]:
+            pr = ctx.facts.get(p["prob"], {}).get("value", 0)
+            if pr < 5:
+                prob = f"维持不变 {100 - pr:.0f}%"
+            else:
+                prob = f"{p['dir']} 25 个基点 {ctx.fmt(p['prob'])}"
+                if p.get("prob_extra"):
+                    prob = f"{p['dir']} 25 个基点已完全定价，再{p['dir']} 25 个基点 {ctx.fmt(p['prob_extra'])}"
+            d1 = colored(ctx, p["cum_chg_1d"]) if p.get("cum_chg_1d") else "—"
+            rows.append([p["date"] + ("（含经济预测）" if p.get("sep") else ""), ctx.fmt(p["rate"]), prob,
+                         colored(ctx, p["cum_bp"]), d1])
+        D.table(["议息会议（决议日）", "会后隐含利率", "市场定价", "累计隐含调整", "较前一日"], rows, ["l", "r", "l", "r", "r"])
+        D.p("由联邦基金期货（CME，雅虎报价）按 FedWatch 方法换算：期货价格 = 100 − 当月平均有效利率，"
+            "把有会议月份的平均利率拆成会前和会后两段，会后减会前除以 25 个基点即为该次调整的概率。"
+            "累计隐含调整相对当前有效利率；“较前一日”为正，表示市场比前一天更倾向加息或更少降息。", "note")
+    for t in N.get("fed", []):
+        D.p(F(t))
+    if mac.get("latest") or mac.get("upcoming"):
+        D.h(3, "宏观数据与日程")
+    if mac.get("latest"):
+        D.table(["指标", "最新一期", "数值", "前值"],
+                [[m["name"], m["period"], ctx.fmt(m["value"]), ctx.fmt(m["prev"])] for m in mac["latest"]], ["l", "l", "r", "r"])
+    if mac.get("upcoming"):
+        D.table(["日期", "美东时间", "事项"], [[m["date"][5:], m["time"], m["event"]] for m in mac["upcoming"]], ["l", "l", "l"])
+        D.p("未来两周的数据发布和议息会议。日期取自 FRED 发布日历和美联储官网；统计机构尚未公布的日期不会出现在这里。", "note")
+    elif mac.get("calendar_through"):
+        D.p("未来两周没有已公布日期的主要数据发布（FRED 发布日历中，"
+            + "、".join(f"{k}排到 {v}" for k, v in mac["calendar_through"].items() if v) + "）。", "note")
+    for t in N.get("macro_data", []):
+        D.p(F(t))
+
+
+def gold_section(ctx: Ctx, D: Doc) -> None:
+    G, N, F = ctx.A.get("gold") or {}, ctx.N, ctx.fill
+    if not G.get("off_52w"):
+        return
+    D.h(3, "黄金")
+    pos = [f"年内 {colored(ctx, G['ytd'])}" if G.get("ytd") else "",
+           f"距 52 周高点 {colored(ctx, G['off_52w'])}",
+           f"距历史最高收盘（{G.get('ath_date', '')}）{colored(ctx, G['off_ath'])}" if G.get("off_ath") else "",
+           f"相对 50 日均线 {colored(ctx, G['vs_ma50'])}" if G.get("vs_ma50") else "",
+           f"相对 200 日均线 {colored(ctx, G['vs_ma200'])}" if G.get("vs_ma200") else ""]
+    D.p("【事实】位置：" + "，".join(x for x in pos if x) + "。")
+    if G.get("chg16"):
+        D.p(f"上表商品价格是结算价（美东 13:30），当日 {colored(ctx, 'GCF.chg_pct')}；按美东 16:00、与美股同一时点计算为 {colored(ctx, G['chg16'])}。"
+            "下面的拆解和以其他货币计价都用 16:00 的价格。", "note")
+    M = G.get("model")
+    if M:
+        D.table(["今日黄金涨跌（16:00）", "美元的贡献", "利率的贡献", "美元和利率解释不了的部分"],
+                [[colored(ctx, G.get("chg16") or "GCF.chg_pct"), colored(ctx, M["c_dxy"]), colored(ctx, M["c_tnx"]), colored(ctx, M["resid"])]],
+                ["r", "r", "r", "r"])
+        D.p(f"拆解方法：用过去 250 个交易日回归，黄金日涨跌对美元指数日涨跌和 10 年期美债收益率日变动。"
+            f"美元每涨 1%，黄金平均 {ctx.fmt(M['beta_dxy'])}；收益率每升 10 个基点，黄金平均 {ctx.fmt(M['beta_tnx'])}；"
+            f"这两项能解释黄金日波动的 {ctx.fmt(M['r2'])}。解释不了的部分通常来自避险需求、央行购金和 ETF 资金流，"
+            "数值大说明今天的金价不是美元或利率推动的。用名义收益率是因为实际利率数据要晚一两天公布。", "note")
+    rows = []
+    for k, lab in (("real10", "10 年期实际利率（TIPS）"), ("be10", "10 年期通胀预期")):
+        if G.get(k):
+            rows.append([lab, G[k]["date"][5:], ctx.fmt(G[k]["level"]), colored(ctx, G[k]["chg20"])])
+    if rows:
+        D.table(["利率背景", "日期", "水平", "20 个交易日变动"], rows, ["l", "l", "r", "r"])
+    if G.get("ccy"):
+        D.table(["以其他货币计价", "当日", "年内"], [[c["name"], colored(ctx, c["chg_pct"]), colored(ctx, c["ytd"])] for c in G["ccy"]],
+                ["l", "r", "r"])
+        D.p("以美元计价涨、以其他货币计价也涨，说明是黄金本身走强；只有美元计价在涨，多半是美元走弱带动。", "note")
+    for t in N.get("gold", []):
+        D.p(F(t))
 
 
 def auto_points(ctx: Ctx) -> list[str]:
