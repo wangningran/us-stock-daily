@@ -287,7 +287,21 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[5].p",
+   "where": ".sections[2].blocks[3].cols.caption",
+   "sentence": "数据来自各季度业绩公告 [S1][S15][S16][S17][S18]。",
+   "sources": [
+    "S1",
+    "S15",
+    "S16",
+    "S17",
+    "S18"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[6].p",
    "sentence": "窗口期内有关 OpenAI 收入低于内部目标的报道 [S11] 是市场最主要的担忧，管理层若主动回应，其影响可能超过财务数据本身。",
    "sources": [
     "S11"
@@ -297,7 +311,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[7].table.rows[0][2]",
+   "where": ".sections[2].blocks[8].table.rows[0][2]",
    "sentence": "公司公告 [S1]",
    "sources": [
     "S1"
@@ -307,7 +321,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[7].table.rows[1][2]",
+   "where": ".sections[2].blocks[8].table.rows[1][2]",
    "sentence": "10-Q [S31]；第 13—36 个月 {{RPO.r36}}，第 37—60 个月 {{RPO.r60}}",
    "sources": [
     "S31"
@@ -320,7 +334,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[7].table.rows[2][1]",
+   "where": ".sections[2].blocks[8].table.rows[2][1]",
    "sentence": "3000 亿美元，期限五年 [S32]",
    "sources": [
     "S32"
@@ -332,7 +346,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[7].table.rows[2][2]",
+   "where": ".sections[2].blocks[8].table.rows[2][2]",
    "sentence": "媒体报道 [S32]；公司未在公告中披露客户构成",
    "sources": [
     "S32"
@@ -342,7 +356,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[7].table.rows[5][2]",
+   "where": ".sections[2].blocks[8].table.rows[5][2]",
    "sentence": "年化收入约 500 亿美元 [S11]",
    "sources": [
     "S11"
@@ -354,7 +368,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[9].p",
+   "where": ".sections[2].blocks[10].p",
    "sentence": "按 10-Q 披露，上季末 RPO 中仅 {{RPO.r12}} 预计在未来 12 个月内确认为收入，约 {{OA.r12}}；超过七成将在第 13 至第 60 个月确认 [S31]。",
    "sources": [
     "S31"
@@ -366,7 +380,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[10].p",
+   "where": ".sections[2].blocks[11].p",
    "sentence": "按媒体报道的 3000 亿美元计算，OpenAI 合同约占甲骨文 RPO 的 {{OA.share}} [S32]。",
    "sources": [
     "S32"
@@ -378,7 +392,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[10].p",
+   "where": ".sections[2].blocks[11].p",
    "sentence": "该合同年均金额约 {{OA.annual}}，相当于 OpenAI 当前年化收入的 {{OA.vs_rev}} [S11]；另据报道，OpenAI 已披露的算力承诺合计约 7200 亿美元，约为其年化收入的 {{OA.commit_x}} [S33]。",
    "sources": [
     "S11",
@@ -391,7 +405,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[10].p",
+   "where": ".sections[2].blocks[11].p",
    "sentence": "甲骨文 11 月表示 OpenAI 合同所需资金已经落实 [S12]，但这一表态针对的是甲骨文自身的建设资金，不涉及 OpenAI 的付款能力。",
    "sources": [
     "S12"
@@ -401,7 +415,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[12].note",
+   "where": ".sections[2].blocks[13].note",
    "sentence": "敏感性为本报测算：年收入减少 = 合同年均金额 × 缩减比例；2030 财年收入目标取投资者日公布的 {{ID.fy30_rev}} [S2]。",
    "sources": [
     "S2"
@@ -411,7 +425,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[16].note",
+   "where": ".sections[2].blocks[17].note",
    "sentence": "来自上季业绩公告的自由现金流表 [S1]；“—”表示公告该季没有单列客户预付。",
    "sources": [
     "S1"
@@ -421,7 +435,17 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[18].table.rows[0][2]",
+   "where": ".sections[2].blocks[18].cols.caption",
+   "sentence": "数据来自各季业绩公告的自由现金流表 [S1]；客户预付自 2026 财年第四季度起单列。",
+   "sources": [
+    "S1"
+   ],
+   "status": "定性陈述",
+   "found": [],
+   "missing": []
+  },
+  {
+   "where": ".sections[2].blocks[20].table.rows[0][2]",
    "sentence": "公司公告 [S16]",
    "sources": [
     "S16"
@@ -431,7 +455,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[18].table.rows[1][2]",
+   "where": ".sections[2].blocks[20].table.rows[1][2]",
    "sentence": "公司公告 [S15]",
    "sources": [
     "S15"
@@ -441,7 +465,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[18].table.rows[2][2]",
+   "where": ".sections[2].blocks[20].table.rows[2][2]",
    "sentence": "公司公告 [S1]",
    "sources": [
     "S1"
@@ -451,7 +475,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[18].table.rows[3][2]",
+   "where": ".sections[2].blocks[20].table.rows[3][2]",
    "sentence": "公司公告 [S2]",
    "sources": [
     "S2"
@@ -461,7 +485,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[18].table.rows[4][2]",
+   "where": ".sections[2].blocks[20].table.rows[4][2]",
    "sentence": "公司公告 [S3]",
    "sources": [
     "S3"
@@ -471,7 +495,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[20].p",
+   "where": ".sections[2].blocks[22].p",
    "sentence": "需要指出的是，公司 2029 财年杠杆目标（净负债 ÷ 调整后 EBITDA 低于 {{ID.lev}}）中的净负债包括借款、供应商融资和租赁负债 [S2]。",
    "sources": [
     "S2"
@@ -481,7 +505,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[23].note",
+   "where": ".sections[2].blocks[25].note",
    "sentence": "本报测算，测算期为 2027 财年第二季度至 2028 财年第二季度，共 {{SU.nq}} 个季度（公司预计自由现金流于 2028 财年下半年转正 [S2]）。",
    "sources": [
     "S2"
@@ -491,7 +515,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[23].note",
+   "where": ".sections[2].blocks[25].note",
    "sentence": "经营资金缺口取上季数据：情形一为公司口径自由现金流（含客户预付）的缺口，情形三为扣除客户预付后的缺口 [S1]。",
    "sources": [
     "S1"
@@ -501,7 +525,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[23].note",
+   "where": ".sections[2].blocks[25].note",
    "sentence": "股息按上季 {{Q1.div}} 计，一年内到期借款 {{SU.debt}}、期初现金及有价证券 {{SU.cash}} 取自 10-Q [S31]，11 月融资 {{SU.raise}} 取自 8-K [S3]。",
    "sources": [
     "S31",
@@ -512,7 +536,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[24].p",
+   "where": ".sections[2].blocks[27].p",
    "sentence": "若客户预付维持上季水平且资本开支持平，现有资金可支撑约 {{SU.a.runway}} 个季度，能够覆盖至自由现金流转正，与公司\"资金已经落实\"的表述一致 [S12]；若资本开支按公司\"2027—2028 财年为资本开支高峰\"的表述继续上升 {{A.capex_up}}，测算期内将出现约 {{SU.b.net|abs}} 的缺口；若客户预付停止，缺口扩大至约 {{SU.c.net|abs}}，现有资金仅可支撑约 {{SU.c.runway}} 个季度。",
    "sources": [
     "S12"
@@ -522,7 +546,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[26].table.rows[5][2]",
+   "where": ".sections[2].blocks[29].table.rows[5][2]",
    "sentence": "期限 15—19 年，预计 2027 财年第二季度至 2029 财年起租 [S31]",
    "sources": [
     "S31"
@@ -534,7 +558,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[27].note",
+   "where": ".sections[2].blocks[30].note",
    "sentence": "借款、租赁、利息与折旧取自 10-Q [S31]，非 GAAP 营业利润取自业绩公告 [S1]。",
    "sources": [
     "S31",
@@ -545,7 +569,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[27].note",
+   "where": ".sections[2].blocks[30].note",
    "sentence": "公司定义的净负债包括借款、供应商融资及经营与融资租赁负债 [S2]；本报未能取得供应商融资规模，调整后 EBITDA 未加回经营租赁费用（10-Q 未单列），两项口径差异方向相反。",
    "sources": [
     "S2"
@@ -555,7 +579,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[29].p",
+   "where": ".sections[2].blocks[32].p",
    "sentence": "这解释了信用市场为何先于股票市场作出反应 [S10]：信用投资者关注的是租约起租与 EBITDA 增长之间的时间差。",
    "sources": [
     "S10"
@@ -565,7 +589,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[32].p",
+   "where": ".sections[2].blocks[35].p",
    "sentence": "上季公司新交付数据中心容量 {{Q1.mw}} 兆瓦，交付 GPU 超过 {{Q1.gpus}} 万块 [S1]。",
    "sources": [
     "S1"
@@ -575,7 +599,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[33].p",
+   "where": ".sections[2].blocks[36].p",
    "sentence": "利润率方面，上季非 GAAP 营业利润率为 {{X.margin}}，公司 2030 财年目标为 40% 以上 [S2]。",
    "sources": [
     "S2"
@@ -587,7 +611,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[34].table.rows[2][2]",
+   "where": ".sections[2].blocks[37].table.rows[2][2]",
    "sentence": "主要为待部署的服务器与网络设备 [S31]",
    "sources": [
     "S31"
@@ -597,7 +621,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[35].note",
+   "where": ".sections[2].blocks[38].note",
    "sentence": "本报测算：假设在建工程全部为服务器及网络设备、按 10-Q 披露的六年直线折旧 [S31]；不含此后新增的资本开支（上季资本开支若全部为设备，每季另增折旧约 {{DP.capex_q}}）。",
    "sources": [
     "S31"
@@ -607,7 +631,7 @@
    "missing": []
   },
   {
-   "where": ".sections[2].blocks[36].p",
+   "where": ".sections[2].blocks[39].p",
    "sentence": "公司 2030 财年营业利润率 40% 以上的目标 [S2] 低于上季的 {{X.margin}}，已隐含了这一压力；本季的关键在于云基础设施收入的增长能否跟上产能投放的节奏。",
    "sources": [
     "S2"
@@ -883,12 +907,12 @@
  "counts": {
   "一手已核": 6,
   "引文一致": 25,
-  "定性陈述": 44,
+  "定性陈述": 46,
   "原文未找到": 0
  },
  "gate": {
   "passed": true,
   "blocking": [],
-  "narrative_sha": "897c294383e13d74c978d7dca1decc46125885bd05ad798e4ad75505ea0dba8b"
+  "narrative_sha": "551c0004c0b0340a864fc55d5319d86ef67233f801d72269b18fc7b657c8e892"
  }
 }

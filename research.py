@@ -149,96 +149,6 @@ def bars(ctx: Ctx, items: list, title: str = "") -> str:
     return "".join(out) + "</div>"
 
 
-# ---------------------------------------------------------------- 图表（内联 SVG，数值一律取自事实库，不手填）
-SERIES_STYLE = {
-    "main": ("#3b6fd8", "#3b6fd8", ""),          # 实际值：实心蓝
-    "proj": ("#c9d8f5", "#3b6fd8", "4 3"),       # 推算 / 指引：浅蓝填充、虚线边
-    "gray": ("#b8bec6", "#b8bec6", ""),          # 对照（指数等）
-}
-
-
-def cols(ctx: Ctx, spec: dict) -> str:
-    """分组柱状图。spec：title, cats（类目，可用 \n 换行）, series[{name, ids, style}], marks{name, ids}（横线标记，如指引）, signed（正负着色）。"""
-    cats, series, marks = spec["cats"], spec["series"], spec.get("marks")
-    val = lambda f: ctx.facts[f]["value"] if f and f in ctx.facts else None  # noqa: E731
-    vs = [val(f) for s_ in series for f in s_["ids"]] + ([val(f) for f in marks["ids"]] if marks else [])
-    if spec.get("band"):
-        vs += [x * sg for f in spec["band"]["ids"] for x in [val(f)] if x is not None for sg in (1, -1)]
-    vs = [v for v in vs if v is not None]
-    hi, lo = max(max(vs), 0), min(min(vs), 0)
-    W, H, top, bot, padl = 680, 250, 34, 46, 8
-    span = (hi - lo) or 1
-    ph = H - top - bot
-    y = lambda v: top + (hi - v) / span * ph * 0.86 + ph * 0.07  # noqa: E731
-    gw = (W - padl * 2) / len(cats)
-    bw = min(46, gw * 0.7 / len(series))
-    out = [f"<figure class='chart'>" + (f"<figcaption>{html.escape(spec['title'])}</figcaption>" if spec.get("title") else ""),
-           f"<svg viewBox='0 0 {W} {H}' role='img' aria-label='{html.escape(spec.get('title', ''))}'>"]
-    # 图例
-    lx = padl
-    legend = spec.get("legend") or (series + ([{"name": marks["name"], "style": "mark"}] if marks else [])
-                                    + ([{"name": spec["band"]["name"], "style": "band"}] if spec.get("band") else []))
-    for s_ in legend:
-        if s_["style"] == "mark":
-            out.append(f"<line x1='{lx}' y1='14' x2='{lx + 16}' y2='14' stroke='#1f2328' stroke-width='2.5'/>")
-        elif s_["style"] == "band":
-            out.append(f"<path d='M{lx + 3} 7h10M{lx + 8} 7v14M{lx + 3} 21h10' stroke='#1f2328' stroke-width='1.2' fill='none'/>")
-        elif s_.get("signed"):
-            out.append(f"<rect x='{lx}' y='8' width='7' height='12' fill='{R.UP_COLOR}'/><rect x='{lx + 8}' y='8' width='7' height='12' fill='{R.DOWN_COLOR}'/>")
-        else:
-            f_, st, da = SERIES_STYLE[s_["style"]]
-            out.append(f"<rect x='{lx}' y='8' width='16' height='12' fill='{f_}' stroke='{st}' stroke-dasharray='{da}'/>")
-        out.append(f"<text x='{lx + 21}' y='18' class='lg'>{html.escape(s_['name'])}</text>")
-        lx += 30 + 13 * len(s_["name"])
-    y0 = y(0)
-    out.append(f"<line x1='{padl}' y1='{y0:.1f}' x2='{W - padl}' y2='{y0:.1f}' stroke='#8c959f' stroke-width='1'/>")
-    for ci, cat in enumerate(cats):
-        gx = padl + gw * ci + (gw - bw * len(series)) / 2
-        for si, s_ in enumerate(series):
-            f = s_["ids"][ci]
-            v = val(f)
-            if v is None:
-                continue
-            x0 = gx + si * bw
-            yt, yb = (y(v), y0) if v >= 0 else (y0, y(v))
-            if s_.get("signed"):
-                fill_ = stroke = R.UP_COLOR if v > 0 else R.DOWN_COLOR
-                da = ""
-            else:
-                fill_, stroke, da = SERIES_STYLE[(s_.get("styles") or [s_["style"]] * len(cats))[ci]]
-            out.append(f"<rect x='{x0 + 2:.1f}' y='{yt:.1f}' width='{bw - 4:.1f}' height='{max(yb - yt, 1):.1f}' "
-                       f"fill='{fill_}' stroke='{stroke}' stroke-dasharray='{da}'/>")
-            ly = yt - 5 if v >= 0 else yb + 13
-            out.append(f"<text x='{x0 + bw / 2:.1f}' y='{ly:.1f}' class='vl'>{html.escape(R.strip(ctx.fmt(f)))}</text>")
-        band = spec.get("band")       # 误差线：以 0 为中心 ±v（如期权隐含波动），画在第一组系列的柱上
-        if band and val(band["ids"][ci]) is not None:
-            bv = val(band["ids"][ci])
-            cx = gx + bw / 2
-            ya, yb_ = y(bv), y(-bv)
-            out.append(f"<line x1='{cx:.1f}' y1='{ya:.1f}' x2='{cx:.1f}' y2='{yb_:.1f}' stroke='#1f2328' stroke-width='1.2'/>"
-                       f"<line x1='{cx - 9:.1f}' y1='{ya:.1f}' x2='{cx + 9:.1f}' y2='{ya:.1f}' stroke='#1f2328' stroke-width='1.2'/>"
-                       f"<line x1='{cx - 9:.1f}' y1='{yb_:.1f}' x2='{cx + 9:.1f}' y2='{yb_:.1f}' stroke='#1f2328' stroke-width='1.2'/>"
-                       f"<text x='{cx + 12:.1f}' y='{ya + 4:.1f}' class='bd'>±{html.escape(R.strip(ctx.fmt(band['ids'][ci])))}</text>")
-        if marks and val(marks["ids"][ci]) is not None:
-            my = y(val(marks["ids"][ci]))
-            x1 = gx - 4
-            x2 = gx + bw * len(series) + 4
-            out.append(f"<line x1='{x1:.1f}' y1='{my:.1f}' x2='{x2:.1f}' y2='{my:.1f}' stroke='#1f2328' stroke-width='2.5'/>")
-        for li, line in enumerate(cat.split("\n")):
-            out.append(f"<text x='{padl + gw * ci + gw / 2:.1f}' y='{H - bot + 18 + li * 15}' class='cl'>{html.escape(line)}</text>")
-    out.append("</svg>")
-    if spec.get("caption"):
-        out.append(f"<p class='note'>{R.tags(ctx.fill(spec['caption']))}</p>")
-    return "".join(out) + "</figure>"
-
-
-def heat_bg(v: float, scale: float = 60) -> str:
-    """相对现价涨跌幅着色：红涨绿跌，深浅按幅度。"""
-    a = min(abs(v) / scale, 1) * 0.55 + 0.08
-    rgb = "217,48,37" if v > 0 else "24,128,56"
-    return f"background:rgba({rgb},{a:.2f})"
-
-
 EXTRA_CSS = """
 .meta{color:var(--muted);font-size:13px;margin:4px 0 0}
 .en{background:#f6f8fa;border-left:3px solid #8c959f;padding:10px 14px;font-size:14px;color:#33393f;margin:14px 0}
@@ -247,10 +157,6 @@ EXTRA_CSS = """
 .kp li{margin:4px 0}
 .bt-title{font-size:13px;color:#656d76;margin:0 0 4px}
 .bars .bl{width:110px}
-figure.chart{margin:16px 0 6px;padding:0}figure.chart figcaption{font-size:13px;color:#656d76;margin:0 0 2px}
-figure.chart svg{width:100%;height:auto;display:block}figure.chart .lg{font-size:12px;fill:#33393f}
-figure.chart .vl{font-size:11.5px;fill:#1f2328;text-anchor:middle}figure.chart .bd{font-size:11px;fill:#33393f}figure.chart .cl{font-size:12px;fill:#656d76;text-anchor:middle}
-td.heat{font-variant-numeric:tabular-nums}
 table.judge td:first-child{width:30%}table.judge td:nth-child(2){width:34%}\ntable:not(.judge) td:first-child,table.judge td:nth-child(3),table.judge td:nth-child(5),table.judge th{white-space:nowrap}
 """
 
@@ -285,14 +191,14 @@ def build_html(d: Path, v: dict, vr: dict, sc: dict) -> str:
                 if t.get("heat"):   # 热力表：heat 与 rows 同形，给出着色依据的事实 id（第一列为行标签，取 null）
                     hd = "".join(f"<th>{html.escape(R.strip(fill(h)))}</th>" for h in t["head"])
                     body = "".join("<tr>" + "".join(
-                        f"<td class='heat' style='text-align:right;{heat_bg(ctx.facts[hid]['value'])}'>{R.tags(fill(c))}</td>" if hid
+                        f"<td class='heat' style='text-align:right;{R.heat_bg(ctx.facts[hid]['value'])}'>{R.tags(fill(c))}</td>" if hid
                         else f"<td>{R.tags(fill(c))}</td>" for c, hid in zip(r, hr)) + "</tr>" for r, hr in zip(t["rows"], t["heat"]))
                     D.raw(f"<div class='tw'><table><thead><tr>{hd}</tr></thead><tbody>{body}</tbody></table></div>",
                           "\n".join("| " + " | ".join(R.strip(fill(c)) for c in r) + " |" for r in [t["head"]] + t["rows"]))
                 else:
                     D.table([R.strip(fill(h)) for h in t["head"]], [[fill(c) for c in r] for r in t["rows"]], t.get("align"))
             elif "cols" in b:
-                D.raw(cols(ctx, b["cols"]), "")
+                D.raw(R.cols(ctx, b["cols"]), "")
             elif "bars" in b:
                 D.raw(bars(ctx, b["bars"], b.get("title", "")), "")
     if N.get("judgments"):

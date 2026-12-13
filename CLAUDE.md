@@ -51,6 +51,8 @@
    - 新加入的股票：先在 `watchlist/pool.json` 补完整条目（行业、主题、入选理由、催化、风险；有把握的话加一条带检验日期和检验方法的 thesis），再写 `加入`。
    - 已有条目的入选理由、催化、风险可以更新；thesis 写下后不许改，判断变了就写一条新的 `更新判断`。
 7. 出稿：`python render.py data/<日期>`（数字校验和来源门槛都通过才会生成），然后 `python scorecard.py`。
+   - render.py 出稿前还会跑渲染规则 R1（与研究报告共用 selfcheck.RENDER）：方向词后又带正负号（“收涨 +1.28%”应写 `{{id|abs}}`）、单位重复、“-0%”等，命中即拒绝写出；按提示改 narrative.json 后重跑 verify.py 和 render.py。确属误报才用 --force，并在 issues.md 记录。
+   - 日报自动带图：板块轮动、海外市场、异动个股为横向条形图，美联储路径为累计隐含调整柱状图；均由程序从事实库取数，无需在 narrative 里写。
 8. 问题记录：遇到来源互相矛盾、数据异常（如某品种没有数据、涨跌幅异常大）、查不到原因、校验器误判等情况，写进 `data/<日期>/issues.md`，一条一行。
 9. 提交并推送到 `shadow-run`：`git add data && git commit -m "Daily report <日期>" && git push -u origin shadow-run`。
 10. 更新在线网页（每天都更新同一个网页，不要新建）。观察池页面同理：slug `cb38d661-4d0d-4079-a85e-b88d772f968b`，内容是 `watchlist/index.html`。
@@ -118,7 +120,7 @@
    - facts.json 顶层 `checks`：恒等式（分部之和 = 总收入等）与双源核对（公告 vs 雅虎财务报表）。
    规则：R7 派生数字按算式重算；R8 输入期间对齐；R9 同比/环比用语、混合口径须在句中或表注披露、财年与自然季度同句须披露；
    R10 表头/行首期间与单元格数字一致；R11 恒等式与双源；R12 比率范围。
-   反向测试：`python tests/test_basis.py`（逐条植入错误，确认能拦下）；改 basis.py 后必须跑。
+   反向测试：`python tests/test_basis.py`（逐条植入错误，确认能拦下）；改 basis.py 后必须跑。改 selfcheck.RENDER 后跑 `python tests/test_render_rules.py`。
 4. 图表（research.py，内联 SVG）：narrative 里用 `cols`（柱状图：cats、series[{name, ids, style, styles, signed}]、marks 横线标记、band 正负误差线、legend、caption）
    和表格的 `heat`（与 rows 同形的事实 id 矩阵，按值红涨绿跌着色）。图里的每个数都写事实 id，由程序取值和格式化，不手填；
    validate.py 检查这些 id 必须存在；图注里的外部数字照正文规则带来源编号。

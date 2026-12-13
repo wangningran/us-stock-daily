@@ -226,8 +226,9 @@ def build(ctx: Ctx) -> Doc:
     D.h(3, "海外市场")
     if any(g.get("stale") for g in A["global"]):
         D.p("<span class='todo'>部分海外市场尚未取到当天收盘，下表显示的是最近一个交易日的数据。</span>", "note")
-    D.table(["市场", "交易日", "收盘", "涨跌幅"], [[g["name"], g["date"][5:], ctx.fmt(g["close"]), colored(ctx, g["chg_pct"])] for g in A["global"]],
-            ["l", "l", "r", "r"])
+    D.raw(hbars(ctx, [(g["name"] + (f"（{g['date'][5:]}）" if g.get("stale") else ""), g["chg_pct"]) for g in A["global"]],
+                "海外主要指数当日涨跌幅（括号内为非当日数据的交易日）"),
+          "\n".join(f"- {g['name']}（{g['date'][5:]}）收盘 {ctx.fmt(g['close'])}，{ctx.fmt(g['chg_pct'])}" for g in A["global"]))
     for t in N.get("global", []):
         D.p(F(t))
 
@@ -255,6 +256,7 @@ def build(ctx: Ctx) -> Doc:
     # 个股异动
     D.h(2, "个股异动")
     D.p(f"筛选规则：涨跌幅绝对值最大的前 {C.MOVER_EACH} 只（≥ {C.MOVER_MIN_ABS_PCT}%），加上剔除大盘贝塔后超额涨跌最大的前 {C.MOVER_EACH} 只（≥ {C.MOVER_MIN_ABNORMAL} 个百分点），按涨跌幅排序。", "note")
+    D.raw(hbars(ctx, [(m["name"], m["chg_pct"]) for m in A["movers"]], "异动个股当日涨跌幅", sort=True), "")
     mv = N.get("movers", {})
     rows = []
     for m in A["movers"]:
@@ -418,6 +420,10 @@ def fed_section(ctx: Ctx, D: Doc) -> None:
             d1 = colored(ctx, p["cum_chg_1d"]) if p.get("cum_chg_1d") else "—"
             rows.append([p["date"] + ("（含经济预测）" if p.get("sep") else ""), ctx.fmt(p["rate"]), prob,
                          colored(ctx, p["cum_bp"]), d1])
+        D.raw(cols(ctx, {"title": "联邦基金期货隐含的累计利率调整（相对当前有效利率，按议息会议）",
+                         "cats": [f"{int(p['date'][5:7])} 月 {int(p['date'][8:10])} 日" for p in fed["path"]],
+                         "series": [{"name": "累计隐含调整（红为加息方向，绿为降息方向）", "ids": [p["cum_bp"] for p in fed["path"]],
+                                     "style": "main", "signed": True}]}), "")
         D.table(["议息会议（决议日）", "会后隐含利率", "市场定价", "累计隐含调整", "较前一日"], rows, ["l", "r", "l", "r", "r"])
         D.p("由联邦基金期货（CME，雅虎报价）按 FedWatch 方法换算：期货价格 = 100 − 当月平均有效利率，"
             "把有会议月份的平均利率拆成会前和会后两段，会后减会前除以 25 个基点即为该次调整的概率。"
@@ -501,9 +507,136 @@ def sector_bars(ctx: Ctx) -> str:
         cls = " theme" if r["group"] == "theme" else ""
         out.append(f"<div class='bar{cls}'><span class='bl'>{r['name']}</span><span class='bt'>"
                    f"<i style='left:{left}%;width:{w}%;background:{color}'></i><b class='axis'></b></span>"
-                   f"<span class='bv' style='color:{color}'>{v:+.2f}%</span></div>")
+                   f"<span class='bv' style='color:{color}'>{(0.0 if round(v, 2) == 0 else v):+.2f}%</span></div>".replace("+0.00%", "0.00%"))
     out.append("</div>")
     return "".join(out)
+
+
+# ---------------------------------------------------------------- 图表（内联 SVG，数值一律取自事实库，不手填）
+SERIES_STYLE = {
+    "main": ("#3b6fd8", "#3b6fd8", ""),          # 实际值：实心蓝
+    "proj": ("#c9d8f5", "#3b6fd8", "4 3"),       # 推算 / 指引：浅蓝填充、虚线边
+    "gray": ("#b8bec6", "#b8bec6", ""),          # 对照（指数等）
+}
+
+
+def cols(ctx: Ctx, spec: dict) -> str:
+    """分组柱状图。spec：title, cats（类目，可用 \n 换行）, series[{name, ids, style}], marks{name, ids}（横线标记，如指引）, signed（正负着色）。"""
+    cats, series, marks = spec["cats"], spec["series"], spec.get("marks")
+    val = lambda f: ctx.facts[f]["value"] if f and f in ctx.facts else None  # noqa: E731
+    vs = [val(f) for s_ in series for f in s_["ids"]] + ([val(f) for f in marks["ids"]] if marks else [])
+    for rf in spec.get("refs", []):
+        if val(rf["id"]) is not None:
+            vs += [val(rf["id"]), -val(rf["id"])] if rf.get("sym") else [val(rf["id"])]
+    if spec.get("band"):
+        vs += [x * sg for f in spec["band"]["ids"] for x in [val(f)] if x is not None for sg in (1, -1)]
+    vs = [v for v in vs if v is not None]
+    hi, lo = max(max(vs), 0), min(min(vs), 0)
+    W, H, top, bot, padl = 680, 250, 34, 46, 8
+    span = (hi - lo) or 1
+    ph = H - top - bot
+    y = lambda v: top + (hi - v) / span * ph * 0.86 + ph * 0.07  # noqa: E731
+    gw = (W - padl * 2) / len(cats)
+    bw = min(46, gw * 0.7 / len(series))
+    out = [f"<figure class='chart'>" + (f"<figcaption>{html.escape(spec['title'])}</figcaption>" if spec.get("title") else ""),
+           f"<svg viewBox='0 0 {W} {H}' role='img' aria-label='{html.escape(spec.get('title', ''))}'>"]
+    # 图例
+    lx = padl
+    legend = spec.get("legend") or (series + ([{"name": marks["name"], "style": "mark"}] if marks else [])
+                                    + ([{"name": spec["band"]["name"], "style": "band"}] if spec.get("band") else [])
+                                    + [{"name": rf["name"], "style": "ref"} for rf in spec.get("refs", [])])
+    for s_ in legend:
+        if s_["style"] == "mark":
+            out.append(f"<line x1='{lx}' y1='14' x2='{lx + 16}' y2='14' stroke='#1f2328' stroke-width='2.5'/>")
+        elif s_["style"] == "ref":
+            out.append(f"<line x1='{lx}' y1='14' x2='{lx + 16}' y2='14' stroke='#8c959f' stroke-width='1' stroke-dasharray='5 4'/>")
+        elif s_["style"] == "band":
+            out.append(f"<path d='M{lx + 3} 7h10M{lx + 8} 7v14M{lx + 3} 21h10' stroke='#1f2328' stroke-width='1.2' fill='none'/>")
+        elif s_.get("signed"):
+            out.append(f"<rect x='{lx}' y='8' width='7' height='12' fill='{UP_COLOR}'/><rect x='{lx + 8}' y='8' width='7' height='12' fill='{DOWN_COLOR}'/>")
+        else:
+            f_, st, da = SERIES_STYLE[s_["style"]]
+            out.append(f"<rect x='{lx}' y='8' width='16' height='12' fill='{f_}' stroke='{st}' stroke-dasharray='{da}'/>")
+        out.append(f"<text x='{lx + 21}' y='18' class='lg'>{html.escape(s_['name'])}</text>")
+        lx += 30 + 13 * len(s_["name"])
+    y0 = y(0)
+    for rf in spec.get("refs", []):   # 贯穿全图的参考线；sym=True 画 ±v 两条
+        rv = val(rf["id"])
+        if rv is None:
+            continue
+        for sg in ((1, -1) if rf.get("sym") else (1,)):
+            ry = y(rv * sg)
+            out.append(f"<line x1='{padl}' y1='{ry:.1f}' x2='{W - padl}' y2='{ry:.1f}' stroke='#8c959f' stroke-width='1' stroke-dasharray='5 4'/>"
+                       f"<text x='{W - padl}' y='{ry - 4:.1f}' class='bd' text-anchor='end'>{'±' if rf.get('sym') and sg > 0 else ''}"
+                       f"{html.escape(strip(ctx.fmt(rf['id']))) if sg > 0 else ''}</text>")
+    out.append(f"<line x1='{padl}' y1='{y0:.1f}' x2='{W - padl}' y2='{y0:.1f}' stroke='#8c959f' stroke-width='1'/>")
+    for ci, cat in enumerate(cats):
+        gx = padl + gw * ci + (gw - bw * len(series)) / 2
+        for si, s_ in enumerate(series):
+            f = s_["ids"][ci]
+            v = val(f)
+            if v is None:
+                continue
+            x0 = gx + si * bw
+            yt, yb = (y(v), y0) if v >= 0 else (y0, y(v))
+            if s_.get("signed"):
+                fill_ = stroke = UP_COLOR if v > 0 else DOWN_COLOR
+                da = ""
+            else:
+                fill_, stroke, da = SERIES_STYLE[(s_.get("styles") or [s_["style"]] * len(cats))[ci]]
+            out.append(f"<rect x='{x0 + 2:.1f}' y='{yt:.1f}' width='{bw - 4:.1f}' height='{max(yb - yt, 1):.1f}' "
+                       f"fill='{fill_}' stroke='{stroke}' stroke-dasharray='{da}'/>")
+            ly = yt - 5 if v >= 0 else yb + 13
+            lab = strip(ctx.fmt(f))
+            if spec.get("bare"):   # 单位已写在标题里，柱上只标数字
+                lab = re.sub(r"\s*(亿美元|美元|个基点|个百分点|倍)$", "", lab)
+            out.append(f"<text x='{x0 + bw / 2:.1f}' y='{ly:.1f}' class='vl'>{html.escape(lab)}</text>")
+        band = spec.get("band")       # 误差线：以 0 为中心 ±v（如期权隐含波动），画在第一组系列的柱上
+        if band and val(band["ids"][ci]) is not None:
+            bv = val(band["ids"][ci])
+            cx = gx + bw / 2
+            ya, yb_ = y(bv), y(-bv)
+            lab_ = "" if band.get("once") and ci != band["ids"].index(band["ids"][ci]) else f"±{html.escape(strip(ctx.fmt(band['ids'][ci])))}"
+            out.append(f"<line x1='{cx:.1f}' y1='{ya:.1f}' x2='{cx:.1f}' y2='{yb_:.1f}' stroke='#1f2328' stroke-width='1.2'/>"
+                       f"<line x1='{cx - 9:.1f}' y1='{ya:.1f}' x2='{cx + 9:.1f}' y2='{ya:.1f}' stroke='#1f2328' stroke-width='1.2'/>"
+                       f"<line x1='{cx - 9:.1f}' y1='{yb_:.1f}' x2='{cx + 9:.1f}' y2='{yb_:.1f}' stroke='#1f2328' stroke-width='1.2'/>"
+                       f"<text x='{cx + 12:.1f}' y='{ya + 4:.1f}' class='bd'>{lab_}</text>")
+        if marks and val(marks["ids"][ci]) is not None:
+            my = y(val(marks["ids"][ci]))
+            x1 = gx - 4
+            x2 = gx + bw * len(series) + 4
+            out.append(f"<line x1='{x1:.1f}' y1='{my:.1f}' x2='{x2:.1f}' y2='{my:.1f}' stroke='#1f2328' stroke-width='2.5'/>")
+        for li, line in enumerate(cat.split("\n")):
+            out.append(f"<text x='{padl + gw * ci + gw / 2:.1f}' y='{H - bot + 18 + li * 15}' class='cl'>{html.escape(line)}</text>")
+    out.append("</svg>")
+    if spec.get("caption"):
+        out.append(f"<p class='note'>{tags(ctx.fill(spec['caption']))}</p>")
+    return "".join(out) + "</figure>"
+
+
+def heat_bg(v: float, scale: float = 60) -> str:
+    """相对现价涨跌幅着色：红涨绿跌，深浅按幅度。"""
+    a = min(abs(v) / scale, 1) * 0.55 + 0.08
+    rgb = "217,48,37" if v > 0 else "24,128,56"
+    return f"background:rgba({rgb},{a:.2f})"
+
+def hbars(ctx, items: list, title: str = "", sort: bool = False) -> str:
+    """横向正负条形图：items = [(标签, 事实 id)]，红涨绿跌；sort=True 按数值从高到低排列。"""
+    vals = [(lab, ctx.facts[f]["value"], f) for lab, f in items if f in ctx.facts]
+    if sort:
+        vals.sort(key=lambda x: -x[1])
+    if not vals:
+        return ""
+    mx = max(abs(v) for _, v, _ in vals) or 1
+    out = ["<div class='bars wide'>" + (f"<div class='bt-title'>{html.escape(title)}</div>" if title else "")]
+    for lab, v, f in vals:
+        w = abs(v) / mx * 48
+        color = UP_COLOR if v > 0 else DOWN_COLOR
+        left = 50 if v >= 0 else 50 - w
+        out.append(f"<div class='bar'><span class='bl'>{html.escape(lab)}</span><span class='bt'>"
+                   f"<i style='left:{left}%;width:{w}%;background:{color}'></i><b class='axis'></b></span>"
+                   f"<span class='bv' style='color:{color}'>{ctx.fmt(f)}</span></div>")
+    return "".join(out) + "</div>"
 
 
 CSS = """
@@ -530,6 +663,12 @@ td.r,th.r{text-align:right;white-space:nowrap}
 footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
 footer li{margin:2px 0}
 @media(max-width:640px){main{padding:24px 16px}.bl{width:64px}}
+figure.chart{margin:16px 0 6px;padding:0}figure.chart figcaption{font-size:13px;color:#656d76;margin:0 0 2px}
+figure.chart svg{width:100%;height:auto;display:block}figure.chart .lg{font-size:12px;fill:#33393f}
+figure.chart .vl{font-size:11.5px;fill:#1f2328;text-anchor:middle}figure.chart .bd{font-size:11px;fill:#33393f}figure.chart .cl{font-size:12px;fill:#656d76;text-anchor:middle}
+td.heat{font-variant-numeric:tabular-nums}
+.bt-title{font-size:13px;color:#656d76;margin:0 0 4px}
+.bars.wide .bl{width:120px;white-space:nowrap}
 """
 
 
@@ -620,6 +759,15 @@ def render(day_dir: Path, force: bool = False) -> Path:
             f"<title>美股深度日报 {A['date']}</title>"
             "<meta name='claude:search' content='每日自动生成的中文美股深度日报：指数与板块表现、美联储与跨资产联动、个股异动归因、历史对照统计和下一交易日关注清单。"
             "每个数字来自事实库并经程序校验，事实、解读与本报判断分开标注。类似财经媒体的收盘日报或券商晨报。'>" f"<style>{CSS}{C.brand_css()}</style></head><body><main>{head}{D.html()}{foot}</main></body></html>")
+    # 渲染规则 R1（与研究报告共用 selfcheck.RENDER）：方向词后带正负号、单位重复、“-0%”等，阻断
+    import selfcheck as SC
+    r1 = SC.render_issues(html.unescape(re.sub(r"<[^>]+>", "\n", page)))
+    if r1:
+        for x in r1:
+            print(f"✗ R1 {x['suggest']}：「{x['text']}」")
+        if not force:
+            print("✗ 渲染规则未通过，拒绝写出（修改 narrative.json 后重跑；确属误报时用 --force 并在 issues.md 记录）")
+            sys.exit(2)
     # 自检：模板占位符未替换或页面过小，说明渲染出错，拒绝写出
     if len(page) < 5000 or "{CSS}" in page or "{{" in page:
         print("✗ 渲染自检失败：页面过小或含未替换的占位符")

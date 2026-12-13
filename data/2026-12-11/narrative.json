@@ -1,5 +1,5 @@
 {
- "headline": "油价单日跌 {{CLF.chg_pct|abs}}、能源板块重挫 {{XLE.chg_pct|abs}}，芯片股领衔反弹，纳斯达克 100 收涨 {{NDX.chg_pct}}，道琼斯却收跌 {{DJI.chg_pct}}；周五止住了前一天的抛售，但标普 500 本周仍累计 {{GSPC.wtd_pct}}。",
+ "headline": "油价单日跌 {{CLF.chg_pct|abs}}、能源板块重挫 {{XLE.chg_pct|abs}}，芯片股领衔反弹，纳斯达克 100 收涨 {{NDX.chg_pct|abs}}，道琼斯却收跌 {{DJI.chg_pct|abs}}；周五止住了前一天的抛售，但标普 500 本周仍累计 {{GSPC.wtd_pct}}。",
  "key_points": [
   "<strong>油价暴跌，能源股成最大输家。</strong>【事实】WTI 原油收于 {{CLF.close}} 美元/桶（{{CLF.chg_pct}}），能源 ETF（XLE）{{XLE.chg_pct}}，雪佛龙 {{CVX.chg_pct}}、埃克森美孚 {{XOM.chg_pct}}。【解读】媒体普遍把油价下跌与中东紧张局势缓和的预期、众议院通过限制对伊朗战争的决议联系在一起，并称油价跌至 8 月以来最低 [S1][S4]。【本报判断】若下周 WTI 收盘重新站回本日跌前水平，说明这次是情绪性抛售；若继续走低，能源板块的年内超额收益会继续回吐。",
   "<strong>芯片领涨，软件继续掉队。</strong>【事实】半导体 ETF（SMH）{{SMH.chg_pct}}，软件 ETF（IGV）{{IGV.chg_pct}}，两者相差 {{SPREAD.SMH_IGV|abs}}；软件 ETF 本周累计 {{IGV.wtd_pct}}。博通 {{AVGO.chg_pct}}、美光 {{MU.chg_pct}}，ServiceNow {{NOW.chg_pct}}。【本报判断】本周“AI 硬件强、AI 软件弱”的分化在反弹日依然成立，下周一甲骨文财报是检验软件端能否止跌的第一个节点。",
