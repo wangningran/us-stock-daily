@@ -214,5 +214,10 @@
   "定性陈述": 5,
   "引文不符": 0,
   "缺引文": 0
+ },
+ "gate": {
+  "passed": true,
+  "blocking": [],
+  "narrative_sha": "8a0d002eb76abbb96bb63758268109f0d123f8f625918b69c47317e18bf770b9"
  }
 }

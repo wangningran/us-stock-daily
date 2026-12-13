@@ -30,7 +30,7 @@
 6. 校验：`python validate.py data/<日期> --record`。
    - 第一次运行的结果会被记为“首轮”，用于统计错误率，**不要为了好看而跳过或删除 validation.json**。
    - 有错误就修改 narrative.json 后再跑（每次都带 `--record`），最多 3 轮。
-6b. 核对原始公告：`python verify.py data/<日期>`。程序到公司的 SEC 8-K 公告及附件里查找每句外部来源数字，结果写入 verify.json：
+6b. 核对原始公告和来源（**发布门槛**）：`python verify.py data/<日期>` 第一次运行加 `--record`（把首轮结果记入成绩单），改稿后重跑可不加。程序到公司的 SEC 8-K 公告及附件里查找每句外部来源数字，结果写入 verify.json：
    - 已核：不用处理。
    - 原文未找到 / 部分核到：有公告但没有这个数。打开 verify.json 里的原文链接看一遍，然后三选一：
      按原文改写（来源换成原文，标“一手官方”）；数字确实来自电话会或媒体，改成【解读】并写明“据媒体报道”；查不实就删掉。
@@ -38,11 +38,15 @@
    - 无可核原文（国会、宏观、未在个股池的公司）：看“来源核对”的结果。
    - 来源核对里的“引文不符”：正文写的数字或关键词不在所引来源的原文片段里，按片段改写或删除，记入 issues.md。
      “缺引文”：补上 quote。“定性陈述”：没有可自动核对的关键词，属于正常情况。
+   - 门槛：输出最后的“发布门槛”必须是“通过”。以下任何一项都会让 render.py 拒绝出稿：
+     公告原文未找到 / 部分核到、引文不符、缺引文、任何非一手来源没有 quote；
+     verify.json 不存在，或 narrative.json 在核对之后又改过（程序比对稿件指纹）。
+     最多改 3 轮；3 轮后仍不通过，删掉有问题的句子和来源，在 issues.md 写明，不许用 `--force` 出正式稿。
 6c. 观察池：`python watchlist.py data/<日期>`。更新每只股票的指标和财报日期，到期的判断自动检验（结果只追加进 `watchlist/log.jsonl`，不许改写），
    并把 narrative.json 里的 `watchlist_actions` 记入调整记录。
    - 新加入的股票：先在 `watchlist/pool.json` 补完整条目（行业、主题、入选理由、催化、风险；有把握的话加一条带检验日期和检验方法的 thesis），再写 `加入`。
    - 已有条目的入选理由、催化、风险可以更新；thesis 写下后不许改，判断变了就写一条新的 `更新判断`。
-7. 出稿：`python render.py data/<日期>`，然后 `python scorecard.py`。
+7. 出稿：`python render.py data/<日期>`（数字校验和来源门槛都通过才会生成），然后 `python scorecard.py`。
 8. 问题记录：遇到来源互相矛盾、数据异常（如某品种没有数据、涨跌幅异常大）、查不到原因、校验器误判等情况，写进 `data/<日期>/issues.md`，一条一行。
 9. 提交并推送到 `shadow-run`：`git add data && git commit -m "Daily report <日期>" && git push -u origin shadow-run`。
 10. 更新在线网页（每天都更新同一个网页，不要新建）。观察池页面同理：slug `cb38d661-4d0d-4079-a85e-b88d772f968b`，内容是 `watchlist/index.html`。

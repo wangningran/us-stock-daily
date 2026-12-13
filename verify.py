@@ -249,6 +249,22 @@ def verify(day_dir: Path) -> dict:
     res = {"counts": counts, "items": out, "cited": cited, "sources": per_source,
            "cited_counts": {k: sum(1 for r in cited if r["status"] == k)
                             for k in ("一手已核", "多源印证", "引文一致", "定性陈述", "引文不符", "缺引文")}}
+    # 发布门槛：以下任何一项存在，render.py 拒绝出稿
+    blocking = []
+    for it in out:
+        if it["status"] in ("原文未找到", "部分核到"):
+            blocking.append(f"公告原文找不到 {it.get('missing', '')}：「{it['sentence'][:50]}」")
+    for c in cited:
+        if c["status"] == "引文不符":
+            blocking.append(f"与所引来源原文不符 {c['missing']}：「{c['sentence'][:50]}」")
+        elif c["status"] == "缺引文":
+            blocking.append(f"所引来源 {c['no_quote']} 没有原文片段：「{c['sentence'][:50]}」")
+    for sid, src in sources.items():
+        if src.get("type") != "一手官方" and not src.get("quote"):
+            blocking.append(f"来源 {sid} 没有原文片段（quote）")
+    import hashlib
+    res["gate"] = {"passed": not blocking, "blocking": sorted(set(blocking)),
+                   "narrative_sha": hashlib.sha256((day_dir / "narrative.json").read_bytes()).hexdigest()}
     (day_dir / "verify.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
     return res
 
@@ -272,13 +288,26 @@ if __name__ == "__main__":
         sys.exit(0)
     d = Path(sys.argv[1])
     r = verify(d)
+    if "--record" in sys.argv:          # 记入 validation.json，第一次的结果单独保留，用于成绩单
+        vp = d / "validation.json"
+        rec = json.loads(vp.read_text()) if vp.exists() else {}
+        n = len(r["gate"]["blocking"])
+        rec.setdefault("source_first_pass", n)
+        rec["source_final"] = n
+        rec["source_passes"] = rec.get("source_passes", 0) + 1
+        vp.write_text(json.dumps(rec, ensure_ascii=False, indent=1))
     print("公告核对：" + "，".join(f"{k} {n}" for k, n in r["counts"].items()))
     print("来源核对：" + "，".join(f"{k} {n}" for k, n in r["cited_counts"].items()))
     for c in r["cited"]:
         if c["status"] in ("引文不符", "缺引文"):
             print(f"  [{c['status']}] {c['sentence'][:60]} 缺：{c.get('missing') or c.get('no_quote')}")
     print("来源状态：" + "；".join(f"{k} {v}" for k, v in r["sources"].items()))
+    g = r["gate"]
+    print("发布门槛：" + ("通过" if g["passed"] else f"未通过，{len(g['blocking'])} 处问题"))
+    for b in g["blocking"]:
+        print("  ✗", b)
     for it in r["items"]:
         extra = f" 缺：{it['missing']}" if it["missing"] and it["status"] != "无可核原文" else ""
         src = f" ← {it['primary']['label']}" if it.get("primary") else ""
         print(f"  [{it['status']}] {it['sentence'][:70]}{extra}{src}")
+    sys.exit(0 if r["gate"]["passed"] else 1)

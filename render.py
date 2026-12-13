@@ -426,6 +426,23 @@ def render(day_dir: Path, force: bool = False) -> Path:
         for e in v["errors"]:
             print("  ", e)
         sys.exit(1)
+    # 来源门槛：有解读稿就必须先跑 verify.py，且结果对应当前稿件、没有阻断项
+    if (day_dir / "narrative.json").exists() and not force:
+        import hashlib
+        vp = day_dir / "verify.json"
+        if not vp.exists():
+            print("✗ 没有 verify.json：先运行 python verify.py", day_dir)
+            sys.exit(1)
+        g = json.loads(vp.read_text()).get("gate", {})
+        sha = hashlib.sha256((day_dir / "narrative.json").read_bytes()).hexdigest()
+        if g.get("narrative_sha") != sha:
+            print("✗ verify.json 不是当前稿件的核对结果（稿件改过），重新运行 python verify.py", day_dir)
+            sys.exit(1)
+        if not g.get("passed"):
+            print("✗ 来源核对未通过，拒绝发布：")
+            for b in g.get("blocking", []):
+                print("  ", b)
+            sys.exit(1)
     ctx = Ctx(day_dir)
     D = build(ctx)
     A = ctx.A
@@ -474,7 +491,8 @@ def render(day_dir: Path, force: bool = False) -> Path:
             f"<h1>{A['date'][:4]} 年 {int(A['date'][5:7])} 月 {int(A['date'][8:])} 日（周{A['weekday']}）</h1>{status}</header>")
     foot = ("<footer><strong>校验报告</strong><ul>"
             f"<li>事实库 {len(ctx.facts)} 条；正文引用事实 {v['tokens']} 处，全部由程序填数。</li>"
-            f"<li>外部来源数字 {ext} 句（来自新闻或公告）。程序会到公司原始公告（SEC 8-K 及附件）里查找这些数字："
+            + ("<li>来源门槛：通过（没有与公告原文或来源原文不符的数字和说法，所有媒体来源均存有原文片段）。</li>" if VJ.get("gate", {}).get("passed") else "")
+            + f"<li>外部来源数字 {ext} 句（来自新闻或公告）。程序会到公司原始公告（SEC 8-K 及附件）里查找这些数字："
             "已核 = 公司公告原文里找到；引文一致 / 多源印证 = 与所引媒体原文片段一致（一家 / 两家以上）；原文未找到、引文不符 = 需要改写；待核 = 没有可对照的原文：</li>"
             + "".join(ext_li(x) for x in v["external_numbers"])
             + (("<li>来源核对（所有带来源编号的句子）：" + "，".join(f"{k} {n} 句" for k, n in VJ["cited_counts"].items() if n)
