@@ -16,6 +16,9 @@
    - 美联储、经济数据等宏观事件；盘后重要财报；
    - 下一交易日的经济数据和财报预期。
    每个用到的网页编进 `sources`（S1、S2…），标明类型：一手官方 / 媒体 / 聚合站。
+   **每个媒体来源都要存原文片段**：`quote` 填搜索结果里你实际依据的那段英文原文（照抄，不翻译、不改写），
+   `quote_kind` 填“搜索摘要”或“标题”（只拿到标题时）。程序会核对正文里的数字和英文关键词是否出现在片段里。
+   搜索结果说的和你要写的不一致时，按搜索结果改写，或者不写；同一说法尽量找两家不同网站，能得到“多源印证”。
 5. 写解读稿 `data/<日期>/narrative.json`。结构照抄 `data/2026-12-09/narrative.json`（字段：headline、key_points、indices、sectors、macro、fx、commodities、global、crypto、movers、earnings、history、bull_bear、pivot、next_day、watchlist、watchlist_actions、sources；没有内容的字段可以省略）。
 6. 校验：`python validate.py data/<日期> --record`。
    - 第一次运行的结果会被记为“首轮”，用于统计错误率，**不要为了好看而跳过或删除 validation.json**。
@@ -25,7 +28,9 @@
    - 原文未找到 / 部分核到：有公告但没有这个数。打开 verify.json 里的原文链接看一遍，然后三选一：
      按原文改写（来源换成原文，标“一手官方”）；数字确实来自电话会或媒体，改成【解读】并写明“据媒体报道”；查不实就删掉。
      不论哪种，都在 issues.md 记一行：原句 → 处理方式。改完重新跑第 6 步和本步。
-   - 无可核原文（国会、宏观、未在个股池的公司）：保留来源，照常显示为待核。
+   - 无可核原文（国会、宏观、未在个股池的公司）：看“来源核对”的结果。
+   - 来源核对里的“引文不符”：正文写的数字或关键词不在所引来源的原文片段里，按片段改写或删除，记入 issues.md。
+     “缺引文”：补上 quote。“定性陈述”：没有可自动核对的关键词，属于正常情况。
 6c. 观察池：`python watchlist.py data/<日期>`。更新每只股票的指标和财报日期，到期的判断自动检验（结果只追加进 `watchlist/log.jsonl`，不许改写），
    并把 narrative.json 里的 `watchlist_actions` 记入调整记录。
    - 新加入的股票：先在 `watchlist/pool.json` 补完整条目（行业、主题、入选理由、催化、风险；有把握的话加一条带检验日期和检验方法的 thesis），再写 `加入`。

@@ -134,6 +134,9 @@ def validate(day_dir: Path) -> dict:
                     errors.append(f"{path}: 裸数字 {nums} 没有事实 id 也没有来源 —— 「{sent.strip()[:60]}」")
             if "【解读】" in sent and not cited:
                 errors.append(f"{path}: 【解读】没有注明来源 —— 「{sent.strip()[:60]}」")
+    for src in nar.get("sources", []):
+        if src.get("type") != "一手官方" and not src.get("quote"):
+            warnings.append(f"来源 {src['id']} 没有 quote（原文片段），无法自动核对引文")
     return {"errors": errors, "warnings": warnings, "external_numbers": external, "tokens": tokens}
 
 

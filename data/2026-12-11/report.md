@@ -35,7 +35,7 @@
 
 ## 宏观与全球联动
 
-【事实】众议院以 213 票对 208 票通过要求结束对伊朗敌对行动的决议，参议院预计 1 月再处理，总统仍可否决 [S5]。
+【事实】众议院 12 月 10 日以 213 票对 208 票通过要求结束对伊朗敌对行动的战争权力决议，参议院年内是否审议尚不确定 [S5][S17]。
 
 【事实】10 年期美债收益率 -4.6 个基点 至 4.883%，5 年期 -4.1 个基点，30 年期 -3.6 个基点；美元指数 -0.15%，黄金 -0.06%。
 
@@ -78,9 +78,9 @@
 
 【事实】布伦特与 WTI 价差 5.84 美元；金银比 85.7；铜金比（×1000）1.460。金银比走高、铜金比走低通常对应避险情绪升温和增长预期转弱。
 
-【事实】布伦特原油 -7.92%，跌幅大于 WTI（-5.75%），两者价差收窄至 5.84 美元；本月布伦特累计 -13.19%。铜 -0.20%，白银 -0.50%，金银比 85.7。
+【事实】铜 -0.20%，白银 -0.50%，金银比 85.7。布伦特原油按雅虎数据为 -7.92%，与其他来源报道的跌幅不一致，暂不据此判断布伦特与 WTI 的价差变化（见问题记录）。
 
-【本报判断】油价下跌由国际油价（布伦特）带头，与中东局势相关的风险溢价回吐一致；能源 ETF 与 WTI 的 60 日相关系数为 0.65，今天能源板块跌幅（-4.81%）略小于原油，属于正常联动范围。
+【本报判断】油价下跌与中东相关的风险溢价回吐一致；能源 ETF 与 WTI 的 60 日相关系数为 0.65，今天能源板块跌幅（-4.81%）略小于原油，属于正常联动范围。
 
 ### 海外市场
 
@@ -129,7 +129,7 @@
 | Strategy（MSTR） | -6.48% | -7.30 个百分点 | 0.9 倍 | 原因待补 |  |
 | Meta（META） | +5.85% | +5.48 个百分点 | 1.5 倍 | 摩根大通将其列为 2027 年互联网首选股之一，与 Muse AI 应用在欧盟登顶下载榜的消息有关 [S10][S11] | 属于券商观点与产品热度驱动，没有新的财务数据，持续性要看下周是否有资金跟进 |
 | 雪佛龙（CVX） | -5.53% | -5.40 个百分点 | 1.4 倍 | WTI 原油当日 -5.75%，能源股集体下跌，未查到公司层面消息 [S4] | 属于油价联动；年内大幅跑赢之后的获利了结放大了跌幅 |
-| ServiceNow（NOW） | -5.50% | -5.74 个百分点 | 2.3 倍 | 软件股普遍下跌，股价创新低，未查到公司层面新消息 [S12][S13] | 成交量为 20 日均量的 2.3 倍，较 52 周高点低 56.83%，属于板块性抛售中的放量下跌，暂按软件板块联动处理 |
+| ServiceNow（NOW） | -5.50% | -5.74 个百分点 | 2.3 倍 | 软件股普遍下跌，股价创新低，未查到公司层面新消息 [S12] | 成交量为 20 日均量的 2.3 倍，较 52 周高点低 56.83%，属于板块性抛售中的放量下跌，暂按软件板块联动处理 |
 
 ## 财报预期差
 
@@ -145,7 +145,7 @@
 
 |  | 看多的理由 | 看空的理由 |
 | --- | --- | --- |
-| 油价 | 油价回落压低通胀预期，10 年期收益率下行 4.6 个基点，对成长股有利 | 地缘局势反复，众议院决议仍需参议院处理且可能被否决 [S5]，油价可能反弹 |
+| 油价 | 油价回落压低通胀预期，10 年期收益率下行 4.6 个基点，对成长股有利 | 地缘局势反复，参议院年内是否审议众议院决议尚不确定 [S17]，油价可能反弹 |
 | AI 产业链 | 博通 AI 半导体收入同比增长 245% [S16]，硬件需求有收入支撑 | 软件 ETF 本周累计 -3.80%，ServiceNow 等软件股持续创新低 [S12]，下游变现不及预期的担忧未消 |
 
 【本报判断】下周一的关键是甲骨文财报：若其云业务指引高于预期，软件 ETF（IGV）有望止跌；若不及预期，芯片与软件的分化将进一步扩大。
@@ -179,15 +179,15 @@
 ## 来源
 
 - Y 行情与财报日历：雅虎财经（839 条事实，取数时间 2026-12-13T16:08:02+00:00 UTC）
-- S1 Kiplinger：Stocks Are Mixed Despite Crude Oil&#x27;s Collapse（媒体，待核）
-- S4 Blockonomi：Exxon and Chevron Stocks Slide as Oil Hits Lowest Level Since August（聚合站，待核）
-- S5 CBS News：Another measure to end Iran war clears the House（媒体，待核）
-- S7 Motley Fool：Why Broadcom Stock Is Jumping Again（媒体，待核）
-- S8 Benzinga：Why Is Micron Stock Surging Friday?（媒体，待核）
-- S9 Motley Fool：Stock Market Midday, Dec. 11: Micron Climbs（媒体，待核）
-- S10 TipRanks：Meta Stock Jumps as JPMorgan Names It a Top Internet Pick for 2027（媒体，待核）
-- S11 TradingView/Stocktwits：Meta Stock Jumps As JPMorgan Names It Among Top Internet Picks, Muse Tops EU App Store Charts（聚合站，待核）
-- S12 Benzinga：ServiceNow Stock Hits New Low as Software Sell-Off Deepens（媒体，待核）
-- S13 Tickeron：Why Is ServiceNow (NOW) Stock Down Today?（聚合站，待核）
-- S15 TokenPost：Markets Track Earnings, Deal Votes and Policy Events Next Week（媒体，待核）
+- S1 Kiplinger：Stocks Are Mixed Despite Crude Oil&#x27;s Collapse（媒体，定性引用）
+- S4 Blockonomi：Exxon and Chevron Stocks Slide as Oil Hits Lowest Level Since August（聚合站，定性引用）
+- S5 CBS News：Another measure to end Iran war clears the House（媒体，定性引用）
+- S17 Stars and Stripes：House passes war powers resolution（媒体，引文已核对）
+- S7 Motley Fool：Why Broadcom Stock Is Jumping Again（媒体，定性引用）
+- S8 Benzinga：Why Is Micron Stock Surging Friday?（媒体，引文已核对）
+- S9 Motley Fool：Stock Market Midday, Dec. 11: Micron Climbs（媒体，定性引用）
+- S10 TipRanks：Meta Stock Jumps as JPMorgan Names It a Top Internet Pick for 2027（媒体，定性引用）
+- S11 TradingView/Stocktwits：Meta Stock Jumps As JPMorgan Names It Among Top Internet Picks, Muse Tops EU App Store Charts（聚合站，引文已核对）
+- S12 Benzinga：ServiceNow Stock Hits New Low as Software Sell-Off Deepens（媒体，引文已核对）
+- S15 TokenPost：Markets Track Earnings, Deal Votes and Policy Events Next Week（媒体，定性引用）
 - S16 博通 8-K 附件 99.1：Fourth Quarter and Fiscal Year 2026 Financial Results（一手官方）

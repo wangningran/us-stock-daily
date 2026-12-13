@@ -133,6 +133,71 @@ def check(sentence: str, docs: list[dict]) -> dict:
     return r
 
 
+# ---------------------------------------------------------------- 来源引文核对
+# 新闻网站在本环境打不开，所以写稿时要把每个来源里实际用到的原文片段存进 sources[].quote。
+# 这里检查正文里的数字和英文关键词是否真的出现在所引来源的原文片段里，并统计有几家不同网站印证。
+GENERIC = {"ETF", "AI", "CEO", "CFO", "EPS", "GDP", "CPI", "FOMC", "Q1", "Q2", "Q3", "Q4", "USD", "THE", "AND"}
+CITE = re.compile(r"\[(S\d+)\]")
+
+
+def anchors(sentence: str) -> tuple[list[tuple[str, str | None]], list[str]]:
+    clean = CJK_NUM_SKIP.sub("", sentence)
+    nums = [(m.group(1), m.group(2)) for m in NUM_UNIT.finditer(clean)
+            if (not re.fullmatch(r"(19|20)\d{2}", m.group(1).replace(",", "")) or m.group(2))
+            and not re.match(r"\s*[月日年季周个位]", clean[m.end():m.end() + 2])]
+    words = [w for w in re.findall(r"[A-Za-z][A-Za-z0-9\-]*[A-Za-z0-9]", clean)
+             if len(w) >= 3 and w.upper() not in GENERIC and not w.isupper() or (w.isupper() and len(w) >= 4 and w not in GENERIC)]
+    return nums, sorted(set(words))
+
+
+def domain(url: str) -> str:
+    m = re.match(r"https?://(?:www\.)?([^/]+)", url or "")
+    return m.group(1) if m else ""
+
+
+def quote_has(q: str, nums, words) -> tuple[list[str], list[str]]:
+    q = q.lower()
+    hit, miss = [], []
+    for raw, unit in nums:
+        ok = any(re.search(rf"(?<![\d.,]){re.escape(x.lower())}(?![\d])", q) for x in variants(raw, unit) + [raw])
+        (hit if ok else miss).append(raw + (unit or ""))
+    for w in words:
+        (hit if w.lower() in q else miss).append(w)
+    return hit, miss
+
+
+def source_check(sentence: str, sources: dict) -> dict:
+    ids = CITE.findall(sentence)
+    nums, words = anchors(sentence)
+    if not nums and not words:
+        return {"status": "定性陈述", "detail": "没有数字或英文关键词可自动核对", "matched": []}
+    matched, missing, no_quote = [], {}, []
+    for sid in ids:
+        src = sources.get(sid, {})
+        q = src.get("quote", "")
+        if not q:
+            no_quote.append(sid)
+            continue
+        hit, miss = quote_has(q, nums, words)
+        if not miss:
+            matched.append(sid)
+        elif src.get("quote_kind") == "标题":
+            no_quote.append(sid)        # 只有标题，没提到不等于说法不符
+        else:
+            missing[sid] = miss
+    doms = {domain(sources[s].get("url", "")) for s in matched}
+    if len(doms) >= 2:
+        st = "多源印证"
+    elif matched:
+        st = "引文一致"
+    elif missing:
+        st = "引文不符"
+    else:
+        st = "缺引文"
+    return {"status": st, "matched": matched, "missing": missing, "no_quote": no_quote,
+            "anchors": [r + (u or "") for r, u in nums] + words}
+
+
 def verify(day_dir: Path) -> dict:
     day = pd.Timestamp(day_dir.name)
     v = validate(day_dir)
@@ -151,7 +216,39 @@ def verify(day_dir: Path) -> dict:
         r.update({"where": x["where"], "sentence": x["sentence"], "companies": syms})
         out.append(r)
     counts = {k: sum(1 for r in out if r["status"] == k) for k in ("已核", "部分核到", "原文未找到", "无可核原文")}
-    res = {"counts": counts, "items": out}
+
+    # 来源引文核对：所有带 [Sn] 的句子
+    from validate import SENT_SPLIT, walk
+    nar = json.loads((day_dir / "narrative.json").read_text())
+    sources = {x["id"]: x for x in nar.get("sources", [])}
+    prim = {it["sentence"]: it for it in out}
+    cited = []
+    for path, text in walk({k: v for k, v in nar.items() if k != "sources"}):
+        for sent in SENT_SPLIT.split(text):
+            if CITE.search(sent):
+                r = source_check(sent.strip(), sources)
+                p = prim.get(sent.strip())
+                if p and p["status"] == "已核":
+                    r["status"], r["primary"] = "一手已核", p.get("primary")
+                r.update({"where": path, "sentence": sent.strip()})
+                cited.append(r)
+    per_source = {}
+    for sid, src in sources.items():
+        rs = [r for r in cited if f"[{sid}]" in r["sentence"]]
+        if src.get("type") == "一手官方":
+            st = "一手官方"
+        elif any(sid in r.get("missing", {}) and r["status"] == "引文不符" for r in rs):
+            st = "引文不符"
+        elif not src.get("quote"):
+            st = "缺引文"
+        elif any(sid in r.get("matched", []) for r in rs):
+            st = "引文已核对"
+        else:
+            st = "仅定性引用"
+        per_source[sid] = st
+    res = {"counts": counts, "items": out, "cited": cited, "sources": per_source,
+           "cited_counts": {k: sum(1 for r in cited if r["status"] == k)
+                            for k in ("一手已核", "多源印证", "引文一致", "定性陈述", "引文不符", "缺引文")}}
     (day_dir / "verify.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
     return res
 
@@ -159,7 +256,12 @@ def verify(day_dir: Path) -> dict:
 if __name__ == "__main__":
     d = Path(sys.argv[1])
     r = verify(d)
-    print("核对结果：" + "，".join(f"{k} {n}" for k, n in r["counts"].items()))
+    print("公告核对：" + "，".join(f"{k} {n}" for k, n in r["counts"].items()))
+    print("来源核对：" + "，".join(f"{k} {n}" for k, n in r["cited_counts"].items()))
+    for c in r["cited"]:
+        if c["status"] in ("引文不符", "缺引文"):
+            print(f"  [{c['status']}] {c['sentence'][:60]} 缺：{c.get('missing') or c.get('no_quote')}")
+    print("来源状态：" + "；".join(f"{k} {v}" for k, v in r["sources"].items()))
     for it in r["items"]:
         extra = f" 缺：{it['missing']}" if it["missing"] and it["status"] != "无可核原文" else ""
         src = f" ← {it['primary']['label']}" if it.get("primary") else ""

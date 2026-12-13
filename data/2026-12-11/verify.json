@@ -10,12 +10,13 @@
    "status": "无可核原文",
    "found": [],
    "missing": [
+    "12",
+    "10",
     "213",
-    "208",
-    "1"
+    "208"
    ],
    "where": ".macro[0]",
-   "sentence": "【事实】众议院以 213 票对 208 票通过要求结束对伊朗敌对行动的决议，参议院预计 1 月再处理，总统仍可否决 [S5]。",
+   "sentence": "【事实】众议院 12 月 10 日以 213 票对 208 票通过要求结束对伊朗敌对行动的战争权力决议，参议院年内是否审议尚不确定 [S5][S17]。",
    "companies": []
   },
   {
@@ -52,5 +53,166 @@
     "AVGO"
    ]
   }
- ]
+ ],
+ "cited": [
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".key_points[0]",
+   "sentence": "【解读】媒体普遍把油价下跌与中东紧张局势缓和的预期、众议院通过限制对伊朗战争的决议联系在一起，并称油价跌至 8 月以来最低 [S1][S4]。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S17"
+   ],
+   "missing": {},
+   "no_quote": [
+    "S5"
+   ],
+   "anchors": [
+    "213",
+    "208"
+   ],
+   "where": ".macro[0]",
+   "sentence": "【事实】众议院 12 月 10 日以 213 票对 208 票通过要求结束对伊朗敌对行动的战争权力决议，参议院年内是否审议尚不确定 [S5][S17]。"
+  },
+  {
+   "status": "一手已核",
+   "matched": [],
+   "missing": {
+    "S7": [
+     "223亿美元",
+     "245%",
+     "387亿美元"
+    ]
+   },
+   "no_quote": [
+    "S16"
+   ],
+   "anchors": [
+    "223亿美元",
+    "245%",
+    "387亿美元"
+   ],
+   "primary": {
+    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
+    "label": "AVGO 8-K EX-99.1（2026-12-09）"
+   },
+   "where": ".movers.AVGO.why",
+   "sentence": "周三盘后公布第四财季业绩：AI 半导体收入 223 亿美元、同比增长 245%，下季收入指引约 387 亿美元 [S16]；叠加前一天芯片股大跌后的反弹 [S7]"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S8"
+   ],
+   "missing": {},
+   "no_quote": [
+    "S9"
+   ],
+   "anchors": [
+    "6",
+    "LPDDR6"
+   ],
+   "where": ".movers.MU.why",
+   "sentence": "回购限制到期、首家送样车规级 LPDDR6，并随芯片板块上涨 [S8][S9]"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S11"
+   ],
+   "missing": {},
+   "no_quote": [
+    "S10"
+   ],
+   "anchors": [
+    "Muse"
+   ],
+   "where": ".movers.META.why",
+   "sentence": "摩根大通将其列为 2027 年互联网首选股之一，与 Muse AI 应用在欧盟登顶下载榜的消息有关 [S10][S11]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.CVX.why",
+   "sentence": "WTI 原油当日 {{CLF.chg_pct}}，能源股集体下跌，未查到公司层面消息 [S4]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.NOW.why",
+   "sentence": "软件股普遍下跌，股价创新低，未查到公司层面新消息 [S12]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".bull_bear[0][2]",
+   "sentence": "地缘局势反复，参议院年内是否审议众议院决议尚不确定 [S17]，油价可能反弹"
+  },
+  {
+   "status": "一手已核",
+   "matched": [],
+   "missing": {},
+   "no_quote": [
+    "S16"
+   ],
+   "anchors": [
+    "245%"
+   ],
+   "primary": {
+    "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
+    "label": "AVGO 8-K EX-99.1（2026-12-09）"
+   },
+   "where": ".bull_bear[1][1]",
+   "sentence": "博通 AI 半导体收入同比增长 245% [S16]，硬件需求有收入支撑"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S12"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "ServiceNow"
+   ],
+   "where": ".bull_bear[1][2]",
+   "sentence": "软件 ETF 本周累计 {{IGV.wtd_pct}}，ServiceNow 等软件股持续创新低 [S12]，下游变现不及预期的担忧未消"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".next_day[0][1]",
+   "sentence": "11 月零售销售 [S15]"
+  }
+ ],
+ "sources": {
+  "S1": "仅定性引用",
+  "S4": "仅定性引用",
+  "S5": "仅定性引用",
+  "S17": "引文已核对",
+  "S7": "仅定性引用",
+  "S8": "引文已核对",
+  "S9": "仅定性引用",
+  "S10": "仅定性引用",
+  "S11": "引文已核对",
+  "S12": "引文已核对",
+  "S15": "仅定性引用",
+  "S16": "一手官方"
+ },
+ "cited_counts": {
+  "一手已核": 2,
+  "多源印证": 0,
+  "引文一致": 4,
+  "定性陈述": 5,
+  "引文不符": 0,
+  "缺引文": 0
+ }
 }

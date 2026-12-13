@@ -14,7 +14,7 @@
   "【事实】公用事业大跌未查到板块层面的具体消息。【本报判断】公用事业与必需消费（{{XLP.chg_pct}}）同时走弱，更像资金从防御板块流向科技的轮动，而不是利率因素，因为当天 10 年期美债收益率反而下行。"
  ],
  "macro": [
-  "【事实】众议院以 213 票对 208 票通过要求结束对伊朗敌对行动的决议，参议院预计 1 月再处理，总统仍可否决 [S5]。",
+  "【事实】众议院 12 月 10 日以 213 票对 208 票通过要求结束对伊朗敌对行动的战争权力决议，参议院年内是否审议尚不确定 [S5][S17]。",
   "【事实】10 年期美债收益率 {{TNX.chg_bp}} 至 {{TNX.close}}，5 年期 {{FVX.chg_bp}}，30 年期 {{TYX.chg_bp}}；美元指数 {{DX_Y_NYB.chg_pct}}，黄金 {{GCF.chg_pct}}。",
   "【本报判断】油价下跌直接压低通胀预期，与长端收益率回落方向一致；若油价维持在本日水平，下周公布的通胀相关数据对市场的压力会小于本周。"
  ],
@@ -40,7 +40,7 @@
    "view": "属于油价联动；年内大幅跑赢之后的获利了结放大了跌幅"
   },
   "NOW": {
-   "why": "软件股普遍下跌，股价创新低，未查到公司层面新消息 [S12][S13]",
+   "why": "软件股普遍下跌，股价创新低，未查到公司层面新消息 [S12]",
    "view": "成交量为 20 日均量的 {{NOW.vol_ratio}}，较 52 周高点低 {{NOW.off_high|abs}}，属于板块性抛售中的放量下跌，暂按软件板块联动处理"
   }
  },
@@ -54,7 +54,7 @@
   [
    "油价",
    "油价回落压低通胀预期，10 年期收益率下行 {{TNX.chg_bp|abs}}，对成长股有利",
-   "地缘局势反复，众议院决议仍需参议院处理且可能被否决 [S5]，油价可能反弹"
+   "地缘局势反复，参议院年内是否审议众议院决议尚不确定 [S17]，油价可能反弹"
   ],
   [
    "AI 产业链",
@@ -83,67 +83,89 @@
    "id": "S1",
    "title": "Kiplinger：Stocks Are Mixed Despite Crude Oil's Collapse",
    "url": "https://www.kiplinger.com/investing/stocks/stocks-are-mixed-despite-crude-oils-collapse-stock-market-today",
-   "type": "媒体"
+   "type": "媒体",
+   "quote_kind": "搜索摘要",
+   "quote": "The front-month West Texas Intermediate crude oil futures contract declined by 5.8% to $77.14 per barrel, holding below $80 for the first time since August 7 and posting a 7.2% weekly decline. Two of the three main equity indexes were up at the end of the final trading session of a volatile week."
   },
   {
    "id": "S4",
    "title": "Blockonomi：Exxon and Chevron Stocks Slide as Oil Hits Lowest Level Since August",
    "url": "https://blockonomi.com/exxon-and-chevron-stocks-slide-as-oil-hits-lowest-level-since-august/",
-   "type": "聚合站"
+   "type": "聚合站",
+   "quote_kind": "搜索摘要",
+   "quote": "Exxon and Chevron have enjoyed a strong 2026 as the Iran war pushed oil prices higher. On Friday, that trade moved the other way as crude sank to its lowest level since August."
   },
   {
    "id": "S5",
    "title": "CBS News：Another measure to end Iran war clears the House",
    "url": "https://www.cbsnews.com/news/house-war-powers-iran-resolution-vote/",
-   "type": "媒体"
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Another measure to end Iran war clears the House"
+  },
+  {
+   "id": "S17",
+   "title": "Stars and Stripes：House passes war powers resolution",
+   "url": "https://www.stripes.com/theaters/us/2026-12-10/house-passes-war-powers-resolution-23724676.html",
+   "type": "媒体",
+   "quote_kind": "搜索摘要",
+   "quote": "The House passed a war powers resolution on Iran by 213-208 on Thursday, December 10. It was unclear whether the Senate would take it up before the end of the year, and the Senate rejected the last House-passed war powers resolution in November."
   },
   {
    "id": "S7",
    "title": "Motley Fool：Why Broadcom Stock Is Jumping Again",
    "url": "https://www.fool.com/investing/2026/12/11/why-broadcom-stock-is-jumping-again/",
-   "type": "媒体"
+   "type": "媒体",
+   "quote_kind": "搜索摘要",
+   "quote": "Broadcom stock is rising sharply on Friday as chip stocks bounce back from a Thursday AI-led sell-off. Broadcom reported strong numbers after the close on Wednesday."
   },
   {
    "id": "S8",
    "title": "Benzinga：Why Is Micron Stock Surging Friday?",
    "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64068546/why-is-micron-stock-surging-friday",
-   "type": "媒体"
+   "type": "媒体",
+   "quote_kind": "搜索摘要",
+   "quote": "Federal restrictions tied to CHIPS and Science Act funding had limited Micron's stock buybacks since 2024, until those limits expired on Wednesday. Micron announced Thursday evening that it became the first company to ship qualified samples of automotive-grade LPDDR6 memory."
   },
   {
    "id": "S9",
    "title": "Motley Fool：Stock Market Midday, Dec. 11: Micron Climbs",
    "url": "https://fool.com/coverage/stock-market-today/2026/12/11/stock-market-midday-dec-11-tech-shares-rebound-slightly-micron-climbs",
-   "type": "媒体"
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Stock Market Midday, Dec. 11: Tech Shares Rebound Slightly, Micron Climbs"
   },
   {
    "id": "S10",
    "title": "TipRanks：Meta Stock Jumps as JPMorgan Names It a Top Internet Pick for 2027",
    "url": "https://www.tipranks.com/news/meta-stock-jumps-as-jpmorgan-names-it-a-top-internet-pick-for-2027-heres-why",
-   "type": "媒体"
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Meta Stock Jumps as JPMorgan Names It a Top Internet Pick for 2027"
   },
   {
    "id": "S11",
    "title": "TradingView/Stocktwits：Meta Stock Jumps As JPMorgan Names It Among Top Internet Picks, Muse Tops EU App Store Charts",
    "url": "https://www.tradingview.com/news/stocktwits:210cad428094b:0-meta-stock-jumps-as-jpmorgan-names-it-among-top-internet-picks-for-2027-muse-tops-eu-app-store-charts/",
-   "type": "聚合站"
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Meta Stock Jumps As JPMorgan Names It Among Top Internet Picks For 2027, Muse Tops EU App Store Charts"
   },
   {
    "id": "S12",
    "title": "Benzinga：ServiceNow Stock Hits New Low as Software Sell-Off Deepens",
    "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64086505/servicenow-stock-hits-new-low-as-software-sell-off-deepens-whats-going-on",
-   "type": "媒体"
-  },
-  {
-   "id": "S13",
-   "title": "Tickeron：Why Is ServiceNow (NOW) Stock Down Today?",
-   "url": "https://tickeron.com/blogs/why-is-servicenow-now-stock-down-2-61-today-60993/",
-   "type": "聚合站"
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "ServiceNow Stock Hits New Low as Software Sell-Off Deepens"
   },
   {
    "id": "S15",
    "title": "TokenPost：Markets Track Earnings, Deal Votes and Policy Events Next Week",
    "url": "https://www.tokenpost.com/news/investing/73422",
-   "type": "媒体"
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Markets Track Earnings, Deal Votes and Policy Events Next Week"
   },
   {
    "id": "S16",
@@ -156,8 +178,8 @@
   "【事实】按美股收盘时点，美元指数 {{DX_Y_NYB.chg_pct}}，但本周累计仍 {{DX_Y_NYB.wtd_pct}}；美元/日元 {{JPYX.close}}，本月累计 {{JPYX.mtd_pct}}。【本报判断】日元持续贬值意味着日本资金借日元买海外资产的“套息交易”仍在进行；一旦日元急升，往往伴随全球风险资产的集中抛售，值得每天盯住。"
  ],
  "commodities": [
-  "【事实】布伦特原油 {{BZF.chg_pct}}，跌幅大于 WTI（{{CLF.chg_pct}}），两者价差收窄至 {{RATIO.brent_wti}}；本月布伦特累计 {{BZF.mtd_pct}}。铜 {{HGF.chg_pct}}，白银 {{SIF.chg_pct}}，金银比 {{RATIO.gold_silver}}。",
-  "【本报判断】油价下跌由国际油价（布伦特）带头，与中东局势相关的风险溢价回吐一致；能源 ETF 与 WTI 的 60 日相关系数为 {{LINK.CLF.XLE.corr60}}，今天能源板块跌幅（{{XLE.chg_pct}}）略小于原油，属于正常联动范围。"
+  "【事实】铜 {{HGF.chg_pct}}，白银 {{SIF.chg_pct}}，金银比 {{RATIO.gold_silver}}。布伦特原油按雅虎数据为 {{BZF.chg_pct}}，与其他来源报道的跌幅不一致，暂不据此判断布伦特与 WTI 的价差变化（见问题记录）。",
+  "【本报判断】油价下跌与中东相关的风险溢价回吐一致；能源 ETF 与 WTI 的 60 日相关系数为 {{LINK.CLF.XLE.corr60}}，今天能源板块跌幅（{{XLE.chg_pct}}）略小于原油，属于正常联动范围。"
  ],
  "crypto": [
   "【事实】按美股收盘时点计，比特币 {{BTC_USD.chg_pct}}，本月累计 {{BTC_USD.mtd_pct}}；现货比特币 ETF（IBIT）{{IBIT.chg_pct}}，Coinbase {{COIN.chg_pct}}，Strategy {{MSTR.chg_pct}}。",

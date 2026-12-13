@@ -133,7 +133,14 @@ def colored(ctx: Ctx, fid, mod=""):
 
 
 # ---------- 各版块
+SRC_STATUS: dict = {}
+
+
 def build(ctx: Ctx) -> Doc:
+    vp = ctx.dir / "verify.json"
+    SRC_STATUS.clear()
+    if vp.exists():
+        SRC_STATUS.update(json.loads(vp.read_text()).get("sources", {}))
     A, N, D = ctx.A, ctx.N, Doc()
     F = ctx.fill
 
@@ -316,7 +323,9 @@ def build(ctx: Ctx) -> Doc:
     D.h(2, "来源")
     src = [f"<span id='Y'>Y</span> 行情与财报日历：雅虎财经（{len(ctx.facts)} 条事实，取数时间 {next(iter(ctx.facts.values()))['fetched_at']} UTC）"]
     for s in N.get("sources", []):
-        src.append(f"<span id='{s['id']}'>{s['id']}</span> <a href='{html.escape(s['url'])}'>{html.escape(s['title'])}</a>（{s.get('type', '媒体')}{'' if s.get('type') == '一手官方' else '，待核'}）")
+        vs = SRC_STATUS.get(s["id"])
+        label = {"一手官方": "", "引文已核对": "，引文已核对", "仅定性引用": "，定性引用", "引文不符": "，引文不符", "缺引文": "，缺引文"}.get(vs, "" if s.get("type") == "一手官方" else "，待核")
+        src.append(f"<span id='{s['id']}'>{s['id']}</span> <a href='{html.escape(s['url'])}'>{html.escape(s['title'])}</a>（{s.get('type', '媒体')}{label}）")
     D.ul(src)
     return D
 
@@ -394,22 +403,34 @@ def render(day_dir: Path, force: bool = False) -> Path:
         status = "<span class='status ok'>数字校验通过</span>"
     ext = len(v["external_numbers"])
     vp = day_dir / "verify.json"
-    ver = {}
+    ver, cit, VJ = {}, {}, {}
     if vp.exists():
-        ver = {it["sentence"]: it for it in json.loads(vp.read_text())["items"]}
-    st = [ver.get(x["sentence"], {}).get("status", "待核") for x in v["external_numbers"]]
-    n_ok, n_bad = st.count("已核"), st.count("原文未找到")
-    n_todo = ext - n_ok - n_bad
+        VJ = json.loads(vp.read_text())
+        ver = {it["sentence"]: it for it in VJ["items"]}
+        cit = {c["sentence"]: c for c in VJ.get("cited", [])}
+
+    def ext_status(x):
+        p = ver.get(x["sentence"], {}).get("status")
+        if p in ("已核", "原文未找到", "部分核到"):
+            return p
+        c = cit.get(x["sentence"], {}).get("status")
+        return c if c in ("多源印证", "引文一致", "引文不符") else "待核"
+    st = [ext_status(x) for x in v["external_numbers"]]
+    n_ok, n_bad = st.count("已核"), st.count("原文未找到") + st.count("引文不符")
+    n_quote = st.count("多源印证") + st.count("引文一致")
+    n_todo = ext - n_ok - n_bad - n_quote
     if n_ok:
         status += f"<span class='status ok'>对照原始公告已核 {n_ok} 句</span>"
+    if n_quote:
+        status += f"<span class='status ok'>与媒体原文核对一致 {n_quote} 句</span>"
     if n_bad:
-        status += f"<span class='status bad'>原始公告中未找到 {n_bad} 句</span>"
+        status += f"<span class='status bad'>与原文不符 {n_bad} 句</span>"
     if n_todo:
         status += f"<span class='status warn'>外部来源数字 {n_todo} 句待核</span>"
 
     def ext_li(x):
         it = ver.get(x["sentence"], {})
-        tag = it.get("status", "待核")
+        tag = ext_status(x)
         extra = ""
         if it.get("primary"):
             extra = f" · <a href='{html.escape(it['primary']['url'])}'>{html.escape(it['primary']['label'])}</a>"
@@ -422,8 +443,10 @@ def render(day_dir: Path, force: bool = False) -> Path:
     foot = ("<footer><strong>校验报告</strong><ul>"
             f"<li>事实库 {len(ctx.facts)} 条；正文引用事实 {v['tokens']} 处，全部由程序填数。</li>"
             f"<li>外部来源数字 {ext} 句（来自新闻或公告）。程序会到公司原始公告（SEC 8-K 及附件）里查找这些数字："
-            "已核 = 原文里找到；原文未找到 = 有公告但没有这个数；待核 = 没有可对照的原始文件（如国会、宏观新闻）：</li>"
+            "已核 = 公司公告原文里找到；引文一致 / 多源印证 = 与所引媒体原文片段一致（一家 / 两家以上）；原文未找到、引文不符 = 需要改写；待核 = 没有可对照的原文：</li>"
             + "".join(ext_li(x) for x in v["external_numbers"])
+            + (("<li>来源核对（所有带来源编号的句子）：" + "，".join(f"{k} {n} 句" for k, n in VJ["cited_counts"].items() if n)
+                + "。定性陈述没有数字或英文关键词，只能人工核对。</li>") if VJ.get("cited_counts") else "")
             + "".join(f"<li class='todo'>{html.escape(e)}</li>" for e in v["errors"])
             + "<li>标签说明：<span class='tag fact'>事实</span>可核对的数据或公告；<span class='tag view'>解读</span>机构或媒体观点，注明出处；"
               "<span class='tag ours'>本报判断</span>日报自己的推断，日后复盘。</li>"
