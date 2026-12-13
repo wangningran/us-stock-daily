@@ -34,16 +34,46 @@ THEMES = {
     "IGV": "软件",
 }
 
-# 收益率类品种：雅虎报价单位是“百分点”，变化用基点表示
+# 跨资产：品种 → (名称, 类型, 分组, 小数位)
+# 类型 yield = 收益率（雅虎报价单位是“百分点”，变化用基点表示）；price = 价格（变化用百分比）
 CROSS_ASSET = {
-    "^IRX": ("3 个月美债收益率", "yield"),
-    "^FVX": ("5 年期美债收益率", "yield"),
-    "^TNX": ("10 年期美债收益率", "yield"),
-    "^TYX": ("30 年期美债收益率", "yield"),
-    "DX-Y.NYB": ("美元指数", "price"),
-    "GC=F": ("黄金期货（美元/盎司）", "price"),
-    "CL=F": ("WTI 原油期货（美元/桶）", "price"),
-    "BTC-USD": ("比特币（美元）", "price"),
+    "^IRX": ("3 个月美债收益率", "yield", "rates", 3),
+    "^FVX": ("5 年期美债收益率", "yield", "rates", 3),
+    "^TNX": ("10 年期美债收益率", "yield", "rates", 3),
+    "^TYX": ("30 年期美债收益率", "yield", "rates", 3),
+    "DX-Y.NYB": ("美元指数", "price", "fx", 2),
+    "JPY=X": ("美元/日元", "price", "fx", 2),
+    "CNY=X": ("美元/人民币", "price", "fx", 4),
+    "EURUSD=X": ("欧元/美元", "price", "fx", 4),
+    "GC=F": ("黄金（美元/盎司）", "price", "commodity", 2),
+    "SI=F": ("白银（美元/盎司）", "price", "commodity", 2),
+    "HG=F": ("铜（美元/磅）", "price", "commodity", 3),
+    "CL=F": ("WTI 原油（美元/桶）", "price", "commodity", 2),
+    "BZ=F": ("布伦特原油（美元/桶）", "price", "commodity", 2),
+    "NG=F": ("天然气（美元/百万英热）", "price", "commodity", 3),
+    "BTC-USD": ("比特币（美元）", "price", "crypto", 2),
+    "ETH-USD": ("以太坊（美元）", "price", "crypto", 2),
+    "SOL-USD": ("Solana（美元）", "price", "crypto", 2),
+}
+
+# 联动标的：商品 / 加密资产 → 受它影响最直接的美股或 ETF。
+# 报告里并排显示当天涨跌，并计算 60 日日收益相关系数，判断这层联动今天是否“正常”。
+LINKED = {
+    "CL=F": ["XLE", "XOM", "CVX"],
+    "BZ=F": ["XLE"],
+    "NG=F": ["EQT"],
+    "GC=F": ["GDX"],
+    "SI=F": ["GDX"],
+    "HG=F": ["FCX", "COPX"],
+    "BTC-USD": ["IBIT", "COIN", "MSTR"],
+    "ETH-USD": ["COIN"],
+}
+# 联动标的里不在指数、板块和个股池中的 ETF 和个股
+LINKED_ETF = {
+    "GDX": "黄金矿业 ETF",
+    "COPX": "铜矿股 ETF",
+    "IBIT": "贝莱德现货比特币 ETF",
+    "EQT": "EQT（天然气生产商）",
 }
 
 GLOBAL = {
@@ -80,6 +110,7 @@ STOCKS = {
     "LLY": ("礼来", "XLV"), "UNH": ("联合健康", "XLV"), "JNJ": ("强生", "XLV"),
     "ABBV": ("艾伯维", "XLV"),
     "XOM": ("埃克森美孚", "XLE"), "CVX": ("雪佛龙", "XLE"),
+    "FCX": ("自由港麦克莫兰", "XLB"), "MSTR": ("Strategy", "XLK"),
     "CAT": ("卡特彼勒", "XLI"), "BA": ("波音", "XLI"), "GE": ("GE 航空", "XLI"),
 }
 

@@ -1,62 +1,166 @@
 {
-  "headline": "油价单日跌 {{CLF.chg_pct|abs}}、能源板块重挫 {{XLE.chg_pct|abs}}，芯片股领衔反弹，纳斯达克 100 收涨 {{NDX.chg_pct}}，道琼斯却收跌 {{DJI.chg_pct}}；周五止住了前一天的抛售，但标普 500 本周仍累计 {{GSPC.wtd_pct}}。",
-  "key_points": [
-    "<strong>油价暴跌，能源股成最大输家。</strong>【事实】WTI 原油收于 {{CLF.close}} 美元/桶（{{CLF.chg_pct}}），能源 ETF（XLE）{{XLE.chg_pct}}，雪佛龙 {{CVX.chg_pct}}、埃克森美孚 {{XOM.chg_pct}}。【解读】媒体普遍把油价下跌与中东紧张局势缓和的预期、众议院通过限制对伊朗战争的决议联系在一起，并称油价跌至 8 月以来最低 [S1][S4]。【本报判断】若下周 WTI 收盘重新站回本日跌前水平，说明这次是情绪性抛售；若继续走低，能源板块的年内超额收益会继续回吐。",
-    "<strong>芯片领涨，软件继续掉队。</strong>【事实】半导体 ETF（SMH）{{SMH.chg_pct}}，软件 ETF（IGV）{{IGV.chg_pct}}，两者相差 {{SPREAD.SMH_IGV|abs}}；软件 ETF 本周累计 {{IGV.wtd_pct}}。博通 {{AVGO.chg_pct}}、美光 {{MU.chg_pct}}，ServiceNow {{NOW.chg_pct}}。【本报判断】本周“AI 硬件强、AI 软件弱”的分化在反弹日依然成立，下周一甲骨文财报是检验软件端能否止跌的第一个节点。",
-    "<strong>反弹是窄幅的。</strong>【事实】前一交易日标普 500 跌 {{GSPC.prev_chg_pct|abs}}；本日标普 500 {{GSPC.chg_pct}}，罗素 2000 {{RUT.chg_pct}}；观察池 {{BREADTH.total}} 只股票中上涨 {{BREADTH.up}} 只、下跌 {{BREADTH.down}} 只；VIX 收于 {{VIX.close}}（{{VIX.chg_pct}}）。本周累计：标普 500 {{GSPC.wtd_pct}}、道琼斯 {{DJI.wtd_pct}}、纳斯达克综指 {{IXIC.wtd_pct}}。【本报判断】涨跌家数几乎持平、小盘股收跌，说明周五主要是大型科技股的技术性反弹；下周一若 VIX 重回本日收盘之上，反弹即告失败。"
-  ],
-  "indices": [
-    "【事实】纳斯达克综指 {{IXIC.chg_pct}}，纳斯达克 100 {{NDX.chg_pct}}，标普 500 {{GSPC.chg_pct}}，道琼斯 {{DJI.chg_pct}}，罗素 2000 {{RUT.chg_pct}}。",
-    "【本报判断】道琼斯成分里雪佛龙等能源股拖累明显，而纳指受益于芯片与 Meta；指数间的分化主要来自行业结构，而不是市场整体方向改变。"
-  ],
-  "sectors": [
-    "【事实】通信服务（{{XLC.chg_pct}}）和信息技术（{{XLK.chg_pct}}）领涨，能源（{{XLE.chg_pct}}）和公用事业（{{XLU.chg_pct}}）垫底，最强与最弱板块相差 {{SPREAD.SECTOR|abs}}。",
-    "【事实】公用事业大跌未查到板块层面的具体消息。【本报判断】公用事业与必需消费（{{XLP.chg_pct}}）同时走弱，更像资金从防御板块流向科技的轮动，而不是利率因素，因为当天 10 年期美债收益率反而下行。"
-  ],
-  "macro": [
-    "【事实】众议院以 213 票对 208 票通过要求结束对伊朗敌对行动的决议，参议院预计 1 月再处理，总统仍可否决 [S5]。",
-    "【事实】10 年期美债收益率 {{TNX.chg_bp}} 至 {{TNX.close}}，5 年期 {{FVX.chg_bp}}，30 年期 {{TYX.chg_bp}}；美元指数 {{DX_Y_NYB.chg_pct}}，黄金 {{GCF.chg_pct}}。",
-    "【本报判断】油价下跌直接压低通胀预期，与长端收益率回落方向一致；若油价维持在本日水平，下周公布的通胀相关数据对市场的压力会小于本周。"
-  ],
-  "global": [
-    "【事实】亚洲市场在本日消化了前一晚美股的大跌：日经 225 {{N225.chg_pct}}，韩国综合 {{KS11.chg_pct}}，恒生指数 {{HSI.chg_pct}}，上证综指 {{000001_SS.chg_pct}}。",
-    "【事实】欧股收跌：欧洲斯托克 50 {{STOXX50E.chg_pct}}、德国 DAX {{GDAXI.chg_pct}}、英国富时 100 {{FTSE.chg_pct}}，盘中 DAX 一度跌 {{GDAXI.low_pct|abs}}。比特币 {{BTC_USD.chg_pct}}，收于 {{BTC_USD.close}} 美元。"
-  ],
-  "movers": {
-    "AVGO": {"why": "周三盘后公布第四财季业绩：AI 半导体收入 223 亿美元、同比增长 245%，下季收入指引约 387 亿美元 [S16]；叠加前一天芯片股大跌后的反弹 [S7]", "view": "股价仍较 52 周高点低 {{AVGO.off_high|abs}}，业绩提供了支撑，但能否收复高点取决于 AI 融资担忧是否缓解"},
-    "MU": {"why": "回购限制到期、首家送样车规级 LPDDR6，并随芯片板块上涨 [S8][S9]", "view": "12 月 17 日财报是下一个验证点，在此之前走势主要跟随半导体板块"},
-    "META": {"why": "摩根大通将其列为 2027 年互联网首选股之一，与 Muse AI 应用在欧盟登顶下载榜的消息有关 [S10][S11]", "view": "属于券商观点与产品热度驱动，没有新的财务数据，持续性要看下周是否有资金跟进"},
-    "CVX": {"why": "WTI 原油当日 {{CLF.chg_pct}}，能源股集体下跌，未查到公司层面消息 [S4]", "view": "属于油价联动；年内大幅跑赢之后的获利了结放大了跌幅"},
-    "NOW": {"why": "软件股普遍下跌，股价创新低，未查到公司层面新消息 [S12][S13]", "view": "成交量为 20 日均量的 {{NOW.vol_ratio}}，较 52 周高点低 {{NOW.off_high|abs}}，属于板块性抛售中的放量下跌，暂按软件板块联动处理"}
+ "headline": "油价单日跌 {{CLF.chg_pct|abs}}、能源板块重挫 {{XLE.chg_pct|abs}}，芯片股领衔反弹，纳斯达克 100 收涨 {{NDX.chg_pct}}，道琼斯却收跌 {{DJI.chg_pct}}；周五止住了前一天的抛售，但标普 500 本周仍累计 {{GSPC.wtd_pct}}。",
+ "key_points": [
+  "<strong>油价暴跌，能源股成最大输家。</strong>【事实】WTI 原油收于 {{CLF.close}} 美元/桶（{{CLF.chg_pct}}），能源 ETF（XLE）{{XLE.chg_pct}}，雪佛龙 {{CVX.chg_pct}}、埃克森美孚 {{XOM.chg_pct}}。【解读】媒体普遍把油价下跌与中东紧张局势缓和的预期、众议院通过限制对伊朗战争的决议联系在一起，并称油价跌至 8 月以来最低 [S1][S4]。【本报判断】若下周 WTI 收盘重新站回本日跌前水平，说明这次是情绪性抛售；若继续走低，能源板块的年内超额收益会继续回吐。",
+  "<strong>芯片领涨，软件继续掉队。</strong>【事实】半导体 ETF（SMH）{{SMH.chg_pct}}，软件 ETF（IGV）{{IGV.chg_pct}}，两者相差 {{SPREAD.SMH_IGV|abs}}；软件 ETF 本周累计 {{IGV.wtd_pct}}。博通 {{AVGO.chg_pct}}、美光 {{MU.chg_pct}}，ServiceNow {{NOW.chg_pct}}。【本报判断】本周“AI 硬件强、AI 软件弱”的分化在反弹日依然成立，下周一甲骨文财报是检验软件端能否止跌的第一个节点。",
+  "<strong>反弹是窄幅的。</strong>【事实】前一交易日标普 500 跌 {{GSPC.prev_chg_pct|abs}}；本日标普 500 {{GSPC.chg_pct}}，罗素 2000 {{RUT.chg_pct}}；观察池 {{BREADTH.total}} 只股票中上涨 {{BREADTH.up}} 只、下跌 {{BREADTH.down}} 只；VIX 收于 {{VIX.close}}（{{VIX.chg_pct}}）。本周累计：标普 500 {{GSPC.wtd_pct}}、道琼斯 {{DJI.wtd_pct}}、纳斯达克综指 {{IXIC.wtd_pct}}。【本报判断】涨跌家数几乎持平、小盘股收跌，说明周五主要是大型科技股的技术性反弹；下周一若 VIX 重回本日收盘之上，反弹即告失败。"
+ ],
+ "indices": [
+  "【事实】纳斯达克综指 {{IXIC.chg_pct}}，纳斯达克 100 {{NDX.chg_pct}}，标普 500 {{GSPC.chg_pct}}，道琼斯 {{DJI.chg_pct}}，罗素 2000 {{RUT.chg_pct}}。",
+  "【本报判断】道琼斯成分里雪佛龙等能源股拖累明显，而纳指受益于芯片与 Meta；指数间的分化主要来自行业结构，而不是市场整体方向改变。"
+ ],
+ "sectors": [
+  "【事实】通信服务（{{XLC.chg_pct}}）和信息技术（{{XLK.chg_pct}}）领涨，能源（{{XLE.chg_pct}}）和公用事业（{{XLU.chg_pct}}）垫底，最强与最弱板块相差 {{SPREAD.SECTOR|abs}}。",
+  "【事实】公用事业大跌未查到板块层面的具体消息。【本报判断】公用事业与必需消费（{{XLP.chg_pct}}）同时走弱，更像资金从防御板块流向科技的轮动，而不是利率因素，因为当天 10 年期美债收益率反而下行。"
+ ],
+ "macro": [
+  "【事实】众议院以 213 票对 208 票通过要求结束对伊朗敌对行动的决议，参议院预计 1 月再处理，总统仍可否决 [S5]。",
+  "【事实】10 年期美债收益率 {{TNX.chg_bp}} 至 {{TNX.close}}，5 年期 {{FVX.chg_bp}}，30 年期 {{TYX.chg_bp}}；美元指数 {{DX_Y_NYB.chg_pct}}，黄金 {{GCF.chg_pct}}。",
+  "【本报判断】油价下跌直接压低通胀预期，与长端收益率回落方向一致；若油价维持在本日水平，下周公布的通胀相关数据对市场的压力会小于本周。"
+ ],
+ "global": [
+  "【事实】亚洲市场在本日消化了前一晚美股的大跌：日经 225 {{N225.chg_pct}}，韩国综合 {{KS11.chg_pct}}，恒生指数 {{HSI.chg_pct}}，上证综指 {{000001_SS.chg_pct}}。",
+  "【事实】欧股收跌：欧洲斯托克 50 {{STOXX50E.chg_pct}}、德国 DAX {{GDAXI.chg_pct}}、英国富时 100 {{FTSE.chg_pct}}，盘中 DAX 一度跌 {{GDAXI.low_pct|abs}}。"
+ ],
+ "movers": {
+  "AVGO": {
+   "why": "周三盘后公布第四财季业绩：AI 半导体收入 223 亿美元、同比增长 245%，下季收入指引约 387 亿美元 [S16]；叠加前一天芯片股大跌后的反弹 [S7]",
+   "view": "股价仍较 52 周高点低 {{AVGO.off_high|abs}}，业绩提供了支撑，但能否收复高点取决于 AI 融资担忧是否缓解"
   },
-  "earnings": {
-    "text": [
-      "【事实】本周五盘后无重要财报。下周一甲骨文盘后公布财季业绩：{{ORCL.eps_n}} 位分析师的一致预期为每股收益 {{ORCL.eps_est}}、收入 {{ORCL.rev_est}}；按周五收盘的期权价格，市场定价的财报后双向波动约 {{ORCL.implied_move}}。",
-      "【本报判断】甲骨文收于 {{ORCL.close}}，较 52 周高点低 {{ORCL.off_high|abs}}；它的云收入指引将决定本周“软件弱”的叙事能否延续。"
-    ]
+  "MU": {
+   "why": "回购限制到期、首家送样车规级 LPDDR6，并随芯片板块上涨 [S8][S9]",
+   "view": "12 月 17 日财报是下一个验证点，在此之前走势主要跟随半导体板块"
   },
-  "bull_bear": [
-    ["油价", "油价回落压低通胀预期，10 年期收益率下行 {{TNX.chg_bp|abs}}，对成长股有利", "地缘局势反复，众议院决议仍需参议院处理且可能被否决 [S5]，油价可能反弹"],
-    ["AI 产业链", "博通 AI 半导体收入同比增长 245% [S16]，硬件需求有收入支撑", "软件 ETF 本周累计 {{IGV.wtd_pct}}，ServiceNow 等软件股持续创新低 [S12]，下游变现不及预期的担忧未消"]
-  ],
-  "pivot": "【本报判断】下周一的关键是甲骨文财报：若其云业务指引高于预期，软件 ETF（IGV）有望止跌；若不及预期，芯片与软件的分化将进一步扩大。",
-  "next_day": [
-    ["下周（日期待核）", "11 月零售销售 [S15]", "—", "消费是否受高利率拖累"],
-    ["持续", "油价与中东局势", "—", "能源板块能否企稳"]
-  ],
-  "watchlist": "观察池动作建议：博通保留；ServiceNow 标记复盘；雪佛龙、埃克森美孚加入“油价回落”主题。",
-  "sources": [
-    {"id": "S1", "title": "Kiplinger：Stocks Are Mixed Despite Crude Oil's Collapse", "url": "https://www.kiplinger.com/investing/stocks/stocks-are-mixed-despite-crude-oils-collapse-stock-market-today", "type": "媒体"},
-    {"id": "S4", "title": "Blockonomi：Exxon and Chevron Stocks Slide as Oil Hits Lowest Level Since August", "url": "https://blockonomi.com/exxon-and-chevron-stocks-slide-as-oil-hits-lowest-level-since-august/", "type": "聚合站"},
-    {"id": "S5", "title": "CBS News：Another measure to end Iran war clears the House", "url": "https://www.cbsnews.com/news/house-war-powers-iran-resolution-vote/", "type": "媒体"},
-    {"id": "S7", "title": "Motley Fool：Why Broadcom Stock Is Jumping Again", "url": "https://www.fool.com/investing/2026/12/11/why-broadcom-stock-is-jumping-again/", "type": "媒体"},
-    {"id": "S8", "title": "Benzinga：Why Is Micron Stock Surging Friday?", "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64068546/why-is-micron-stock-surging-friday", "type": "媒体"},
-    {"id": "S9", "title": "Motley Fool：Stock Market Midday, Dec. 11: Micron Climbs", "url": "https://fool.com/coverage/stock-market-today/2026/12/11/stock-market-midday-dec-11-tech-shares-rebound-slightly-micron-climbs", "type": "媒体"},
-    {"id": "S10", "title": "TipRanks：Meta Stock Jumps as JPMorgan Names It a Top Internet Pick for 2027", "url": "https://www.tipranks.com/news/meta-stock-jumps-as-jpmorgan-names-it-a-top-internet-pick-for-2027-heres-why", "type": "媒体"},
-    {"id": "S11", "title": "TradingView/Stocktwits：Meta Stock Jumps As JPMorgan Names It Among Top Internet Picks, Muse Tops EU App Store Charts", "url": "https://www.tradingview.com/news/stocktwits:210cad428094b:0-meta-stock-jumps-as-jpmorgan-names-it-among-top-internet-picks-for-2027-muse-tops-eu-app-store-charts/", "type": "聚合站"},
-    {"id": "S12", "title": "Benzinga：ServiceNow Stock Hits New Low as Software Sell-Off Deepens", "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64086505/servicenow-stock-hits-new-low-as-software-sell-off-deepens-whats-going-on", "type": "媒体"},
-    {"id": "S13", "title": "Tickeron：Why Is ServiceNow (NOW) Stock Down Today?", "url": "https://tickeron.com/blogs/why-is-servicenow-now-stock-down-2-61-today-60993/", "type": "聚合站"},
-    {"id": "S15", "title": "TokenPost：Markets Track Earnings, Deal Votes and Policy Events Next Week", "url": "https://www.tokenpost.com/news/investing/73422", "type": "媒体"},
-    {"id": "S16", "title": "博通 8-K 附件 99.1：Fourth Quarter and Fiscal Year 2026 Financial Results", "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm", "type": "一手官方"}
+  "META": {
+   "why": "摩根大通将其列为 2027 年互联网首选股之一，与 Muse AI 应用在欧盟登顶下载榜的消息有关 [S10][S11]",
+   "view": "属于券商观点与产品热度驱动，没有新的财务数据，持续性要看下周是否有资金跟进"
+  },
+  "CVX": {
+   "why": "WTI 原油当日 {{CLF.chg_pct}}，能源股集体下跌，未查到公司层面消息 [S4]",
+   "view": "属于油价联动；年内大幅跑赢之后的获利了结放大了跌幅"
+  },
+  "NOW": {
+   "why": "软件股普遍下跌，股价创新低，未查到公司层面新消息 [S12][S13]",
+   "view": "成交量为 20 日均量的 {{NOW.vol_ratio}}，较 52 周高点低 {{NOW.off_high|abs}}，属于板块性抛售中的放量下跌，暂按软件板块联动处理"
+  }
+ },
+ "earnings": {
+  "text": [
+   "【事实】本周五盘后无重要财报。下周一甲骨文盘后公布财季业绩：{{ORCL.eps_n}} 位分析师的一致预期为每股收益 {{ORCL.eps_est}}、收入 {{ORCL.rev_est}}；按周五收盘的期权价格，市场定价的财报后双向波动约 {{ORCL.implied_move}}。",
+   "【本报判断】甲骨文收于 {{ORCL.close}}，较 52 周高点低 {{ORCL.off_high|abs}}；它的云收入指引将决定本周“软件弱”的叙事能否延续。"
   ]
+ },
+ "bull_bear": [
+  [
+   "油价",
+   "油价回落压低通胀预期，10 年期收益率下行 {{TNX.chg_bp|abs}}，对成长股有利",
+   "地缘局势反复，众议院决议仍需参议院处理且可能被否决 [S5]，油价可能反弹"
+  ],
+  [
+   "AI 产业链",
+   "博通 AI 半导体收入同比增长 245% [S16]，硬件需求有收入支撑",
+   "软件 ETF 本周累计 {{IGV.wtd_pct}}，ServiceNow 等软件股持续创新低 [S12]，下游变现不及预期的担忧未消"
+  ]
+ ],
+ "pivot": "【本报判断】下周一的关键是甲骨文财报：若其云业务指引高于预期，软件 ETF（IGV）有望止跌；若不及预期，芯片与软件的分化将进一步扩大。",
+ "next_day": [
+  [
+   "下周（日期待核）",
+   "11 月零售销售 [S15]",
+   "—",
+   "消费是否受高利率拖累"
+  ],
+  [
+   "持续",
+   "油价与中东局势",
+   "—",
+   "能源板块能否企稳"
+  ]
+ ],
+ "watchlist": "观察池动作建议：博通保留；ServiceNow 标记复盘；雪佛龙、埃克森美孚加入“油价回落”主题。",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "Kiplinger：Stocks Are Mixed Despite Crude Oil's Collapse",
+   "url": "https://www.kiplinger.com/investing/stocks/stocks-are-mixed-despite-crude-oils-collapse-stock-market-today",
+   "type": "媒体"
+  },
+  {
+   "id": "S4",
+   "title": "Blockonomi：Exxon and Chevron Stocks Slide as Oil Hits Lowest Level Since August",
+   "url": "https://blockonomi.com/exxon-and-chevron-stocks-slide-as-oil-hits-lowest-level-since-august/",
+   "type": "聚合站"
+  },
+  {
+   "id": "S5",
+   "title": "CBS News：Another measure to end Iran war clears the House",
+   "url": "https://www.cbsnews.com/news/house-war-powers-iran-resolution-vote/",
+   "type": "媒体"
+  },
+  {
+   "id": "S7",
+   "title": "Motley Fool：Why Broadcom Stock Is Jumping Again",
+   "url": "https://www.fool.com/investing/2026/12/11/why-broadcom-stock-is-jumping-again/",
+   "type": "媒体"
+  },
+  {
+   "id": "S8",
+   "title": "Benzinga：Why Is Micron Stock Surging Friday?",
+   "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64068546/why-is-micron-stock-surging-friday",
+   "type": "媒体"
+  },
+  {
+   "id": "S9",
+   "title": "Motley Fool：Stock Market Midday, Dec. 11: Micron Climbs",
+   "url": "https://fool.com/coverage/stock-market-today/2026/12/11/stock-market-midday-dec-11-tech-shares-rebound-slightly-micron-climbs",
+   "type": "媒体"
+  },
+  {
+   "id": "S10",
+   "title": "TipRanks：Meta Stock Jumps as JPMorgan Names It a Top Internet Pick for 2027",
+   "url": "https://www.tipranks.com/news/meta-stock-jumps-as-jpmorgan-names-it-a-top-internet-pick-for-2027-heres-why",
+   "type": "媒体"
+  },
+  {
+   "id": "S11",
+   "title": "TradingView/Stocktwits：Meta Stock Jumps As JPMorgan Names It Among Top Internet Picks, Muse Tops EU App Store Charts",
+   "url": "https://www.tradingview.com/news/stocktwits:210cad428094b:0-meta-stock-jumps-as-jpmorgan-names-it-among-top-internet-picks-for-2027-muse-tops-eu-app-store-charts/",
+   "type": "聚合站"
+  },
+  {
+   "id": "S12",
+   "title": "Benzinga：ServiceNow Stock Hits New Low as Software Sell-Off Deepens",
+   "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64086505/servicenow-stock-hits-new-low-as-software-sell-off-deepens-whats-going-on",
+   "type": "媒体"
+  },
+  {
+   "id": "S13",
+   "title": "Tickeron：Why Is ServiceNow (NOW) Stock Down Today?",
+   "url": "https://tickeron.com/blogs/why-is-servicenow-now-stock-down-2-61-today-60993/",
+   "type": "聚合站"
+  },
+  {
+   "id": "S15",
+   "title": "TokenPost：Markets Track Earnings, Deal Votes and Policy Events Next Week",
+   "url": "https://www.tokenpost.com/news/investing/73422",
+   "type": "媒体"
+  },
+  {
+   "id": "S16",
+   "title": "博通 8-K 附件 99.1：Fourth Quarter and Fiscal Year 2026 Financial Results",
+   "url": "https://cdn.yahoofinance.com/prod/sec-filings/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
+   "type": "一手官方"
+  }
+ ],
+ "fx": [
+  "【事实】按美股收盘时点，美元指数 {{DX_Y_NYB.chg_pct}}，但本周累计仍 {{DX_Y_NYB.wtd_pct}}；美元/日元 {{JPYX.close}}，本月累计 {{JPYX.mtd_pct}}。【本报判断】日元持续贬值意味着日本资金借日元买海外资产的“套息交易”仍在进行；一旦日元急升，往往伴随全球风险资产的集中抛售，值得每天盯住。"
+ ],
+ "commodities": [
+  "【事实】布伦特原油 {{BZF.chg_pct}}，跌幅大于 WTI（{{CLF.chg_pct}}），两者价差收窄至 {{RATIO.brent_wti}}；本月布伦特累计 {{BZF.mtd_pct}}。铜 {{HGF.chg_pct}}，白银 {{SIF.chg_pct}}，金银比 {{RATIO.gold_silver}}。",
+  "【本报判断】油价下跌由国际油价（布伦特）带头，与中东局势相关的风险溢价回吐一致；能源 ETF 与 WTI 的 60 日相关系数为 {{LINK.CLF.XLE.corr60}}，今天能源板块跌幅（{{XLE.chg_pct}}）略小于原油，属于正常联动范围。"
+ ],
+ "crypto": [
+  "【事实】按美股收盘时点计，比特币 {{BTC_USD.chg_pct}}，本月累计 {{BTC_USD.mtd_pct}}；现货比特币 ETF（IBIT）{{IBIT.chg_pct}}，Coinbase {{COIN.chg_pct}}，Strategy {{MSTR.chg_pct}}。",
+  "【本报判断】美股反弹日加密资产没有跟涨，Strategy 跌幅约为比特币的数倍，说明市场对“持币公司”的杠杆属性仍在定价折价；比特币本月跌幅超过二成，加密相关股票暂时不宜按科技股反弹的逻辑看待。"
+ ]
 }

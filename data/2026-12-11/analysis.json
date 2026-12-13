@@ -299,6 +299,7 @@
    "symbol": "^IRX",
    "name": "3 个月美债收益率",
    "kind": "yield",
+   "group": "rates",
    "date": "2026-12-11",
    "stale": false,
    "close": "IRX.close",
@@ -308,6 +309,7 @@
    "symbol": "^FVX",
    "name": "5 年期美债收益率",
    "kind": "yield",
+   "group": "rates",
    "date": "2026-12-11",
    "stale": false,
    "close": "FVX.close",
@@ -317,6 +319,7 @@
    "symbol": "^TNX",
    "name": "10 年期美债收益率",
    "kind": "yield",
+   "group": "rates",
    "date": "2026-12-11",
    "stale": false,
    "close": "TNX.close",
@@ -326,6 +329,7 @@
    "symbol": "^TYX",
    "name": "30 年期美债收益率",
    "kind": "yield",
+   "group": "rates",
    "date": "2026-12-11",
    "stale": false,
    "close": "TYX.close",
@@ -335,39 +339,286 @@
    "symbol": "DX-Y.NYB",
    "name": "美元指数",
    "kind": "price",
+   "group": "fx",
    "date": "2026-12-11",
    "stale": false,
    "close": "DX_Y_NYB.close",
-   "chg": "DX_Y_NYB.chg_pct"
+   "chg": "DX_Y_NYB.chg_pct",
+   "prev_chg_pct": "DX_Y_NYB.prev_chg_pct",
+   "wtd_pct": "DX_Y_NYB.wtd_pct",
+   "mtd_pct": "DX_Y_NYB.mtd_pct",
+   "linked": []
+  },
+  {
+   "symbol": "JPY=X",
+   "name": "美元/日元",
+   "kind": "price",
+   "group": "fx",
+   "date": "2026-12-11",
+   "stale": false,
+   "close": "JPYX.close",
+   "chg": "JPYX.chg_pct",
+   "prev_chg_pct": "JPYX.prev_chg_pct",
+   "wtd_pct": "JPYX.wtd_pct",
+   "mtd_pct": "JPYX.mtd_pct",
+   "linked": []
+  },
+  {
+   "symbol": "CNY=X",
+   "name": "美元/人民币",
+   "kind": "price",
+   "group": "fx",
+   "date": "2026-12-11",
+   "stale": false,
+   "close": "CNYX.close",
+   "chg": "CNYX.chg_pct",
+   "prev_chg_pct": "CNYX.prev_chg_pct",
+   "wtd_pct": "CNYX.wtd_pct",
+   "mtd_pct": "CNYX.mtd_pct",
+   "linked": []
+  },
+  {
+   "symbol": "EURUSD=X",
+   "name": "欧元/美元",
+   "kind": "price",
+   "group": "fx",
+   "date": "2026-12-11",
+   "stale": false,
+   "close": "EURUSDX.close",
+   "chg": "EURUSDX.chg_pct",
+   "prev_chg_pct": "EURUSDX.prev_chg_pct",
+   "wtd_pct": "EURUSDX.wtd_pct",
+   "mtd_pct": "EURUSDX.mtd_pct",
+   "linked": []
   },
   {
    "symbol": "GC=F",
-   "name": "黄金期货（美元/盎司）",
+   "name": "黄金（美元/盎司）",
    "kind": "price",
+   "group": "commodity",
    "date": "2026-12-11",
    "stale": false,
    "close": "GCF.close",
-   "chg": "GCF.chg_pct"
+   "chg": "GCF.chg_pct",
+   "prev_chg_pct": "GCF.prev_chg_pct",
+   "wtd_pct": "GCF.wtd_pct",
+   "mtd_pct": "GCF.mtd_pct",
+   "linked": [
+    {
+     "symbol": "GDX",
+     "name": "黄金矿业 ETF",
+     "chg_pct": "GDX.chg_pct",
+     "corr60": "LINK.GCF.GDX.corr60",
+     "vol_ratio": "GDX.vol_ratio",
+     "turnover": "GDX.turnover"
+    }
+   ]
+  },
+  {
+   "symbol": "SI=F",
+   "name": "白银（美元/盎司）",
+   "kind": "price",
+   "group": "commodity",
+   "date": "2026-12-11",
+   "stale": false,
+   "close": "SIF.close",
+   "chg": "SIF.chg_pct",
+   "prev_chg_pct": "SIF.prev_chg_pct",
+   "wtd_pct": "SIF.wtd_pct",
+   "mtd_pct": "SIF.mtd_pct",
+   "linked": [
+    {
+     "symbol": "GDX",
+     "name": "黄金矿业 ETF",
+     "chg_pct": "GDX.chg_pct",
+     "corr60": "LINK.SIF.GDX.corr60",
+     "vol_ratio": "GDX.vol_ratio",
+     "turnover": "GDX.turnover"
+    }
+   ]
+  },
+  {
+   "symbol": "HG=F",
+   "name": "铜（美元/磅）",
+   "kind": "price",
+   "group": "commodity",
+   "date": "2026-12-11",
+   "stale": false,
+   "close": "HGF.close",
+   "chg": "HGF.chg_pct",
+   "prev_chg_pct": "HGF.prev_chg_pct",
+   "wtd_pct": "HGF.wtd_pct",
+   "mtd_pct": "HGF.mtd_pct",
+   "linked": [
+    {
+     "symbol": "FCX",
+     "name": "自由港麦克莫兰",
+     "chg_pct": "FCX.chg_pct",
+     "corr60": "LINK.HGF.FCX.corr60"
+    },
+    {
+     "symbol": "COPX",
+     "name": "铜矿股 ETF",
+     "chg_pct": "COPX.chg_pct",
+     "corr60": "LINK.HGF.COPX.corr60",
+     "vol_ratio": "COPX.vol_ratio",
+     "turnover": "COPX.turnover"
+    }
+   ]
   },
   {
    "symbol": "CL=F",
-   "name": "WTI 原油期货（美元/桶）",
+   "name": "WTI 原油（美元/桶）",
    "kind": "price",
+   "group": "commodity",
    "date": "2026-12-11",
    "stale": false,
    "close": "CLF.close",
-   "chg": "CLF.chg_pct"
+   "chg": "CLF.chg_pct",
+   "prev_chg_pct": "CLF.prev_chg_pct",
+   "wtd_pct": "CLF.wtd_pct",
+   "mtd_pct": "CLF.mtd_pct",
+   "linked": [
+    {
+     "symbol": "XLE",
+     "name": "能源",
+     "chg_pct": "XLE.chg_pct",
+     "corr60": "LINK.CLF.XLE.corr60"
+    },
+    {
+     "symbol": "XOM",
+     "name": "埃克森美孚",
+     "chg_pct": "XOM.chg_pct",
+     "corr60": "LINK.CLF.XOM.corr60"
+    },
+    {
+     "symbol": "CVX",
+     "name": "雪佛龙",
+     "chg_pct": "CVX.chg_pct",
+     "corr60": "LINK.CLF.CVX.corr60"
+    }
+   ]
+  },
+  {
+   "symbol": "BZ=F",
+   "name": "布伦特原油（美元/桶）",
+   "kind": "price",
+   "group": "commodity",
+   "date": "2026-12-11",
+   "stale": false,
+   "close": "BZF.close",
+   "chg": "BZF.chg_pct",
+   "prev_chg_pct": "BZF.prev_chg_pct",
+   "wtd_pct": "BZF.wtd_pct",
+   "mtd_pct": "BZF.mtd_pct",
+   "linked": [
+    {
+     "symbol": "XLE",
+     "name": "能源",
+     "chg_pct": "XLE.chg_pct",
+     "corr60": "LINK.BZF.XLE.corr60"
+    }
+   ]
+  },
+  {
+   "symbol": "NG=F",
+   "name": "天然气（美元/百万英热）",
+   "kind": "price",
+   "group": "commodity",
+   "date": "2026-12-11",
+   "stale": false,
+   "close": "NGF.close",
+   "chg": "NGF.chg_pct",
+   "prev_chg_pct": "NGF.prev_chg_pct",
+   "wtd_pct": "NGF.wtd_pct",
+   "mtd_pct": "NGF.mtd_pct",
+   "linked": [
+    {
+     "symbol": "EQT",
+     "name": "EQT（天然气生产商）",
+     "chg_pct": "EQT.chg_pct",
+     "corr60": "LINK.NGF.EQT.corr60",
+     "vol_ratio": "EQT.vol_ratio",
+     "turnover": "EQT.turnover"
+    }
+   ]
   },
   {
    "symbol": "BTC-USD",
    "name": "比特币（美元）",
    "kind": "price",
+   "group": "crypto",
    "date": "2026-12-11",
    "stale": false,
    "close": "BTC_USD.close",
-   "chg": "BTC_USD.chg_pct"
+   "chg": "BTC_USD.chg_pct",
+   "prev_chg_pct": "BTC_USD.prev_chg_pct",
+   "wtd_pct": "BTC_USD.wtd_pct",
+   "mtd_pct": "BTC_USD.mtd_pct",
+   "linked": [
+    {
+     "symbol": "IBIT",
+     "name": "贝莱德现货比特币 ETF",
+     "chg_pct": "IBIT.chg_pct",
+     "corr60": "LINK.BTC_USD.IBIT.corr60",
+     "vol_ratio": "IBIT.vol_ratio",
+     "turnover": "IBIT.turnover"
+    },
+    {
+     "symbol": "COIN",
+     "name": "Coinbase",
+     "chg_pct": "COIN.chg_pct",
+     "corr60": "LINK.BTC_USD.COIN.corr60"
+    },
+    {
+     "symbol": "MSTR",
+     "name": "Strategy",
+     "chg_pct": "MSTR.chg_pct",
+     "corr60": "LINK.BTC_USD.MSTR.corr60"
+    }
+   ]
+  },
+  {
+   "symbol": "ETH-USD",
+   "name": "以太坊（美元）",
+   "kind": "price",
+   "group": "crypto",
+   "date": "2026-12-11",
+   "stale": false,
+   "close": "ETH_USD.close",
+   "chg": "ETH_USD.chg_pct",
+   "prev_chg_pct": "ETH_USD.prev_chg_pct",
+   "wtd_pct": "ETH_USD.wtd_pct",
+   "mtd_pct": "ETH_USD.mtd_pct",
+   "linked": [
+    {
+     "symbol": "COIN",
+     "name": "Coinbase",
+     "chg_pct": "COIN.chg_pct",
+     "corr60": "LINK.ETH_USD.COIN.corr60"
+    }
+   ]
+  },
+  {
+   "symbol": "SOL-USD",
+   "name": "Solana（美元）",
+   "kind": "price",
+   "group": "crypto",
+   "date": "2026-12-11",
+   "stale": false,
+   "close": "SOL_USD.close",
+   "chg": "SOL_USD.chg_pct",
+   "prev_chg_pct": "SOL_USD.prev_chg_pct",
+   "wtd_pct": "SOL_USD.wtd_pct",
+   "mtd_pct": "SOL_USD.mtd_pct",
+   "linked": []
   }
  ],
+ "ratios": {
+  "brent_wti": "RATIO.brent_wti",
+  "gold_silver": "RATIO.gold_silver",
+  "copper_gold": "RATIO.copper_gold"
+ },
  "curve": "CURVE.10Y_3M",
  "global": [
   {
@@ -511,6 +762,20 @@
    "why_listed": "绝对涨跌"
   },
   {
+   "symbol": "MSTR",
+   "name": "Strategy",
+   "peer": "XLK",
+   "chg": -6.482204049354701,
+   "abn": -7.298589528873965,
+   "close": "MSTR.close",
+   "chg_pct": "MSTR.chg_pct",
+   "abn_pp": "MSTR.abn_pp",
+   "beta": "MSTR.beta",
+   "vol_ratio": "MSTR.vol_ratio",
+   "off_high": "MSTR.off_high",
+   "why_listed": "绝对涨跌"
+  },
+  {
    "symbol": "META",
    "name": "Meta",
    "peer": "XLC",
@@ -550,7 +815,7 @@
    "beta": "NOW.beta",
    "vol_ratio": "NOW.vol_ratio",
    "off_high": "NOW.off_high",
-   "why_listed": "绝对涨跌"
+   "why_listed": "超额涨跌"
   }
  ],
  "history": [],

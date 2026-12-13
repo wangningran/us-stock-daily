@@ -78,6 +78,33 @@ def download(symbols: list[str], period: str = "2y") -> dict[str, pd.DataFrame]:
     return out
 
 
+def us_close_snapshot(symbols: list[str], sessions: pd.DatetimeIndex) -> dict[str, pd.DataFrame]:
+    """外汇和加密资产 24 小时交易，雅虎日线按伦敦或 UTC 零点切日，和美股收盘对不上。
+    这里改用小时线，取每个美股交易日美东 16:00 前最后一个报价，作为当天“收盘”。"""
+    out = {}
+    if not symbols:
+        return out
+    raw = yf.download(symbols, period="1y", interval="1h", group_by="ticker", auto_adjust=False,
+                      progress=False, threads=True)
+    for s in symbols:
+        try:
+            df = raw[s].dropna(subset=["Close"])
+        except KeyError:
+            continue
+        if df.empty:
+            continue
+        idx = df.index.tz_convert(ET) if df.index.tz else df.index.tz_localize("UTC").tz_convert(ET)
+        df = df.set_axis(idx)
+        df = df[df.index.time <= time(16, 0)]
+        daily = df.groupby(df.index.date).agg({"Close": "last", "High": "max", "Low": "min", "Volume": "sum"})
+        daily.index = pd.to_datetime(daily.index)
+        daily = daily[daily.index.isin(sessions)]
+        if len(daily) > 20:
+            daily["Open"] = daily["Close"].shift(1)
+            out[s] = daily
+    return out
+
+
 def last_closed_session(spx: pd.DataFrame) -> pd.Timestamp:
     """最近一个已收盘的美股交易日（收盘 16:00 ET 后再留 20 分钟让数据落定）。"""
     now = datetime.now(ET)
@@ -111,12 +138,64 @@ def period_facts(fs: "FactStore", df: pd.DataFrame, sym: str, name: str, day: pd
     return out
 
 
+def linked_facts(fs: "FactStore", data: dict, sym: str, name: str, day: pd.Timestamp) -> list[dict]:
+    """联动标的当天涨跌，以及与该品种过去 60 个交易日日收益的相关系数。"""
+    out = []
+    base = data[sym][data[sym].index <= day].Close.pct_change()
+    for t in C.LINKED.get(sym, []):
+        if t not in data:
+            continue
+        df = data[t]
+        cur, prev = bar(df, day)
+        if cur is None:
+            continue
+        tn = C.LINKED_ETF.get(t) or C.STOCKS.get(t, (t,))[0] or C.SECTORS.get(t, t)
+        tn = C.SECTORS.get(t, tn)
+        r = df[df.index <= day].Close.pct_change()
+        j = pd.concat([base, r], axis=1, keys=["a", "b"]).dropna().tail(60)
+        d = cur.name.strftime("%Y-%m-%d")
+        out.append({
+            "symbol": t, "name": tn,
+            "chg_pct": fs.add(fid(t, "chg_pct"), f"{tn} 涨跌幅", (cur.Close / prev.Close - 1) * 100, "pct", t, d),
+            "corr60": fs.add(f"LINK.{fid(sym, fid(t, 'corr60'))}", f"{name} 与 {tn} 60 日相关系数",
+                             j["a"].corr(j["b"]) if len(j) >= 40 else None, "corr", t, day.strftime("%Y-%m-%d")),
+        })
+        if t in C.LINKED_ETF:
+            vol = df[df.index <= day].Volume
+            out[-1]["vol_ratio"] = fs.add(fid(t, "vol_ratio"), f"{tn} 成交量 / 20 日均量",
+                                          vol.iloc[-1] / vol.iloc[-21:-1].mean() if len(vol) > 21 else None, "x", t, d, 1)
+            out[-1]["turnover"] = fs.add(fid(t, "turnover"), f"{tn} 成交额（不是资金净流入）",
+                                         cur.Close * cur.Volume / 1e8, "usd_yi", t, d, 1)
+    return out
+
+
+def ratio_facts(fs: "FactStore", data: dict, day: pd.Timestamp) -> dict:
+    """商品之间的比价：布伦特-WTI 价差、金银比、铜金比（经济预期的常用指标）。"""
+    def last(s):
+        if s not in data:
+            return None
+        cur, _ = bar(data[s], day)
+        return None if cur is None else cur.Close
+    ds = day.strftime("%Y-%m-%d")
+    g, si, cu, wti, brent = (last(x) for x in ("GC=F", "SI=F", "HG=F", "CL=F", "BZ=F"))
+    out = {}
+    if brent and wti:
+        out["brent_wti"] = fs.add("RATIO.brent_wti", "布伦特减 WTI 价差", brent - wti, "usd", "BZ=F", ds)
+    if g and si:
+        out["gold_silver"] = fs.add("RATIO.gold_silver", "金银比（黄金价格 / 白银价格）", g / si, "ratio", "GC=F", ds, 1)
+    if g and cu:
+        out["copper_gold"] = fs.add("RATIO.copper_gold", "铜金比 ×1000（铜价 / 金价）", cu / g * 1000, "ratio", "HG=F", ds, 3)
+    return out
+
+
 # ---------------------------------------------------------------- 分析
 def build(day_arg: str | None, skip_existing: bool = False):
     all_syms = (list(C.INDICES) + list(C.SECTORS) + list(C.THEMES) + list(C.CROSS_ASSET)
-                + list(C.GLOBAL) + list(C.STOCKS))
+                + list(C.GLOBAL) + list(C.STOCKS) + list(C.LINKED_ETF))
     data = download(all_syms)
     spx = data["^GSPC"]
+    snap = [s for s, v in C.CROSS_ASSET.items() if v[2] in ("fx", "crypto") and s.endswith(("=X", "-USD"))]
+    data.update(us_close_snapshot(snap, spx.index))
     day = pd.Timestamp(day_arg) if day_arg else last_closed_session(spx)
     if day not in spx.index:
         raise SystemExit(f"{day.date()} 不是美股交易日，或数据尚未更新")
@@ -154,23 +233,26 @@ def build(day_arg: str | None, skip_existing: bool = False):
         A["chip_vs_software"] = fs.add("SPREAD.SMH_IGV", "半导体减软件涨跌幅差", smh["chg"] - igv["chg"], "pp", "SMH", ds)
     A["sector_spread"] = fs.add("SPREAD.SECTOR", "最强与最弱板块涨跌幅差", secs and (A["sectors"][0]["chg"] - A["sectors"][-1]["chg"]), "pp", "XLK", ds)
 
-    # 跨资产
+    # 跨资产：利率、外汇、商品、加密资产
     xa = []
-    for s, (n, kind) in C.CROSS_ASSET.items():
+    for s, (n, kind, group, dec) in C.CROSS_ASSET.items():
         if s not in data:
             continue
         cur, prev = bar(data[s], day)
         if cur is None:
             continue
         d = cur.name.strftime("%Y-%m-%d")
-        row = {"symbol": s, "name": n, "kind": kind, "date": d, "stale": d != ds,
-               "close": fs.add(fid(s, "close"), f"{n} 收盘", cur.Close, "pctlevel" if kind == "yield" else "level", s, d, 3 if kind == "yield" else 2)}
+        row = {"symbol": s, "name": n, "kind": kind, "group": group, "date": d, "stale": d != ds,
+               "close": fs.add(fid(s, "close"), f"{n} 收盘", cur.Close, "pctlevel" if kind == "yield" else "level", s, d, dec)}
         if kind == "yield":
             row["chg"] = fs.add(fid(s, "chg_bp"), f"{n} 变动", (cur.Close - prev.Close) * 100, "bp", s, d, 1)
         else:
             row["chg"] = fs.add(fid(s, "chg_pct"), f"{n} 涨跌幅", (cur.Close / prev.Close - 1) * 100, "pct", s, d)
+            row.update(period_facts(fs, data[s], s, n, cur.name))
+            row["linked"] = linked_facts(fs, data, s, n, day)
         xa.append(row)
     A["cross_asset"] = xa
+    A["ratios"] = ratio_facts(fs, data, day)
     if "^TNX" in data and "^IRX" in data:
         t10, _ = bar(data["^TNX"], day)
         t3m, _ = bar(data["^IRX"], day)

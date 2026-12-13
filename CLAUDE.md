@@ -16,7 +16,7 @@
    - 美联储、经济数据等宏观事件；盘后重要财报；
    - 下一交易日的经济数据和财报预期。
    每个用到的网页编进 `sources`（S1、S2…），标明类型：一手官方 / 媒体 / 聚合站。
-5. 写解读稿 `data/<日期>/narrative.json`。结构照抄 `data/2026-12-09/narrative.json`（字段：headline、key_points、indices、sectors、macro、global、movers、earnings、history、bull_bear、pivot、next_day、watchlist、sources；没有内容的字段可以省略）。
+5. 写解读稿 `data/<日期>/narrative.json`。结构照抄 `data/2026-12-09/narrative.json`（字段：headline、key_points、indices、sectors、macro、fx、commodities、global、crypto、movers、earnings、history、bull_bear、pivot、next_day、watchlist、sources；没有内容的字段可以省略）。
 6. 校验：`python validate.py data/<日期> --record`。
    - 第一次运行的结果会被记为“首轮”，用于统计错误率，**不要为了好看而跳过或删除 validation.json**。
    - 有错误就修改 narrative.json 后再跑（每次都带 `--record`），最多 3 轮。
@@ -44,6 +44,9 @@
 - **行情类数字一律用事实库**，不要从新闻抄：前一交易日涨跌 `{{GSPC.prev_chg_pct}}`、本周累计 `{{GSPC.wtd_pct}}`、本月累计 `{{GSPC.mtd_pct}}`
   （每个指数、板块、商品、海外市场都有）；未来 7 天财报的一致预期 `{{ORCL.eps_est}}`、`{{ORCL.rev_est}}`、分析师人数 `{{ORCL.eps_n}}`、
   期权隐含波动 `{{ORCL.implied_move}}`。校验器发现手打的数字与事实库一致会报错。
+- **外汇、商品、加密资产**各写一两句：先【事实】（当日 / 本周 / 本月，用 `{{JPYX.mtd_pct}}`、`{{BZF.chg_pct}}`、`{{BTC_USD.chg_pct}}` 这类 id），
+  再【本报判断】说明它和美股的关系。联动是否正常看 `analysis.json` 里 `linked` 的 60 日相关系数（`{{LINK.CLF.XLE.corr60}}`）：
+  相关系数高而今天方向相反，才值得写成“异常”。外汇和加密资产取的是美东 16:00 的报价，与美股同一时点。
 - **新闻里的数字**（加息幅度、财报收入、指引、回购金额等）可以直接写，但同一句话必须带来源编号 `[S1]`。
 - **三种标签**：【事实】可核对的数据或公告；【解读】机构或媒体的观点，必须带来源；【本报判断】日报自己的推断，要写成日后能验证对错的句子。
 - **来源矛盾时**：列出分歧、写“本报暂不归因”，不要挑一个说法当结论。

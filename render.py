@@ -51,6 +51,10 @@ class Ctx:
             return f"{v:,.{dec}f} 美元"
         if u == "usd_yi":
             return f"{v:,.{dec}f} 亿美元"
+        if u == "corr":
+            return f"{v:.{dec}f}"
+        if u == "ratio":
+            return f"{v:,.{dec}f}"
         if u == "x":
             return f"{v:.{dec}f} 倍"
         if u == "count":
@@ -164,11 +168,44 @@ def build(ctx: Ctx) -> Doc:
     D.h(2, "宏观与全球联动")
     for t in N.get("macro", []):
         D.p(F(t))
-    D.h(3, "利率、美元与商品")
     stale = lambda x: f"<br><span class='todo'>数据停在 {x['date'][5:]}</span>" if x.get("stale") else ""
-    D.table(["品种", "收盘", "变动"], [[x["name"] + stale(x), ctx.fmt(x["close"]), colored(ctx, x["chg"])] for x in A["cross_asset"]], ["l", "r", "r"])
-    if A.get("curve"):
-        D.p(f"【事实】10 年期与 3 个月美债利差为 {ctx.fmt(A['curve'])}。", "note")
+    grp = lambda g: [x for x in A["cross_asset"] if x.get("group", "rates" if x.get("kind") == "yield" else "commodity") == g]
+    # 旧数据（没有 group 字段）只有一张表，保持原样
+    if not any("group" in x for x in A["cross_asset"]):
+        D.h(3, "利率、美元与商品")
+        D.table(["品种", "收盘", "变动"], [[x["name"] + stale(x), ctx.fmt(x["close"]), colored(ctx, x["chg"])] for x in A["cross_asset"]], ["l", "r", "r"])
+        if A.get("curve"):
+            D.p(f"【事实】10 年期与 3 个月美债利差为 {ctx.fmt(A['curve'])}。", "note")
+    else:
+        period = lambda x: [colored(ctx, x["chg"]), colored(ctx, x.get("wtd_pct")), colored(ctx, x.get("mtd_pct"))]
+        def link_cell(x):
+            parts = []
+            for l in x.get("linked", []):
+                c = f"（相关 {ctx.fmt(l['corr60'])}）" if l.get("corr60") in ctx.facts else ""
+                parts.append(f"{l['name']} {colored(ctx, l['chg_pct'])}{c}")
+            return "<br>".join(parts) or "—"
+        D.h(3, "利率")
+        D.table(["品种", "收益率", "变动"], [[x["name"] + stale(x), ctx.fmt(x["close"]), colored(ctx, x["chg"])] for x in grp("rates")], ["l", "r", "r"])
+        if A.get("curve"):
+            D.p(f"【事实】10 年期与 3 个月美债利差为 {ctx.fmt(A['curve'])}。", "note")
+        D.h(3, "外汇")
+        D.table(["品种", "收盘", "当日", "本周", "本月"], [[x["name"] + stale(x), ctx.fmt(x["close"]), *period(x)] for x in grp("fx")],
+                ["l", "r", "r", "r", "r"])
+        D.p("美元/日元、美元/人民币上涨表示美元走强；欧元/美元上涨表示美元走弱。", "note")
+        for t in N.get("fx", []):
+            D.p(F(t))
+        D.h(3, "大宗商品")
+        D.table(["品种", "收盘", "当日", "本周", "本月", "联动美股（当日涨跌，60 日相关系数）"],
+                [[x["name"] + stale(x), ctx.fmt(x["close"]), *period(x), link_cell(x)] for x in grp("commodity")],
+                ["l", "r", "r", "r", "r", "l"])
+        R = A.get("ratios", {})
+        if R:
+            bits = [f"布伦特与 WTI 价差 {ctx.fmt(R['brent_wti'])}" if R.get("brent_wti") else "",
+                    f"金银比 {ctx.fmt(R['gold_silver'])}" if R.get("gold_silver") else "",
+                    f"铜金比（×1000）{ctx.fmt(R['copper_gold'])}" if R.get("copper_gold") else ""]
+            D.p("【事实】" + "；".join(b for b in bits if b) + "。金银比走高、铜金比走低通常对应避险情绪升温和增长预期转弱。", "note")
+        for t in N.get("commodities", []):
+            D.p(F(t))
     D.h(3, "海外市场")
     if any(g.get("stale") for g in A["global"]):
         D.p("<span class='todo'>部分海外市场尚未取到当天收盘，下表显示的是最近一个交易日的数据。</span>", "note")
@@ -176,6 +213,27 @@ def build(ctx: Ctx) -> Doc:
             ["l", "l", "r", "r"])
     for t in N.get("global", []):
         D.p(F(t))
+
+    cr = [x for x in A["cross_asset"] if x.get("group") == "crypto"]
+    if cr:
+        D.h(3, "加密资产")
+        D.table(["品种", "收盘", "当日", "本周", "本月"],
+                [[x["name"], ctx.fmt(x["close"]), colored(ctx, x["chg"]), colored(ctx, x.get("wtd_pct")), colored(ctx, x.get("mtd_pct"))] for x in cr],
+                ["l", "r", "r", "r", "r"])
+        btc = next((x for x in cr if x["symbol"] == "BTC-USD"), None)
+        if btc and btc.get("linked"):
+            rows = []
+            for l in btc["linked"]:
+                extra = []
+                if l.get("vol_ratio") in ctx.facts:
+                    extra.append(f"量比 {ctx.fmt(l['vol_ratio'])}")
+                if l.get("turnover") in ctx.facts:
+                    extra.append(f"成交额 {ctx.fmt(l['turnover'])}")
+                rows.append([l["name"], colored(ctx, l["chg_pct"]), ctx.fmt(l["corr60"]), "；".join(extra) or "—"])
+            D.table(["加密相关美股", "当日", "与比特币 60 日相关系数", "交易情况"], rows, ["l", "r", "r", "l"])
+            D.p("加密资产和外汇均取美东 16:00（美股收盘）时点的报价；IBIT 成交额反映交易活跃度，不等于资金净流入。", "note")
+        for t in N.get("crypto", []):
+            D.p(F(t))
 
     # 个股异动
     D.h(2, "个股异动")

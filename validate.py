@@ -35,7 +35,7 @@ WHITELIST = [
     r"FY\d{2,4}",
     r"\d{2,4} ?财年",
     r"标普 ?500", r"纳斯达克 ?100", r"罗素 ?2000", r"斯托克 ?50", r"日经 ?225", r"富时 ?100",
-    r"\d{1,2} 年期", r"\d{1,2} 个月", r"20 日", r"52 周", r"\d 日",
+    r"\d{1,2} 年期", r"\d{1,2} 个月", r"(?:20|60|250) 日", r"52 周", r"\d 日",
     r"S&P ?500", r"[A-Z]+\d+",
 ]
 WL = re.compile("|".join(WHITELIST))
@@ -48,7 +48,7 @@ UNIT_MAP = {"%": ("pct", "pct_plain", "pctlevel"), "个百分点": ("pp",), "个
 def names_by_symbol() -> dict[str, list[str]]:
     import config as C
     out = {}
-    for group in (C.INDICES, C.SECTORS, C.THEMES, C.CROSS_ASSET, C.GLOBAL, C.STOCKS):
+    for group in (C.INDICES, C.SECTORS, C.THEMES, C.CROSS_ASSET, C.GLOBAL, C.STOCKS, C.LINKED_ETF):
         for sym, v in group.items():
             name = v[0] if isinstance(v, tuple) else v
             out[sym] = [name, sym.lstrip("^")]
