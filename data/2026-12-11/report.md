@@ -128,4 +128,4 @@
 - S12 Benzinga：ServiceNow Stock Hits New Low as Software Sell-Off Deepens（媒体，待核）
 - S13 Tickeron：Why Is ServiceNow (NOW) Stock Down Today?（聚合站，待核）
 - S15 TokenPost：Markets Track Earnings, Deal Votes and Policy Events Next Week（媒体，待核）
-- S16 博通 8-K 附件 99.1：Fourth Quarter and Fiscal Year 2026 Financial Results（一手官方，待核）
+- S16 博通 8-K 附件 99.1：Fourth Quarter and Fiscal Year 2026 Financial Results（一手官方）

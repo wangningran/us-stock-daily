@@ -242,7 +242,7 @@ def build(ctx: Ctx) -> Doc:
     D.h(2, "来源")
     src = [f"<span id='Y'>Y</span> 行情与财报日历：雅虎财经（{len(ctx.facts)} 条事实，取数时间 {next(iter(ctx.facts.values()))['fetched_at']} UTC）"]
     for s in N.get("sources", []):
-        src.append(f"<span id='{s['id']}'>{s['id']}</span> <a href='{html.escape(s['url'])}'>{html.escape(s['title'])}</a>（{s.get('type', '媒体')}，待核）")
+        src.append(f"<span id='{s['id']}'>{s['id']}</span> <a href='{html.escape(s['url'])}'>{html.escape(s['title'])}</a>（{s.get('type', '媒体')}{'' if s.get('type') == '一手官方' else '，待核'}）")
     D.ul(src)
     return D
 
