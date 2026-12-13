@@ -36,6 +36,8 @@ class Ctx:
         v, u, dec = f["value"], f["unit"], f["decimals"]
         if mod == "abs":
             v = abs(v)
+        if round(v, dec) == 0:   # 四舍五入为零时不带正负号（避免“-0%”“+0%”）
+            v = 0.0
         sign = "+" if v > 0 and mod != "abs" and u in ("pct", "pp", "bp") else ""
         if u == "pct":
             return f"{sign}{v:,.{dec}f}%"

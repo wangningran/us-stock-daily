@@ -47,6 +47,7 @@ HIST = {"fy26q4": ("甲骨文 8-K 2026 财年第四季度业绩公告（2026-06-
         "fy26q2": ("甲骨文 8-K 2026 财年第二季度业绩公告（2025-12-10）", "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312525314207/orcl-ex99_1.htm"),
         "fy26q1": ("甲骨文 8-K 2026 财年第一季度业绩公告（2025-09-09）", "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312525199175/orcl-ex99_1.htm")}
 DOCS.update(HIST)
+DOCS["q1q"] = ("甲骨文 10-Q 2027 财年第一季度（2026-09-11）", "https://cdn.yahoofinance.com/prod/sec-filings/0001341439/000119312526389274/orcl-20260831.htm")
 peer = json.loads((ROOT / "research" / "peer_8k.json").read_text())
 DOCS["goog"] = (DOCS["goog"][0], peer["GOOG"]["url"])
 DOCS["msft"] = (DOCS["msft"][0], peer["MSFT"]["url"])
@@ -295,7 +296,229 @@ day = json.loads((ROOT / "data" / ASOF / "facts.json").read_text())["facts"]
 for k in ("FED.target_lo", "FED.target_hi", "FED.last_move_bp", "FED.m1.prob", "FED.m4.cum_bp"):
     facts[k] = day[k]
 
-(HERE / "facts.json").write_text(json.dumps({"asof": ASOF, "fetched_at": NOW, "facts": facts, "tranches": TRANCHES,
+
+# ================================================================ 深化部分（第一季度 10-Q 及测算）
+QQ = q("q1q")
+from_doc("q1q", "Q1.rev_x", "上季总收入（10-Q 表格精确值）", rf"Total revenues ({N}) ", "usd_yi", 0.01, decimals=1)
+oi_q, oi_p = grab("q1q", rf"Operating income ({N}) ({N}) Interest expense", 2)
+int_q, int_p = grab("q1q", rf"Interest expense \( ?({N}) ?\) \( ?({N}) ?\)", 2)
+add("Q1.oi", "上季 GAAP 营业利润", oi_q / 100, "usd_yi", *QQ, decimals=1)
+add("Q1.oi_p", "去年同期 GAAP 营业利润", oi_p / 100, "usd_yi", *QQ, decimals=1)
+add("Q1.int", "上季利息支出", int_q / 100, "usd_yi", *QQ, decimals=1)
+add("Q1.int_p", "去年同期利息支出", int_p / 100, "usd_yi", *QQ, decimals=1)
+dep_q, dep_p = grab("q1q", rf"Depreciation ({N}) ({N}) Amortization of intangible", 2)
+add("Q1.dep", "上季折旧", dep_q / 100, "usd_yi", *QQ, decimals=1)
+add("Q1.dep_p", "去年同期折旧", dep_p / 100, "usd_yi", *QQ, decimals=1)
+from_doc("q1q", "Q1.div", "上季支付股息", rf"Payments of dividends to stockholders \( ?({N}) ?\)", "usd_yi", 0.01, decimals=1)
+from_doc("q1q", "Q1.debt_c", "上季末一年内到期借款", rf"Notes payable and other borrowings, current \$ ({N})", "usd_yi", 0.01, decimals=0)
+from_doc("q1q", "Q1.mkt", "上季末有价证券", rf"Marketable securities ({N}) ({N}) Trade receivables", "usd_yi", 0.01, decimals=0)
+from_doc("q1q", "Q1.cip", "上季末在建工程（尚未计提折旧）", rf"Construction in progress \(2\) — ({N})", "usd_yi", 0.01, decimals=0)
+from_doc("q1q", "Q1.ppe_eq", "上季末计算机、网络及设备原值", rf"Computer, network, machinery and equipment 1 - 6 years \(1\) \$ ({N})", "usd_yi", 0.01, decimals=0)
+add("Q1.life", "服务器及网络设备折旧年限（年）", 6, "count", *QQ, decimals=0, how="10-Q 原文：estimated useful life of six years")
+for i, (k, lab) in enumerate((("r12", "未来 12 个月"), ("r36", "第 13—36 个月"), ("r60", "第 37—60 个月"))):
+    from_doc("q1q", f"RPO.{k}", f"RPO 预计在{lab}确认的比例",
+             r"recognize approximately (\d+) % as revenues over the next twelve months , (\d+) % over the subsequent month 13 to month 36 , (\d+) %",
+             "pct_plain", idx=i, decimals=0, n=3)
+from_doc("q1q", "L.future", "尚未起租的租赁承诺（主要为数据中心）", r"we had \$ (\d+) billion of additional lease commitments", "usd_yi", 10, decimals=0)
+ol, fl = grab("q1q", rf"Total lease liability \$ ({N}) \$ ({N})", 2)
+olp, flp = grab("q1q", rf"Total lease payments ({N}) ({N})", 2)
+add("L.op", "上季末经营租赁负债", ol / 100, "usd_yi", *QQ, decimals=0)
+add("L.fin", "上季末融资租赁负债", fl / 100, "usd_yi", *QQ, decimals=0)
+add("L.pv_ratio", "现有经营租赁：负债 ÷ 未来租金总额", ol / olp * 100, "pct_plain", *QQ, decimals=0, how="10-Q 租赁到期表")
+from_doc("q1q", "L.purchase", "不可撤销采购承诺（一年以上）", rf"Thereafter {N} Total \$ ({N}) 7\. STOCKHOLDERS", "usd_yi", 0.01, decimals=0)
+
+# ---- 一、资金来源与用途（未来五个季度：2027 财年第二季度至 2028 财年第二季度，公司预计 2028 财年下半年转正）
+NQ = 5
+add("SU.nq", "测算期季度数（至自由现金流预计转正前）", NQ, "count", "本报假设", "", decimals=0,
+    how="投资者日：自由现金流预计在 2028 财年下半年转正")
+add("SU.cash", "期初现金及有价证券", facts["Q1.cash"]["value"] + facts["Q1.mkt"]["value"], "usd_yi", "计算", "", decimals=0)
+add("SU.raise", "11 月融资净额（股票 + 债券）", facts["X.raise"]["value"], "usd_yi", *q("offer"), decimals=0)
+add("SU.src", "资金来源合计", facts["SU.cash"]["value"] + facts["SU.raise"]["value"], "usd_yi", "计算", "", decimals=0)
+add("SU.div", "测算期股息", facts["Q1.div"]["value"] * NQ, "usd_yi", "计算", "", decimals=0)
+add("SU.debt", "一年内到期借款", facts["Q1.debt_c"]["value"], "usd_yi", "计算", "", decimals=0)
+add("A.capex_up", "假设：资本开支较上季上升", 20, "pct_plain", "本报假设", "", decimals=0)
+CASES = {"a": ("客户预付维持上季水平、资本开支持平", -facts["Q1.fcf"]["value"]),
+         "b": ("客户预付维持、资本开支上升", -facts["Q1.fcf"]["value"] + facts["Q1.capex"]["value"] * 0.2),
+         "c": ("客户预付停止、资本开支持平", facts["Q1.fcf_ex_pos"]["value"])}
+for k, (lab, gap) in CASES.items():
+    use = gap * NQ + facts["SU.div"]["value"] + facts["SU.debt"]["value"]
+    burn = gap + facts["Q1.div"]["value"] + facts["SU.debt"]["value"] / 4
+    add(f"SU.{k}.gap", f"情形{k}：每季经营资金缺口（{lab}）", gap, "usd_yi", "计算", "", decimals=0)
+    add(f"SU.{k}.use", f"情形{k}：测算期资金用途合计", use, "usd_yi", "计算", "", decimals=0)
+    add(f"SU.{k}.net", f"情形{k}：来源减用途", facts["SU.src"]["value"] - use, "usd_yi", "计算", "", decimals=0)
+    add(f"SU.{k}.runway", f"情形{k}：现有资金可支撑的季度数", facts["SU.src"]["value"] / burn, "ratio", "计算", "", decimals=1)
+
+# ---- 二、债务、租赁与杠杆
+add("DB.int_g", "利息支出同比增长", (facts["Q1.int"]["value"] / facts["Q1.int_p"]["value"] - 1) * 100, "pct_plain", "计算", "", decimals=0)
+add("DB.int_oi", "利息支出 ÷ GAAP 营业利润（上季）", facts["Q1.int"]["value"] / facts["Q1.oi"]["value"] * 100, "pct_plain", "计算", "", decimals=0)
+add("DB.int_oi_p", "利息支出 ÷ GAAP 营业利润（去年同期）", facts["Q1.int_p"]["value"] / facts["Q1.oi_p"]["value"] * 100, "pct_plain", "计算", "", decimals=0)
+add("DB.rate_book", "现有借款的平均利率（上季利息年化 ÷ 期末借款）", facts["Q1.int"]["value"] * 4 / facts["Q1.debt"]["value"] * 100, "pct_plain", "计算", "", decimals=1,
+    how="利息支出含租赁等其他利息，为近似值")
+add("DB.netdebt", "净负债（借款 + 租赁负债 − 现金及有价证券，未含供应商融资）",
+    facts["Q1.debt"]["value"] + facts["L.op"]["value"] + facts["L.fin"]["value"] - facts["SU.cash"]["value"], "usd_yi", "计算", "", decimals=0)
+add("DB.ebitda", "年化调整后 EBITDA（近似：上季非 GAAP 营业利润 + 折旧，×4）",
+    (facts["Q1.oi_ng"]["value"] + facts["Q1.dep"]["value"]) * 4, "usd_yi", "计算", "", decimals=0,
+    how="未加回经营租赁费用（10-Q 未单列），故 EBITDA 偏低、杠杆偏高")
+add("DB.lev", "净负债 ÷ 年化调整后 EBITDA（近似）", facts["DB.netdebt"]["value"] / facts["DB.ebitda"]["value"], "x", "计算", "", decimals=1)
+add("DB.lease_add", "未起租租赁承诺起租后新增的租赁负债（估算）",
+    facts["L.future"]["value"] * facts["L.pv_ratio"]["value"] / 100, "usd_yi", "计算", "", decimals=0,
+    how="未来租金 × 现有经营租赁的负债/租金比例；新租约期限 15—19 年，实际折现更深，此为上限附近的估计")
+add("DB.lev_pro", "租赁全部起租后的杠杆（EBITDA 不变）", (facts["DB.netdebt"]["value"] + facts["DB.lease_add"]["value"]) / facts["DB.ebitda"]["value"], "x", "计算", "", decimals=1)
+add("DB.ebitda_need", "租赁全部起租后，杠杆降至目标所需的 EBITDA",
+    (facts["DB.netdebt"]["value"] + facts["DB.lease_add"]["value"]) / facts["ID.lev"]["value"], "usd_yi", "计算", "", decimals=0)
+add("DB.ebitda_x", "所需 EBITDA 是当前年化水平的倍数", facts["DB.ebitda_need"]["value"] / facts["DB.ebitda"]["value"], "x", "计算", "", decimals=1)
+
+# ---- 三、OpenAI 依赖度（合同规模与收入来自媒体报道，正文引用时注明来源）
+OAI, OAI_YRS, OAI_REV, OAI_COMMIT = 3000.0, 5, 500.0, 7200.0
+add("OA.share", "OpenAI 合同（报道值）占上季末 RPO 比例", OAI / facts["Q1.rpo"]["value"] * 100, "pct_plain", "计算", "", decimals=0,
+    how="3000 亿美元（媒体报道）÷ RPO；公司未披露客户构成")
+add("OA.annual", "OpenAI 合同年均金额（报道值 ÷ 5 年）", OAI / OAI_YRS, "usd_yi", "计算", "", decimals=0)
+add("OA.vs_rev", "OpenAI 合同年均金额 ÷ OpenAI 年化收入（报道值）", OAI / OAI_YRS / OAI_REV * 100, "pct_plain", "计算", "", decimals=0)
+add("OA.commit_x", "OpenAI 算力承诺合计 ÷ 年化收入（报道值）", OAI_COMMIT / OAI_REV, "x", "计算", "", decimals=0)
+add("OA.ex", "剔除 OpenAI 合同后的 RPO", facts["Q1.rpo"]["value"] - OAI, "usd_yi", "计算", "", decimals=0)
+add("OA.r12", "未来 12 个月预计确认的 RPO", facts["Q1.rpo"]["value"] * facts["RPO.r12"]["value"] / 100, "usd_yi", "计算", "", decimals=0)
+for cut in (25, 50):
+    add(f"A.oa{cut}", f"假设：OpenAI 合同缩减 {cut}%", cut, "pct_plain", "本报假设", "", decimals=0)
+    add(f"OA.rpo{cut}", f"OpenAI 合同缩减 {cut}% 后的 RPO", facts["Q1.rpo"]["value"] - OAI * cut / 100, "usd_yi", "计算", "", decimals=0)
+    add(f"OA.rev{cut}", f"OpenAI 合同缩减 {cut}% 对应的年收入减少", OAI / OAI_YRS * cut / 100, "usd_yi", "计算", "", decimals=0)
+    add(f"OA.fy30_{cut}", f"年收入减少额占 2030 财年收入目标", OAI / OAI_YRS * cut / 100 / facts["ID.fy30_rev"]["value"] * 100, "pct_plain", "计算", "", decimals=0)
+
+# ---- 四、折旧爬坡
+add("DP.g", "折旧同比增长", (facts["Q1.dep"]["value"] / facts["Q1.dep_p"]["value"] - 1) * 100, "pct_plain", "计算", "", decimals=0)
+add("DP.rev", "折旧 ÷ 收入（上季）", facts["Q1.dep"]["value"] / facts["Q1.rev_x"]["value"] * 100, "pct_plain", "计算", "", decimals=0)
+add("DP.cip_q", "在建工程全部投入使用后每季新增折旧（按 6 年）", facts["Q1.cip"]["value"] / facts["Q1.life"]["value"] / 4, "usd_yi", "计算", "", decimals=0)
+add("DP.capex_q", "上季资本开支全部为设备时每季新增折旧（按 6 年）", facts["Q1.capex"]["value"] / facts["Q1.life"]["value"] / 4, "usd_yi", "计算", "", decimals=0)
+add("DP.run", "在建工程投入使用后的季度折旧", facts["Q1.dep"]["value"] + facts["DP.cip_q"]["value"], "usd_yi", "计算", "", decimals=0)
+add("DP.run_g", "季度折旧较上季增加", (facts["DP.run"]["value"] / facts["Q1.dep"]["value"] - 1) * 100, "pct_plain", "计算", "", decimals=0)
+add("DP.vs_oi", "新增折旧相当于上季非 GAAP 营业利润", facts["DP.cip_q"]["value"] / facts["Q1.oi_ng"]["value"] * 100, "pct_plain", "计算", "", decimals=0)
+
+# ---- 五、财报日历史反应与一致预期分歧
+for i, x in enumerate(hist):
+    add(f"HR.{i}.r", f"{x[0]} 财报后首日甲骨文涨跌幅", x[2], "pct", Y, yurl, date=x[1], decimals=1)
+    add(f"HR.{i}.spx", f"{x[0]} 财报后首日标普 500 涨跌幅", x[3], "pct", Y, yurl, date=x[1], decimals=1)
+add("HR.n_over", "过去 8 次中首日涨跌幅绝对值超过本次期权隐含波动的次数", sum(abs(x[2]) > facts["O.implied"]["value"] for x in hist), "count", "计算", "", decimals=0)
+srt = sorted(abs(x[2]) for x in hist)
+add("HR.median", "过去 8 次首日涨跌幅绝对值的中位数", (srt[3] + srt[4]) / 2, "pct_plain", "计算", "", decimals=1)
+for per, lab in (("0q", "本季"), ("+1y", "2028 财年")):
+    k = "q" if per == "0q" else "y28"
+    add(f"CD.{k}.lo", f"{lab} EPS 预期最低值", ee.loc[per, "low"], "usd", Y, yurl, decimals=2)
+    add(f"CD.{k}.hi", f"{lab} EPS 预期最高值", ee.loc[per, "high"], "usd", Y, yurl, decimals=2)
+    add(f"CD.{k}.avg", f"{lab} EPS 一致预期", ee.loc[per, "avg"], "usd", Y, yurl, decimals=2)
+    add(f"CD.{k}.n", f"{lab} EPS 预期分析师人数", ee.loc[per, "numberOfAnalysts"], "count", Y, yurl, decimals=0)
+    add(f"CD.{k}.spread", f"{lab} EPS 预期（最高 − 最低）÷ 一致预期", (ee.loc[per, "high"] - ee.loc[per, "low"]) / ee.loc[per, "avg"] * 100, "pct_plain", "计算", "", decimals=0)
+add("CD.r28.lo", "2028 财年收入预期最低值", re_.loc["+1y", "low"] / 1e8, "usd_yi", Y, yurl, decimals=0)
+add("CD.r28.hi", "2028 财年收入预期最高值", re_.loc["+1y", "high"] / 1e8, "usd_yi", Y, yurl, decimals=0)
+add("CD.r28.avg", "2028 财年收入一致预期", re_.loc["+1y", "avg"] / 1e8, "usd_yi", Y, yurl, decimals=0)
+
+# ---- 六、情景定价：2028 财年 EPS × 倍数
+eps28 = ee.loc["+1y", "avg"]
+add("VX.now", "现价对应 2028 财年 EPS 一致预期倍数", facts["M.close"]["value"] / eps28, "x", "计算", "", decimals=1)
+for k in ("low", "median", "high"):
+    add(f"VX.{k}", f"目标价{k}对应 2028 财年 EPS 倍数", facts[f"AT.{k}"]["value"] / eps28, "x", "计算", "", decimals=1)
+for m_ in (8, 12, 16):
+    add(f"A.m{m_}", f"假设：估值倍数 {m_} 倍", m_, "x", "本报假设", "", decimals=0)
+add("A.e_m20", "假设：盈利预测下调幅度", 20, "pct_plain", "本报假设", "", decimals=0)
+add("A.e_p10", "假设：盈利预测上调幅度", 10, "pct_plain", "本报假设", "", decimals=0)
+for ek, ef in (("m20", 0.8), ("base", 1.0), ("p10", 1.1)):
+    for m_ in (8, 12, 16):
+        add(f"VS.{ek}.{m_}", f"2028 财年 EPS×{ef} × {m_} 倍", eps28 * ef * m_, "usd", "计算", "", decimals=0)
+        add(f"VS.{ek}.{m_}.up", f"同上相对现价", (eps28 * ef * m_ / facts["M.close"]["value"] - 1) * 100, "pct", "计算", "", decimals=0)
+
+# ================================================================ 口径元数据（供 basis.py 检验）
+PERIOD = [
+    (r"^Q1\.\w+_p$", "FY26Q1"), (r"^Q1\.", "FY27Q1"), (r"^G\.fy_", "FY27"), (r"^G\.", "FY27Q2"),
+    (r"^H\.(fy26q\d)\.", lambda m: "FY26Q" + m.group(1)[-1]), (r"^H\.prepaid_hw$", "FY26Q4"),
+    (r"^(RPO|L|SU\.(cash|debt))\.|^RPO\.|^L\.", "FY27Q1"), (r"^DB\.int_oi_p$", "FY26Q1"),
+    (r"^DB\.(int_oi|rate_book|netdebt|ebitda|lev)$|^DP\.(rev|cip_q|run|vs_oi)$|^OA\.(r12|ex|share)$", "FY27Q1"),
+    (r"^P\.(aws|gcp)", "CY26Q3"),
+]
+for fid, f in facts.items():
+    for rx, p in PERIOD:
+        m = re.search(rx, fid)
+        if m:
+            f["period"] = p(m) if callable(p) else p
+            break
+KIND = {"yoy": r"^(Q1\.(rev_g|iaas_g)|H\.fy26q\d\.iaas_g|DB\.int_g|DP\.g|P\.(aws_g|gcp_g))$",
+        "qoq": r"^(Q1\.rpo_inc|H\.fy26q\d\.rpo_inc)$"}
+for fid, f in facts.items():
+    for k, rx in KIND.items():
+        if re.search(rx, fid):
+            f["kind"] = k
+
+
+def calc(fid, expr, align="same", note=None):
+    facts[fid]["calc"] = {"expr": expr, "align": align, **({"note": note} if note else {})}
+
+
+calc("Q1.fcf", "{Q1.ocf}-{Q1.capex}")
+calc("Q1.fcf_ex", "{Q1.ocf}-{Q1.capex}-{Q1.prepay}")
+calc("Q1.fcf_ex_pos", "-{Q1.fcf_ex}")
+calc("Q1.rpo_inc", "{Q1.rpo}-{H.fy26q4.rpo}", "qoq")
+calc("X.margin", "{Q1.oi_ng}/{Q1.rev}*100")
+calc("X.prepay_share", "{Q1.prepay}/{Q1.ocf}*100")
+calc("X.capex_x", "{Q1.capex}/{H.fy26q1.capex}", "yoy")
+calc("X.pe_fy30", "{M.close}/{ID.fy30_eps}")
+calc("SU.cash", "{Q1.cash}+{Q1.mkt}")
+calc("SU.src", "{SU.cash}+{SU.raise}")
+calc("SU.div", "{Q1.div}*{SU.nq}")
+for k, gap in (("a", "-{Q1.fcf}"), ("b", "-{Q1.fcf}+{Q1.capex}*{A.capex_up}/100"), ("c", "{Q1.fcf_ex_pos}")):
+    calc(f"SU.{k}.gap", gap)
+    calc(f"SU.{k}.use", f"{{SU.{k}.gap}}*{{SU.nq}}+{{SU.div}}+{{SU.debt}}")
+    calc(f"SU.{k}.net", f"{{SU.src}}-{{SU.{k}.use}}")
+    calc(f"SU.{k}.runway", f"{{SU.src}}/({{SU.{k}.gap}}+{{Q1.div}}+{{SU.debt}}/4)")
+calc("DB.int_g", "({Q1.int}/{Q1.int_p}-1)*100", "yoy")
+calc("DB.int_oi", "{Q1.int}/{Q1.oi}*100")
+calc("DB.int_oi_p", "{Q1.int_p}/{Q1.oi_p}*100")
+calc("DB.rate_book", "{Q1.int}*4/{Q1.debt}*100")
+calc("DB.netdebt", "{Q1.debt}+{L.op}+{L.fin}-{SU.cash}")
+calc("DB.ebitda", "({Q1.oi_ng}+{Q1.dep})*4")
+calc("DB.lev", "{DB.netdebt}/{DB.ebitda}")
+calc("DB.lease_add", "{L.future}*{L.pv_ratio}/100")
+calc("DB.lev_pro", "({DB.netdebt}+{DB.lease_add})/{DB.ebitda}")
+calc("DB.ebitda_need", "({DB.netdebt}+{DB.lease_add})/{ID.lev}")
+calc("DB.ebitda_x", "{DB.ebitda_need}/{DB.ebitda}")
+calc("OA.share", "3000/{Q1.rpo}*100")
+calc("OA.ex", "{Q1.rpo}-3000")
+calc("OA.r12", "{Q1.rpo}*{RPO.r12}/100")
+for c_ in (25, 50):
+    calc(f"OA.rpo{c_}", f"{{Q1.rpo}}-3000*{{A.oa{c_}}}/100")
+    calc(f"OA.fy30_{c_}", f"{{OA.rev{c_}}}/{{ID.fy30_rev}}*100")
+calc("DP.g", "({Q1.dep}/{Q1.dep_p}-1)*100", "yoy")
+calc("DP.rev", "{Q1.dep}/{Q1.rev_x}*100")
+calc("DP.cip_q", "{Q1.cip}/{Q1.life}/4")
+calc("DP.capex_q", "{Q1.capex}/{Q1.life}/4")
+calc("DP.run", "{Q1.dep}+{DP.cip_q}")
+calc("DP.run_g", "({DP.run}/{Q1.dep}-1)*100")
+calc("DP.vs_oi", "{DP.cip_q}/{Q1.oi_ng}*100")
+calc("VX.now", "{M.close}/{CD.y28.avg}")
+for k in ("low", "median", "high"):
+    calc(f"VX.{k}", f"{{AT.{k}}}/{{CD.y28.avg}}")
+for ek, ef in (("m20", 0.8), ("base", 1.0), ("p10", 1.1)):
+    for m_ in (8, 12, 16):
+        calc(f"VS.{ek}.{m_}", f"{{CD.y28.avg}}*{ef}*{{A.m{m_}}}")
+        calc(f"VS.{ek}.{m_}.up", f"({{VS.{ek}.{m_}}}/{{M.close}}-1)*100")
+for k in ("q", "y28"):
+    calc(f"CD.{k}.spread", f"({{CD.{k}.hi}}-{{CD.{k}.lo}})/{{CD.{k}.avg}}*100")
+
+# 恒等式与双源核对
+yq = yf.Ticker("ORCL")
+yi, ycf = yq.quarterly_income_stmt, yq.quarterly_cashflow
+yi.columns = [f"{c:%Y-%m}" for c in yi.columns]
+ycf.columns = [f"{c:%Y-%m}" for c in ycf.columns]
+yc = "2026-08"   # 雅虎季度报表最新一列 = 2027 财年第一季度
+CHECKS = [
+    {"desc": "公告文字中的上季收入 = 10-Q 表格收入", "lhs": "{Q1.rev}", "rhs": "{Q1.rev_x}", "tol_pct": 0.3, "source": "业绩公告与 10-Q"},
+    {"desc": "RPO 确认节奏三段之和不超过 100%", "lhs": "min({RPO.r12}+{RPO.r36}+{RPO.r60}, 100)", "rhs": "{RPO.r12}+{RPO.r36}+{RPO.r60}", "tol": 0.01, "source": "10-Q"},
+    {"desc": "业绩公告 RPO = 10-Q 披露的 RPO", "lhs": "{Q1.rpo}", "rhs": str(grab("q1q", r"Remaining performance obligations were \$ ?(\d+) billion")[0] * 10), "tol": 0.5, "source": "10-Q"},
+    {"desc": "双源：上季收入（10-Q vs 雅虎）", "lhs": "{Q1.rev_x}", "rhs": str(yi.loc["Operating Revenue", yc] / 1e8), "tol_pct": 0.1, "source": Y},
+    {"desc": "双源：上季经营现金流（公告 vs 雅虎）", "lhs": "{Q1.ocf}", "rhs": str(ycf.loc["Operating Cash Flow", yc] / 1e8), "tol_pct": 0.1, "source": Y},
+    {"desc": "双源：上季资本开支（公告 vs 雅虎）", "lhs": "{Q1.capex}", "rhs": str(-ycf.loc["Capital Expenditure", yc] / 1e8), "tol_pct": 0.1, "source": Y},
+    {"desc": "双源：上季折旧（10-Q vs 雅虎）", "lhs": "{Q1.dep}", "rhs": str(ycf.loc["Depreciation", yc] / 1e8), "tol_pct": 0.5, "source": Y},
+    {"desc": "双源：上季利息支出（10-Q vs 雅虎）", "lhs": "{Q1.int}", "rhs": str(yi.loc["Interest Expense", yc] / 1e8), "tol_pct": 0.5, "source": Y},
+    {"desc": "双源：上季股息（10-Q vs 雅虎）", "lhs": "{Q1.div}", "rhs": str(-ycf.loc["Cash Dividends Paid", yc] / 1e8), "tol_pct": 0.5, "source": Y},
+]
+
+(HERE / "facts.json").write_text(json.dumps({"asof": ASOF, "fetched_at": NOW, "facts": facts, "tranches": TRANCHES, "checks": CHECKS,
                                             "coverage": {"雅虎机构评级变动表": {"last": AR[-1]["date"], "max_gap_days": 14}}},
                                             ensure_ascii=False, indent=1))
 print(f"[build] {len(facts)} 条事实 → {HERE / 'facts.json'}")

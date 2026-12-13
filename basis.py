@@ -152,7 +152,9 @@ def text_issues(nar: dict, F: dict) -> list[dict]:
         if table:
             for r in table["rows"]:
                 for c in r:
-                    check(path, c, note)
+                    for s in SENT.split(c):
+                        if s.strip():
+                            check(path, s, note)
     return out
 
 
@@ -198,7 +200,10 @@ def table_issues(nar: dict, F: dict) -> list[dict]:
                         if p != want:
                             out.append({"rule": "R10", "where": f"{path} 第 {ri + 1} 行「{r[0]}」", "text": p,
                                         "suggest": f"行首为 {want}，单元格数字的统计期为 {p}"})
-        # 同列或同行须统一
+        # 同列或同行须统一：仅对表头或行首写明期间的“期间矩阵”式表格检查（“指标 / 数值 / 说明”式清单表各行口径本就不同）
+        declared = any(_period_of_label(h, top, cal) for h in t["head"]) or any(_period_of_label(r[0], None, None) for r in t["rows"])
+        if not declared:
+            continue
         ncol = max(len(r) for r in grid)
         col_ok = all(len({p for row in grid if ci < len(row) for p in row[ci]}) <= 1 for ci in range(1, ncol))
         row_ok = all(len({p for cell in row[1:] for p in cell}) <= 1 for row in grid)
