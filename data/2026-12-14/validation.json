@@ -1,0 +1,19 @@
+{
+ "first_pass": {
+  "errors": [
+   ".earnings.text[1]: 裸数字 ['5'] 没有事实 id 也没有来源 —— 「【本报判断】美光今天 {{MU.chg_pct}}，超额涨跌 {{MU.abn_pp}}，仍在跟随半导体板块；财报前相对」",
+   ".macro_data[0]: 【解读】没有注明来源 —— 「【解读】周二公布的 11 月生产者物价指数预期分歧较大。」"
+  ],
+  "external": 3,
+  "tokens": 114
+ },
+ "final": {
+  "errors": [],
+  "external": 3,
+  "tokens": 114
+ },
+ "passes": 4,
+ "source_first_pass": 2,
+ "source_final": 0,
+ "source_passes": 2
+}

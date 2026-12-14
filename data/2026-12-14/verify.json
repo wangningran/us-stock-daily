@@ -1,0 +1,208 @@
+{
+ "counts": {
+  "已核": 0,
+  "部分核到": 0,
+  "原文未找到": 0,
+  "无可核原文": 3
+ },
+ "items": [
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "777"
+   ],
+   "where": ".movers.BA.why",
+   "sentence": "GE 航空为 777X 发动机准备的修复方案未通过测试，市场担心交付再度推迟 [S1][S2]",
+   "companies": [
+    "BA",
+    "GE"
+   ]
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "0.2%",
+    "0.2%"
+   ],
+   "where": ".macro_data[0]",
+   "sentence": "一份市场预期汇总显示，整体 PPI 环比预计下降 0.2%，核心 PPI 预计上升 0.2% [S11]。",
+   "companies": []
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "0.2%"
+   ],
+   "where": ".macro_data[0]",
+   "sentence": "德意志银行的经济学家则预计整体 PPI 环比持平，核心 PPI 上升 0.2% [S12]。",
+   "companies": []
+  }
+ ],
+ "cited": [
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".key_points[0]",
+   "sentence": "【解读】媒体认为芯片股下跌与市场对 AI 的担忧仍未消散有关 [S8][S7]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".key_points[1]",
+   "sentence": "美股早盘一度上涨，随后转跌 [S10]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".key_points[2]",
+   "sentence": "甲骨文盘后公布财季业绩，收入和每股收益均高于预期 [S6][S9]，取数时盘后 {{ORCL.post_market}}。"
+  },
+  {
+   "status": "多源印证",
+   "matched": [
+    "S1",
+    "S2"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "777"
+   ],
+   "where": ".movers.BA.why",
+   "sentence": "GE 航空为 777X 发动机准备的修复方案未通过测试，市场担心交付再度推迟 [S1][S2]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.SNPS.why",
+   "sentence": "摩根士丹利重申其“增持”评级 [S5]"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S4"
+   ],
+   "missing": {},
+   "no_quote": [
+    "S3"
+   ],
+   "anchors": [
+    "Robotaxi"
+   ],
+   "where": ".movers.TSLA.why",
+   "sentence": "市场普遍认为上涨与迈阿密 Robotaxi 服务上线、中国推出完全自动驾驶订阅的消息有关 [S4][S3]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.ORCL.why",
+   "sentence": "财报发布前上涨，成交量为 20 日均量的 {{ORCL.vol_ratio}}；盘后公布的业绩好于预期 [S6][S9]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".earnings_today.ORCL.view",
+   "sentence": "【事实】甲骨文盘后公布财季业绩，媒体报道收入和每股收益均高于预期 [S6][S9]；截至取数时 SEC 业绩公告原文尚未能读取，本报暂不引用具体数字。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".bull_bear[0][1]",
+   "sentence": "甲骨文业绩好于预期，盘后上涨 {{ORCL.post_market|abs}} [S6]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".bull_bear[0][2]",
+   "sentence": "芯片股领跌，市场对 AI 的担忧仍未消散 [S8]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".next_day[0][2]",
+   "sentence": "预期分歧，见下文 [S11][S12]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".next_day[2][1]",
+   "sentence": "11 月零售销售 [S13]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".macro_data[0]",
+   "sentence": "【解读】周二公布的 11 月生产者物价指数预期分歧较大 [S11][S12]。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S11"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "0.2%",
+    "0.2%"
+   ],
+   "where": ".macro_data[0]",
+   "sentence": "一份市场预期汇总显示，整体 PPI 环比预计下降 0.2%，核心 PPI 预计上升 0.2% [S11]。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S12"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "0.2%"
+   ],
+   "where": ".macro_data[0]",
+   "sentence": "德意志银行的经济学家则预计整体 PPI 环比持平，核心 PPI 上升 0.2% [S12]。"
+  }
+ ],
+ "sources": {
+  "S1": "引文已核对",
+  "S2": "引文已核对",
+  "S3": "仅定性引用",
+  "S4": "引文已核对",
+  "S5": "仅定性引用",
+  "S6": "仅定性引用",
+  "S7": "仅定性引用",
+  "S8": "仅定性引用",
+  "S9": "仅定性引用",
+  "S10": "仅定性引用",
+  "S11": "引文已核对",
+  "S12": "引文已核对",
+  "S13": "仅定性引用"
+ },
+ "cited_counts": {
+  "一手已核": 0,
+  "多源印证": 1,
+  "引文一致": 3,
+  "定性陈述": 11,
+  "引文不符": 0,
+  "缺引文": 0
+ },
+ "gate": {
+  "passed": true,
+  "blocking": [],
+  "narrative_sha": "562ebe9c010e5fccba48f4aa1b2cfb301cedb984e7dcad1e173a1e4fb5261b6b"
+ },
+ "selfcheck": []
+}

@@ -1,0 +1,256 @@
+{
+ "headline": "芯片股再度领跌，半导体 ETF 收跌 {{SMH.chg_pct|abs}}，标普 500 收跌 {{GSPC.chg_pct|abs}}、VIX 升至 {{VIX.close}}；盘后甲骨文财报好于预期，股价盘后 {{ORCL.post_market}}。",
+ "key_points": [
+  "<strong>芯片股领跌，周五的反弹没有延续。</strong>【事实】半导体 ETF（SMH）{{SMH.chg_pct}}，前一交易日为 {{SMH.prev_chg_pct}}；英特尔 {{INTC.chg_pct}}、德州仪器 {{TXN.chg_pct}}、科磊 {{KLAC.chg_pct}}、高通 {{QCOM.chg_pct}}、英伟达 {{NVDA.chg_pct}}。【解读】媒体认为芯片股下跌与市场对 AI 的担忧仍未消散有关 [S8][S7]。【本报判断】若周二半导体 ETF 继续收跌，说明“AI 硬件强于软件”的格局正在松动，本周美光财报前芯片板块难有趋势性反弹。",
+  "<strong>高开低走，下跌面广。</strong>【事实】标普 500 {{GSPC.chg_pct}}，纳斯达克 100 {{NDX.chg_pct}}，罗素 2000 {{RUT.chg_pct}}；个股池 {{BREADTH.total}} 只股票中上涨 {{BREADTH.up}} 只、下跌 {{BREADTH.down}} 只；VIX 收于 {{VIX.close}}（{{VIX.chg_pct}}）。美股早盘一度上涨，随后转跌 [S10]。标普 500 本月累计 {{GSPC.mtd_pct}}。【本报判断】下跌家数是上涨家数的三倍，属于普跌而不是板块轮动；周二若 VIX 回落到本日收盘之下，才可视为抛压减轻。",
+  "<strong>甲骨文财报好于预期，软件股盘中已先行反弹。</strong>【事实】正常交易时段甲骨文 {{ORCL.chg_pct}}，ServiceNow {{NOW.chg_pct}}，软件 ETF（IGV）{{IGV.chg_pct}}。甲骨文盘后公布财季业绩，收入和每股收益均高于预期 [S6][S9]，取数时盘后 {{ORCL.post_market}}。【本报判断】甲骨文周二收盘涨跌幅（绝对值）小于期权定价的 {{ORCL.pre_implied_move}}；若周二软件 ETF 收涨而半导体 ETF 收跌，软件与芯片的强弱关系将出现本月以来的首次反转。"
+ ],
+ "indices": [
+  "【事实】纳斯达克 100 {{NDX.chg_pct}}，纳斯达克综指 {{IXIC.chg_pct}}，标普 500 {{GSPC.chg_pct}}，道琼斯 {{DJI.chg_pct}}，罗素 2000 {{RUT.chg_pct}}。本月累计：标普 500 {{GSPC.mtd_pct}}、纳斯达克综指 {{IXIC.mtd_pct}}、罗素 2000 {{RUT.mtd_pct}}。",
+  "【本报判断】大盘股与小盘股跌幅接近，说明今天的下跌不是单纯的利率因素（当天长端收益率反而下行），而是风险偏好整体回落。"
+ ],
+ "sectors": [
+  "【事实】公用事业（{{XLU.chg_pct}}）和可选消费（{{XLY.chg_pct}}）是仅有的两个收涨板块，通信服务（{{XLC.chg_pct}}）和信息技术（{{XLK.chg_pct}}）垫底，最强与最弱板块相差 {{SPREAD.SECTOR|abs}}。",
+  "【本报判断】可选消费收涨主要来自特斯拉（{{TSLA.chg_pct}}），不代表消费板块整体走强；公用事业收涨与长端收益率回落方向一致，属于防御性配置。"
+ ],
+ "macro": [
+  "【事实】10 年期美债收益率 {{TNX.chg_bp}} 至 {{TNX.close}}，5 年期 {{FVX.chg_bp}}，3 个月期 {{IRX.chg_bp}}；10 年期与 3 个月期利差为 {{CURVE.10Y_3M}}。",
+  "【本报判断】短端收益率上行、长端回落，与市场维持 1 月再加息的定价一致；股市下跌而长债上涨，说明资金有一定的避险需求。"
+ ],
+ "fed": [
+  "【事实】联邦基金目标区间为 {{FED.target_lo}}–{{FED.target_hi}}。联邦基金期货显示，市场认为 1 月 27 日会议加息的概率为 {{FED.m1.prob}}，较前一天累计定价变化 {{FED.m1.cum_chg_1d}}；到 6 月 9 日会议累计加息 {{FED.m4.cum_bp|abs}}。",
+  "【本报判断】加息定价基本未变，今天的下跌与利率预期关系不大；周二的生产者物价数据若明显低于预期，1 月加息概率回落到七成以下，成长股才会得到利率层面的支撑。"
+ ],
+ "fx": [
+  "【事实】按美股收盘时点，美元指数 {{DX_Y_NYB.chg_pct}}，本月累计 {{DX_Y_NYB.mtd_pct}}；欧元/美元 {{EURUSDX.chg_pct}}，美元/日元 {{JPYX.close}}（{{JPYX.chg_pct}}），美元/人民币 {{CNYX.close}}。【本报判断】美股下跌时美元走强，符合避险时美元受追捧的常态；美元/日元仍在高位，日元没有出现避险式急升，套息交易暂未松动。"
+ ],
+ "commodities": [
+  "【事实】WTI 原油 {{CLF.chg_pct}}，收于 {{CLF.close}} 美元/桶；布伦特 {{BZF.chg_pct}}，布伦特与 WTI 价差 {{RATIO.brent_wti}}；铜 {{HGF.chg_pct}}，白银 {{SIF.chg_pct}}，天然气 {{NGF.chg_pct}}。",
+  "【本报判断】油价在上周五大跌后企稳，但能源 ETF（{{XLE.chg_pct}}）没有跟随，与 WTI 的 60 日相关系数为 {{LINK.CLF.XLE.corr60}}，今天的背离幅度不大，属于大盘普跌的拖累。"
+ ],
+ "gold": [
+  "【事实】黄金结算价 {{GCF.chg_pct}}，按美股收盘时点为 {{GOLD.chg16_pct}}，黄金 ETF（GLD）{{GLD.chg_pct}}，金矿股 ETF（GDX）{{GDX.chg_pct}}。拆解看，美元走强贡献 {{GOLD.contrib_dxy}}，利率贡献 {{GOLD.contrib_tnx}}，其余 {{GOLD.resid}} 来自美元和利率以外的因素。金价年内 {{GOLD.ytd_pct}}，在 200 日均线下方 {{GOLD.vs_ma200|abs}}。",
+  "【本报判断】今天金价下跌约六成可由美元走强解释，股市下跌日黄金没有发挥避险作用；在金价站回 50 日均线（目前低 {{GOLD.vs_ma50|abs}}）之前，不宜视为止跌。"
+ ],
+ "global": [
+  "【事实】欧股基本持平：欧洲斯托克 50 {{STOXX50E.chg_pct}}、德国 DAX {{GDAXI.chg_pct}}、英国富时 100 {{FTSE.chg_pct}}。",
+  "【事实】亚洲市场本日数据未取到，表中仍是上周五的收盘（见问题记录），本报不据此判断。"
+ ],
+ "crypto": [
+  "【事实】按美股收盘时点，比特币 {{BTC_USD.chg_pct}}，本月累计 {{BTC_USD.mtd_pct}}；以太坊 {{ETH_USD.chg_pct}}；现货比特币 ETF（IBIT）{{IBIT.chg_pct}}，Coinbase {{COIN.chg_pct}}，Strategy {{MSTR.chg_pct}}。",
+  "【本报判断】比特币在美股下跌日基本持平，但相关股票随大盘下跌，说明当天加密股的走势主要由股市风险偏好决定，而不是币价。"
+ ],
+ "movers": {
+  "BA": {
+   "why": "GE 航空为 777X 发动机准备的修复方案未通过测试，市场担心交付再度推迟 [S1][S2]",
+   "view": "成交量为 20 日均量的 {{BA.vol_ratio}}，属于公司层面利空；在 GE 给出新方案和时间表之前，股价相对工业板块偏弱"
+  },
+  "INTC": {
+   "why": "未查到公司层面消息，随半导体板块下跌",
+   "view": "超额涨跌为 {{INTC.abn_pp}}，成交量低于 20 日均量，按板块联动处理"
+  },
+  "TXN": {
+   "why": "未查到公司层面消息，随半导体板块下跌",
+   "view": "超额涨跌为 {{TXN.abn_pp}}，弱于板块，但成交未放大；模拟芯片股本月累计 {{TXN.mtd_pct}}，周期复苏的预期仍在被下修"
+  },
+  "KLAC": {
+   "why": "未查到公司层面消息，随半导体设备股下跌",
+   "view": "超额涨跌仅 {{KLAC.abn_pp}}，属于板块联动"
+  },
+  "QCOM": {
+   "why": "未查到公司层面消息，随半导体板块下跌",
+   "view": "超额涨跌为 {{QCOM.abn_pp}}，本月累计 {{QCOM.mtd_pct}}，按板块联动处理"
+  },
+  "SNPS": {
+   "why": "摩根士丹利重申其“增持”评级 [S5]",
+   "view": "在芯片股普跌日逆势上涨，属于券商观点驱动，没有新的财务数据，持续性待观察"
+  },
+  "TSLA": {
+   "why": "市场普遍认为上涨与迈阿密 Robotaxi 服务上线、中国推出完全自动驾驶订阅的消息有关 [S4][S3]",
+   "view": "属于产品消息驱动，本月累计仍为 {{TSLA.mtd_pct}}；规模化落地尚未得到验证"
+  },
+  "NOW": {
+   "why": "未查到公司层面消息；上周五创新低后反弹，与甲骨文财报前软件股的情绪修复有关",
+   "view": "仍较 52 周高点低 {{NOW.off_high|abs}}，一天的反弹不足以说明软件股止跌"
+  },
+  "ORCL": {
+   "why": "财报发布前上涨，成交量为 20 日均量的 {{ORCL.vol_ratio}}；盘后公布的业绩好于预期 [S6][S9]",
+   "view": "检验点在周二收盘：实际涨跌幅（绝对值）是否小于期权定价的 {{ORCL.pre_implied_move}}"
+  }
+ },
+ "earnings_today": {
+  "ORCL": {
+   "view": "【事实】甲骨文盘后公布财季业绩，媒体报道收入和每股收益均高于预期 [S6][S9]；截至取数时 SEC 业绩公告原文尚未能读取，本报暂不引用具体数字。表中的“EPS 实际”来自雅虎，对应季度待核（见问题记录）。【本报判断】市场接下来关注的是资本开支和融资压力而不是单季盈利，周二收盘涨跌幅（绝对值）小于期权定价的 {{ORCL.pre_implied_move}}。"
+  }
+ },
+ "earnings": {
+  "text": [
+   "【事实】美光 12 月 17 日盘后公布财报：{{MU.eps_n}} 位分析师的一致预期为每股收益 {{MU.eps_est}}、收入 {{MU.rev_est}}；按今天收盘的期权价格，市场定价的财报后双向波动约 {{MU.implied_move}}。",
+   "【本报判断】美光今天 {{MU.chg_pct}}，超额涨跌 {{MU.abn_pp}}，仍在跟随半导体板块；财报前相对半导体 ETF 的偏离不超过五个百分点（观察池判断，12 月 17 日检验）。"
+  ]
+ },
+ "history": [
+  "【本报判断】历史上标普 500 出现与今天幅度相近的单日下跌后，5 日上涨概率为 {{HIST.same_move.fwd5_win}}，与所有交易日的基准（{{HIST.base.fwd5_win}}）相近。这类跌幅本身没有预测力，本周方向主要取决于周二的生产者物价、周三的零售销售和周四的美光财报。"
+ ],
+ "bull_bear": [
+  [
+   "AI 产业链",
+   "甲骨文业绩好于预期，盘后上涨 {{ORCL.post_market|abs}} [S6]",
+   "芯片股领跌，市场对 AI 的担忧仍未消散 [S8]"
+  ],
+  [
+   "利率",
+   "长端收益率下行 {{TNX.chg_bp|abs}}",
+   "1 月加息概率仍为 {{FED.m1.prob}}，短端收益率上行"
+  ]
+ ],
+ "pivot": "【本报判断】周二的关键是甲骨文财报后的第一个交易日：若甲骨文和软件 ETF 收涨、半导体 ETF 继续收跌，资金正从 AI 硬件转向软件；若三者同跌，说明市场在抛售整个 AI 链条。",
+ "next_day": [
+  [
+   "12-15 08:30",
+   "11 月生产者物价指数（PPI）",
+   "预期分歧，见下文 [S11][S12]",
+   "能源价格回落能否压低通胀预期"
+  ],
+  [
+   "12-15 开盘",
+   "甲骨文财报后首个交易日",
+   "盘后 {{ORCL.post_market}}",
+   "软件股能否止跌"
+  ],
+  [
+   "12-16 08:30",
+   "11 月零售销售 [S13]",
+   "—",
+   "消费是否受高利率拖累"
+  ],
+  [
+   "12-17 盘后",
+   "美光财报",
+   "收入一致预期 {{MU.rev_est}}",
+   "AI 存储需求能否支撑芯片板块"
+  ]
+ ],
+ "macro_data": [
+  "【解读】周二公布的 11 月生产者物价指数预期分歧较大 [S11][S12]。一份市场预期汇总显示，整体 PPI 环比预计下降 0.2%，核心 PPI 预计上升 0.2% [S11]。德意志银行的经济学家则预计整体 PPI 环比持平，核心 PPI 上升 0.2% [S12]。本报暂不判断哪一方更准确，只记录分歧。"
+ ],
+ "watchlist": "【事实】观察池建池以来等权 {{WL.pool_ret}}，同期标普 500 {{WL.spx_ret}}，超额 {{WL.excess}}；本周超额 {{WL.excess_wtd}}。博通加入以来超额 {{WL.AVGO.excess_since_added}}，ServiceNow 自 12 月 14 日判断起点以来超额 {{WL.NOW.excess_since_added}}。【本报判断】甲骨文“财报后涨跌幅小于期权定价”的判断明天到期，美光判断 12 月 17 日到期。",
+ "watchlist_actions": [
+  {
+   "symbol": "ORCL",
+   "action": "保留",
+   "note": "盘后公布的业绩好于预期（媒体报道）；判断明天按收盘检验。"
+  },
+  {
+   "symbol": "NOW",
+   "action": "保留",
+   "note": "今天反弹，未查到公司层面消息；判断窗口至 12-21。"
+  }
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "CNBC：Boeing shares slide as GE engine fix raises fresh 777X delay fears",
+   "url": "https://www.cnbc.com/2026/12/14/boeing-shares-slide-as-ge-engine-fix-raises-fresh-777x-delay-fears.html",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Boeing shares slide as GE engine fix raises fresh 777X delay fears"
+  },
+  {
+   "id": "S2",
+   "title": "Quartz：Boeing shares fall 5% after GE changes 777X engine seal fix",
+   "url": "https://qz.com/boeing-shares-fall-ge-changes-777x-engine-seal-design-121426",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Boeing shares fall 5% after GE changes 777X engine seal fix"
+  },
+  {
+   "id": "S3",
+   "title": "Invezz：Why Tesla shares are up 5% on Monday?",
+   "url": "https://invezz.com/news/2026/12/14/why-tesla-shares-are-up-5-on-monday/",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Why Tesla shares are up 5% on Monday?"
+  },
+  {
+   "id": "S4",
+   "title": "BigGo Finance：Tesla Shares Jump 6% as China FSD Subscription Listing, Miami Robotaxi Launch Lift Sentiment",
+   "url": "https://finance.biggo.com/news/6a8fe49c-8910-420a-9749-9b5b93ab5390",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Tesla Shares Jump 6% as China FSD Subscription Listing, Miami Robotaxi Launch Lift Sentiment"
+  },
+  {
+   "id": "S5",
+   "title": "Unusual Whales：Synopsys shares up 5.5%; Morgan Stanley reiterates Overweight, USD 574 target",
+   "url": "https://unusualwhales.com/news/synopsys-stock-up-morgan-stanley-overweight-2026-12-14",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Synopsys shares up 5.5%; Morgan Stanley reiterates Overweight, USD 574 target"
+  },
+  {
+   "id": "S6",
+   "title": "Yahoo Finance：Oracle beats on earnings and revenue",
+   "url": "https://finance.yahoo.com/markets/stocks/article/oracle-beats-on-earnings-and-revenue-210729373.html",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Oracle beats on earnings and revenue"
+  },
+  {
+   "id": "S7",
+   "title": "The Circuitry：S&P 500 falls 1.15% to 6,984.58 as chip and AI stocks slide",
+   "url": "https://thecircuitry.to/article/sp-500-falls-115-to-698458-as-chip-and-ai-stocks-slide-mxnsh9dr",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "S&P 500 falls 1.15% to 6,984.58 as chip and AI stocks slide"
+  },
+  {
+   "id": "S8",
+   "title": "Yahoo Finance：Wall Street falls with chip stocks; AI concerns linger",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-muted-ai-111120884.html",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Wall Street falls with chip stocks; AI concerns linger"
+  },
+  {
+   "id": "S9",
+   "title": "Yahoo Finance：Oracle beats quarterly forecasts as cloud infrastructure revenue surges",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/oracle-beats-quarterly-forecasts-cloud-213900560.html",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Oracle beats quarterly forecasts as cloud infrastructure revenue surges"
+  },
+  {
+   "id": "S10",
+   "title": "CP24：Markets today: U.S. stocks sink after early gains evaporate",
+   "url": "https://www.cp24.com/news/money/2026/12/14/us-stocks-remain-relatively-steady-following-last-weeks-sell-off/",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Markets today: U.S. stocks sink after early gains evaporate"
+  },
+  {
+   "id": "S11",
+   "title": "TradingView/Zacks：Mid-December Gauntlet: Oracle, PPI and Retail Sales",
+   "url": "https://www.tradingview.com/news/zacks:ee6ff6bc1094b:0-mid-december-gauntlet-oracle-ppi-and-retail-sales/",
+   "type": "聚合站",
+   "quote_kind": "搜索摘要",
+   "quote": "Economists are looking for headline PPI to fall 0.2% after a 0.3% rise in October, helped by lower energy prices, while core producer prices are forecast to rise 0.2% versus 0.3% the prior month."
+  },
+  {
+   "id": "S12",
+   "title": "SquawkNews：Deutsche Bank's View on PPI and Fed",
+   "url": "https://squawknews.com/news/1056906-deutsche-bank-s-view-on-ppi-and-fed",
+   "type": "媒体",
+   "quote_kind": "搜索摘要",
+   "quote": "Our economists expect headline PPI to be unchanged on the month, after +0.3% in October, with core PPI up +0.2% after +0.3%."
+  },
+  {
+   "id": "S13",
+   "title": "Admiral Markets：US PPI and Retail Sales Preview: 15-16 December 2026",
+   "url": "https://admiralmarkets.com/education/articles/fundamental-analysys/us-ppi-and-retail-sales-preview-15-16-december-2026",
+   "type": "媒体",
+   "quote_kind": "搜索摘要",
+   "quote": "US November PPI is due on 15 December and retail sales on 16 December 2026 at 8:30 ET."
+  }
+ ]
+}

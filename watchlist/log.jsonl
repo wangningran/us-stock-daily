@@ -10,3 +10,5 @@
 {"date": "2026-12-13", "symbol": "COIN", "action": "加入", "theme": "加密资产", "note": "建池时加入。", "source": "建池"}
 {"date": "2026-12-13", "symbol": "MSTR", "action": "加入", "theme": "加密资产", "note": "建池时加入。", "source": "建池"}
 {"date": "2026-12-13", "symbol": "FCX", "action": "加入", "theme": "铜与电网", "note": "建池时加入。", "source": "建池"}
+{"date": "2026-12-14", "symbol": "ORCL", "action": "保留", "note": "盘后公布的业绩好于预期（媒体报道）；判断明天按收盘检验。", "source": "data/2026-12-14 日报"}
+{"date": "2026-12-14", "symbol": "NOW", "action": "保留", "note": "今天反弹，未查到公司层面消息；判断窗口至 12-21。", "source": "data/2026-12-14 日报"}
