@@ -1,6 +1,6 @@
 # ETH delta-neutral carry backtest
 
-Long stETH + short ETH perp. 3x short leverage with a 15% stablecoin buffer, three exit rules and one re-entry rule. Backtests the last 24 months on daily data.
+Long stETH + short ETH perp on Hyperliquid. 3x short leverage with a 25% stablecoin buffer, three exit rules and one re-entry rule. Backtests the last 24 months on daily data.
 
 ## Run
 
@@ -37,7 +37,8 @@ Funding from both venues is summed per day, then × 365 to annualize.
 
 ## Backtest assumptions
 
-- **Capital**: stETH notional N, margin N/3, buffer = 15% of total capital, so N ≈ 63.75% of capital.
+- **Capital**: stETH notional N, margin N/3, buffer = 25% of total capital, so N ≈ 56.25% of capital.
+- **Venue**: the short sits on Hyperliquid by default (`w_binance = 0`). Binance-only and 50/50 runs are kept in the main table for comparison.
 - **Rebalancing**: when ETH moves more than 15% from the last rebalance price, re-hedge to the stETH quantity (Lido rebases add stETH daily) and reset margin to 1/3 of notional. If ETH rose, top up from the buffer; if it fell, move the excess back to the buffer. If the buffer runs out, sell some stETH and cut the short by the same amount ("forced stETH sales").
 - **Liquidation check**: against the daily ETH high, 0.5% maintenance margin.
 - **Fees**: 10bps per leg per side, so 40bps for a full round trip.
@@ -52,7 +53,7 @@ Funding from both venues is summed per day, then × 365 to annualize.
 ## Known simplifications
 
 - Both venues use the Binance price; the cross-venue price spread is ignored.
-- Margin is modeled as one pool (both venues scale together, so the result is the same).
+- Margin is modeled as one pool (in split runs both venues scale together, so the result is the same).
 - No gas, withdrawal fees or transfer time between venues.
 - The sUSDe benchmark compounds DefiLlama's published APY, not the secondary-market price.
 - With margin-only rebalancing (no stETH trades), a large ETH drop leaves much of the capital sitting in the buffer and lowers capital efficiency. Compare it with the "resize to target on rebalance" row in the sensitivity table.

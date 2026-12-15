@@ -1,4 +1,4 @@
-"""ETH delta-neutral carry backtest: long stETH + short ETH perp (3x, 15% buffer).
+"""ETH delta-neutral carry backtest: long stETH + short ETH perp on Hyperliquid (3x, 25% buffer).
 
 Usage:
     python run.py                 # fetch the last 24 months of real data (cached to data/ on first run)
@@ -22,7 +22,7 @@ from config import Config
 
 HERE = Path(__file__).parent
 
-VENUES = {"Binance only": 1.0, "Hyperliquid only": 0.0, "50/50 split": 0.5}
+VENUES = {"Hyperliquid only": 0.0, "Binance only": 1.0, "50/50 split": 0.5}
 SENS_COLS = ["Scenario", "Ann. return", "Max drawdown", "Rebalances (count)", "Liquidations (count)",
              "Forced stETH sales ($)", "Min margin ratio"]
 
@@ -62,11 +62,12 @@ def main():
     summary = pd.DataFrame(rows).set_index("Scenario")
     summary.to_csv(out / "summary.csv")
 
-    # ---------- Sensitivity: leverage × buffer (50/50 split, with rules) ----------
+    # ---------- Sensitivity: leverage × buffer (default venue, with rules) ----------
     sens = []
     variants = [(f"{lev:.0f}x / {buf:.0%} buffer", base.with_(leverage=lev, buffer_pct=buf))
                 for lev in (2.0, 3.0, 5.0) for buf in (0.10, 0.15, 0.25)]
-    variants.append(("3x / 15% buffer / resize to target on rebalance", base.with_(resize_on_rebalance=True)))
+    variants.append((f"3x / {base.buffer_pct:.0%} buffer / resize to target on rebalance",
+                     base.with_(resize_on_rebalance=True)))
     for label, cfg in variants:
         daily, _ = engine.run(df, cfg, warmup=warm)
         m = report.metrics(label, daily, df, cfg, start)
@@ -76,7 +77,9 @@ def main():
     fstats = report.funding_stats(df, start)
     qtab = report.quarterly(df, start)
 
-    split_trades = out / "trades_split_rules.csv"
+    venue = next(k for k, v in VENUES.items() if v == base.w_binance)
+    tag0 = "bin" if base.w_binance == 1 else "hl" if base.w_binance == 0 else "split"
+    split_trades = out / f"trades_{tag0}_rules.csv"
     trades_md = report.to_md(pd.read_csv(split_trades), index=False) if split_trades.exists() else "(no trades)"
 
     # latest state, for the PT-rule line in the report
@@ -89,10 +92,10 @@ def main():
         "\n## 1. Main results\n", report.to_md(report.fmt(summary)),
         "\n## 2. Funding: Binance vs Hyperliquid (annualized)\n", report.to_md(report.fmt(fstats)),
         "\n## 3. Quarterly market regimes\n", report.to_md(report.fmt(qtab)),
-        "\n## 4. Leverage / buffer sensitivity (50/50 split, with rules)\n", report.to_md(report.fmt(sens)),
-        "\n## 5. Trade log (50/50 split, with rules)\n", trades_md,
+        f"\n## 4. Leverage / buffer sensitivity ({venue}, with rules)\n", report.to_md(report.fmt(sens)),
+        f"\n## 5. Trade log ({venue}, with rules)\n", trades_md,
         "\n## 6. Latest signals\n",
-        f"- Weighted funding, 3d avg: {last['funding_ma']:.2%}; net carry, 7d avg: {last['carry_ma']:.2%}; "
+        f"- Funding ({venue}), 3d avg: {last['funding_ma']:.2%}; net carry, 7d avg: {last['carry_ma']:.2%}; "
         f"Aave, 7d avg: {last['bench_ma']:.2%}; stETH discount: {last['discount']:.2%}",
         f"- PT rule (not in the backtest): switch to PT only when its implied rate beats the floating yield "
         f"by more than {base.pt_switch_spread_bps:.0f}bps; otherwise keep the floating yield.",

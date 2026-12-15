@@ -6,14 +6,14 @@ from dataclasses import dataclass, replace
 class Config:
     # ---------- 1. Capital structure ----------
     leverage: float = 3.0            # short leverage: margin = notional / 3
-    buffer_pct: float = 0.15         # stablecoin buffer as a share of total capital
+    buffer_pct: float = 0.25         # stablecoin buffer as a share of total capital
     initial_capital: float = 1_000_000.0
     rebalance_move: float = 0.15     # adjust margin when ETH moves >15% from the last rebalance price
     resize_on_rebalance: bool = False  # True: restore the full structure to target weights (trades stETH)
     maintenance_margin: float = 0.005  # maintenance margin ratio, checked against the daily high
 
     # ---------- 3. Venue split ----------
-    w_binance: float = 0.5           # Binance weight; Hyperliquid = 1 - w_binance
+    w_binance: float = 0.0           # Binance weight; Hyperliquid = 1 - w_binance (default: Hyperliquid only)
 
     # ---------- 4. Exit / re-entry rules ----------
     apply_rules: bool = True         # False = always hold (control case)
@@ -38,7 +38,7 @@ class Config:
 
     @property
     def notional_frac(self) -> float:
-        """stETH notional / total capital = (1 - buffer) / (1 + 1/leverage). 3x + 15% ≈ 0.6375"""
+        """stETH notional / total capital = (1 - buffer) / (1 + 1/leverage). 3x + 25% ≈ 0.5625"""
         return (1 - self.buffer_pct) / (1 + 1 / self.leverage)
 
     @property
