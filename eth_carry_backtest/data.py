@@ -215,10 +215,12 @@ def steth_peg(start: datetime, end: datetime) -> pd.Series:
 
     def s(prices):
         d = pd.DataFrame(prices)
-        d["date"] = pd.to_datetime(d["timestamp"], unit="s").dt.floor("D")
+        # snapshots land at 00:00 or 23:59; round to the nearest day so both coins line up
+        d["date"] = pd.to_datetime(d["timestamp"], unit="s").dt.round("D")
         return d.groupby("date")["price"].last()
 
-    return (s(out[STETH_TOKEN]) / s(out[ETH_COIN])).rename("steth_peg")
+    peg = (s(out[STETH_TOKEN]) / s(out[ETH_COIN])).dropna()
+    return peg[~peg.index.duplicated()].rename("steth_peg")
 
 
 # ---------------------------------------------------------------- Assemble
