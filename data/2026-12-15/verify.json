@@ -1,0 +1,252 @@
+{
+ "counts": {
+  "已核": 0,
+  "部分核到": 0,
+  "原文未找到": 0,
+  "无可核原文": 4
+ },
+ "items": [
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "11",
+    "0.1%",
+    "0.4%"
+   ],
+   "where": ".key_points[1]",
+   "sentence": "11 月 PPI 环比下降 0.1%，剔除食品和能源的核心 PPI 上升 0.4% [S1][S2]。",
+   "companies": []
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "11",
+    "0.1%",
+    "0.4%"
+   ],
+   "where": ".macro_data[0]",
+   "sentence": "【事实】11 月最终需求 PPI 环比下降 0.1%，核心 PPI 上升 0.4% [S1][S2]。",
+   "companies": []
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "0.2%",
+    "0.2%",
+    "0.2%"
+   ],
+   "where": ".macro_data[1]",
+   "sentence": "【解读】发布前的市场预期汇总为整体下降 0.2%、核心上升 0.2% [S11]；德意志银行的经济学家预计核心上升 0.2% [S12]。",
+   "companies": []
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "0.2%"
+   ],
+   "where": ".macro_data[2]",
+   "sentence": "【事实】整体 PPI 的预期各家不一：一份汇总为下降 0.2% [S11]，德意志银行预计持平 [S12]。",
+   "companies": []
+  }
+ ],
+ "cited": [
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".key_points[0]",
+   "sentence": "媒体称道指抹去了 2026 年以来的全部涨幅 [S4]。"
+  },
+  {
+   "status": "多源印证",
+   "matched": [
+    "S1",
+    "S2"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "0.1%",
+    "0.4%"
+   ],
+   "where": ".key_points[1]",
+   "sentence": "11 月 PPI 环比下降 0.1%，剔除食品和能源的核心 PPI 上升 0.4% [S1][S2]。"
+  },
+  {
+   "status": "多源印证",
+   "matched": [
+    "S1",
+    "S2"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "0.1%",
+    "0.4%"
+   ],
+   "where": ".macro_data[0]",
+   "sentence": "【事实】11 月最终需求 PPI 环比下降 0.1%，核心 PPI 上升 0.4% [S1][S2]。"
+  },
+  {
+   "status": "多源印证",
+   "matched": [
+    "S11",
+    "S12"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "0.2%",
+    "0.2%",
+    "0.2%"
+   ],
+   "where": ".macro_data[1]",
+   "sentence": "【解读】发布前的市场预期汇总为整体下降 0.2%、核心上升 0.2% [S11]；德意志银行的经济学家预计核心上升 0.2% [S12]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".macro_data[1]",
+   "sentence": "核心 PPI 高于各家预期，媒体普遍称之为“偏热” [S3][S16]。"
+  },
+  {
+   "status": "多源印证",
+   "matched": [
+    "S11",
+    "S12"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "0.2%"
+   ],
+   "where": ".macro_data[2]",
+   "sentence": "【事实】整体 PPI 的预期各家不一：一份汇总为下降 0.2% [S11]，德意志银行预计持平 [S12]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.ORCL.why",
+   "sentence": "周一盘后公布的财季业绩好于预期，媒体称收入增速加快、云基础设施收入大增 [S5][S6]"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S18"
+   ],
+   "missing": {},
+   "no_quote": [
+    "S13"
+   ],
+   "anchors": [
+    "Okta"
+   ],
+   "where": ".movers.OKTA.why",
+   "sentence": "媒体称网络安全股集体上涨带动 Okta 走高 [S18][S13]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.COIN.why",
+   "sentence": "比特币下跌拖累加密相关股票 [S10][S19]"
+  },
+  {
+   "status": "多源印证",
+   "matched": [
+    "S8",
+    "S9"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "Cybercab",
+    "Uber"
+   ],
+   "where": ".movers.UBER.why",
+   "sentence": "市场普遍认为与特斯拉 Cybercab 定价低于 Uber 的讨论有关，股价创 52 周新低 [S8][S9]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.ARM.why",
+   "sentence": "媒体认为与甲骨文财报提振 AI 交易有关 [S17]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".earnings_today.ORCL.view",
+   "sentence": "【事实】甲骨文周一盘后公布财季业绩，媒体报道收入和云基础设施收入均高于预期 [S5][S6]；另一份分析指出剩余履约义务环比下降、资本开支大增、自由现金流为负 [S7]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".bull_bear[0][1]",
+   "sentence": "甲骨文收入和云基础设施收入好于预期 [S5][S6]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".bull_bear[0][2]",
+   "sentence": "剩余履约义务下降、资本开支大增 [S7]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".bull_bear[1][2]",
+   "sentence": "核心 PPI 偏热 [S3]，1 月加息概率仍为 {{FED.m1.prob}}"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".next_day[0][2]",
+   "sentence": "整体预期持平 [S15]"
+  }
+ ],
+ "sources": {
+  "S1": "引文已核对",
+  "S2": "引文已核对",
+  "S3": "仅定性引用",
+  "S4": "仅定性引用",
+  "S5": "仅定性引用",
+  "S6": "仅定性引用",
+  "S7": "仅定性引用",
+  "S8": "引文已核对",
+  "S9": "引文已核对",
+  "S10": "仅定性引用",
+  "S11": "引文已核对",
+  "S12": "引文已核对",
+  "S18": "引文已核对",
+  "S13": "仅定性引用",
+  "S19": "仅定性引用",
+  "S15": "仅定性引用",
+  "S16": "仅定性引用",
+  "S17": "仅定性引用"
+ },
+ "cited_counts": {
+  "一手已核": 0,
+  "多源印证": 5,
+  "引文一致": 1,
+  "定性陈述": 10,
+  "引文不符": 0,
+  "缺引文": 0
+ },
+ "gate": {
+  "passed": true,
+  "blocking": [],
+  "narrative_sha": "0366147b2bba586fe559b33701d5636415e892696f34a08329168e5ac5fcbdef"
+ },
+ "selfcheck": []
+}

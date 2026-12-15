@@ -1,0 +1,19 @@
+{
+ "first_pass": {
+  "errors": [
+   ".sectors[0]: 裸数字 ['11'] 没有事实 id 也没有来源 —— 「【事实】11 个板块 ETF 均收跌（见板块图）。」",
+   ".next_day[2][0]: 裸数字 ['1', '27'] 没有事实 id 也没有来源 —— 「1-27」"
+  ],
+  "external": 4,
+  "tokens": 120
+ },
+ "final": {
+  "errors": [],
+  "external": 4,
+  "tokens": 121
+ },
+ "passes": 4,
+ "source_first_pass": 2,
+ "source_final": 0,
+ "source_passes": 3
+}

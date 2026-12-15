@@ -1,0 +1,293 @@
+{
+  "headline": "核心 PPI 高于预期，标普 500 盘中一度涨 {{GSPC.high_pct|abs}} 后掉头，收盘 {{GSPC.chg_pct}}、收在全天低点附近；甲骨文财报后 {{ORCL.chg_pct}}，软件 ETF 逆势收涨 {{IGV.chg_pct|abs}}。",
+  "key_points": [
+    "<strong>高开低走，收在全天低点。</strong>【事实】标普 500 盘中最高 {{GSPC.high_pct}}，收盘 {{GSPC.chg_pct}}，与全天最低 {{GSPC.low_pct}} 几乎重合；道琼斯 {{DJI.chg_pct}}，罗素 2000 {{RUT.chg_pct}}；个股池 {{BREADTH.total}} 只股票中上涨 {{BREADTH.up}} 只、下跌 {{BREADTH.down}} 只。媒体称道指抹去了 2026 年以来的全部涨幅 [S4]。【本报判断】连续两天高开低走、收在低点，说明反弹时卖盘仍占上风；周三若标普 500 再收在全天低点附近，本月跌幅将继续扩大。",
+    "<strong>核心通胀偏热，但加息定价没有上调。</strong>【事实】联邦基金期货显示 1 月加息概率为 {{FED.m1.prob}}，较前一天累计定价变化 {{FED.m1.cum_chg_1d}}。11 月 PPI 环比下降 0.1%，剔除食品和能源的核心 PPI 上升 0.4% [S1][S2]。【本报判断】核心 PPI 偏热而 1 月加息定价未变，今天的下跌更多来自风险偏好而不是利率预期；若周三零售销售疲弱，3 月加息概率（目前 {{FED.m2.prob}}）将继续回落。",
+    "<strong>软件强、芯片弱，与上周相反。</strong>【事实】软件 ETF（IGV）{{IGV.chg_pct}}，半导体 ETF（SMH）{{SMH.chg_pct}}，两者相差 {{SPREAD.SMH_IGV|abs}}；甲骨文 {{ORCL.chg_pct}}，成交量为 20 日均量的 {{ORCL.vol_ratio}}；英伟达 {{NVDA.chg_pct}}。【本报判断】昨日“软件 ETF 收涨、半导体 ETF 收跌”的条件今天成立；若本周剩余交易日软件 ETF 累计仍强于半导体 ETF，可视为资金从 AI 硬件转向软件，而不是一日反弹。"
+  ],
+  "indices": [
+    "【事实】纳斯达克 100 {{NDX.chg_pct}}，纳斯达克综指 {{IXIC.chg_pct}}，标普 500 {{GSPC.chg_pct}}，罗素 2000 {{RUT.chg_pct}}，道琼斯 {{DJI.chg_pct}}。本月累计：标普 500 {{GSPC.mtd_pct}}、道琼斯 {{DJI.mtd_pct}}、纳斯达克综指 {{IXIC.mtd_pct}}。VIX 收于 {{VIX.close}}（{{VIX.chg_pct}}），盘中一度 {{VIX.low_pct}}。",
+    "【本报判断】纳斯达克跌幅小于道琼斯，主要因为软件股和甲骨文的支撑，不代表成长股整体转强；VIX 盘中回落后又收高，说明午后的抛售是集中出现的。"
+  ],
+  "sectors": [
+    "【事实】各板块 ETF 均收跌（见板块图）。跌幅最小的是房地产（{{XLRE.chg_pct}}）和公用事业（{{XLU.chg_pct}}），跌幅最大的是能源（{{XLE.chg_pct}}）和原材料（{{XLB.chg_pct}}），最强与最弱板块相差 {{SPREAD.SECTOR|abs}}。",
+    "【本报判断】能源领跌与布伦特原油大跌方向一致，属于商品驱动；防御板块同样下跌，说明今天是普跌，资金并未转入防御板块。"
+  ],
+  "macro": [
+    "【事实】10 年期美债收益率 {{TNX.chg_bp}} 至 {{TNX.close}}，5 年期 {{FVX.chg_bp}}，3 个月期 {{IRX.chg_bp}}，30 年期 {{TYX.chg_bp}}；10 年期与 3 个月期利差为 {{CURVE.10Y_3M}}。",
+    "【本报判断】核心 PPI 偏热的当天中期收益率反而下行，说明债市更担心增长放缓而不是通胀反弹；股债同时走弱的情形今天没有出现。"
+  ],
+  "macro_data": [
+    "【事实】11 月最终需求 PPI 环比下降 0.1%，核心 PPI 上升 0.4% [S1][S2]。",
+    "【解读】发布前的市场预期汇总为整体下降 0.2%、核心上升 0.2% [S11]；德意志银行的经济学家预计核心上升 0.2% [S12]。核心 PPI 高于各家预期，媒体普遍称之为“偏热” [S3][S16]。",
+    "【事实】整体 PPI 的预期各家不一：一份汇总为下降 0.2% [S11]，德意志银行预计持平 [S12]。实际值落在两者之间，本报暂不判断整体 PPI 是否“好于预期”。"
+  ],
+  "fed": [
+    "【事实】联邦基金目标区间为 {{FED.target_lo}}–{{FED.target_hi}}。期货显示 1 月 27 日会议加息概率为 {{FED.m1.prob}}，累计定价变化 {{FED.m1.cum_chg_1d}}；到 6 月 9 日会议累计加息 {{FED.m4.cum_bp|abs}}，较前一天变化 {{FED.m4.cum_chg_1d}}。",
+    "【本报判断】核心 PPI 偏热，远期加息定价却小幅下调，说明市场认为增长放缓会限制后续加息；若周三零售销售低于预期，6 月前累计加息定价将降到四十个基点以下。"
+  ],
+  "fx": [
+    "【事实】按美股收盘时点，美元指数 {{DX_Y_NYB.chg_pct}}，本月累计 {{DX_Y_NYB.mtd_pct}}；欧元/美元 {{EURUSDX.chg_pct}}，美元/日元 {{JPYX.close}}（{{JPYX.chg_pct}}），美元/人民币 {{CNYX.close}}。【本报判断】美股大跌日美元小幅回落，避险资金没有流向美元；美元/日元仍在高位，日元套息交易暂未松动。"
+  ],
+  "commodities": [
+    "【事实】布伦特原油 {{BZF.chg_pct}}，本月累计 {{BZF.mtd_pct}}；WTI {{CLF.chg_pct}}，收于 {{CLF.close}} 美元/桶，布伦特与 WTI 价差 {{RATIO.brent_wti}}；铜 {{HGF.chg_pct}}，白银 {{SIF.chg_pct}}，天然气 {{NGF.chg_pct}}。",
+    "【本报判断】能源 ETF（{{XLE.chg_pct}}）跟随油价下跌，与 WTI 的 60 日相关系数为 {{LINK.CLF.XLE.corr60}}，联动正常；铜和白银在股市下跌日上涨，与美元回落有关，本报不视为工业需求改善的信号。"
+  ],
+  "gold": [
+    "【事实】黄金结算价 {{GCF.chg_pct}}，按美股收盘时点为 {{GOLD.chg16_pct}}，黄金 ETF（GLD）{{GLD.chg_pct}}，金矿股 ETF（GDX）{{GDX.chg_pct}}。拆解看，美元贡献 {{GOLD.contrib_dxy}}，利率贡献 {{GOLD.contrib_tnx}}，其余 {{GOLD.resid}} 来自美元和利率以外的因素。金价年内 {{GOLD.ytd_pct}}，在 50 日均线下方 {{GOLD.vs_ma50|abs}}。",
+    "【本报判断】今天金价上涨的大部分无法由美元和利率解释，未查到明确原因；股市下跌日黄金上涨，避险属性有所恢复，但在站回 50 日均线之前不宜视为趋势反转。"
+  ],
+  "global": [
+    "【事实】欧股普遍下跌：欧洲斯托克 50 {{STOXX50E.chg_pct}}、德国 DAX {{GDAXI.chg_pct}}、英国富时 100 {{FTSE.chg_pct}}。",
+    "【事实】亚洲市场本日数据未取到，表中仍是 12 月 14 日的收盘（见问题记录），本报不据此判断。"
+  ],
+  "crypto": [
+    "【事实】按美股收盘时点，比特币 {{BTC_USD.chg_pct}}，本月累计 {{BTC_USD.mtd_pct}}；以太坊 {{ETH_USD.chg_pct}}；现货比特币 ETF（IBIT）{{IBIT.chg_pct}}，Coinbase {{COIN.chg_pct}}，Strategy {{MSTR.chg_pct}}。",
+    "【本报判断】比特币与 Coinbase 的 60 日相关系数为 {{LINK.BTC_USD.COIN.corr60}}，今天同向下跌、联动正常；比特币本月跌幅已超过两成，在止跌之前加密股难以独立走强。"
+  ],
+  "movers": {
+    "ORCL": {
+      "why": "周一盘后公布的财季业绩好于预期，媒体称收入增速加快、云基础设施收入大增 [S5][S6]",
+      "view": "成交量为 20 日均量的 {{ORCL.vol_ratio}}；涨幅小于期权定价的 {{ORCL.pre_implied_move}}，财报前“涨跌幅小于期权定价”的判断成立"
+    },
+    "CHWY": {
+      "why": "未查到公司层面消息，随可选消费板块（{{XLY.chg_pct}}）下跌",
+      "view": "超额涨跌为 {{CHWY.abn_pp}}，成交量接近 20 日均量；本月累计仍为 {{CHWY.mtd_pct}}，按涨多后的回吐处理"
+    },
+    "OKTA": {
+      "why": "媒体称网络安全股集体上涨带动 Okta 走高 [S18][S13]",
+      "view": "超额涨跌为 {{OKTA.abn_pp}}，但成交量只有 20 日均量的 {{OKTA.vol_ratio}}，持续性待观察"
+    },
+    "COIN": {
+      "why": "比特币下跌拖累加密相关股票 [S10][S19]",
+      "view": "超额涨跌仅 {{COIN.abn_pp}}，属于随币价联动，股价较 52 周高点低 {{COIN.off_high|abs}}"
+    },
+    "UBER": {
+      "why": "市场普遍认为与特斯拉 Cybercab 定价低于 Uber 的讨论有关，股价创 52 周新低 [S8][S9]",
+      "view": "成交量为 20 日均量的 {{UBER.vol_ratio}}，属于竞争担忧驱动；本月累计 {{UBER.mtd_pct}}，在出现新的业务数据之前偏弱"
+    },
+    "ARM": {
+      "why": "媒体认为与甲骨文财报提振 AI 交易有关 [S17]",
+      "view": "超额涨跌为 {{ARM.abn_pp}}，成交未放大，较 52 周高点仍低 {{ARM.off_high|abs}}，属于超跌反弹"
+    },
+    "AMD": {
+      "why": "未查到公司层面消息，在半导体板块下跌日逆势收涨",
+      "view": "超额涨跌为 {{AMD.abn_pp}}，成交量低于 20 日均量，按超跌反弹处理"
+    },
+    "MU": {
+      "why": "未查到公司层面消息；周四盘后公布财报前强于半导体板块",
+      "view": "超额涨跌为 {{MU.abn_pp}}，接近观察池“超额不超过五个百分点”判断的边界"
+    }
+  },
+  "earnings_today": {
+    "ORCL": {
+      "view": "【事实】甲骨文周一盘后公布财季业绩，媒体报道收入和云基础设施收入均高于预期 [S5][S6]；另一份分析指出剩余履约义务环比下降、资本开支大增、自由现金流为负 [S7]。截至取数时 SEC 业绩公告原文仍未能读取，本报暂不引用具体数字。【本报判断】股价反应（{{ORCL.earn_reaction}}）约为期权定价的 {{ORCL.earn_vs_implied}}；市场先交易收入增长，资本开支和融资压力尚未定价，下一个检验点是下季财报中剩余履约义务能否回升。"
+    }
+  },
+  "earnings": {
+    "text": [
+      "【事实】美光 12 月 17 日盘后公布财报：{{MU.eps_n}} 位分析师的一致预期为每股收益 {{MU.eps_est}}、收入 {{MU.rev_est}}；按今天收盘的期权价格，市场定价的财报后双向波动约 {{MU.implied_move}}。",
+      "【本报判断】美光今天 {{MU.chg_pct}}，超额涨跌 {{MU.abn_pp}}，财报前已开始脱离半导体板块独立走强；观察池判断（12 月 17 日检验）存在失败的可能。"
+    ]
+  },
+  "history": [
+    "【本报判断】1990 年以来标普 500 出现与今天幅度相近的单日下跌共 {{HIST.same_move.n}} 次，之后 5 日上涨概率为 {{HIST.same_move.fwd5_win}}，与所有交易日的基准（{{HIST.base.fwd5_win}}）相近。这类跌幅本身没有预测力，本周方向主要取决于周三的零售销售和周四的美光财报。"
+  ],
+  "bull_bear": [
+    [
+      "AI 产业链",
+      "甲骨文收入和云基础设施收入好于预期 [S5][S6]",
+      "剩余履约义务下降、资本开支大增 [S7]"
+    ],
+    [
+      "利率",
+      "远期加息定价小幅下调，6 月前累计变化 {{FED.m4.cum_chg_1d}}",
+      "核心 PPI 偏热 [S3]，1 月加息概率仍为 {{FED.m1.prob}}"
+    ]
+  ],
+  "pivot": "【本报判断】周三的关键是零售销售：若数据疲弱且标普 500 仍收在全天低点附近，说明市场开始交易增长放缓；若数据平稳且软件 ETF 继续强于半导体 ETF，今天的软件反弹有望延续。",
+  "next_day": [
+    [
+      "12-16 08:30",
+      "11 月零售销售",
+      "整体预期持平 [S15]",
+      "消费是否受高利率拖累"
+    ],
+    [
+      "12-17 盘后",
+      "美光财报",
+      "收入一致预期 {{MU.rev_est}}",
+      "AI 存储需求能否支撑芯片板块"
+    ],
+    [
+      "01-27",
+      "美联储议息",
+      "加息概率 {{FED.m1.prob}}",
+      "数据能否改变加息定价"
+    ]
+  ],
+  "watchlist": "【事实】观察池建池以来等权 {{WL.pool_ret}}，同期标普 500 {{WL.spx_ret}}，超额 {{WL.excess}}；本周超额 {{WL.excess_wtd}}。甲骨文加入以来超额 {{WL.ORCL.excess_since_added}}，博通 {{WL.AVGO.excess_since_added}}，Coinbase {{WL.COIN.excess_since_added}}。【本报判断】甲骨文“财报后涨跌幅小于期权定价”的判断今天到期，检验成立；美光判断 12 月 17 日到期，今天的超额涨跌已接近边界。",
+  "watchlist_actions": [
+    {
+      "symbol": "ORCL",
+      "action": "复盘",
+      "note": "财报后判断成立：涨幅小于期权定价。后续关注剩余履约义务和资本开支（媒体报道）。"
+    },
+    {
+      "symbol": "MU",
+      "action": "保留",
+      "note": "今天强于半导体 ETF，判断 12-17 检验。"
+    },
+    {
+      "symbol": "NOW",
+      "action": "保留",
+      "note": "软件 ETF 收涨而 ServiceNow 收跌，判断窗口至 12-21。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "CNBC：PPI November 2026: Wholesale prices fell 0.1%, but core excluding food and energy rose 0.4%",
+      "url": "https://www.cnbc.com/2026/12/15/wholesale-prices-fell-0point1percent-in-november-but-core-excluding-food-and-energy-rose-0point4percent.html",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "PPI November 2026: Wholesale prices fell 0.1%, but core excluding food and energy rose 0.4%"
+    },
+    {
+      "id": "S2",
+      "title": "Babypips：U.S. PPI Nov. 2026: Core Rises 0.4% as Headline Falls 0.1%",
+      "url": "https://www.babypips.com/news/headline-us-ppi-november-2026-core-rises-headline-falls",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "U.S. PPI Nov. 2026: Core Rises 0.4% as Headline Falls 0.1%"
+    },
+    {
+      "id": "S3",
+      "title": "Seeking Alpha：Wall Street is mixed after hotter-than-expected core PPI, Oracle's earnings-led gains",
+      "url": "https://seekingalpha.com/news/4682665-wall-street-is-mixed-after-hotter-than-expected-core-ppi-oracles-earnings-led-gains",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Wall Street is mixed after hotter-than-expected core PPI, Oracle's earnings-led gains (SP500)"
+    },
+    {
+      "id": "S4",
+      "title": "Yahoo Finance：Stock market today: Dow erases 2026 gains, S&P 500 and Nasdaq sink as Nvidia stock falls, Fed angst grips markets",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-slips-sp-500-and-nasdaq-pare-gains-as-oracle-stock-rises-bitcoin-drops-154553516.html",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Stock market today: Dow erases 2026 gains, S&P 500 and Nasdaq sink as Nvidia stock falls, Fed angst grips markets"
+    },
+    {
+      "id": "S5",
+      "title": "Benzinga：Oracle Posts Q2 Beat, Revenue Growth Accelerates to 38%",
+      "url": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/12/64174898/oracle-posts-q2-beat-revenue-growth-accelerates-to-38",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Oracle Posts Q2 Beat, Revenue Growth Accelerates to 38%"
+    },
+    {
+      "id": "S6",
+      "title": "Yahoo Finance：Oracle beats quarterly forecasts as cloud infrastructure revenue surges",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/oracle-beats-quarterly-forecasts-cloud-213900560.html",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Oracle beats quarterly forecasts as cloud infrastructure revenue surges"
+    },
+    {
+      "id": "S7",
+      "title": "456x Research（Substack）：Oracle Capex Jumps to $30.8B as OCI Revenue Grows 146%, RPO Falls to $638B, Free Cash Flow at -$24.4B",
+      "url": "https://456xresearch.substack.com/p/oracle-capex-jumps-to-308b-as-oci",
+      "type": "聚合站",
+      "quote_kind": "标题",
+      "quote": "Oracle Capex Jumps to $30.8B as OCI Revenue Grows 146%, RPO Falls to $638B, Free Cash Flow at -$24.4B"
+    },
+    {
+      "id": "S8",
+      "title": "Benzinga：Uber Stock Hits 52-Week Low Amid Tesla Cybercab Pricing Concerns",
+      "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64172923/uber-stock-hits-52-week-low-amid-tesla-cybercab-pricing-concerns",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Uber Stock Hits 52-Week Low Amid Tesla Cybercab Pricing Concerns"
+    },
+    {
+      "id": "S9",
+      "title": "GuruFocus：Why Uber (UBER) Stock Is Down Today: Tesla Cybercab Pricing Concerns",
+      "url": "https://www.gurufocus.com/news/9257737/why-uber-uber-stock-is-down-today-tesla-cybercab-pricing-concerns",
+      "type": "聚合站",
+      "quote_kind": "标题",
+      "quote": "Why Uber (UBER) Stock Is Down Today: Tesla Cybercab Pricing Concerns"
+    },
+    {
+      "id": "S10",
+      "title": "Benzinga：Coinbase Stock Falls as Bitcoin Sell-Off Weighs on Crypto Stocks",
+      "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64175230/coinbase-stock-falls-as-bitcoin-sell-off-weighs-on-crypto-stocks",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Coinbase Stock Falls as Bitcoin Sell-Off Weighs on Crypto Stocks"
+    },
+    {
+      "id": "S11",
+      "title": "TradingView/Zacks：Mid-December Gauntlet: Oracle, PPI and Retail Sales",
+      "url": "https://www.tradingview.com/news/zacks:ee6ff6bc1094b:0-mid-december-gauntlet-oracle-ppi-and-retail-sales/",
+      "type": "聚合站",
+      "quote_kind": "搜索摘要",
+      "quote": "Economists are looking for headline PPI to fall 0.2% after a 0.3% rise in October, helped by lower energy prices, while core producer prices are forecast to rise 0.2% versus 0.3% the prior month."
+    },
+    {
+      "id": "S12",
+      "title": "SquawkNews：Deutsche Bank's View on PPI and Fed",
+      "url": "https://squawknews.com/news/1056906-deutsche-bank-s-view-on-ppi-and-fed",
+      "type": "媒体",
+      "quote_kind": "搜索摘要",
+      "quote": "Our economists expect headline PPI to be unchanged on the month, after +0.3% in October, with core PPI up +0.2% after +0.3%."
+    },
+    {
+      "id": "S18",
+      "title": "Seeking Alpha：Okta climbs 6% as cybersecurity peers trade higher",
+      "url": "https://seekingalpha.com/news/4682870-okta-climbs-6-percent-as-cybersecurity-peers-trade-higher",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Okta climbs 6% as cybersecurity peers trade higher (OKTA)"
+    },
+    {
+      "id": "S13",
+      "title": "GuruFocus：Rubrik (RBRK) Jumps 9% as Cybersecurity Stocks Rally",
+      "url": "https://gurufocus.com/news/9257791/rubrik-rbrk-jumps-9-as-cybersecurity-stocks-rally",
+      "type": "聚合站",
+      "quote_kind": "标题",
+      "quote": "Rubrik (RBRK) Jumps 9% as Cybersecurity Stocks Rally"
+    },
+    {
+      "id": "S19",
+      "title": "Yahoo Finance：Coinbase Stocks Fall 3.96% as Bitcoin Slides Below $45,000",
+      "url": "https://finance.yahoo.com/markets/crypto/articles/coinbase-stocks-fall-3-96-183730969.html",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Coinbase Stocks Fall 3.96% as Bitcoin Slides Below $45,000"
+    },
+    {
+      "id": "S15",
+      "title": "Finimize：US Retail Sales Look Steady, But Gas Is A Wild Card",
+      "url": "https://finimize.com/content/us-retail-sales-look-steady-but-gas-is-a-wild-card",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "US Retail Sales Look Steady, But Gas Is A Wild Card"
+    },
+    {
+      "id": "S16",
+      "title": "Political.org：Producer Price Inflation Slows to 5.7% in November, but Core Measure Runs Hotter Than Expected",
+      "url": "https://political.org/2026/12/15/producer-price-inflation-slows-to-5-7-in-november-but-core-measure-runs-hotter-than-expected/",
+      "type": "聚合站",
+      "quote_kind": "标题",
+      "quote": "Producer Price Inflation Slows to 5.7% in November, but Core Measure Runs Hotter Than Expected"
+    },
+    {
+      "id": "S17",
+      "title": "Crypto Briefing：Arm Holdings stock rises 7% after Oracle earnings lift the AI trade",
+      "url": "https://cryptobriefing.com/arm-holdings-stock-rises-oracle-earnings",
+      "type": "聚合站",
+      "quote_kind": "标题",
+      "quote": "Arm Holdings stock rises 7% after Oracle earnings lift the AI trade"
+    }
+  ]
+}
