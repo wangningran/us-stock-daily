@@ -1,49 +1,49 @@
-"""策略参数。所有比例都用小数（0.15 = 15%），年化收益也用小数。"""
+"""Strategy parameters. All ratios are decimals (0.15 = 15%); yields are annualized decimals."""
 from dataclasses import dataclass, replace
 
 
 @dataclass(frozen=True)
 class Config:
-    # ---------- 1. 资本结构 ----------
-    leverage: float = 3.0            # 空单杠杆：保证金 = 名义 / 3
-    buffer_pct: float = 0.15         # 稳定币缓冲占总资本的比例
+    # ---------- 1. Capital structure ----------
+    leverage: float = 3.0            # short leverage: margin = notional / 3
+    buffer_pct: float = 0.15         # stablecoin buffer as a share of total capital
     initial_capital: float = 1_000_000.0
-    rebalance_move: float = 0.15     # ETH 相对上次再平衡价格涨/跌超过 15% 就调保证金
-    resize_on_rebalance: bool = False  # True: 再平衡时把整套结构恢复到目标比例（会买卖 stETH）
-    maintenance_margin: float = 0.005  # 维持保证金率，用日内最高价检查是否爆仓
+    rebalance_move: float = 0.15     # adjust margin when ETH moves >15% from the last rebalance price
+    resize_on_rebalance: bool = False  # True: restore the full structure to target weights (trades stETH)
+    maintenance_margin: float = 0.005  # maintenance margin ratio, checked against the daily high
 
-    # ---------- 3. 空单放哪 ----------
-    w_binance: float = 0.5           # Binance 权重，Hyperliquid = 1 - w_binance
+    # ---------- 3. Venue split ----------
+    w_binance: float = 0.5           # Binance weight; Hyperliquid = 1 - w_binance
 
-    # ---------- 4. 退出 / 入场规则 ----------
-    apply_rules: bool = True         # False = 一直持有（对照组）
-    fee_per_leg: float = 0.0010      # 每条腿单边 10bps（手续费 + 滑点）
-    expected_hold_days: int = 180    # 信号里把一次往返手续费摊到这么多天
-    carry_window: int = 7            # 净 carry 用 7 日均值
-    exit_persist_days: int = 7       # 规则1：低于基准持续 7 天
-    funding_stop_window: int = 3     # 规则2：3 日均 funding
-    funding_stop_ann: float = -0.05  # 规则2：低于 -5% 年化
-    depeg_no_add: float = 0.005      # 规则3：折价 > 0.5% 不加仓/不入场
-    depeg_exit: float = 0.01         # 规则3：折价 > 1% 走 Lido 提款队列退出
-    withdraw_queue_days: int = 5     # Lido 提款队列等待天数（期间空单继续挂着对冲）
-    reentry_spread: float = 0.01     # 规则4：净 carry > 基准 + 1%
-    reentry_persist_days: int = 3    # 规则4：持续 3 天
+    # ---------- 4. Exit / re-entry rules ----------
+    apply_rules: bool = True         # False = always hold (control case)
+    fee_per_leg: float = 0.0010      # 10bps per leg per side (fees + slippage)
+    expected_hold_days: int = 180    # the signal amortizes one round trip over this many days
+    carry_window: int = 7            # net carry uses a 7-day average
+    exit_persist_days: int = 7       # rule 1: below benchmark for 7 days
+    funding_stop_window: int = 3     # rule 2: 3-day average funding
+    funding_stop_ann: float = -0.05  # rule 2: below -5% annualized
+    depeg_no_add: float = 0.005      # rule 3: discount > 0.5% -> no new entries
+    depeg_exit: float = 0.01         # rule 3: discount > 1% -> exit via the Lido withdrawal queue
+    withdraw_queue_days: int = 5     # Lido queue wait (the short stays open as a hedge meanwhile)
+    reentry_spread: float = 0.01     # rule 4: net carry > benchmark + 1%
+    reentry_persist_days: int = 3    # rule 4: for 3 days
 
-    # ---------- 闲置资金 ----------
-    idle_earns_benchmark: bool = True    # 空仓时资金放 Aave USDC
-    buffer_earns_benchmark: bool = False  # 持仓时缓冲是否也放 Aave（默认保守：不算）
+    # ---------- Idle cash ----------
+    idle_earns_benchmark: bool = True    # when flat, capital sits in Aave USDC
+    buffer_earns_benchmark: bool = False  # whether the buffer also earns Aave while in position
 
-    # ---------- 报告用（不进回测） ----------
-    pt_switch_spread_bps: float = 30.0   # PT 隐含利率高于浮动收益 30bps 以上才切换
+    # ---------- Report only (not used in the backtest) ----------
+    pt_switch_spread_bps: float = 30.0   # switch to PT only if its implied rate beats floating by >30bps
 
     @property
     def notional_frac(self) -> float:
-        """stETH 名义占总资本的比例：N / C = (1 - 缓冲) / (1 + 1/杠杆)。3x + 15% ≈ 0.6375"""
+        """stETH notional / total capital = (1 - buffer) / (1 + 1/leverage). 3x + 15% ≈ 0.6375"""
         return (1 - self.buffer_pct) / (1 + 1 / self.leverage)
 
     @property
     def round_trip_cost(self) -> float:
-        """开 + 平两条腿，占名义的比例（4 × 10bps = 40bps）"""
+        """Open + close both legs, as a share of notional (4 × 10bps = 40bps)."""
         return 4 * self.fee_per_leg
 
     def with_(self, **kw) -> "Config":

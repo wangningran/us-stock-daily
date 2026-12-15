@@ -1,16 +1,16 @@
-"""按天回放：long stETH + short ETH 永续，3x 杠杆 + 稳定币缓冲，带退出 / 重新入场规则。
+"""Daily replay: long stETH + short ETH perp, 3x leverage + stablecoin buffer, with exit / re-entry rules.
 
-时间约定（避免偷看未来）：
-    第 i 天收盘时，先用第 i 天的价格 / funding / 收益结算前一晚持有的仓位，
-    再用截至第 i 天（含）的数据算信号、做决策，按第 i 天收盘价成交。
+Timing (no look-ahead):
+    At the close of day i, first settle the positions held overnight using day i's price / funding / yield,
+    then compute signals from data up to and including day i, decide, and trade at day i's close.
 
-资本账户：
-    steth    stETH 数量（以 ETH 计；Lido 每天 rebase 增加）
-    short    空单数量（ETH）
-    margin   交易所保证金（USD，含已实现的空单盈亏和 funding）
-    buffer   稳定币缓冲（USD）
-    cash     空仓时的资金（USD，可选放 Aave）
-    queue    在 Lido 提款队列里的 ETH 数量（按 1:1 兑回，不再计息）
+Accounts:
+    steth    stETH quantity (in ETH; grows daily via Lido rebase)
+    short    short size (ETH)
+    margin   exchange margin (USD, includes realized short PnL and funding)
+    buffer   stablecoin buffer (USD)
+    cash     capital while flat (USD, optionally parked in Aave)
+    queue    ETH in the Lido withdrawal queue (redeemed 1:1, no longer accruing)
 """
 from __future__ import annotations
 
@@ -23,13 +23,13 @@ from config import Config
 
 
 def signals(df: pd.DataFrame, cfg: Config) -> pd.DataFrame:
-    """所有信号只依赖市场数据，可以提前向量化算好。"""
+    """Signals depend only on market data, so they are vectorized up front."""
     s = pd.DataFrame(index=df.index)
     w = cfg.w_binance
     s["funding_ann"] = (w * df["fund_bin"] + (1 - w) * df["fund_hl"]) * 365
     nf = cfg.notional_frac
     fee_drag = cfg.round_trip_cost * 365 / cfg.expected_hold_days
-    # 按资本调整：两条腿的收益只作用在 stETH 名义上，名义只占总资本的 nf；手续费摊销也按名义算
+    # Capital-adjusted: both legs earn on the stETH notional, which is only nf of capital; fee amortization is on notional too
     s["net_carry"] = nf * (df["steth_apy"] + s["funding_ann"] - fee_drag)
     if cfg.buffer_earns_benchmark:
         s["net_carry"] += cfg.buffer_pct * df["aave_apy"]
@@ -53,7 +53,7 @@ def signals(df: pd.DataFrame, cfg: Config) -> pd.DataFrame:
 
 
 def _run_length(flag: pd.Series) -> pd.Series:
-    """连续为 1 的天数。"""
+    """Length of the current run of 1s."""
     grp = (flag != flag.shift()).cumsum()
     return flag.groupby(grp).cumsum() * flag
 
@@ -95,7 +95,7 @@ def run(df: pd.DataFrame, cfg: Config, warmup: int | None = None) -> tuple[pd.Da
         N = E * nf
         cost = 2 * fee * N
         b.steth = N / (P[i] * peg[i])
-        b.short = b.steth                      # stETH 1:1 兑 ETH，按数量对冲
+        b.short = b.steth                      # stETH redeems 1:1 for ETH, so hedge by quantity
         b.margin = N / L
         b.buffer = E - N - b.margin - cost
         b.cash, b.p_ref, b.state = 0.0, P[i], "IN"
@@ -122,26 +122,26 @@ def run(df: pd.DataFrame, cfg: Config, warmup: int | None = None) -> tuple[pd.Da
             b.margin = q * P[i] / L
             b.buffer = E - q * px - b.margin - cost
         else:
-            dq = b.steth - b.short                 # stETH rebase 后补齐对冲
+            dq = b.steth - b.short                 # re-hedge the stETH added by rebases
             cost = fee * abs(dq) * P[i]
             b.short = b.steth
             b.margin -= cost
             need = b.short * P[i] / L - b.margin
-            if need <= b.buffer:                   # 涨了：从缓冲补；跌了（need<0）：多出来的收回缓冲
+            if need <= b.buffer:                   # ETH up: top up from buffer; ETH down (need<0): excess goes back to buffer
                 b.buffer -= need
                 b.margin += need
-            else:                                  # 缓冲不够：被迫卖一部分 stETH 并同步减空单
+            else:                                  # buffer short: forced to sell some stETH and cut the short by the same amount
                 x = (b.short * P[i] / L - b.margin - b.buffer) / (px * (1 - fee) + P[i] / L - fee * P[i])
                 x = min(max(x, 0.0), b.steth)
                 c2 = fee * x * px + fee * x * P[i]
-                pool = b.margin + b.buffer + x * px - c2   # 保证金 + 缓冲 + 卖 stETH 到手的钱
+                pool = b.margin + b.buffer + x * px - c2   # margin + buffer + stETH sale proceeds
                 b.steth -= x
                 b.short -= x
                 b.margin = b.short * P[i] / L
-                b.buffer = pool - b.margin                 # 解出来的 x 让这里 ≈ 0
+                b.buffer = pool - b.margin                 # x is solved so this ≈ 0
                 forced = x * px
                 cost += c2
-            log(i, "REBALANCE", f"ETH {P[i] / b.p_ref - 1:+.1%} vs 上次", b.short * P[i], cost)
+            log(i, "REBALANCE", f"ETH {P[i] / b.p_ref - 1:+.1%} vs last rebalance", b.short * P[i], cost)
         b.p_ref = P[i]
         return cost, forced
 
@@ -150,10 +150,10 @@ def run(df: pd.DataFrame, cfg: Config, warmup: int | None = None) -> tuple[pd.Da
     for i in range(len(df)):
         fund_usd = stake_usd = idle_usd = fee_usd = 0.0
         liq = False
-        # ---------- 1. 结算昨晚的仓位 ----------
+        # ---------- 1. Settle overnight positions ----------
         if i > 0 and b.state in ("IN", "EXITING"):
             p0 = P[i - 1]
-            # 日内最高价检查爆仓（假设 funding 在当天结束才到账，偏保守）
+            # liquidation check at the daily high (funding assumed credited at day end, conservative)
             worst = b.margin - b.short * (H[i] - p0)
             if b.short > 0 and worst < cfg.maintenance_margin * b.short * H[i]:
                 liq = True
@@ -170,32 +170,32 @@ def run(df: pd.DataFrame, cfg: Config, warmup: int | None = None) -> tuple[pd.Da
             idle_usd = b.cash * aave[i] / 365
             b.cash += idle_usd
 
-        # ---------- 2. 决策 ----------
+        # ---------- 2. Decide ----------
         action = ""
         if liq:
-            # 空单在最高价被强平：保证金剩余归零（交易所罚金按全部亏掉算），stETH 立刻市价卖掉
+            # short liquidated at the high: remaining margin is lost (penalty assumed to take all of it), stETH sold at market
             b.margin = 0.0
             b.short = 0.0
             px = P[i] * peg[i]
-            if b.state == "EXITING":               # 队列里的 ETH 按平价算
+            if b.state == "EXITING":               # ETH in the queue is valued at par
                 b.steth, b.queue, px = b.queue, 0.0, P[i]
-            fee_usd += close_all(i, "空单被强平", px)
+            fee_usd += close_all(i, "short liquidated", px)
             n_liq += 1
             action = "LIQUIDATED"
         elif b.state == "IN":
             if cfg.apply_rules and sig["exit_r3"].iat[i]:
-                b.queue, b.steth = b.steth, 0.0       # stETH 进 Lido 队列，按 1:1 兑回 ETH，空单继续挂着
+                b.queue, b.steth = b.steth, 0.0       # stETH enters the Lido queue (1:1 to ETH); the short stays open
                 b.release_i = i + cfg.withdraw_queue_days
                 b.state = "EXITING"
-                log(i, "QUEUE", f"stETH 折价 {sig['discount'].iat[i]:.2%} > {cfg.depeg_exit:.0%}，进 Lido 提款队列",
+                log(i, "QUEUE", f"rule 3: stETH discount {sig['discount'].iat[i]:.2%} > {cfg.depeg_exit:.0%}, entering Lido withdrawal queue",
                     b.queue * P[i], 0.0)
                 action = "QUEUE"
             elif cfg.apply_rules and sig["exit_r2"].iat[i]:
-                fee_usd += close_all(i, f"规则2 funding 3日均 {sig['funding_ma'].iat[i]:.1%} < {cfg.funding_stop_ann:.0%}",
+                fee_usd += close_all(i, f"rule 2: 3d avg funding {sig['funding_ma'].iat[i]:.1%} < {cfg.funding_stop_ann:.0%}",
                                      P[i] * peg[i])
                 action = "EXIT"
             elif cfg.apply_rules and sig["exit_r1"].iat[i]:
-                fee_usd += close_all(i, f"规则1 净carry {sig['carry_ma'].iat[i]:.2%} 连续{cfg.exit_persist_days}天 < 基准 {sig['bench_ma'].iat[i]:.2%}",
+                fee_usd += close_all(i, f"rule 1: net carry {sig['carry_ma'].iat[i]:.2%} < benchmark {sig['bench_ma'].iat[i]:.2%} for {cfg.exit_persist_days} days",
                                      P[i] * peg[i])
                 action = "EXIT"
             elif abs(P[i] / b.p_ref - 1) >= cfg.rebalance_move:
@@ -205,17 +205,17 @@ def run(df: pd.DataFrame, cfg: Config, warmup: int | None = None) -> tuple[pd.Da
                 action = "REBALANCE"
         elif b.state == "EXITING" and i >= b.release_i:
             b.steth, b.queue = b.queue, 0.0
-            fee_usd += close_all(i, "Lido 提款到账，卖 ETH + 平空单", P[i])  # 拿到的是 ETH，按 ETH 价卖
+            fee_usd += close_all(i, "Lido withdrawal settled: sell ETH + close short", P[i])  # proceeds are ETH, sold at ETH price
             action = "EXIT"
         elif b.state == "OUT" and i >= warmup:
             if (not cfg.apply_rules) or sig["entry_ok"].iat[i]:
-                reason = "开始" if not trades else f"规则4 净carry {sig['carry_ma'].iat[i]:.2%} > 基准+1% 连续{cfg.reentry_persist_days}天"
+                reason = "initial entry" if not trades else f"rule 4: net carry {sig['carry_ma'].iat[i]:.2%} > benchmark + 1% for {cfg.reentry_persist_days} days"
                 if not cfg.apply_rules:
-                    reason = "一直持有（对照组）"
+                    reason = "always hold (control)"
                 fee_usd += enter(i, reason)
                 action = "ENTER"
 
-        # ---------- 3. 记账 ----------
+        # ---------- 3. Book-keeping ----------
         steth_val = b.steth * P[i] * peg[i] + b.queue * P[i]
         equity = steth_val + b.margin + b.buffer + b.cash
         cum["funding"] += fund_usd

@@ -1,12 +1,12 @@
-"""ETH 中性 carry 回测：long stETH + short ETH 永续（3x，15% 缓冲）。
+"""ETH delta-neutral carry backtest: long stETH + short ETH perp (3x, 15% buffer).
 
-用法：
-    python run.py                 # 拉过去 24 个月真实数据（第一次会缓存到 data/）
-    python run.py --refresh       # 重新拉数据
-    python run.py --synthetic     # 用合成数据跑一遍，检查代码（结果没有意义）
-    python run.py --days 365      # 改回测长度
+Usage:
+    python run.py                 # fetch the last 24 months of real data (cached to data/ on first run)
+    python run.py --refresh       # re-fetch data
+    python run.py --synthetic     # run on synthetic data to check the code (results are meaningless)
+    python run.py --days 365      # change the backtest length
 
-输出在 out/：summary.md（主报告表格）、summary.csv、trades_*.csv、daily_*.csv、equity.png
+Output in out/: summary.md (report tables), summary.csv, trades_*.csv, daily_*.csv, equity.png
 """
 from __future__ import annotations
 
@@ -22,7 +22,9 @@ from config import Config
 
 HERE = Path(__file__).parent
 
-VENUES = {"只放 Binance": 1.0, "只放 Hyperliquid": 0.0, "各一半": 0.5}
+VENUES = {"Binance only": 1.0, "Hyperliquid only": 0.0, "50/50 split": 0.5}
+SENS_COLS = ["Scenario", "Ann. return", "Max drawdown", "Rebalances (count)", "Liquidations (count)",
+             "Forced stETH sales ($)", "Min margin ratio"]
 
 
 def main():
@@ -39,14 +41,14 @@ def main():
 
     base = Config()
     warm = base.carry_window + base.reentry_persist_days
-    start = df.index[warm]  # 所有场景、基准都从同一天开始算
+    start = df.index[warm]  # every scenario and benchmark starts on the same day
 
-    # ---------- 主表：3 种场所 × 有规则 / 一直持有 ----------
+    # ---------- Main table: 3 venue setups × with rules / always hold ----------
     rows, curves = [], {}
     for vname, w in VENUES.items():
         for rules in (True, False):
             cfg = base.with_(w_binance=w, apply_rules=rules)
-            name = f"{vname} | {'带退出规则' if rules else '一直持有'}"
+            name = f"{vname} | {'with exit rules' if rules else 'always hold'}"
             daily, trades = engine.run(df, cfg, warmup=warm)
             rows.append(report.metrics(name, daily, df, cfg, start))
             curves[name] = daily["equity"].loc[start:]
@@ -55,78 +57,69 @@ def main():
             if len(trades):
                 trades.to_csv(out / f"trades_{tag}.csv", index=False)
 
-    rows.append(report.benchmark_row("基准：Aave v3 USDC", df["aave_apy"], start))
-    rows.append(report.benchmark_row("辅基准：sUSDe", df["susde_apy"], start))
-    summary = pd.DataFrame(rows).set_index("场景")
+    rows.append(report.benchmark_row("Benchmark: Aave v3 USDC", df["aave_apy"], start))
+    rows.append(report.benchmark_row("Secondary benchmark: sUSDe", df["susde_apy"], start))
+    summary = pd.DataFrame(rows).set_index("Scenario")
     summary.to_csv(out / "summary.csv")
 
-    # ---------- 敏感性：杠杆（各一半 + 带规则） ----------
+    # ---------- Sensitivity: leverage × buffer (50/50 split, with rules) ----------
     sens = []
-    for lev in (2.0, 3.0, 5.0):
-        for buf in (0.10, 0.15, 0.25):
-            cfg = base.with_(leverage=lev, buffer_pct=buf)
-            daily, _ = engine.run(df, cfg, warmup=warm)
-            m = report.metrics(f"{lev:.0f}x / 缓冲 {buf:.0%}", daily, df, cfg, start)
-            sens.append({k: m[k] for k in ["场景", "年化收益", "最大回撤", "再平衡次数", "爆仓次数",
-                                         "被迫卖stETH($)", "最低保证金率"]}
-                        | {"名义/资本": cfg.notional_frac})
-    cfg = base.with_(resize_on_rebalance=True)
-    daily, _ = engine.run(df, cfg, warmup=warm)
-    m = report.metrics("3x / 缓冲 15% / 再平衡时恢复目标比例", daily, df, cfg, start)
-    sens.append({k: m[k] for k in ["场景", "年化收益", "最大回撤", "再平衡次数", "爆仓次数",
-                                 "被迫卖stETH($)", "最低保证金率"]} | {"名义/资本": cfg.notional_frac})
-    sens = pd.DataFrame(sens).set_index("场景")
+    variants = [(f"{lev:.0f}x / {buf:.0%} buffer", base.with_(leverage=lev, buffer_pct=buf))
+                for lev in (2.0, 3.0, 5.0) for buf in (0.10, 0.15, 0.25)]
+    variants.append(("3x / 15% buffer / resize to target on rebalance", base.with_(resize_on_rebalance=True)))
+    for label, cfg in variants:
+        daily, _ = engine.run(df, cfg, warmup=warm)
+        m = report.metrics(label, daily, df, cfg, start)
+        sens.append({k: m[k] for k in SENS_COLS} | {"Notional / capital": cfg.notional_frac})
+    sens = pd.DataFrame(sens).set_index("Scenario")
 
     fstats = report.funding_stats(df, start)
     qtab = report.quarterly(df, start)
 
     split_trades = out / "trades_split_rules.csv"
-    trades_md = report.to_md(pd.read_csv(split_trades), index=False) if split_trades.exists() else "（无交易）"
+    trades_md = report.to_md(pd.read_csv(split_trades), index=False) if split_trades.exists() else "(no trades)"
 
-    # 今天的状态，用于报告里的 PT 规则那句话
+    # latest state, for the PT-rule line in the report
     last = engine.signals(df, base).iloc[-1]
     md = [
-        f"# ETH 中性 carry 回测（{'合成数据，仅测试代码' if a.synthetic else '真实数据'}）",
-        f"区间：{start.date()} → {df.index[-1].date()}，按天。"
-        f"结构：{base.leverage:.0f}x 空单、{base.buffer_pct:.0%} 缓冲，"
-        f"stETH 名义 ≈ 资本的 {base.notional_frac:.1%}；每条腿单边 {base.fee_per_leg * 1e4:.0f}bps。",
-        "\n## 1. 主结果\n", report.to_md(report.fmt(summary)),
-        "\n## 2. Funding：Binance vs Hyperliquid（年化）\n", report.to_md(report.fmt(fstats)),
-        "\n## 3. 分季度行情\n", report.to_md(report.fmt(qtab)),
-        "\n## 4. 杠杆 / 缓冲敏感性（各一半，带规则）\n", report.to_md(report.fmt(sens)),
-        "\n## 5. 交易记录（各一半，带规则）\n", trades_md,
-        "\n## 6. 最新信号\n",
-        f"- 加权 funding 3 日均：{last['funding_ma']:.2%}；净 carry 7 日均：{last['carry_ma']:.2%}；"
-        f"Aave 7 日均：{last['bench_ma']:.2%}；stETH 折价：{last['discount']:.2%}",
-        f"- PT 规则（不进回测）：PT 隐含利率高于浮动收益 {base.pt_switch_spread_bps:.0f}bps 以上才切换，否则继续拿浮动收益。",
+        f"# ETH delta-neutral carry backtest ({'SYNTHETIC data, code check only' if a.synthetic else 'real data'})",
+        f"Period: {start.date()} → {df.index[-1].date()}, daily. "
+        f"Structure: {base.leverage:.0f}x short, {base.buffer_pct:.0%} buffer, "
+        f"stETH notional ≈ {base.notional_frac:.1%} of capital; {base.fee_per_leg * 1e4:.0f}bps per leg per side.",
+        "\n## 1. Main results\n", report.to_md(report.fmt(summary)),
+        "\n## 2. Funding: Binance vs Hyperliquid (annualized)\n", report.to_md(report.fmt(fstats)),
+        "\n## 3. Quarterly market regimes\n", report.to_md(report.fmt(qtab)),
+        "\n## 4. Leverage / buffer sensitivity (50/50 split, with rules)\n", report.to_md(report.fmt(sens)),
+        "\n## 5. Trade log (50/50 split, with rules)\n", trades_md,
+        "\n## 6. Latest signals\n",
+        f"- Weighted funding, 3d avg: {last['funding_ma']:.2%}; net carry, 7d avg: {last['carry_ma']:.2%}; "
+        f"Aave, 7d avg: {last['bench_ma']:.2%}; stETH discount: {last['discount']:.2%}",
+        f"- PT rule (not in the backtest): switch to PT only when its implied rate beats the floating yield "
+        f"by more than {base.pt_switch_spread_bps:.0f}bps; otherwise keep the floating yield.",
     ]
     (out / "summary.md").write_text("\n".join(md), encoding="utf-8")
     print("\n".join(md))
 
     try:
-        import warnings
         import matplotlib
         matplotlib.use("Agg")
-        warnings.filterwarnings("ignore", message="Glyph .* missing")
         import matplotlib.pyplot as plt
-        plt.rcParams["font.sans-serif"] = ["PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "SimHei", "DejaVu Sans"]
-        plt.rcParams["axes.unicode_minus"] = False
         fig, ax = plt.subplots(figsize=(11, 5.5))
         for n, c in curves.items():
-            ax.plot(c.index, c / c.iloc[0], label=n, lw=1.6 if "带退出" in n else 0.9,
-                    ls="-" if "带退出" in n else "--")
+            rules = "with exit rules" in n
+            ax.plot(c.index, c / c.iloc[0], label=n, lw=1.6 if rules else 0.9, ls="-" if rules else "--")
         for col, n in [("aave_apy", "Aave v3 USDC"), ("susde_apy", "sUSDe")]:
             idx = (1 + df[col].loc[start:] / 365).cumprod()
             ax.plot(idx.index, idx / idx.iloc[0], label=n, color="grey" if col == "aave_apy" else "black", lw=1.2)
-        ax.set_ylabel("净值（起点 = 1）")
+        ax.set_ylabel("Equity (start = 1)")
         ax.legend(fontsize=8, ncol=2)
         ax.grid(alpha=0.3)
         fig.tight_layout()
         fig.savefig(out / "equity.png", dpi=150)
-        print(f"\n图：{out / 'equity.png'}")
+        print(f"\nChart: {out / 'equity.png'}")
     except ImportError:
-        print("\n（没装 matplotlib，跳过画图）")
-    print(f"表格：{out / 'summary.md'}")
+        print("\n(matplotlib not installed, skipping chart)")
+    print(f"Tables: {out / 'summary.md'}")
 
 
 if __name__ == "__main__":

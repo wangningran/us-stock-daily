@@ -1,13 +1,13 @@
-"""拉数据 + 本地缓存。所有数据源都是免费的公开接口。
+"""Data fetching + local cache. Every source is a free public API.
 
-输出一张按天（UTC）对齐的表，列：
-    eth_close, eth_high      Binance ETHUSDT 永续日 K
-    fund_bin, fund_hl        当天 funding 累计（小数，不是年化）。Binance 8h 一次，Hyperliquid 1h 一次，
-                             都按天加总，年化 = 日累计 × 365
-    steth_apy                Lido stETH 年化（小数）
-    aave_apy                 Aave v3 USDC（以太坊主网）存款年化
-    susde_apy                sUSDe 年化
-    steth_peg                stETH / ETH 价格（1.0 = 平价）
+Produces one daily (UTC) table with columns:
+    eth_close, eth_high      Binance ETHUSDT perp daily candles
+    fund_bin, fund_hl        funding summed over the day (decimal, not annualized). Binance settles every 8h,
+                             Hyperliquid every hour; both are summed per day, annualized = daily sum × 365
+    steth_apy                Lido stETH APY (decimal)
+    aave_apy                 Aave v3 USDC (Ethereum mainnet) supply APY
+    susde_apy                sUSDe APY
+    steth_peg                stETH / ETH price (1.0 = at par)
 """
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ LLAMA_COINS = "https://coins.llama.fi"
 STETH_TOKEN = "ethereum:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84"
 ETH_COIN = "coingecko:ethereum"
 
-# DefiLlama 池子：先按 (project, chain, symbol) 在 /pools 里自动找 TVL 最大的；找不到再用这里的备用 ID
+# DefiLlama pools: look up the highest-TVL match for (project, chain, symbol) in /pools; fall back to these IDs
 POOLS = {
     "steth": dict(project="lido", chain="Ethereum", symbol="STETH",
                   fallback="747c1d2a-c668-4682-b9f9-296708a3dd90"),
@@ -133,7 +133,7 @@ def _vision_csv(path: str) -> pd.DataFrame | None:
 
 
 def binance_vision_fallback(start: datetime, end: datetime):
-    """API 被地区限制（HTTP 451/403）时，改用 data.binance.vision 的月度归档。最近一个月可能缺。"""
+    """When the API is geo-blocked (HTTP 451/403), use the monthly archives on data.binance.vision. The latest month may be missing."""
     kl, fr = [], []
     for m in _vision_months(start, end):
         tag = m.strftime("%Y-%m")
@@ -154,7 +154,7 @@ def binance_vision_fallback(start: datetime, end: datetime):
     f = pd.concat(fr)
     f["date"] = _to_day(pd.to_numeric(f["t"]))
     f = f.groupby("date")["r"].sum().astype(float).rename("fund_bin")
-    print(f"  [binance.vision] klines 到 {k.index.max().date()}, funding 到 {f.index.max().date()}")
+    print(f"  [binance.vision] klines through {k.index.max().date()}, funding through {f.index.max().date()}")
     return k, f
 
 
@@ -188,7 +188,7 @@ def resolve_pools() -> dict:
             if len(m):
                 ids[k] = m.sort_values("tvlUsd", ascending=False).iloc[0]["pool"]
     except Exception as e:  # noqa: BLE001
-        print(f"  [defillama] /pools 查询失败，用备用 ID：{e}")
+        print(f"  [defillama] /pools lookup failed, using fallback IDs: {e}")
     return ids
 
 
@@ -199,7 +199,7 @@ def llama_apy(pool_id: str, name: str) -> pd.Series:
 
 
 def steth_peg(start: datetime, end: datetime) -> pd.Series:
-    """stETH/ETH = stETH 美元价 / ETH 美元价，两个价都来自 DefiLlama coins，口径一致。"""
+    """stETH/ETH = stETH USD price / ETH USD price, both from DefiLlama coins so the basis is consistent."""
     out = {STETH_TOKEN: [], ETH_COIN: []}
     cur = start
     while cur < end:
@@ -221,38 +221,38 @@ def steth_peg(start: datetime, end: datetime) -> pd.Series:
     return (s(out[STETH_TOKEN]) / s(out[ETH_COIN])).rename("steth_peg")
 
 
-# ---------------------------------------------------------------- 汇总
+# ---------------------------------------------------------------- Assemble
 def load_all(days: int, cache_dir: Path, refresh: bool = False) -> pd.DataFrame:
     cache_dir.mkdir(parents=True, exist_ok=True)
     f = cache_dir / f"daily_{days}d.csv"
     if f.exists() and not refresh:
-        print(f"读取缓存 {f}")
+        print(f"Reading cache {f}")
         return pd.read_csv(f, index_col=0, parse_dates=True)
 
     end = datetime.now(timezone.utc).replace(tzinfo=None, hour=0, minute=0, second=0, microsecond=0)
-    start = end - timedelta(days=days + 30)  # 多拉 30 天给滚动均值预热
+    start = end - timedelta(days=days + 30)  # 30 extra days to warm up rolling averages
 
-    print("Binance 日K + funding ...")
+    print("Binance daily candles + funding ...")
     try:
         k, fb = binance_klines(start, end), binance_funding(start, end)
     except requests.HTTPError as e:
-        print(f"  Binance API 不可用（{e}），改用 data.binance.vision")
+        print(f"  Binance API unavailable ({e}), falling back to data.binance.vision")
         k, fb = binance_vision_fallback(start, end)
-    print("Hyperliquid funding（每小时一条，分页拉）...")
+    print("Hyperliquid funding (hourly, paginated) ...")
     fh = hyperliquid_funding(start, end)
-    print("DefiLlama 池子收益 ...")
+    print("DefiLlama pool yields ...")
     ids = resolve_pools()
-    print(f"  池子 ID: {ids}")
+    print(f"  pool IDs: {ids}")
     apys = [llama_apy(ids["steth"], "steth_apy"), llama_apy(ids["aave"], "aave_apy"),
             llama_apy(ids["susde"], "susde_apy")]
-    print("stETH/ETH 价格 ...")
+    print("stETH/ETH price ...")
     peg = steth_peg(start, end)
 
     df = k.join([fb, fh, *apys, peg], how="left")
-    df = df[(df.index >= start) & (df.index < end)]  # 去掉当天未收盘的 K 线
+    df = df[(df.index >= start) & (df.index < end)]  # drop today's unfinished candle
     df = clean(df)
     df.to_csv(f)
-    print(f"已缓存到 {f}，{len(df)} 天，{df.index.min().date()} → {df.index.max().date()}")
+    print(f"Cached to {f}: {len(df)} days, {df.index.min().date()} → {df.index.max().date()}")
     return df
 
 
@@ -261,25 +261,25 @@ def clean(df: pd.DataFrame) -> pd.DataFrame:
     for c in ["steth_apy", "aave_apy", "susde_apy", "steth_peg"]:
         miss = df[c].isna().sum()
         if miss:
-            print(f"  {c}: {miss} 天缺失，向前填充")
+            print(f"  {c}: {miss} missing days, forward-filled")
         df[c] = df[c].ffill().bfill()
     for c in ["fund_bin", "fund_hl"]:
         miss = df[c].isna().sum()
         if miss:
-            print(f"  {c}: {miss} 天缺失，按 0 处理")
+            print(f"  {c}: {miss} missing days, treated as 0")
         df[c] = df[c].fillna(0.0)
-    df["steth_peg"] = df["steth_peg"].clip(upper=1.0005)  # 报价噪声：stETH 不会长期溢价
+    df["steth_peg"] = df["steth_peg"].clip(upper=1.0005)  # quote noise: stETH does not trade at a lasting premium
     return df
 
 
-# ---------------------------------------------------------------- 合成数据（离线测试用）
+# ---------------------------------------------------------------- Synthetic data (offline testing)
 def synthetic(days: int = 760, seed: int = 7) -> pd.DataFrame:
-    """不是真实行情。只用来检查回测引擎：包含一段负 funding、一段 ETH 暴涨、一次 stETH 脱锚。"""
+    """Not real market data. Only for exercising the engine: includes a negative-funding stretch, an ETH rally and a stETH depeg."""
     rng = np.random.default_rng(seed)
     idx = pd.date_range(end=pd.Timestamp.utcnow().tz_localize(None).normalize() - pd.Timedelta(days=1),
                         periods=days, freq="D")
     ret = rng.normal(0.0002, 0.035, days)
-    ret[400:430] += 0.012                       # 一个月涨约 40%
+    ret[400:430] += 0.012                       # ~40% rally over one month
     close = 3500 * np.exp(np.cumsum(ret))
     high = close * (1 + np.abs(rng.normal(0, 0.02, days)))
     f_ann = np.empty(days)
