@@ -1,13 +1,15 @@
 """Data fetching + local cache. Every source is a free public API.
 
 Produces one daily (UTC) table with columns:
-    eth_close, eth_high      Binance ETHUSDT perp daily candles
+    eth_close, eth_high      Hyperliquid ETH perp daily candles
     fund_bin, fund_hl        funding summed over the day (decimal, not annualized). Binance settles every 8h,
                              Hyperliquid every hour; both are summed per day, annualized = daily sum × 365
     steth_apy                Lido stETH APY (decimal)
     aave_apy                 Aave v3 USDC (Ethereum mainnet) supply APY
     susde_apy                sUSDe APY
     steth_peg                stETH / ETH price (1.0 = at par)
+    susde_price              sUSDe USD price (real-price benchmark)
+Prices (eth_close, eth_high) come from Hyperliquid, where the short sits.
 """
 from __future__ import annotations
 
@@ -32,6 +34,7 @@ LLAMA_COINS = "https://coins.llama.fi"
 
 STETH_TOKEN = "ethereum:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84"
 ETH_COIN = "coingecko:ethereum"
+SUSDE_TOKEN = "ethereum:0x9D39A5DE30e57443BfF2A8307A4256c8797A3497"
 
 # DefiLlama pools: look up the highest-TVL match for (project, chain, symbol) in /pools; fall back to these IDs
 POOLS = {
@@ -177,6 +180,16 @@ def hyperliquid_funding(start: datetime, end: datetime) -> pd.Series:
     return df.assign(r=df["fundingRate"].astype(float)).groupby("date")["r"].sum().rename("fund_hl")
 
 
+def hyperliquid_candles(start: datetime, end: datetime) -> pd.DataFrame:
+    """ETH perp daily candles from Hyperliquid (the venue the short sits on)."""
+    r = _post(HYPERLIQUID, {"type": "candleSnapshot",
+                            "req": {"coin": "ETH", "interval": "1d", "startTime": _ms(start), "endTime": _ms(end)}})
+    df = pd.DataFrame(r)
+    df["date"] = _to_day(df["t"])
+    return (df.set_index("date")[["c", "h"]].astype(float)
+            .rename(columns={"c": "eth_close", "h": "eth_high"}))
+
+
 # ---------------------------------------------------------------- DefiLlama
 def resolve_pools() -> dict:
     ids = {k: v["fallback"] for k, v in POOLS.items()}
@@ -198,29 +211,36 @@ def llama_apy(pool_id: str, name: str) -> pd.Series:
     return (d.groupby("date")["apy"].last() / 100).rename(name)
 
 
-def steth_peg(start: datetime, end: datetime) -> pd.Series:
-    """stETH/ETH = stETH USD price / ETH USD price, both from DefiLlama coins so the basis is consistent."""
-    out = {STETH_TOKEN: [], ETH_COIN: []}
-    cur = start
-    while cur < end:
-        span = min(180, (end - cur).days + 1)
-        r = _get(f"{LLAMA_COINS}/chart/{STETH_TOKEN},{ETH_COIN}",
-                 dict(start=int(cur.timestamp()), span=span, period="1d")).json()["coins"]
-        for k in out:
-            key = next((c for c in r if c.lower() == k.lower()), None)
+def llama_prices(coins: list[str], start: datetime, end: datetime) -> dict[str, pd.Series]:
+    """Daily USD prices from DefiLlama coins, fetched in 180-day chunks."""
+    raw = {c: [] for c in coins}
+    for c in coins:  # one coin per request: the API rejects long multi-coin spans
+        cur = start
+        while cur < end:
+            span = min(180, (end - cur).days + 1)
+            r = _get(f"{LLAMA_COINS}/chart/{c}",
+                     dict(start=int(cur.timestamp()), span=span, period="1d")).json()["coins"]
+            key = next((k for k in r if k.lower() == c.lower()), None)
             if key:
-                out[k] += r[key]["prices"]
-        cur += timedelta(days=span)
-        time.sleep(0.3)
+                raw[c] += r[key]["prices"]
+            cur += timedelta(days=span)
+            time.sleep(0.3)
 
-    def s(prices):
+    out = {}
+    for c, prices in raw.items():
         d = pd.DataFrame(prices)
-        # snapshots land at 00:00 or 23:59; round to the nearest day so both coins line up
+        # snapshots land at 00:00 or 23:59; round to the nearest day so different coins line up
         d["date"] = pd.to_datetime(d["timestamp"], unit="s").dt.round("D")
-        return d.groupby("date")["price"].last()
+        out[c] = d.groupby("date")["price"].last()
+    return out
 
-    peg = (s(out[STETH_TOKEN]) / s(out[ETH_COIN])).dropna()
-    return peg[~peg.index.duplicated()].rename("steth_peg")
+
+def steth_and_susde(start: datetime, end: datetime) -> tuple[pd.Series, pd.Series]:
+    """stETH/ETH = stETH USD / ETH USD (same source, consistent basis); sUSDe USD price for the real-price benchmark."""
+    p = llama_prices([STETH_TOKEN, ETH_COIN, SUSDE_TOKEN], start, end)
+    peg = (p[STETH_TOKEN] / p[ETH_COIN]).dropna()
+    susde = p[SUSDE_TOKEN].dropna()
+    return peg.rename("steth_peg"), susde.rename("susde_price")
 
 
 # ---------------------------------------------------------------- Assemble
@@ -234,12 +254,14 @@ def load_all(days: int, cache_dir: Path, refresh: bool = False) -> pd.DataFrame:
     end = datetime.now(timezone.utc).replace(tzinfo=None, hour=0, minute=0, second=0, microsecond=0)
     start = end - timedelta(days=days + 30)  # 30 extra days to warm up rolling averages
 
-    print("Binance daily candles + funding ...")
+    print("Hyperliquid ETH daily candles (price used for the backtest) ...")
+    k = hyperliquid_candles(start, end)
+    print("Binance funding (for the venue comparison) ...")
     try:
-        k, fb = binance_klines(start, end), binance_funding(start, end)
+        fb = binance_funding(start, end)
     except requests.HTTPError as e:
         print(f"  Binance API unavailable ({e}), falling back to data.binance.vision")
-        k, fb = binance_vision_fallback(start, end)
+        _, fb = binance_vision_fallback(start, end)
     print("Hyperliquid funding (hourly, paginated) ...")
     fh = hyperliquid_funding(start, end)
     print("DefiLlama pool yields ...")
@@ -247,11 +269,20 @@ def load_all(days: int, cache_dir: Path, refresh: bool = False) -> pd.DataFrame:
     print(f"  pool IDs: {ids}")
     apys = [llama_apy(ids["steth"], "steth_apy"), llama_apy(ids["aave"], "aave_apy"),
             llama_apy(ids["susde"], "susde_apy")]
-    print("stETH/ETH price ...")
-    peg = steth_peg(start, end)
+    print("stETH/ETH and sUSDe prices ...")
+    peg, susde = steth_and_susde(start, end)
 
-    df = k.join([fb, fh, *apys, peg], how="left")
+    df = k.join([fb, fh, *apys, peg, susde], how="left")
     df = df[(df.index >= start) & (df.index < end)]  # drop today's unfinished candle
+    # keep only the window every series covers, so no scenario runs on filled-in data at the edges
+    need = ["fund_bin", "fund_hl", "steth_apy", "aave_apy", "susde_apy", "steth_peg", "susde_price"]
+    first = max(df[c].first_valid_index() for c in need)
+    last = min(df[c].last_valid_index() for c in need)
+    for c in need:
+        if df[c].last_valid_index() == last:
+            print(f"  common window ends {last.date()} (limited by {c})")
+            break
+    df = df.loc[first:last]
     df = clean(df)
     df.to_csv(f)
     print(f"Cached to {f}: {len(df)} days, {df.index.min().date()} → {df.index.max().date()}")
@@ -260,7 +291,7 @@ def load_all(days: int, cache_dir: Path, refresh: bool = False) -> pd.DataFrame:
 
 def clean(df: pd.DataFrame) -> pd.DataFrame:
     df = df.sort_index()
-    for c in ["steth_apy", "aave_apy", "susde_apy", "steth_peg"]:
+    for c in ["steth_apy", "aave_apy", "susde_apy", "steth_peg", "susde_price"]:
         miss = df[c].isna().sum()
         if miss:
             print(f"  {c}: {miss} missing days, forward-filled")
@@ -300,4 +331,5 @@ def synthetic(days: int = 760, seed: int = 7) -> pd.DataFrame:
         aave_apy=np.clip(0.05 + 0.02 * np.sin(np.arange(days) / 90) + rng.normal(0, 0.004, days), 0.01, None),
         susde_apy=np.clip(f_ann * 0.6 + 0.02, 0.0, None),
         steth_peg=peg,
+        susde_price=1.1 * np.cumprod(1 + np.clip(f_ann * 0.6 + 0.02, 0.0, None) / 365),
     ), index=idx)

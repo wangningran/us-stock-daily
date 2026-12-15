@@ -58,7 +58,8 @@ def main():
                 trades.to_csv(out / f"trades_{tag}.csv", index=False)
 
     rows.append(report.benchmark_row("Benchmark: Aave v3 USDC", df["aave_apy"], start))
-    rows.append(report.benchmark_row("Secondary benchmark: sUSDe", df["susde_apy"], start))
+    rows.append(report.price_benchmark_row("Secondary benchmark: sUSDe (real price)", df["susde_price"], start))
+    rows.append(report.benchmark_row("sUSDe (published APY, for reference)", df["susde_apy"], start))
     summary = pd.DataFrame(rows).set_index("Scenario")
     summary.to_csv(out / "summary.csv")
 
@@ -74,6 +75,15 @@ def main():
         sens.append({k: m[k] for k in SENS_COLS} | {"Notional / capital": cfg.notional_frac})
     sens = pd.DataFrame(sens).set_index("Scenario")
 
+    # ---------- Sensitivity: rebalance threshold (default structure) ----------
+    thr = []
+    for move in (0.10, 0.15, 0.20):
+        cfg = base.with_(rebalance_move=move)
+        daily, _ = engine.run(df, cfg, warmup=warm)
+        m = report.metrics(f"rebalance at ±{move:.0%}", daily, df, cfg, start)
+        thr.append({k: m[k] for k in SENS_COLS} | {"Fees / capital": m["Fees / capital"]})
+    thr = pd.DataFrame(thr).set_index("Scenario")
+
     fstats = report.funding_stats(df, start)
     qtab = report.quarterly(df, start)
 
@@ -87,14 +97,16 @@ def main():
     md = [
         f"# ETH delta-neutral carry backtest ({'SYNTHETIC data, code check only' if a.synthetic else 'real data'})",
         f"Period: {start.date()} → {df.index[-1].date()}, daily. "
-        f"Structure: {base.leverage:.0f}x short, {base.buffer_pct:.0%} buffer, "
+        f"ETH price: Hyperliquid perp. Structure: {base.leverage:.0f}x short, {base.buffer_pct:.0%} buffer, "
         f"stETH notional ≈ {base.notional_frac:.1%} of capital; {base.fee_per_leg * 1e4:.0f}bps per leg per side.",
         "\n## 1. Main results\n", report.to_md(report.fmt(summary)),
         "\n## 2. Funding: Binance vs Hyperliquid (annualized)\n", report.to_md(report.fmt(fstats)),
         "\n## 3. Quarterly market regimes\n", report.to_md(report.fmt(qtab)),
         f"\n## 4. Leverage / buffer sensitivity ({venue}, with rules)\n", report.to_md(report.fmt(sens)),
-        f"\n## 5. Trade log ({venue}, with rules)\n", trades_md,
-        "\n## 6. Latest signals\n",
+        f"\n## 5. Rebalance threshold sensitivity ({venue}, {base.leverage:.0f}x, {base.buffer_pct:.0%} buffer, with rules)\n",
+        report.to_md(report.fmt(thr)),
+        f"\n## 6. Trade log ({venue}, with rules)\n", trades_md,
+        "\n## 7. Latest signals\n",
         f"- Funding ({venue}), 3d avg: {last['funding_ma']:.2%}; net carry, 7d avg: {last['carry_ma']:.2%}; "
         f"Aave, 7d avg: {last['bench_ma']:.2%}; stETH discount: {last['discount']:.2%}",
         f"- PT rule (not in the backtest): switch to PT only when its implied rate beats the floating yield "
@@ -111,9 +123,10 @@ def main():
         for n, c in curves.items():
             rules = "with exit rules" in n
             ax.plot(c.index, c / c.iloc[0], label=n, lw=1.6 if rules else 0.9, ls="-" if rules else "--")
-        for col, n in [("aave_apy", "Aave v3 USDC"), ("susde_apy", "sUSDe")]:
-            idx = (1 + df[col].loc[start:] / 365).cumprod()
-            ax.plot(idx.index, idx / idx.iloc[0], label=n, color="grey" if col == "aave_apy" else "black", lw=1.2)
+        aave = (1 + df["aave_apy"].loc[start:] / 365).cumprod()
+        ax.plot(aave.index, aave / aave.iloc[0], label="Aave v3 USDC", color="grey", lw=1.2)
+        sp = df["susde_price"].loc[start:]
+        ax.plot(sp.index, sp / sp.iloc[0], label="sUSDe (real price)", color="black", lw=1.2)
         ax.set_ylabel("Equity (start = 1)")
         ax.legend(fontsize=8, ncol=2)
         ax.grid(alpha=0.3)

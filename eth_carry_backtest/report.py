@@ -54,6 +54,16 @@ def benchmark_row(name: str, apy: pd.Series, start) -> dict:
     return {"Scenario": name, "Ann. return": (1 + tr) ** (365 / days) - 1, "Total return": tr}
 
 
+def price_benchmark_row(name: str, price: pd.Series, start) -> dict:
+    """Benchmark from an actual token price (what a holder really earned), not a published APY."""
+    p = price.loc[start:]
+    days = (p.index[-1] - p.index[0]).days or 1
+    tr = p.iloc[-1] / p.iloc[0] - 1
+    r = p.pct_change().dropna()
+    return {"Scenario": name, "Ann. return": (1 + tr) ** (365 / days) - 1, "Total return": tr,
+            "Ann. vol": r.std() * np.sqrt(365), "Max drawdown": (p / p.cummax() - 1).min()}
+
+
 def funding_stats(df: pd.DataFrame, start) -> pd.DataFrame:
     d = df.loc[start:]
     out = {}
