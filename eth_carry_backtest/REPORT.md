@@ -36,6 +36,7 @@ A long stETH / short ETH-perp carry trade on Hyperliquid, at 3x leverage with a 
 | 4 | Re-entry | Net carry above Aave + 1% for 3 days in a row |
 
 **Not in the backtest:**
+
 - **PT (Pendle principal tokens):** switch from floating stETH yield to PT only when the PT implied rate beats the floating rate by more than 30bps. Today the spread is about 20bps, so we keep the floating yield.
 - **Capital efficiency:** large players such as Ethena post spot collateral directly as margin through off-exchange custody, which gets capital efficiency close to 1x. Retail traders and small funds usually cannot, so this backtest uses the conservative structure: separate margin plus a buffer.
 
