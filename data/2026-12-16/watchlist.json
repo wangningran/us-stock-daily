@@ -1,0 +1,530 @@
+{
+ "date": "2026-12-16",
+ "rows": [
+  {
+   "symbol": "AVGO",
+   "name": "博通",
+   "themes": [
+    "AI 硬件"
+   ],
+   "status": "重点",
+   "facts": {
+    "close": "AVGO.close",
+    "chg_pct": "AVGO.chg_pct",
+    "wtd_pct": "AVGO.wtd_pct",
+    "mtd_pct": "AVGO.mtd_pct",
+    "off_high": "AVGO.off_high",
+    "vol_ratio": "AVGO.vol_ratio",
+    "abn_pp": "AVGO.abn_pp"
+   },
+   "next_earnings": "2027-03-03",
+   "alerts": []
+  },
+  {
+   "symbol": "MU",
+   "name": "美光",
+   "themes": [
+    "AI 硬件"
+   ],
+   "status": "重点",
+   "facts": {
+    "close": "MU.close",
+    "chg_pct": "MU.chg_pct",
+    "wtd_pct": "MU.wtd_pct",
+    "mtd_pct": "MU.mtd_pct",
+    "off_high": "MU.off_high",
+    "vol_ratio": "MU.vol_ratio",
+    "abn_pp": "MU.abn_pp"
+   },
+   "next_earnings": "2026-12-17",
+   "alerts": [
+    "12-17 财报",
+    "超额涨跌异常",
+    "12-17 检验判断"
+   ]
+  },
+  {
+   "symbol": "NVDA",
+   "name": "英伟达",
+   "themes": [
+    "AI 硬件"
+   ],
+   "status": "观察",
+   "facts": {
+    "close": "NVDA.close",
+    "chg_pct": "NVDA.chg_pct",
+    "wtd_pct": "NVDA.wtd_pct",
+    "mtd_pct": "NVDA.mtd_pct",
+    "off_high": "NVDA.off_high",
+    "vol_ratio": "NVDA.vol_ratio",
+    "abn_pp": "NVDA.abn_pp"
+   },
+   "next_earnings": "2027-02-24",
+   "alerts": []
+  },
+  {
+   "symbol": "ORCL",
+   "name": "甲骨文",
+   "themes": [
+    "AI 软件",
+    "AI 基建融资"
+   ],
+   "status": "复盘中",
+   "facts": {
+    "close": "ORCL.close",
+    "chg_pct": "ORCL.chg_pct",
+    "wtd_pct": "ORCL.wtd_pct",
+    "mtd_pct": "ORCL.mtd_pct",
+    "off_high": "ORCL.off_high",
+    "vol_ratio": "ORCL.vol_ratio",
+    "abn_pp": "ORCL.abn_pp"
+   },
+   "next_earnings": "2027-03-11",
+   "alerts": []
+  },
+  {
+   "symbol": "NOW",
+   "name": "ServiceNow",
+   "themes": [
+    "AI 软件"
+   ],
+   "status": "复盘中",
+   "facts": {
+    "close": "NOW.close",
+    "chg_pct": "NOW.chg_pct",
+    "wtd_pct": "NOW.wtd_pct",
+    "mtd_pct": "NOW.mtd_pct",
+    "off_high": "NOW.off_high",
+    "vol_ratio": "NOW.vol_ratio",
+    "abn_pp": "NOW.abn_pp"
+   },
+   "next_earnings": "2027-01-27",
+   "alerts": [
+    "超额涨跌异常"
+   ]
+  },
+  {
+   "symbol": "CAT",
+   "name": "卡特彼勒",
+   "themes": [
+    "AI 基建融资"
+   ],
+   "status": "观察",
+   "facts": {
+    "close": "CAT.close",
+    "chg_pct": "CAT.chg_pct",
+    "wtd_pct": "CAT.wtd_pct",
+    "mtd_pct": "CAT.mtd_pct",
+    "off_high": "CAT.off_high",
+    "vol_ratio": "CAT.vol_ratio",
+    "abn_pp": "CAT.abn_pp"
+   },
+   "next_earnings": "2027-02-02",
+   "alerts": []
+  },
+  {
+   "symbol": "XOM",
+   "name": "埃克森美孚",
+   "themes": [
+    "油价回落"
+   ],
+   "status": "观察",
+   "facts": {
+    "close": "XOM.close",
+    "chg_pct": "XOM.chg_pct",
+    "wtd_pct": "XOM.wtd_pct",
+    "mtd_pct": "XOM.mtd_pct",
+    "off_high": "XOM.off_high",
+    "vol_ratio": "XOM.vol_ratio",
+    "abn_pp": "XOM.abn_pp"
+   },
+   "next_earnings": "2027-01-29",
+   "alerts": []
+  },
+  {
+   "symbol": "CVX",
+   "name": "雪佛龙",
+   "themes": [
+    "油价回落"
+   ],
+   "status": "观察",
+   "facts": {
+    "close": "CVX.close",
+    "chg_pct": "CVX.chg_pct",
+    "wtd_pct": "CVX.wtd_pct",
+    "mtd_pct": "CVX.mtd_pct",
+    "off_high": "CVX.off_high",
+    "vol_ratio": "CVX.vol_ratio",
+    "abn_pp": "CVX.abn_pp"
+   },
+   "next_earnings": "2027-01-29",
+   "alerts": [
+    "12-18 检验判断"
+   ]
+  },
+  {
+   "symbol": "COIN",
+   "name": "Coinbase",
+   "themes": [
+    "加密资产"
+   ],
+   "status": "观察",
+   "facts": {
+    "close": "COIN.close",
+    "chg_pct": "COIN.chg_pct",
+    "wtd_pct": "COIN.wtd_pct",
+    "mtd_pct": "COIN.mtd_pct",
+    "off_high": "COIN.off_high",
+    "vol_ratio": "COIN.vol_ratio",
+    "abn_pp": "COIN.abn_pp"
+   },
+   "next_earnings": "2027-02-11",
+   "alerts": [
+    "超额涨跌异常"
+   ]
+  },
+  {
+   "symbol": "MSTR",
+   "name": "Strategy",
+   "themes": [
+    "加密资产"
+   ],
+   "status": "观察",
+   "facts": {
+    "close": "MSTR.close",
+    "chg_pct": "MSTR.chg_pct",
+    "wtd_pct": "MSTR.wtd_pct",
+    "mtd_pct": "MSTR.mtd_pct",
+    "off_high": "MSTR.off_high",
+    "vol_ratio": "MSTR.vol_ratio",
+    "abn_pp": "MSTR.abn_pp"
+   },
+   "next_earnings": "2027-02-04",
+   "alerts": [
+    "超额涨跌异常"
+   ]
+  },
+  {
+   "symbol": "FCX",
+   "name": "自由港麦克莫兰",
+   "themes": [
+    "铜与电网"
+   ],
+   "status": "观察",
+   "facts": {
+    "close": "FCX.close",
+    "chg_pct": "FCX.chg_pct",
+    "wtd_pct": "FCX.wtd_pct",
+    "mtd_pct": "FCX.mtd_pct",
+    "off_high": "FCX.off_high",
+    "vol_ratio": "FCX.vol_ratio",
+    "abn_pp": "FCX.abn_pp"
+   },
+   "next_earnings": "2027-01-21",
+   "alerts": []
+  }
+ ],
+ "warnings": [],
+ "log_today": [
+  {
+   "date": "2026-12-16",
+   "symbol": "MU",
+   "action": "保留",
+   "note": "芯片普涨日超额涨跌再次为正，判断 12-17 检验，接近边界。",
+   "source": "data/2026-12-16 日报"
+  },
+  {
+   "date": "2026-12-16",
+   "symbol": "NOW",
+   "action": "保留",
+   "note": "软件 ETF 收涨而 ServiceNow 收跌，判断窗口至 12-21，目前不成立。",
+   "source": "data/2026-12-16 日报"
+  },
+  {
+   "date": "2026-12-16",
+   "symbol": "MSTR",
+   "action": "保留",
+   "note": "比特币下跌、股价创 52 周新低，跌幅大于比特币。",
+   "source": "data/2026-12-16 日报"
+  },
+  {
+   "date": "2026-12-16",
+   "symbol": "COIN",
+   "action": "保留",
+   "note": "科技股大涨日随比特币下跌，未查到公司层面消息。",
+   "source": "data/2026-12-16 日报"
+  }
+ ],
+ "review": {
+  "date": "2026-12-16",
+  "start": "2026-12-10",
+  "pool_ret": 1.985258991878669,
+  "spx_ret": -1.0287238741977012,
+  "pool_wtd": -1.0228503819196155,
+  "spx_wtd": -1.3032497770102403,
+  "n_days": 4,
+  "stocks": [
+   {
+    "symbol": "AVGO",
+    "name": "博通",
+    "status": "重点",
+    "added": "2026-12-10",
+    "themes": [
+     "AI 硬件"
+    ],
+    "ret": 11.783297769216716,
+    "spx": -1.0287238741977123,
+    "excess": 12.812021643414429
+   },
+   {
+    "symbol": "MU",
+    "name": "美光",
+    "status": "重点",
+    "added": "2026-12-13",
+    "themes": [
+     "AI 硬件"
+    ],
+    "ret": 5.951764522939373,
+    "spx": -1.3032497770102291,
+    "excess": 7.255014299949602
+   },
+   {
+    "symbol": "NVDA",
+    "name": "英伟达",
+    "status": "观察",
+    "added": "2026-12-13",
+    "themes": [
+     "AI 硬件"
+    ],
+    "ret": -3.3325492360076314,
+    "spx": -1.3032497770102291,
+    "excess": -2.0292994589974023
+   },
+   {
+    "symbol": "ORCL",
+    "name": "甲骨文",
+    "status": "复盘中",
+    "added": "2026-12-10",
+    "themes": [
+     "AI 软件",
+     "AI 基建融资"
+    ],
+    "ret": 16.18436925070217,
+    "spx": -1.0287238741977123,
+    "excess": 17.21309312489988
+   },
+   {
+    "symbol": "NOW",
+    "name": "ServiceNow",
+    "status": "复盘中",
+    "added": "2026-12-11",
+    "themes": [
+     "AI 软件"
+    ],
+    "ret": 0.4765064140433317,
+    "spx": -1.3032497770102291,
+    "excess": 1.7797561910535609
+   },
+   {
+    "symbol": "CAT",
+    "name": "卡特彼勒",
+    "status": "观察",
+    "added": "2026-12-10",
+    "themes": [
+     "AI 基建融资"
+    ],
+    "ret": 2.721613041032267,
+    "spx": -1.0287238741977123,
+    "excess": 3.7503369152299793
+   },
+   {
+    "symbol": "XOM",
+    "name": "埃克森美孚",
+    "status": "观察",
+    "added": "2026-12-11",
+    "themes": [
+     "油价回落"
+    ],
+    "ret": -3.697390610912765,
+    "spx": -1.3032497770102291,
+    "excess": -2.394140833902536
+   },
+   {
+    "symbol": "CVX",
+    "name": "雪佛龙",
+    "status": "观察",
+    "added": "2026-12-11",
+    "themes": [
+     "油价回落"
+    ],
+    "ret": -2.851818223054936,
+    "spx": -1.3032497770102291,
+    "excess": -1.548568446044707
+   },
+   {
+    "symbol": "COIN",
+    "name": "Coinbase",
+    "status": "观察",
+    "added": "2026-12-13",
+    "themes": [
+     "加密资产"
+    ],
+    "ret": -11.237567129754932,
+    "spx": -1.3032497770102291,
+    "excess": -9.934317352744703
+   },
+   {
+    "symbol": "MSTR",
+    "name": "Strategy",
+    "status": "观察",
+    "added": "2026-12-13",
+    "themes": [
+     "加密资产"
+    ],
+    "ret": -10.854386296308771,
+    "spx": -1.3032497770102291,
+    "excess": -9.551136519298542
+   },
+   {
+    "symbol": "FCX",
+    "name": "自由港麦克莫兰",
+    "status": "观察",
+    "added": "2026-12-13",
+    "themes": [
+     "铜与电网"
+    ],
+    "ret": -5.740596106228557,
+    "spx": -1.3032497770102291,
+    "excess": -4.437346329218327
+   }
+  ],
+  "themes": [
+   {
+    "theme": "AI 硬件",
+    "n": 3,
+    "excess": 6.0125788281222095
+   },
+   {
+    "theme": "AI 软件",
+    "n": 2,
+    "excess": 9.496424657976721
+   },
+   {
+    "theme": "AI 基建融资",
+    "n": 2,
+    "excess": 10.48171502006493
+   },
+   {
+    "theme": "油价回落",
+    "n": 2,
+    "excess": -1.9713546399736215
+   },
+   {
+    "theme": "加密资产",
+    "n": 2,
+    "excess": -9.742726936021622
+   },
+   {
+    "theme": "铜与电网",
+    "n": 1,
+    "excess": -4.437346329218327
+   }
+  ],
+  "theses": {
+   "total": 5,
+   "checked": 1,
+   "hit": 1,
+   "pending": [
+    [
+     "2026-12-17",
+     "财报前美光主要跟随半导体板块，相对 SMH 的超额涨跌不超过 5 个百分点。"
+    ],
+    [
+     "2026-12-18",
+     "下一周能源板块继续跑输标普 500（年内超额收益继续回吐）。"
+    ],
+    [
+     "2026-12-21",
+     "若甲骨文财报后软件 ETF 止跌，ServiceNow 在一周内跑赢软件 ETF。"
+    ],
+    [
+     "2027-01-12",
+     "大跌日能逆势上涨的 AI 公司，在之后一个月仍会跑赢半导体 ETF。"
+    ]
+   ]
+  },
+  "actions": [
+   {
+    "action": "加入",
+    "n": 9,
+    "this_week": 0,
+    "items": [
+     {
+      "date": "2026-12-10",
+      "symbol": "CAT",
+      "note": "新建“AI 基建融资”主题，跟踪 Nscale 等 AI 云服务商的融资进展。"
+     },
+     {
+      "date": "2026-12-10",
+      "symbol": "ORCL",
+      "note": "12-14 财报列为本周最重要事件。"
+     },
+     {
+      "date": "2026-12-11",
+      "symbol": "XOM",
+      "note": "WTI 单日大跌，能源股集体下跌。"
+     },
+     {
+      "date": "2026-12-11",
+      "symbol": "CVX",
+      "note": "WTI 单日大跌，能源股集体下跌。"
+     },
+     {
+      "date": "2026-12-13",
+      "symbol": "MU",
+      "note": "建池时加入：12-17 财报前跟踪。"
+     },
+     {
+      "date": "2026-12-13",
+      "symbol": "NVDA",
+      "note": "建池时加入：AI 硬件基准股。"
+     },
+     {
+      "date": "2026-12-13",
+      "symbol": "COIN",
+      "note": "建池时加入。"
+     },
+     {
+      "date": "2026-12-13",
+      "symbol": "MSTR",
+      "note": "建池时加入。"
+     },
+     {
+      "date": "2026-12-13",
+      "symbol": "FCX",
+      "note": "建池时加入。"
+     }
+    ]
+   },
+   {
+    "action": "复盘",
+    "n": 2,
+    "this_week": 1,
+    "items": [
+     {
+      "date": "2026-12-11",
+      "symbol": "NOW",
+      "note": "放量下跌创新低，未查到公司层面消息，暂按软件板块联动处理。"
+     },
+     {
+      "date": "2026-12-15",
+      "symbol": "ORCL",
+      "note": "财报后判断成立：涨幅小于期权定价。后续关注剩余履约义务和资本开支（媒体报道）。"
+     }
+    ]
+   }
+  ],
+  "excess": 3.01398286607637,
+  "excess_wtd": 0.2803993950906247
+ }
+}

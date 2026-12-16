@@ -1,0 +1,257 @@
+{
+  "headline": "中方称美方愿向中国出口更多芯片，半导体 ETF 大涨 {{SMH.chg_pct|abs}}，标普 500 收涨 {{GSPC.chg_pct|abs}}、结束连跌；比特币再跌 {{BTC_USD.chg_pct|abs}}，加密股逆市下跌。",
+  "key_points": [
+    "<strong>芯片领涨，指数高开高走。</strong>【事实】半导体 ETF（SMH）{{SMH.chg_pct}}，纳斯达克 100 {{NDX.chg_pct}}，标普 500 {{GSPC.chg_pct}}，道琼斯 {{DJI.chg_pct}}；个股池 {{BREADTH.total}} 只股票中上涨 {{BREADTH.up}} 只、下跌 {{BREADTH.down}} 只。市场普遍认为，芯片股上涨与中方通报称特朗普向习近平表示美方愿意向中国出口更多芯片有关 [S1][S3]。【本报判断】中方通报尚未得到美方确认；若周四商务部长卢特尼克的参议院听证没有否认这一说法，半导体 ETF 本周累计（目前 {{SMH.wtd_pct}}）将保持为正。",
+    "<strong>零售销售平稳，加息定价几乎不变。</strong>【事实】联邦基金期货显示 1 月加息概率为 {{FED.m1.prob}}，累计定价较前一天变化 {{FED.m1.cum_chg_1d}}；10 年期美债收益率 {{TNX.chg_bp}} 至 {{TNX.close}}。11 月零售销售环比持平，与预期一致 [S7][S8]。【本报判断】今天的上涨来自芯片出口消息，而不是利率预期改善；10 年期收益率逼近百分之五时，成长股的反弹难以扩散到小盘股。",
+    "<strong>美元走强，黄金和比特币同跌。</strong>【事实】美元指数 {{DX_Y_NYB.chg_pct}}，黄金结算价 {{GCF.chg_pct}}，比特币 {{BTC_USD.chg_pct}}、本月累计 {{BTC_USD.mtd_pct}}；Strategy {{MSTR.chg_pct}}，Coinbase {{COIN.chg_pct}}。【本报判断】科技股大涨日加密股仍下跌，说明加密资产的抛压与美股风险偏好已经脱钩；美元指数回落之前，比特币难以止跌。"
+  ],
+  "indices": [
+    "【事实】纳斯达克 100 {{NDX.chg_pct}}，纳斯达克综指 {{IXIC.chg_pct}}，标普 500 {{GSPC.chg_pct}}，罗素 2000 {{RUT.chg_pct}}，道琼斯 {{DJI.chg_pct}}。本周累计：标普 500 {{GSPC.wtd_pct}}、纳斯达克 100 {{NDX.wtd_pct}}；本月累计：标普 500 {{GSPC.mtd_pct}}、罗素 2000 {{RUT.mtd_pct}}。VIX 收于 {{VIX.close}}（{{VIX.chg_pct}}）。",
+    "【本报判断】纳斯达克 100 全天未跌破前一天收盘（盘中最低 {{NDX.low_pct}}），标普 500 收在全天高点附近（最高 {{GSPC.high_pct}}），与前两天高开低走相反；但本月累计跌幅仍大，一天的反弹不足以说明趋势反转。"
+  ],
+  "sectors": [
+    "【事实】信息技术板块领涨（{{XLK.chg_pct}}），其次是通信服务（{{XLC.chg_pct}}）和金融（{{XLF.chg_pct}}）；可选消费（{{XLY.chg_pct}}）、必需消费（{{XLP.chg_pct}}）和原材料（{{XLB.chg_pct}}）收跌，最强与最弱板块相差 {{SPREAD.SECTOR|abs}}。半导体 ETF（{{SMH.chg_pct}}）强于软件 ETF（{{IGV.chg_pct}}），两者相差 {{SPREAD.SMH_IGV|abs}}。",
+    "【本报判断】涨幅集中在信息技术一个板块，消费板块仍在下跌，今天是芯片主导的结构性反弹，不是普涨；昨天“软件强于芯片”的轮动只维持了一天。"
+  ],
+  "macro": [
+    "【事实】10 年期美债收益率 {{TNX.chg_bp}} 至 {{TNX.close}}，5 年期 {{FVX.chg_bp}}，30 年期 {{TYX.chg_bp}}，3 个月期 {{IRX.chg_bp}}；10 年期与 3 个月期利差为 {{CURVE.10Y_3M}}。",
+    "【本报判断】长端收益率上行、短端基本不动，曲线变陡；股票与长端收益率同涨，今天的上涨没有得到利率下行的支持。"
+  ],
+  "macro_data": [
+    "【事实】11 月零售销售环比持平，与经济学家预期一致；汽油价格下跌拉低加油站销售，其他类别支出较强 [S7][S8]。",
+    "【解读】据媒体报道，剔除汽车、汽油、建材和餐饮的核心零售销售增长 0.7%，经济学家预期为 0.4% [S7]。"
+  ],
+  "fed": [
+    "【事实】联邦基金目标区间为 {{FED.target_lo}}–{{FED.target_hi}}。期货显示 1 月 27 日会议加息概率为 {{FED.m1.prob}}，累计定价变化 {{FED.m1.cum_chg_1d}}；到 6 月 9 日会议累计加息 {{FED.m4.cum_bp|abs}}，较前一天变化 {{FED.m4.cum_chg_1d}}。",
+    "【解读】美联储副主席鲍曼称通胀比她预期的更顽固，但希望先观察此前加息的效果 [S12]；纽约联储主席威廉姆斯前一天表示明年可能还需要加息 [S13]。",
+    "【本报判断】核心零售销售偏强，但 1 月加息定价没有上调，说明市场已基本定价 1 月加息；1 月会议前的关键变量是 12 月 23 日的 PCE 物价。"
+  ],
+  "fx": [
+    "【事实】按美股收盘时点，美元指数 {{DX_Y_NYB.chg_pct}}，本月累计 {{DX_Y_NYB.mtd_pct}}；欧元/美元 {{EURUSDX.chg_pct}}，美元/日元 {{JPYX.close}}（{{JPYX.chg_pct}}），美元/人民币 {{CNYX.close}}（{{CNYX.chg_pct}}）。【本报判断】美元在美股上涨日走强，主要来自欧元下跌；美元强势压制黄金和比特币，对美股大盘的拖累今天被芯片股抵消。"
+  ],
+  "commodities": [
+    "【事实】WTI 原油 {{CLF.chg_pct}}，收于 {{CLF.close}} 美元/桶，本月累计 {{CLF.mtd_pct}}；布伦特 {{BZF.chg_pct}}，布伦特与 WTI 价差 {{RATIO.brent_wti}}；铜 {{HGF.chg_pct}}，白银 {{SIF.chg_pct}}，天然气 {{NGF.chg_pct}}。",
+    "【本报判断】油价反弹未查到明确原因；能源 ETF 只涨 {{XLE.chg_pct|abs}}，远小于油价涨幅，与 WTI 的 60 日相关系数为 {{LINK.CLF.XLE.corr60}}，市场暂未把今天的反弹视为油价止跌。"
+  ],
+  "gold": [
+    "【事实】黄金结算价 {{GCF.chg_pct}}，按美股收盘时点为 {{GOLD.chg16_pct}}，黄金 ETF（GLD）{{GLD.chg_pct}}，金矿股 ETF（GDX）{{GDX.chg_pct}}。拆解看，美元贡献 {{GOLD.contrib_dxy}}，利率贡献 {{GOLD.contrib_tnx}}，美元和利率以外的因素 {{GOLD.resid}}。以欧元计价金价 {{GOLD.in_eur.chg_pct}}；金价年内 {{GOLD.ytd_pct}}，在 50 日均线下方 {{GOLD.vs_ma50|abs}}。",
+    "【本报判断】今天金价下跌主要由美元走强解释，以欧元计价跌幅明显更小；金价仍在 50 日均线下方，美元不回落之前难以企稳。"
+  ],
+  "global": [
+    "【事实】欧股普遍下跌：欧洲斯托克 50 {{STOXX50E.chg_pct}}、德国 DAX {{GDAXI.chg_pct}}、英国富时 100 {{FTSE.chg_pct}}。",
+    "【事实】亚洲市场本日数据未取到，表中仍是 12 月 15 日的收盘（见问题记录），本报不据此判断。"
+  ],
+  "crypto": [
+    "【事实】按美股收盘时点，比特币 {{BTC_USD.chg_pct}}，收于 {{BTC_USD.close}} 美元，本月累计 {{BTC_USD.mtd_pct}}；以太坊 {{ETH_USD.chg_pct}}；现货比特币 ETF（IBIT）{{IBIT.chg_pct}}，Coinbase {{COIN.chg_pct}}，Strategy {{MSTR.chg_pct}}。",
+    "【本报判断】比特币与 Strategy 的 60 日相关系数为 {{LINK.BTC_USD.MSTR.corr60}}，今天同向下跌、联动正常；Strategy 本月累计 {{MSTR.mtd_pct}}，跌幅大于比特币，持币公司的溢价仍在收缩。"
+  ],
+  "movers": {
+    "AMD": {
+      "why": "市场普遍认为与中方称特朗普表示美方愿意向中国出口更多芯片有关 [S1][S2]",
+      "view": "超额涨跌为 {{AMD.abn_pp}}，但成交量只有 20 日均量的 {{AMD.vol_ratio}}，在美方确认之前按消息驱动处理"
+    },
+    "ARM": {
+      "why": "媒体称随芯片股普涨走高 [S4]",
+      "view": "超额涨跌为 {{ARM.abn_pp}}，成交量为 20 日均量的 {{ARM.vol_ratio}}，较 52 周高点仍低 {{ARM.off_high|abs}}，属于超跌反弹"
+    },
+    "LRCX": {
+      "why": "媒体称随半导体设备股同步上涨 [S5]，与中国出口限制可能放松的预期有关",
+      "view": "超额涨跌为 {{LRCX.abn_pp}}，较 52 周高点仍低 {{LRCX.off_high|abs}}，设备股对出口政策最敏感，周四听证是检验点"
+    },
+    "MU": {
+      "why": "未查到公司层面消息；周四盘后公布财报前随芯片股上涨",
+      "view": "超额涨跌为 {{MU.abn_pp}}，本周累计 {{MU.wtd_pct}}，财报前已提前上涨"
+    },
+    "QCOM": {
+      "why": "媒体称与中国出口放松的预期带动芯片股上涨有关 [S6]",
+      "view": "超额涨跌为 {{QCOM.abn_pp}}，成交量为 20 日均量的 {{QCOM.vol_ratio}}，放量上涨，但本月累计仍为 {{QCOM.mtd_pct}}"
+    },
+    "MSTR": {
+      "why": "媒体称比特币下跌、美元走强拖累，股价创 52 周新低 [S9][S10]",
+      "view": "超额涨跌为 {{MSTR.abn_pp}}，成交量为 20 日均量的 {{MSTR.vol_ratio}}，较 52 周高点低 {{MSTR.off_high|abs}}，随币价联动且跌幅放大"
+    },
+    "COIN": {
+      "why": "未查到公司层面消息，随比特币下跌",
+      "view": "超额涨跌为 {{COIN.abn_pp}}，本周累计 {{COIN.wtd_pct}}，在比特币止跌之前偏弱"
+    }
+  },
+  "earnings": {
+    "text": [
+      "【事实】美光 12 月 17 日盘后公布财报：{{MU.eps_n}} 位分析师的一致预期为每股收益 {{MU.eps_est}}、收入 {{MU.rev_est}}；按今天收盘的期权价格，市场定价的财报后双向波动约 {{MU.implied_move}}。",
+      "【本报判断】美光今天 {{MU.chg_pct}}，本周累计 {{MU.wtd_pct}}，财报前已明显强于半导体 ETF（本周 {{SMH.wtd_pct}}）；若财报后第一个交易日下跌，可视为“财报前涨多”的回吐，而不是基本面转弱。"
+    ]
+  },
+  "history": [
+    "【本报判断】1990 年以来标普 500 出现与今天幅度相近的单日上涨共 {{HIST.same_move.n}} 次，之后 5 日上涨概率为 {{HIST.same_move.fwd5_win}}，与所有交易日的基准（{{HIST.base.fwd5_win}}）相近。这类涨幅本身没有预测力，本周方向取决于周四的美光财报和卢特尼克听证。"
+  ],
+  "bull_bear": [
+    [
+      "芯片出口",
+      "中方称美方愿意向中国出口更多芯片 [S1]",
+      "美方尚未确认，周四卢特尼克将就出口管制作证 [S15]"
+    ],
+    [
+      "利率",
+      "1 月加息定价较前一天变化 {{FED.m1.cum_chg_1d}}",
+      "鲍曼称通胀比预期更顽固 [S12]"
+    ]
+  ],
+  "pivot": "【本报判断】周四的关键是卢特尼克听证和美光财报：若美方确认放宽对华芯片出口、美光财报后半导体 ETF 继续上涨，今天的反弹有望延续；若美方否认，今天的涨幅可能在一两天内大部分回吐。",
+  "next_day": [
+    [
+      "12-17 08:30",
+      "首次申领失业金人数、费城联储制造业指数",
+      "见经济日历 [S16]",
+      "劳动力市场是否继续偏紧"
+    ],
+    [
+      "12-17",
+      "卢特尼克参议院听证",
+      "出口管制 [S15]",
+      "能否确认对华芯片出口放宽"
+    ],
+    [
+      "12-17 盘后",
+      "美光财报",
+      "收入一致预期 {{MU.rev_est}}",
+      "AI 存储需求能否支撑芯片板块"
+    ]
+  ],
+  "watchlist": "【事实】观察池建池以来等权 {{WL.pool_ret}}，同期标普 500 {{WL.spx_ret}}，超额 {{WL.excess}}；本周超额 {{WL.excess_wtd}}。博通加入以来超额 {{WL.AVGO.excess_since_added}}，美光 {{WL.MU.excess_since_added}}，Coinbase {{WL.COIN.excess_since_added}}，Strategy {{WL.MSTR.excess_since_added}}。【本报判断】美光“财报前超额不超过五个百分点”的判断明天到期，按本周累计计算美光已强于半导体 ETF 接近五个百分点，判断可能失败；ServiceNow 今天 {{NOW.chg_pct}}，在软件 ETF 上涨日下跌，“一周内跑赢软件 ETF”的判断目前不成立。",
+  "watchlist_actions": [
+    {
+      "symbol": "MU",
+      "action": "保留",
+      "note": "芯片普涨日超额涨跌再次为正，判断 12-17 检验，接近边界。"
+    },
+    {
+      "symbol": "NOW",
+      "action": "保留",
+      "note": "软件 ETF 收涨而 ServiceNow 收跌，判断窗口至 12-21，目前不成立。"
+    },
+    {
+      "symbol": "MSTR",
+      "action": "保留",
+      "note": "比特币下跌、股价创 52 周新低，跌幅大于比特币。"
+    },
+    {
+      "symbol": "COIN",
+      "action": "保留",
+      "note": "科技股大涨日随比特币下跌，未查到公司层面消息。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "The Hill：Trump told Xi US 'willing to export more chips to China,' Beijing says",
+      "url": "https://thehill.com/homenews/administration/6284736-trump-xi-chip-exports-dinner/",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Trump told Xi US ‘willing to export more chips to China,’ Beijing says"
+    },
+    {
+      "id": "S2",
+      "title": "Yahoo Finance：AMD Rises 4% as China Says Trump Is \"Willing to Export More Chips to China\"",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/amd-rises-4-china-says-145640618.html",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "AMD Rises 4% as China Says Trump Is “Willing to Export More Chips to China”"
+    },
+    {
+      "id": "S3",
+      "title": "Finimize：Chipmakers Lift US Stocks After Trump Hints At China Exports",
+      "url": "https://finimize.com/content/chipmakers-lift-us-stocks-after-trump-hints-at-china-exports",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Chipmakers Lift US Stocks After Trump Hints At China Exports"
+    },
+    {
+      "id": "S4",
+      "title": "Seeking Alpha：Arm Holdings climbs 7% amid a broad advance in chip stocks (ARM)",
+      "url": "https://seekingalpha.com/news/4683384-arm-holdings-climbs-7-percent-amid-a-broad-advance-in-chip-stocks",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Arm Holdings climbs 7% amid a broad advance in chip stocks (ARM)"
+    },
+    {
+      "id": "S5",
+      "title": "Seeking Alpha：Lam Research climbs 8% alongside semiconductor equipment peers (LRCX)",
+      "url": "https://seekingalpha.com/news/4683372-lam-research-climbs-8-percent-alongside-semiconductor-equipment-peers",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Lam Research climbs 8% alongside semiconductor equipment peers (LRCX)"
+    },
+    {
+      "id": "S6",
+      "title": "GuruFocus：Why Qualcomm (QCOM) Stock Is Up Today: Chip Rally on China Export Hopes",
+      "url": "https://www.gurufocus.com/news/9260122/why-qualcomm-qcom-stock-is-up-today-chip-rally-on-china-export-hopes",
+      "type": "聚合站",
+      "quote_kind": "标题",
+      "quote": "Why Qualcomm (QCOM) Stock Is Up Today: Chip Rally on China Export Hopes"
+    },
+    {
+      "id": "S7",
+      "title": "Reuters（WHBL 转载）：Lower gasoline prices curb US retail sales in November, but other spending strong",
+      "url": "https://whbl.com/2026/12/16/us-retail-sales-unchanged-in-november-as-expected/",
+      "type": "媒体",
+      "quote_kind": "搜索摘要",
+      "quote": "Lower gasoline prices curb US retail sales in November, but other spending strong. Core sales, which exclude autos, gasoline, building materials and food services, rose 0.7%. Economists had expected a climb of 0.4% after a previously reported 0.6% jump in October."
+    },
+    {
+      "id": "S8",
+      "title": "Investing.com：US retail sales unchanged in November as expected By Reuters",
+      "url": "https://www.investing.com/news/economic-indicators/us-retail-sales-unchanged-in-november-as-expected-5090182",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "US retail sales unchanged in November as expected By Reuters"
+    },
+    {
+      "id": "S9",
+      "title": "Decrypt：Bitcoin Dips to $44K as Strong Dollar and Central Bank Week Weigh on Crypto",
+      "url": "https://decrypt.co/385126/bitcoin-dips-to-44k-as-strong-dollar-and-central-bank-week-weigh-on-crypto",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Bitcoin Dips to $44K as Strong Dollar and Central Bank Week Weigh on Crypto"
+    },
+    {
+      "id": "S10",
+      "title": "Investing.com：Why is Strategy stock sliding to a new 52-week low today?",
+      "url": "https://in.investing.com/news/stock-market-news/why-is-strategy-stock-sliding-to-a-new-52week-low-today-93CH-5761219",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Why is Strategy stock sliding to a new 52-week low today?"
+    },
+    {
+      "id": "S12",
+      "title": "The Bay Area Brief：A top Fed official says inflation is 'more persistent than I expected,' but wants to see how past hikes play out first",
+      "url": "https://thebayareabrief.com/articles/fed-michelle-bowman-inflation-persistent-rate-hikes-gradual-ai-data-center-financing-financial-stability-yale-ceo-summit-dec-16-2026",
+      "type": "聚合站",
+      "quote_kind": "标题",
+      "quote": "A top Fed official says inflation is 'more persistent than I expected,' but wants to see how past hikes play out first. What Michelle Bowman said about rates and AI risk"
+    },
+    {
+      "id": "S13",
+      "title": "CNBC：New York Fed President Williams points to more rate hikes, cites AI's impact",
+      "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "New York Fed President Williams points to more rate hikes, cites AI's impact"
+    },
+    {
+      "id": "S15",
+      "title": "Admiral Markets：Lutnick Senate Testimony 17 December 2026: 3 Chip Questions",
+      "url": "https://admiralmarkets.com/education/articles/fundamental-analysys/lutnick-senate-testimony-preview-17-december-2026",
+      "type": "聚合站",
+      "quote_kind": "标题",
+      "quote": "Lutnick Senate Testimony 17 December 2026: 3 Chip Questions"
+    },
+    {
+      "id": "S16",
+      "title": "CMEG：Economic Calendar This Week: US Data, Times and Forecasts",
+      "url": "https://www.cmelitegroup.com/knowledge-hub/economic-calendar-this-week/",
+      "type": "聚合站",
+      "quote_kind": "标题",
+      "quote": "Economic Calendar This Week: US Data, Times and Forecasts"
+    }
+  ]
+}

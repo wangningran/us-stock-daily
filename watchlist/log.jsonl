@@ -16,3 +16,7 @@
 {"date": "2026-12-15", "symbol": "ORCL", "action": "复盘", "note": "财报后判断成立：涨幅小于期权定价。后续关注剩余履约义务和资本开支（媒体报道）。", "source": "data/2026-12-15 日报"}
 {"date": "2026-12-15", "symbol": "MU", "action": "保留", "note": "今天强于半导体 ETF，判断 12-17 检验。", "source": "data/2026-12-15 日报"}
 {"date": "2026-12-15", "symbol": "NOW", "action": "保留", "note": "软件 ETF 收涨而 ServiceNow 收跌，判断窗口至 12-21。", "source": "data/2026-12-15 日报"}
+{"date": "2026-12-16", "symbol": "MU", "action": "保留", "note": "芯片普涨日超额涨跌再次为正，判断 12-17 检验，接近边界。", "source": "data/2026-12-16 日报"}
+{"date": "2026-12-16", "symbol": "NOW", "action": "保留", "note": "软件 ETF 收涨而 ServiceNow 收跌，判断窗口至 12-21，目前不成立。", "source": "data/2026-12-16 日报"}
+{"date": "2026-12-16", "symbol": "MSTR", "action": "保留", "note": "比特币下跌、股价创 52 周新低，跌幅大于比特币。", "source": "data/2026-12-16 日报"}
+{"date": "2026-12-16", "symbol": "COIN", "action": "保留", "note": "科技股大涨日随比特币下跌，未查到公司层面消息。", "source": "data/2026-12-16 日报"}
