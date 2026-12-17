@@ -1,0 +1,19 @@
+{
+ "first_pass": {
+  "errors": [
+   ".key_points[0]: 裸数字 ['11'] 没有事实 id 也没有来源 —— 「【本报判断】涨势已从芯片扩散到全部 11 个板块；若周五四巫日收盘后标普 500 本周累计（目前 {{GSPC.wtd_」",
+   ".sectors[0]: 裸数字 ['11'] 没有事实 id 也没有来源 —— 「【事实】11 个板块全部收涨：信息技术领涨（{{XLK.chg_pct}}），其次是能源（{{XLE.chg_pct}}」"
+  ],
+  "external": 8,
+  "tokens": 145
+ },
+ "final": {
+  "errors": [],
+  "external": 7,
+  "tokens": 146
+ },
+ "passes": 3,
+ "source_first_pass": 1,
+ "source_final": 0,
+ "source_passes": 2
+}

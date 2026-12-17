@@ -1,0 +1,318 @@
+{
+  "headline": "芯片股连续第二天领涨，半导体 ETF 再涨 {{SMH.chg_pct|abs}}，纳斯达克 100 上涨 {{NDX.chg_pct|abs}}、标普 500 上涨 {{GSPC.chg_pct|abs}}，个股池 {{BREADTH.total}} 只中 {{BREADTH.up}} 只上涨；美光盘后公布创纪录季度，盘后报 {{MU.post_market}}。",
+  "key_points": [
+    "<strong>芯片领涨，板块普涨（见板块表）。</strong>【事实】半导体 ETF（SMH）{{SMH.chg_pct}}，纳斯达克 100 {{NDX.chg_pct}}，标普 500 {{GSPC.chg_pct}}，道琼斯 {{DJI.chg_pct}}，罗素 2000 {{RUT.chg_pct}}；个股池上涨 {{BREADTH.up}} 只、下跌 {{BREADTH.down}} 只。市场普遍认为，芯片股上涨与 Anthropic 洽谈融资采购英伟达芯片的报道有关 [S2][S3]。【本报判断】涨势已从芯片扩散到其他板块（见板块表）；若周五四巫日收盘后标普 500 本周累计（目前 {{GSPC.wtd_pct}}）仍为正，本月的下跌可视为告一段落。",
+    "<strong>美光收入创纪录，盘后仍下跌。</strong>【事实】美光收盘 {{MU.chg_pct}}，本周累计 {{MU.wtd_pct}}，盘后报 {{MU.post_market}}。媒体报道美光上季收入 636.1 亿美元，创纪录 [S8]。媒体报道美光下季收入指引约 680 亿美元 [S9]。【本报判断】盘后跌幅小于财报前期权定价的 {{MU.pre_implied_move}}，属于财报前涨多后的回吐；若周五美光收盘跌幅（绝对值）小于期权定价，芯片股的反弹不会因美光财报中断。",
+    "<strong>就业偏强，收益率与股价同涨。</strong>【事实】10 年期美债收益率 {{TNX.chg_bp}} 至 {{TNX.close}}；期货显示 1 月加息概率 {{FED.m1.prob}}，累计定价较前一天变化 {{FED.m1.cum_chg_1d}}。上周首次申领失业金人数降至 18.1 万人 [S12]。【本报判断】今天的上涨没有利率下行的支持；12 月 23 日 PCE 物价公布前，若 10 年期收益率升破百分之五，纳斯达克 100 本周累计（目前 {{NDX.wtd_pct}}）将明显回吐。"
+  ],
+  "indices": [
+    "【事实】纳斯达克 100 {{NDX.chg_pct}}，纳斯达克综指 {{IXIC.chg_pct}}，标普 500 {{GSPC.chg_pct}}，罗素 2000 {{RUT.chg_pct}}，道琼斯 {{DJI.chg_pct}}。本周累计：标普 500 {{GSPC.wtd_pct}}、纳斯达克 100 {{NDX.wtd_pct}}、道琼斯 {{DJI.wtd_pct}}；本月累计：标普 500 {{GSPC.mtd_pct}}、罗素 2000 {{RUT.mtd_pct}}。VIX 收于 {{VIX.close}}（{{VIX.chg_pct}}）。",
+    "【本报判断】标普 500 全天未跌破前一天收盘（盘中最低 {{GSPC.low_pct}}），收在全天最高点附近（最高 {{GSPC.high_pct}}），连续第二天高开高走；纳斯达克 100 本月累计已转正（{{NDX.mtd_pct}}），但道琼斯和罗素 2000 本月仍为下跌，反弹仍由大型科技股带动。"
+  ],
+  "sectors": [
+    "【事实】全部板块收涨：信息技术领涨（{{XLK.chg_pct}}），其次是能源（{{XLE.chg_pct}}）和工业（{{XLI.chg_pct}}）；必需消费最弱（{{XLP.chg_pct}}），最强与最弱板块相差 {{SPREAD.SECTOR|abs}}。半导体 ETF（{{SMH.chg_pct}}）强于软件 ETF（{{IGV.chg_pct}}），两者相差 {{SPREAD.SMH_IGV|abs}}。",
+    "【本报判断】防御板块（必需消费、医疗保健 {{XLV.chg_pct}}）涨幅最小，资金从防御转向进攻；芯片本周累计 {{SMH.wtd_pct}}，远强于软件 ETF 的 {{IGV.wtd_pct}}，AI 硬件强于 AI 软件的格局没有改变。"
+  ],
+  "macro": [
+    "【事实】10 年期美债收益率 {{TNX.chg_bp}} 至 {{TNX.close}}，5 年期 {{FVX.chg_bp}}，30 年期 {{TYX.chg_bp}}，3 个月期 {{IRX.chg_bp}}；10 年期与 3 个月期利差为 {{CURVE.10Y_3M}}。",
+    "【本报判断】中长端收益率同步上行、短端基本不动，曲线继续变陡；股票和长端收益率连续两天同涨，说明买盘来自增长预期而不是降息预期。"
+  ],
+  "macro_data": [
+    "【事实】截至 12 月 12 日当周，首次申领失业金人数降至 18.1 万人 [S12]。",
+    "【事实】12 月费城联储制造业指数降至 2.3，低于预期 [S13][S14]。",
+    "【本报判断】就业偏强、制造业放缓，两项数据方向相反，对 1 月加息定价的影响基本抵消。"
+  ],
+  "fed": [
+    "【事实】联邦基金目标区间为 {{FED.target_lo}}–{{FED.target_hi}}。期货显示 1 月 27 日会议加息概率为 {{FED.m1.prob}}，累计定价 {{FED.m1.cum_bp}}，较前一天变化 {{FED.m1.cum_chg_1d}}；到 6 月 9 日会议累计加息 {{FED.m4.cum_bp|abs}}，较前一天变化 {{FED.m4.cum_chg_1d}}。",
+    "【本报判断】加息定价小幅上调、股市大涨，市场已基本消化 1 月加息；对小盘股而言，加息预期仍是压制因素，罗素 2000 本月累计 {{RUT.mtd_pct}}。"
+  ],
+  "fx": [
+    "【事实】按美股收盘时点，美元指数 {{DX_Y_NYB.chg_pct}}，本月累计 {{DX_Y_NYB.mtd_pct}}；欧元/美元 {{EURUSDX.chg_pct}}，美元/日元 {{JPYX.close}}（{{JPYX.chg_pct}}），美元/人民币 {{CNYX.close}}（{{CNYX.chg_pct}}）。【本报判断】美元回落抵消了前一天的大部分涨幅，为黄金、铜和比特币的反弹提供了支持。"
+  ],
+  "commodities": [
+    "【事实】WTI 原油 {{CLF.chg_pct}}，收于 {{CLF.close}} 美元/桶，本周累计 {{CLF.wtd_pct}}；布伦特 {{BZF.chg_pct}}，布伦特与 WTI 价差 {{RATIO.brent_wti}}；铜 {{HGF.chg_pct}}，白银 {{SIF.chg_pct}}，天然气 {{NGF.chg_pct}}。",
+    "【解读】媒体报道油价上涨与霍尔木兹海峡油轮再遭袭击有关 [S15][S16]。",
+    "【本报判断】能源 ETF 上涨 {{XLE.chg_pct|abs}}，与原油的 60 日相关系数为 {{LINK.CLF.XLE.corr60}}，联动正常；铜价大涨未查到明确原因，与美元走弱和风险偏好回升方向一致。"
+  ],
+  "gold": [
+    "【事实】黄金结算价 {{GCF.chg_pct}}，按美股收盘时点为 {{GOLD.chg16_pct}}，黄金 ETF（GLD）{{GLD.chg_pct}}，金矿股 ETF（GDX）{{GDX.chg_pct}}。拆解看，美元贡献 {{GOLD.contrib_dxy}}，利率贡献 {{GOLD.contrib_tnx}}，美元和利率以外的因素 {{GOLD.resid}}。以欧元计价金价 {{GOLD.in_eur.chg_pct}}；金价年内 {{GOLD.ytd_pct}}，在 50 日均线下方 {{GOLD.vs_ma50|abs}}。",
+    "【本报判断】今天金价上涨主要由美元走弱解释（美元贡献 {{GOLD.contrib_dxy}}），以欧元计价涨幅明显更小；金价仍在 50 日均线下方，单日反弹不改变下行趋势。"
+  ],
+  "global": [
+    "【事实】欧股普遍上涨：欧洲斯托克 50 {{STOXX50E.chg_pct}}、德国 DAX {{GDAXI.chg_pct}}、英国富时 100 {{FTSE.chg_pct}}。",
+    "【事实】亚洲市场本日数据未取到，表中仍是 12 月 16 日的收盘（见问题记录），本报不据此判断。"
+  ],
+  "crypto": [
+    "【事实】按美股收盘时点，比特币 {{BTC_USD.chg_pct}}，收于 {{BTC_USD.close}} 美元，本月累计 {{BTC_USD.mtd_pct}}；以太坊 {{ETH_USD.chg_pct}}；现货比特币 ETF（IBIT）{{IBIT.chg_pct}}，Coinbase {{COIN.chg_pct}}，Strategy {{MSTR.chg_pct}}。",
+    "【本报判断】比特币与 Strategy 的 60 日相关系数为 {{LINK.BTC_USD.MSTR.corr60}}，今天同向大涨、联动正常；前一天加密股在科技股大涨日下跌，今天随美元回落重新跟上，加密资产对美元的敏感度高于对美股的敏感度。"
+  ],
+  "movers": {
+    "ARM": {
+      "why": "媒体称与 Anthropic 合作的报道及芯片股反弹有关 [S6]",
+      "view": "成交量为 20 日均量的 {{ARM.vol_ratio}}，本周累计 {{ARM.wtd_pct}}，较 52 周高点仍低 {{ARM.off_high|abs}}，属于放量超跌反弹"
+    },
+    "NVDA": {
+      "why": "市场普遍认为与 Anthropic 洽谈融资采购英伟达芯片的报道有关 [S2][S3]",
+      "view": "超额涨跌为 {{NVDA.abn_pp}}，是今天芯片股中最高的，但较 52 周高点仍低 {{NVDA.off_high|abs}}，融资尚未签约，按消息驱动处理"
+    },
+    "AMD": {
+      "why": "未查到公司层面消息，随芯片板块连续第二天上涨",
+      "view": "超额涨跌为 {{AMD.abn_pp}}，本周累计 {{AMD.wtd_pct}}，成交量只有 20 日均量的 {{AMD.vol_ratio}}，缩量上涨"
+    },
+    "MSTR": {
+      "why": "媒体称随比特币反弹上涨 [S17][S18]",
+      "view": "超额涨跌为 {{MSTR.abn_pp}}，本月累计仍为 {{MSTR.mtd_pct}}，随币价联动，反弹幅度大于比特币"
+    },
+    "INTC": {
+      "why": "媒体称随芯片股连涨，另有报道称英特尔在先进封装产能上取得进展 [S7]",
+      "view": "超额涨跌为 {{INTC.abn_pp}}，涨幅主要来自板块贝塔，较 52 周高点仍低 {{INTC.off_high|abs}}"
+    },
+    "MU": {
+      "why": "财报前随芯片股上涨；盘后公布创纪录季度后下跌，媒体称为获利了结 [S10][S11]",
+      "view": "超额涨跌为 {{MU.abn_pp}}，在芯片普涨日跑输板块，财报前的抢跑已经放缓"
+    },
+    "XOM": {
+      "why": "未查到公司层面消息；油价连续第二天上涨，媒体称与霍尔木兹海峡油轮遇袭有关 [S15]",
+      "view": "超额涨跌为 {{XOM.abn_pp}}，贝塔为负（{{XOM.beta}}），超额主要来自大盘大涨日的模型偏差，本周累计仍为 {{XOM.wtd_pct}}"
+    },
+    "CVX": {
+      "why": "未查到公司层面消息，随油价上涨",
+      "view": "超额涨跌为 {{CVX.abn_pp}}，与埃克森美孚同步，本周累计 {{CVX.wtd_pct}}"
+    },
+    "OKTA": {
+      "why": "未查到公司层面消息",
+      "view": "软件 ETF 上涨日只涨 {{OKTA.chg_pct|abs}}，超额涨跌为 {{OKTA.abn_pp}}，本周累计 {{OKTA.wtd_pct}} 后有所休整"
+    }
+  },
+  "earnings_today": {
+    "MU": {
+      "view": "【事实】美光盘后公布财季业绩；截至取数时 SEC 业绩公告原文未能读取（见问题记录），财报前一致预期收入为 {{MU.pre_rev_est}}、每股收益 {{MU.pre_eps_est}}。【解读】据媒体报道，美光上季收入 636.1 亿美元，创纪录 [S8]。【解读】据媒体报道，美光新增 360 亿美元股票回购授权 [S10]。【本报判断】盘后股价 {{MU.post_market}}，幅度小于期权定价的 {{MU.pre_implied_move}}；市场交易的是财报前已涨多，而不是业绩不及预期，周五收盘涨跌幅（绝对值）将小于期权定价。"
+    }
+  },
+  "history": [
+    "【本报判断】1990 年以来标普 500 出现与今天幅度相近的单日上涨共 {{HIST.same_move.n}} 次，之后 5 日上涨概率为 {{HIST.same_move.fwd5_win}}，略高于所有交易日的基准（{{HIST.base.fwd5_win}}）；但近年同类大涨多出现在下跌趋势中的反弹，样本本身不足以说明趋势反转。"
+  ],
+  "bull_bear": [
+    [
+      "AI 需求",
+      "Anthropic 洽谈融资采购英伟达芯片 [S2]",
+      "融资尚未签约，市场担心循环融资"
+    ],
+    [
+      "出口管制",
+      "卢特尼克为出口管制处理方式辩护 [S5]",
+      "未查到听证中确认放宽对华芯片出口的报道"
+    ],
+    [
+      "利率",
+      "加息定价较前一天变化 {{FED.m1.cum_chg_1d}}，变化不大",
+      "10 年期收益率 {{TNX.chg_bp}} 至 {{TNX.close}}"
+    ]
+  ],
+  "pivot": "【本报判断】周五的关键是四巫日和美光财报后的第一个交易日：若美光收盘跌幅小于期权定价、半导体 ETF 本周累计保持为正，两天的反弹有望延续到下周；若美光大跌拖累芯片股，涨幅可能在一两天内部分回吐。",
+  "next_day": [
+    [
+      "12-18",
+      "四巫日",
+      "股指期货期权等集中到期 [S19]",
+      "成交和波动是否放大"
+    ],
+    [
+      "12-18",
+      "美光财报后首个交易日",
+      "盘后 {{MU.post_market}}",
+      "跌幅能否小于期权定价"
+    ],
+    [
+      "12-17 盘后",
+      "耐克财报",
+      "媒体财报日历 [S20]",
+      "消费需求与关税影响"
+    ]
+  ],
+  "watchlist": "【事实】观察池建池以来等权 {{WL.pool_ret}}，同期标普 500 {{WL.spx_ret}}，超额 {{WL.excess}}；本周超额 {{WL.excess_wtd}}。已检验判断 {{WL.thesis_checked}} 条，成立 {{WL.thesis_hit}} 条。【本报判断】美光“财报前超额不超过五个百分点”的判断今天检验成立（本周美光 {{MU.wtd_pct}}、半导体 ETF {{SMH.wtd_pct}}），昨天“可能失败”的提示没有兑现；雪佛龙条目下“能源板块下周跑输标普 500”的判断周五到期，能源 ETF 本周累计 {{XLE.wtd_pct}}、标普 500 {{GSPC.wtd_pct}}，目前成立；ServiceNow 本周 {{NOW.wtd_pct}}，已略强于软件 ETF（{{IGV.wtd_pct}}）。",
+  "watchlist_actions": [
+    {
+      "symbol": "MU",
+      "action": "保留",
+      "note": "财报前判断检验成立；盘后公布创纪录季度后下跌，观察周五跌幅是否小于期权定价。"
+    },
+    {
+      "symbol": "NVDA",
+      "action": "保留",
+      "note": "Anthropic 洽谈融资采购英伟达芯片的报道带动大涨，融资尚未签约。"
+    },
+    {
+      "symbol": "CVX",
+      "action": "保留",
+      "note": "能源跑输标普 500 的判断 12-18 到期，目前成立；今天随油价上涨。"
+    },
+    {
+      "symbol": "MSTR",
+      "action": "保留",
+      "note": "随比特币反弹，本月累计跌幅仍大。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Yahoo Finance：Stock market today: Nasdaq soars 4%, Dow and S&P 500 jump as Nvidia leads tech rally",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Stock market today: Nasdaq soars 4%, Dow and S&P 500 jump as Nvidia leads tech rally"
+    },
+    {
+      "id": "S2",
+      "title": "Yahoo Finance：Anthropic in Talks to Raise $17 Billion for Nvidia AI Chip Purchases, Bloomberg Reports",
+      "url": "https://finance.yahoo.com/technology/ai/articles/anthropic-talks-raise-17-billion-111739973.html",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Anthropic in Talks to Raise $17 Billion for Nvidia AI Chip Purchases, Bloomberg Reports"
+    },
+    {
+      "id": "S3",
+      "title": "The Star（Reuters）：Anthropic in talks for $17 billion financing to buy Nvidia chips, source says",
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/12/17/goldman-apollo-in-talks-for-anthropic039s-17-billion-chip-financing-bloomberg-news-reports",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Anthropic in talks for $17 billion financing to buy Nvidia chips, source says"
+    },
+    {
+      "id": "S4",
+      "title": "CNBC：Howard Lutnick testimony live updates: Nvidia chip exports",
+      "url": "https://www.cnbc.com/2026/12/17/howard-lutnick-testimony-live-updates.html",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Howard Lutnick testimony live updates: Nvidia chip exports"
+    },
+    {
+      "id": "S5",
+      "title": "CBS News：Defiant Lutnick deflects blame for Nvidia chip scandal at fiery Senate hearing",
+      "url": "https://www.cbsnews.com/live-updates/howard-lutnick-senate-hearing-nvidia-chips-jensen-huang/",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Defiant Lutnick deflects blame for Nvidia chip scandal at fiery Senate hearing"
+    },
+    {
+      "id": "S6",
+      "title": "Parameter：Arm Holdings (ARM) Stock Climbs 11% as Anthropic Partnership Revives Rebound",
+      "url": "https://parameter.io/arm-holdings-arm-stock-climbs-11-as-anthropic-partnership-revives-rebound/",
+      "type": "聚合站",
+      "quote_kind": "标题",
+      "quote": "Arm Holdings (ARM) Stock Climbs 11% as Anthropic Partnership Revives Rebound"
+    },
+    {
+      "id": "S7",
+      "title": "Kalkine：Intel (NASDAQ:INTC) Stock Jumps 8% Today as Chip Rally Extends and Packaging Capacity Report Lifts Shares",
+      "url": "https://kalkine.com/news/technology/intel-nasdaqintc-stock-jumps-8-today-as-chip-rally-extends-and-packaging-capacity-report-lifts-shares",
+      "type": "聚合站",
+      "quote_kind": "标题",
+      "quote": "Intel (NASDAQ:INTC) Stock Jumps 8% Today as Chip Rally Extends and Packaging Capacity Report Lifts Shares"
+    },
+    {
+      "id": "S8",
+      "title": "Stock Titan：Micron Posts Record $63.61 Billion in Fiscal Q1 2027 Revenue",
+      "url": "https://www.stocktitan.net/news/MU/micron-technology-inc-reports-record-results-for-the-first-quarter-qjlfmydl3gzl.html",
+      "type": "聚合站",
+      "quote_kind": "标题",
+      "quote": "Micron Posts Record $63.61 Billion in Fiscal Q1 2027 Revenue"
+    },
+    {
+      "id": "S9",
+      "title": "Panabee：Micron (MU) Q1 2027 Earnings: Micron Guides Q2 Revenue to $68 Billion",
+      "url": "https://www.panabee.com/news/micron-earnings-q1-2027",
+      "type": "聚合站",
+      "quote_kind": "标题",
+      "quote": "Micron (MU) Q1 2027 Earnings: Micron Guides Q2 Revenue to $68 Billion"
+    },
+    {
+      "id": "S10",
+      "title": "BeInCrypto：Micron Stock Falls 5% Despite Record Quarter and $36 Billion Buyback",
+      "url": "https://beincrypto.com/micron-earnings-record-36-billion-buyback/",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Micron Stock Falls 5% Despite Record Quarter and $36 Billion Buyback"
+    },
+    {
+      "id": "S11",
+      "title": "Investing.com：Micron shares slip 5% despite record quarter, strong outlook",
+      "url": "https://au.investing.com/news/stock-market-news/micron-shares-slip-5-despite-record-quarter-strong-outlook-4841927",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Micron shares slip 5% despite record quarter, strong outlook"
+    },
+    {
+      "id": "S12",
+      "title": "StockAnalysis：US jobless claims fall from 195,000 to 181,000 as four-week average hits 57-year low",
+      "url": "https://stockanalysis.com/news/jobless-claims-december-17-2026/",
+      "type": "聚合站",
+      "quote_kind": "标题",
+      "quote": "US jobless claims fall from 195,000 to 181,000 as four-week average hits 57-year low"
+    },
+    {
+      "id": "S13",
+      "title": "FX Broker Trust：Philadelphia Fed Manufacturing Index Falls to 2.3 in December, Missing Forecasts",
+      "url": "https://www.fxbrokertrust.com/insights/philadelphia-fed-manufacturing-index-falls-to-23-in-december-missing-forecasts",
+      "type": "聚合站",
+      "quote_kind": "标题",
+      "quote": "Philadelphia Fed Manufacturing Index Falls to 2.3 in December, Missing Forecasts"
+    },
+    {
+      "id": "S14",
+      "title": "Advisor Perspectives：Philadelphia Fed Manufacturing Index Reveals Slower Growth in December",
+      "url": "https://www.advisorperspectives.com/dshort/updates/2026/12/17/philadelphia-fed-manufacturing-index-december-2026",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Philadelphia Fed Manufacturing Index Reveals Slower Growth in December"
+    },
+    {
+      "id": "S15",
+      "title": "Sunday Guardian：Brent Crude Oil Price Today: Brent Crude Nears $88 After Fresh Tanker Attacks In The Strait Of Hormuz",
+      "url": "https://sundayguardianlive.com/world/brent-crude-oil-price-today-17-december-2026-brent-crude-nears-88-after-fresh-tanker-attacks-in-the-strait-of-hormuz-will-prices-cross-100-per-barrel-check-goldman-sachs-latest-forecast-337370/",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Brent Crude Oil Price Today: Brent Crude Nears $88 After Fresh Tanker Attacks In The Strait Of Hormuz; Will Prices Cross $100 Per Barrel? Check Goldman Sachs' Latest Forecast"
+    },
+    {
+      "id": "S16",
+      "title": "FXEmpire：Oil Price Forecast: Brent and WTI Rally After Gulf Tanker Attacks",
+      "url": "https://www.fxempire.com/forecasts/article/oil-price-forecast-brent-and-wti-rally-after-gulf-tanker-attacks-1653060",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Oil Price Forecast: Brent and WTI Rally After Gulf Tanker Attacks"
+    },
+    {
+      "id": "S17",
+      "title": "CoinDesk：Live updates: Bitcoin reclaims $46,000 as Nasdaq rockets 4% higher",
+      "url": "https://www.coindesk.com/tech/2026/12/17/live-updates-bitcoin-reclaims-usd45-000-as-dollar-eases-and-tech-stocks-rally",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Live updates: Bitcoin reclaims $46,000 as Nasdaq rockets 4% higher"
+    },
+    {
+      "id": "S18",
+      "title": "Aktiencheck：Krypto-Aktien: Bitmine springt 9 Prozent, Strategy 7, Circle 6, Coinbase 5",
+      "url": "https://aktiencheck.de/artikel/krypto-aktien-bitmine-strategy-circle-coinbase-robinhood-vergleich-17-dezember",
+      "type": "聚合站",
+      "quote_kind": "标题",
+      "quote": "Krypto-Aktien: Bitmine springt 9 Prozent, Strategy 7, Circle 6, Coinbase 5"
+    },
+    {
+      "id": "S19",
+      "title": "Stock Titan：Quadruple Witching Dates 2026: The Next One Is Friday, December 18",
+      "url": "https://www.stocktitan.net/articles/quadruple-witching-explained",
+      "type": "聚合站",
+      "quote_kind": "标题",
+      "quote": "Quadruple Witching Dates 2026: The Next One Is Friday, December 18"
+    },
+    {
+      "id": "S20",
+      "title": "MarketScreener：Weekly earnings calendar: Oracle, Micron and Nike ahead of Christmas",
+      "url": "https://www.marketscreener.com/news/weekly-earnings-calendar-oracle-micron-and-nike-ahead-of-christmas-ce7850d9db80fe20",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Weekly earnings calendar: Oracle, Micron and Nike ahead of Christmas"
+    }
+  ]
+}
