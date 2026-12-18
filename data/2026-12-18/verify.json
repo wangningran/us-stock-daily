@@ -1,0 +1,236 @@
+{
+ "counts": {
+  "已核": 0,
+  "部分核到": 0,
+  "原文未找到": 0,
+  "无可核原文": 4
+ },
+ "items": [
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "636.1亿美元",
+    "680亿美元"
+   ],
+   "where": ".key_points[2]",
+   "sentence": "【事实】美光 {{MU.chg_pct}}；业绩公告显示上季收入 636.1 亿美元、下季收入指引 680 亿美元 [S5]。",
+   "companies": [
+    "MU"
+   ]
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "12",
+    "3",
+    "636.1亿美元",
+    "542.3亿美元",
+    "136.4亿美元",
+    "472.1亿美元",
+    "41.19美元",
+    "39.93美元"
+   ],
+   "where": ".earnings_today.MU.results",
+   "sentence": "【事实】第一财季（截至 2026 年 12 月 3 日）收入 636.1 亿美元，上季 542.3 亿美元、上年同期 136.4 亿美元；GAAP 净利润 472.1 亿美元，摊薄每股收益 41.19 美元；非 GAAP 摊薄每股收益 39.93 美元 [S5]。",
+   "companies": [
+    "MU"
+   ]
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "680亿美元",
+    "15亿美元",
+    "87%",
+    "43.50美元",
+    "1.00美元"
+   ],
+   "where": ".earnings_today.MU.guidance",
+   "sentence": "【事实】第二财季收入指引 680 亿美元 ± 15 亿美元，毛利率约 87%，非 GAAP 摊薄每股收益 43.50 美元 ± 1.00 美元 [S5]。",
+   "companies": [
+    "MU"
+   ]
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "0.15美元"
+   ],
+   "where": ".earnings_today.MU.highlights",
+   "sentence": "【事实】董事会扩大股票回购授权（增加额见公告原文），并宣布季度股息每股 0.15 美元 [S5]。",
+   "companies": [
+    "MU"
+   ]
+  }
+ ],
+ "cited": [
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".key_points[1]",
+   "sentence": "【解读】媒体报道美银恢复覆盖多家网络安全公司并给出正面评级，带动板块上涨 [S8][S9][S10]。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S5"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "636.1亿美元",
+    "680亿美元"
+   ],
+   "where": ".key_points[2]",
+   "sentence": "【事实】美光 {{MU.chg_pct}}；业绩公告显示上季收入 636.1 亿美元、下季收入指引 680 亿美元 [S5]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".key_points[2]",
+   "sentence": "【解读】媒体称投资者关注新厂投产成本和下季指引超出预期的幅度有限 [S6][S7]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.MU.why",
+   "sentence": "财报后首个交易日下跌，媒体称与新厂投产成本和下季指引超预期幅度有限有关 [S6][S7]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.CRWD.why",
+   "sentence": "媒体报道美银恢复覆盖并给出正面评级，网络安全板块集体上涨 [S8][S9]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.OKTA.why",
+   "sentence": "媒体称随网络安全同行同步上涨 [S11]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.PLTR.why",
+   "sentence": "媒体称与 CEO 卡普关于主权 AI 的表态及 AI 股普涨有关 [S12][S13]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.PANW.why",
+   "sentence": "媒体报道美银恢复覆盖并给出正面评级 [S10]"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S5"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "636.1亿美元",
+    "542.3亿美元",
+    "136.4亿美元",
+    "472.1亿美元",
+    "41.19美元",
+    "39.93美元",
+    "GAAP"
+   ],
+   "where": ".earnings_today.MU.results",
+   "sentence": "【事实】第一财季（截至 2026 年 12 月 3 日）收入 636.1 亿美元，上季 542.3 亿美元、上年同期 136.4 亿美元；GAAP 净利润 472.1 亿美元，摊薄每股收益 41.19 美元；非 GAAP 摊薄每股收益 39.93 美元 [S5]。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S5"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "680亿美元",
+    "15亿美元",
+    "87%",
+    "43.50美元",
+    "1.00美元",
+    "GAAP"
+   ],
+   "where": ".earnings_today.MU.guidance",
+   "sentence": "【事实】第二财季收入指引 680 亿美元 ± 15 亿美元，毛利率约 87%，非 GAAP 摊薄每股收益 43.50 美元 ± 1.00 美元 [S5]。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S5"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "0.15美元"
+   ],
+   "where": ".earnings_today.MU.highlights",
+   "sentence": "【事实】董事会扩大股票回购授权（增加额见公告原文），并宣布季度股息每股 0.15 美元 [S5]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".bull_bear[0][1]",
+   "sentence": "美银恢复覆盖网络安全股，板块集体上涨 [S8]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".bull_bear[1][1]",
+   "sentence": "媒体报道美光收入创纪录 [S4]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".next_day[0][2]",
+   "sentence": "开盘前生效 [S14]"
+  }
+ ],
+ "sources": {
+  "S1": "仅定性引用",
+  "S2": "仅定性引用",
+  "S3": "仅定性引用",
+  "S4": "仅定性引用",
+  "S5": "一手官方",
+  "S6": "仅定性引用",
+  "S7": "仅定性引用",
+  "S8": "仅定性引用",
+  "S9": "仅定性引用",
+  "S10": "仅定性引用",
+  "S11": "仅定性引用",
+  "S12": "仅定性引用",
+  "S13": "仅定性引用",
+  "S14": "仅定性引用"
+ },
+ "cited_counts": {
+  "一手已核": 0,
+  "多源印证": 0,
+  "引文一致": 4,
+  "定性陈述": 10,
+  "引文不符": 0,
+  "缺引文": 0
+ },
+ "gate": {
+  "passed": true,
+  "blocking": [],
+  "narrative_sha": "efaeeb5169dd1e1789e1c128a9ea692d82b8fabeec7245343b85993a8eedebd8"
+ },
+ "selfcheck": []
+}

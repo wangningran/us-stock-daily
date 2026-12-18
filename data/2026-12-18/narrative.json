@@ -1,0 +1,267 @@
+{
+  "headline": "四巫日美股连续第三天上涨，标普 500 上涨 {{GSPC.chg_pct|abs}}、本周累计 {{GSPC.wtd_pct}}；网络安全股领涨软件，美光财报后下跌 {{MU.chg_pct|abs}}，跌幅小于期权定价。",
+  "key_points": [
+    "<strong>大盘续涨，软件接替芯片领涨。</strong>【事实】标普 500 {{GSPC.chg_pct}}，纳斯达克综指 {{IXIC.chg_pct}}，道琼斯 {{DJI.chg_pct}}，罗素 2000 {{RUT.chg_pct}}；软件 ETF（IGV）{{IGV.chg_pct}}，半导体 ETF（SMH）{{SMH.chg_pct}}；个股池上涨 {{BREADTH.up}} 只、下跌 {{BREADTH.down}} 只。【本报判断】本周标普 500 累计 {{GSPC.wtd_pct}}，前一天的判断（周五收盘后本周累计为正）成立；下周一若半导体 ETF 继续跑输软件 ETF，说明资金在芯片连涨后转向软件。",
+    "<strong>网络安全股集体上涨。</strong>【事实】CrowdStrike {{CRWD.chg_pct}}、Palo Alto {{PANW.chg_pct}}、Okta {{OKTA.chg_pct}}。【解读】媒体报道美银恢复覆盖多家网络安全公司并给出正面评级，带动板块上涨 [S8][S9][S10]。【本报判断】评级驱动的板块性上涨，一个月内 CrowdStrike 将跑赢软件 ETF（已写入观察池判断，2027 年 1 月 19 日检验）。",
+    "<strong>美光财报后下跌，幅度小于期权定价</strong>。【事实】美光 {{MU.chg_pct}}；业绩公告显示上季收入 636.1 亿美元、下季收入指引 680 亿美元 [S5]。美光，实际波动为财报前期权定价的 {{MU.earn_vs_implied}}；泛林 {{LRCX.chg_pct}}、台积电 {{TSM.chg_pct}}。【解读】媒体称投资者关注新厂投产成本和下季指引超出预期的幅度有限 [S6][S7]。【本报判断】前一天“周五美光收盘跌幅（绝对值）小于期权定价”的判断成立；存储链条的回吐没有拖累大盘，下周若美光继续下跌而半导体 ETF 收涨，说明分化只局限在存储。"
+  ],
+  "indices": [
+    "【事实】纳斯达克综指 {{IXIC.chg_pct}}，纳斯达克 100 {{NDX.chg_pct}}，标普 500 {{GSPC.chg_pct}}，道琼斯 {{DJI.chg_pct}}，罗素 2000 {{RUT.chg_pct}}。本周累计：标普 500 {{GSPC.wtd_pct}}、纳斯达克 100 {{NDX.wtd_pct}}、道琼斯 {{DJI.wtd_pct}}、罗素 2000 {{RUT.wtd_pct}}；本月累计：标普 500 {{GSPC.mtd_pct}}、纳斯达克 100 {{NDX.mtd_pct}}、罗素 2000 {{RUT.mtd_pct}}。VIX 收于 {{VIX.close}}（{{VIX.chg_pct}}），本周累计 {{VIX.wtd_pct}}。",
+    "【本报判断】标普 500 盘中最低 {{GSPC.low_pct}}、收在接近全天最高（{{GSPC.high_pct}}）的位置，四巫日没有出现大幅波动；标普 500 本月累计仍为 {{GSPC.mtd_pct}}，下周若收复本月跌幅，本轮反弹才算完全修复 12 月初的下跌。"
+  ],
+  "sectors": [
+    "【事实】通信服务领涨（{{XLC.chg_pct}}），其次是能源（{{XLE.chg_pct}}）和可选消费（{{XLY.chg_pct}}）；医疗保健最弱（{{XLV.chg_pct}}），最强与最弱板块相差 {{SPREAD.SECTOR|abs}}。软件 ETF（{{IGV.chg_pct}}）强于半导体 ETF（{{SMH.chg_pct}}），两者相差 {{SPREAD.SMH_IGV|abs}}。",
+    "【本报判断】本周半导体 ETF 累计 {{SMH.wtd_pct}}、软件 ETF {{IGV.wtd_pct}}，周内前两天芯片领涨、今天软件领涨，AI 硬件强于软件的格局在周五出现松动；防御板块（医疗保健、房地产 {{XLRE.chg_pct}}）涨幅最小，风险偏好仍在。"
+  ],
+  "macro": [
+    "【事实】10 年期美债收益率 {{TNX.chg_bp}} 至 {{TNX.close}}，5 年期 {{FVX.chg_bp}}，30 年期 {{TYX.chg_bp}}，3 个月期 {{IRX.chg_bp}}；10 年期与 3 个月期利差为 {{CURVE.10Y_3M}}。",
+    "【本报判断】收益率基本不动、股市上涨，今天的上涨与利率无关；10 年期收益率仍在百分之五下方，12 月 23 日 PCE 物价公布前，这一位置是成长股的主要约束。"
+  ],
+  "macro_data": [
+    "【事实】12 月密歇根大学消费者信心终值今天公布，本报未查到可核对的终值和预期值，暂不写入数值（见问题记录）。"
+  ],
+  "fed": [
+    "【事实】联邦基金目标区间为 {{FED.target_lo}}–{{FED.target_hi}}。期货显示 1 月 27 日会议加息概率为 {{FED.m1.prob}}，累计定价 {{FED.m1.cum_bp}}，较前一天变化 {{FED.m1.cum_chg_1d}}；到 6 月 9 日会议累计 {{FED.m4.cum_bp}}，较前一天变化 {{FED.m4.cum_chg_1d}}。",
+    "【本报判断】加息定价基本不变，今天的上涨来自个股和板块消息而不是利率预期；罗素 2000 本月累计 {{RUT.mtd_pct}}，加息预期对小盘股的压制没有解除。"
+  ],
+  "fx": [
+    "【事实】按美股收盘时点，美元指数 {{DX_Y_NYB.chg_pct}}，本周累计 {{DX_Y_NYB.wtd_pct}}，本月累计 {{DX_Y_NYB.mtd_pct}}；欧元/美元 {{EURUSDX.chg_pct}}，美元/日元 {{JPYX.close}}（{{JPYX.chg_pct}}），美元/人民币 {{CNYX.close}}（{{CNYX.chg_pct}}）。【本报判断】美元走强与美股上涨同时出现，主要压制的是黄金；美元本月持续走强，对跨国公司的下季指引不利。"
+  ],
+  "commodities": [
+    "【事实】WTI 原油 {{CLF.chg_pct}}，收于 {{CLF.close}} 美元/桶，本周累计 {{CLF.wtd_pct}}；布伦特 {{BZF.chg_pct}}，布伦特与 WTI 价差 {{RATIO.brent_wti}}；铜 {{HGF.chg_pct}}，白银 {{SIF.chg_pct}}，天然气 {{NGF.chg_pct}}，本周累计 {{NGF.wtd_pct}}。",
+    "【本报判断】油价回落未查到明确原因；能源 ETF 却上涨 {{XLE.chg_pct|abs}}，与原油的 60 日相关系数为 {{LINK.CLF.XLE.corr60}}，今天方向相反，属于异常，更可能与四巫日的指数调仓和大盘普涨有关，下周一能源股若随油价回落，说明今天的背离只是一天的资金扰动。"
+  ],
+  "gold": [
+    "【事实】黄金结算价 {{GCF.chg_pct}}，按美股收盘时点为 {{GOLD.chg16_pct}}，黄金 ETF（GLD）{{GLD.chg_pct}}，金矿股 ETF（GDX）{{GDX.chg_pct}}。拆解看，美元贡献 {{GOLD.contrib_dxy}}，利率贡献 {{GOLD.contrib_tnx}}，美元和利率以外的因素 {{GOLD.resid}}。以欧元计价金价 {{GOLD.in_eur.chg_pct}}；金价年内 {{GOLD.ytd_pct}}，在 50 日均线下方 {{GOLD.vs_ma50|abs}}。",
+    "【本报判断】今天金价下跌的一半以上由美元走强解释，其余部分未查到明确原因；金价仍在 50 日均线下方，下行趋势没有改变。"
+  ],
+  "global": [
+    "【事实】欧股上涨：欧洲斯托克 50 {{STOXX50E.chg_pct}}、德国 DAX {{GDAXI.chg_pct}}、英国富时 100 {{FTSE.chg_pct}}。",
+    "【事实】亚洲市场本日数据未取到，表中仍是 12 月 17 日的收盘（见问题记录），本报不据此判断。"
+  ],
+  "crypto": [
+    "【事实】按美股收盘时点，比特币 {{BTC_USD.chg_pct}}，收于 {{BTC_USD.close}} 美元，本月累计 {{BTC_USD.mtd_pct}}；以太坊 {{ETH_USD.chg_pct}}；现货比特币 ETF（IBIT）{{IBIT.chg_pct}}，Coinbase {{COIN.chg_pct}}，Strategy {{MSTR.chg_pct}}。",
+    "【本报判断】比特币随美元走强小幅下跌，加密股跟随大盘小幅上涨，两者方向不一致但幅度都小；比特币本月跌幅仍大，加密资产没有跟上美股的反弹。"
+  ],
+  "movers": {
+    "MU": {
+      "why": "财报后首个交易日下跌，媒体称与新厂投产成本和下季指引超预期幅度有限有关 [S6][S7]",
+      "view": "超额涨跌为 {{MU.abn_pp}}，实际波动为期权定价的 {{MU.earn_vs_implied}}，本周累计仍为 {{MU.wtd_pct}}，属于财报前涨多后的回吐"
+    },
+    "CRWD": {
+      "why": "媒体报道美银恢复覆盖并给出正面评级，网络安全板块集体上涨 [S8][S9]",
+      "view": "成交量为 20 日均量的 {{CRWD.vol_ratio}}，超额涨跌为 {{CRWD.abn_pp}}，本周累计 {{CRWD.wtd_pct}}，评级消息驱动的放量上涨"
+    },
+    "OKTA": {
+      "why": "媒体称随网络安全同行同步上涨 [S11]",
+      "view": "超额涨跌为 {{OKTA.abn_pp}}，本周累计 {{OKTA.wtd_pct}}，距 52 周高点 {{OKTA.off_high}}，板块联动为主"
+    },
+    "PLTR": {
+      "why": "媒体称与 CEO 卡普关于主权 AI 的表态及 AI 股普涨有关 [S12][S13]",
+      "view": "成交量为 20 日均量的 {{PLTR.vol_ratio}}，本月累计 {{PLTR.mtd_pct}}，距 52 周高点仅 {{PLTR.off_high}}，处于高位放量"
+    },
+    "PANW": {
+      "why": "媒体报道美银恢复覆盖并给出正面评级 [S10]",
+      "view": "超额涨跌为 {{PANW.abn_pp}}，本月累计 {{PANW.mtd_pct}}，距 52 周高点 {{PANW.off_high}}，接近前高"
+    },
+    "LRCX": {
+      "why": "未查到公司层面消息，与美光财报后存储设备链条回吐有关",
+      "view": "超额涨跌为 {{LRCX.abn_pp}}，贝塔为 {{LRCX.beta}}，前一天上涨 {{LRCX.prev_chg_pct|abs}} 后回吐，本周累计仍为 {{LRCX.wtd_pct}}"
+    },
+    "TSM": {
+      "why": "未查到公司层面消息，随芯片股连涨后回落",
+      "view": "超额涨跌为 {{TSM.abn_pp}}，成交量只有 20 日均量的 {{TSM.vol_ratio}}，缩量回落，本周累计 {{TSM.wtd_pct}}"
+    },
+    "INTC": {
+      "why": "未查到公司层面消息，随芯片板块休整",
+      "view": "超额涨跌为 {{INTC.abn_pp}}，前一天上涨 {{INTC.prev_chg_pct|abs}}，本周累计 {{INTC.wtd_pct}}，涨幅主要来自板块贝塔"
+    }
+  },
+  "earnings_today": {
+    "MU": {
+      "results": "【事实】第一财季（截至 2026 年 12 月 3 日）收入 636.1 亿美元，上季 542.3 亿美元、上年同期 136.4 亿美元；GAAP 净利润 472.1 亿美元，摊薄每股收益 41.19 美元；非 GAAP 摊薄每股收益 39.93 美元 [S5]。",
+      "guidance": "【事实】第二财季收入指引 680 亿美元 ± 15 亿美元，毛利率约 87%，非 GAAP 摊薄每股收益 43.50 美元 ± 1.00 美元 [S5]。",
+      "highlights": "【事实】董事会扩大股票回购授权（增加额见公告原文），并宣布季度股息每股 0.15 美元 [S5]。",
+      "view": "【本报判断】财报前一致预期收入为 {{MU.pre_rev_est}}、每股收益 {{MU.pre_eps_est}}，期权定价波动 {{MU.pre_implied_move}}；首个交易日 {{MU.earn_reaction}}，实际波动为期权定价的 {{MU.earn_vs_implied}}，市场交易的是财报前已涨多；下周若美光继续跑输半导体 ETF，说明存储周期见顶的担忧在扩散。"
+    }
+  },
+  "history": [
+    "【本报判断】1990 年以来标普 500 出现与今天幅度相近的单日上涨共 {{HIST.same_move.n}} 次，之后 5 日上涨概率为 {{HIST.same_move.fwd5_win}}，低于所有交易日的基准（{{HIST.base.fwd5_win}}）；单日涨幅本身对下周走势没有指示作用。"
+  ],
+  "bull_bear": [
+    [
+      "软件",
+      "美银恢复覆盖网络安全股，板块集体上涨 [S8]",
+      "评级驱动的上涨持续性待验证"
+    ],
+    [
+      "存储",
+      "媒体报道美光收入创纪录 [S4]",
+      "下季指引超预期幅度有限，股价下跌 {{MU.chg_pct|abs}}"
+    ],
+    [
+      "利率与美元",
+      "加息定价较前一天变化 {{FED.m1.cum_chg_1d}}",
+      "美元指数本月累计 {{DX_Y_NYB.mtd_pct}}"
+    ]
+  ],
+  "pivot": "【本报判断】下周进入圣诞假期周，12 月 21 日 Anthropic 纳入纳斯达克 100、12 月 23 日 PCE 物价是两件大事；若 PCE 公布后 10 年期收益率仍在百分之五下方，本周的反弹有望延续到年底。",
+  "next_day": [
+    [
+      "12-21",
+      "Anthropic 纳入纳斯达克 100",
+      "开盘前生效 [S14]",
+      "被动资金调仓对其他权重股的影响"
+    ],
+    [
+      "12-21",
+      "观察池判断到期",
+      "ServiceNow 相对软件 ETF",
+      "本周 ServiceNow {{NOW.wtd_pct}}、软件 ETF {{IGV.wtd_pct}}"
+    ],
+    [
+      "12-23",
+      "PCE 物价与 GDP",
+      "美国经济分析局发布",
+      "核心 PCE 能否从前值 {{MACRO.core_pce_yoy}} 回落"
+    ]
+  ],
+  "watchlist": "【事实】观察池建池以来等权 {{WL.pool_ret}}，同期标普 500 {{WL.spx_ret}}，超额 {{WL.excess}}；本周观察池 {{WL.pool_wtd}}，超额 {{WL.excess_wtd}}。已检验判断 {{WL.thesis_checked}} 条，成立 {{WL.thesis_hit}} 条。【本报判断】周复盘：AI 硬件主题本周跑赢（博通加入以来超额 {{WL.AVGO.excess_since_added}}），美光财报后回吐但加入以来仍跑赢标普 500（超额 {{WL.MU.excess_since_added}}）；雪佛龙“能源板块跑输标普 500”的判断今天到期成立（能源 ETF 本周 {{XLE.wtd_pct}}、标普 500 {{GSPC.wtd_pct}}），转为复盘；ServiceNow 本周 {{NOW.wtd_pct}}，弱于软件 ETF（{{IGV.wtd_pct}}），12 月 21 日到期的判断目前不成立；新增网络安全主题，加入 CrowdStrike。",
+  "watchlist_actions": [
+    {
+      "symbol": "CRWD",
+      "action": "加入",
+      "theme": "网络安全",
+      "note": "美银恢复覆盖网络安全板块后放量上涨；判断：一个月内跑赢软件 ETF。"
+    },
+    {
+      "symbol": "MU",
+      "action": "保留",
+      "note": "财报后首日跌幅小于期权定价，前一天的判断成立；观察下周是否继续跑输半导体 ETF。"
+    },
+    {
+      "symbol": "CVX",
+      "action": "复盘",
+      "note": "能源跑输标普 500 的判断到期成立；今天能源股与油价反向，复盘油价与能源股的联动。"
+    },
+    {
+      "symbol": "NOW",
+      "action": "保留",
+      "note": "12-21 判断到期，本周弱于软件 ETF，目前不成立。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Schaeffer's：Quadruple Witching Week Marked by Sharp Tech Swings",
+      "url": "https://www.schaeffersresearch.com/content/news/2026/12/18/quadruple-witching-week-marked-by-sharp-tech-swings",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Quadruple Witching Week Marked by Sharp Tech Swings"
+    },
+    {
+      "id": "S2",
+      "title": "Benzinga：Micron Earnings, Quad Witching Put Wall Street on Edge",
+      "url": "https://www.benzinga.com/markets/equities/26/12/64248331/micron-earnings-quadruple-witching-volatility-friday-ackman",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Micron Earnings, Quad Witching Put Wall Street on Edge"
+    },
+    {
+      "id": "S3",
+      "title": "StockAnalysis：Micron revenue grows 366% to $63.6B and guides to $68B, shares fall after hours",
+      "url": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/",
+      "type": "聚合站",
+      "quote_kind": "标题",
+      "quote": "Micron revenue grows 366% to $63.6B and guides to $68B, shares fall after hours"
+    },
+    {
+      "id": "S4",
+      "title": "Investing.com：Micron FQ1 2027 slides: record $63.6B revenue, shares swing on costs",
+      "url": "https://uk.investing.com/news/stock-market-news/micron-fq1-2027-slides-record-636b-revenue-shares-swing-on-costs-93CH-5043126",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Micron FQ1 2027 slides: record $63.6B revenue, shares swing on costs"
+    },
+    {
+      "id": "S5",
+      "title": "美光 8-K 附件 EX-99.1：Micron Technology, Inc. Reports Record Results for the First Quarter of Fiscal 2027",
+      "url": "https://cdn.yahoofinance.com/prod/sec-filings/0000723125/000072312526000042/a2027q1ex991-pressrelease.htm",
+      "type": "一手官方",
+      "quote_kind": "原文摘录",
+      "quote": "Revenue of $63.61 billion versus $54.23 billion for the prior quarter and $13.64 billion for the same period last year • GAAP net income of $47.21 billion, or $41.19 per diluted share • Non-GAAP net income of $45.90 billion, or $39.93 per diluted share ... Revenue $68.0 billion ± $1.5 billion $68.0 billion ± $1.5 billion Gross margin Approximately 87% Approximately 87% ... Diluted earnings per share $43.15 ± $1.00 $43.50 ± $1.00 ... declared a quarterly dividend of $0.15 per share ... authorized a $36.00 billion increase in the amount authorized under its stock repurchase program."
+    },
+    {
+      "id": "S6",
+      "title": "The Motley Fool：Why Micron Stock Is Down Today",
+      "url": "https://www.fool.com/investing/2026/12/18/why-micron-stock-is-down-today/",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Why Micron Stock Is Down Today"
+    },
+    {
+      "id": "S7",
+      "title": "Proactive：Micron slides as investors weigh AI memory boom against NAND softness and rising costs",
+      "url": "https://www.proactiveinvestors.com/companies/news/1103835/micron-slides-as-investors-weigh-ai-memory-boom-against-nand-softness-and-rising-costs-1103835.html",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Micron slides as investors weigh AI memory boom against NAND softness and rising costs"
+    },
+    {
+      "id": "S8",
+      "title": "GuruFocus：Why Is Zscaler (ZS) Stock Up Today? BofA Cyber Ratings Lift Sector",
+      "url": "https://www.gurufocus.com/news/9264318/why-is-zscaler-zs-stock-up-today-bofa-cyber-ratings-lift-sector",
+      "type": "聚合站",
+      "quote_kind": "标题",
+      "quote": "Why Is Zscaler (ZS) Stock Up Today? BofA Cyber Ratings Lift Sector"
+    },
+    {
+      "id": "S9",
+      "title": "TipRanks（The Fly）：CrowdStrike reinstated with a Buy at BofA",
+      "url": "https://www.tipranks.com/news/the-fly/crowdstrike-reinstated-with-a-buy-at-bofa-thefly-news",
+      "type": "聚合站",
+      "quote_kind": "标题",
+      "quote": "CrowdStrike reinstated with a Buy at BofA"
+    },
+    {
+      "id": "S10",
+      "title": "TipRanks（The Fly）：Palo Alto Networks reinstated with a Buy at BofA",
+      "url": "https://www.tipranks.com/news/the-fly/palo-alto-networks-reinstated-with-a-buy-at-bofa-thefly-news",
+      "type": "聚合站",
+      "quote_kind": "标题",
+      "quote": "Palo Alto Networks reinstated with a Buy at BofA"
+    },
+    {
+      "id": "S11",
+      "title": "Seeking Alpha：Okta climbs 5% alongside gains across cybersecurity peers (OKTA)",
+      "url": "https://seekingalpha.com/news/4684627-okta-climbs-5-percent-alongside-gains-across-cybersecurity-peers",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Okta climbs 5% alongside gains across cybersecurity peers (OKTA)"
+    },
+    {
+      "id": "S12",
+      "title": "Yahoo Finance：Palantir Soars 6% in AI Rally as Karp Says Sovereign AI Copycats’ Products “Will Never Work”",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/palantir-soars-6-ai-rally-220445903.html",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Palantir Soars 6% in AI Rally as Karp Says Sovereign AI Copycats’ Products “Will Never Work”"
+    },
+    {
+      "id": "S13",
+      "title": "BigGo Finance：Palantir Shares Jump 4.5% as Karp Says Rivals Are Copying Sovereign AI Without Understanding It",
+      "url": "https://finance.biggo.com/news/ba0b944a-aede-44b4-ac09-e3ea3f24404d",
+      "type": "聚合站",
+      "quote_kind": "标题",
+      "quote": "Palantir Shares Jump 4.5% as Karp Says Rivals Are Copying Sovereign AI Without Understanding It"
+    },
+    {
+      "id": "S14",
+      "title": "Bloomberg Government：Anthropic to Join Nasdaq 100, Paving Way for Passive Fund Buying",
+      "url": "https://news.bgov.com/artificial-intelligence/anthropic-to-join-nasdaq-100-at-annual-index-review",
+      "type": "媒体",
+      "quote_kind": "标题",
+      "quote": "Anthropic to Join Nasdaq 100, Paving Way for Passive Fund Buying"
+    }
+  ]
+}
