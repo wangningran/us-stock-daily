@@ -1,0 +1,296 @@
+{
+ "counts": {
+  "已核": 0,
+  "部分核到": 0,
+  "原文未找到": 0,
+  "无可核原文": 5
+ },
+ "items": [
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "0.89124美元"
+   ],
+   "where": ".sectors[0]",
+   "sentence": "必需消费 ETF 今天除息，每份分红 0.89124 美元 [S6]，表中跌幅没有剔除分红。",
+   "companies": []
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "10",
+    "5%"
+   ],
+   "where": ".macro[0]",
+   "sentence": "【解读】媒体关注 10 年期收益率在假期前重回 5% [S7]。",
+   "companies": []
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "20"
+   ],
+   "where": ".movers.BA.why",
+   "sentence": "媒体称与 UPS 计划增加 20 架波音货机有关 [S11]",
+   "companies": [
+    "BA"
+   ]
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "101.5",
+    "103.3"
+   ],
+   "where": ".next_day[0][2]",
+   "sentence": "媒体引述的共识约 101.5，前值 103.3 [S16]",
+   "companies": []
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "3.7%"
+   ],
+   "where": ".next_day[3][2]",
+   "sentence": "道琼斯调查预计整体 PCE 同比 3.7% [S7]",
+   "companies": []
+  }
+ ],
+ "cited": [
+  {
+   "status": "引文一致",
+   "matched": [
+    "S1"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "500"
+   ],
+   "where": ".key_points[0]",
+   "sentence": "【事实】标普 500 {{GSPC.chg_pct}}，纳斯达克综指 {{IXIC.chg_pct}}，道琼斯 {{DJI.chg_pct}}，罗素 2000 {{RUT.chg_pct}}；媒体称这是主要股指连续第四天上涨 [S1]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".key_points[1]",
+   "sentence": "【解读】媒体把下跌与参议院通过的对华芯片出口管制法案有关 [S2][S3]；众议院随后也已通过，法案送交总统 [S4]。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S5"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "100",
+    "Anthropic"
+   ],
+   "where": ".indices[1]",
+   "sentence": "【解读】新纳入纳斯达克 100 的 Anthropic 首日下跌，媒体称指数基金的买盘支撑减弱 [S5]；收盘跌幅各家口径不一，本报不写入具体数字。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S6"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "0.89124美元"
+   ],
+   "where": ".sectors[0]",
+   "sentence": "必需消费 ETF 今天除息，每份分红 0.89124 美元 [S6]，表中跌幅没有剔除分红。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S7"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "5%"
+   ],
+   "where": ".macro[0]",
+   "sentence": "【解读】媒体关注 10 年期收益率在假期前重回 5% [S7]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".commodities[0]",
+   "sentence": "WTI 1 月合约今天到期 [S8]，两种原油对应的交割月份不同，涨跌方向和价差不宜直接比较。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S9"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "Guggenheim"
+   ],
+   "where": ".movers.CHWY.why",
+   "sentence": "媒体报道与 Guggenheim 重申正面评级有关 [S9]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.KLAC.why",
+   "sentence": "媒体称与参议院通过对华芯片出口管制法案有关 [S2]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.KLAC.view",
+   "sentence": "超额涨跌为 {{KLAC.abn_pp}}，是三只设备股中跌幅最大的；众议院已通过法案 [S4]，周二若继续跑输半导体 ETF，说明政策风险尚未充分定价"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.COIN.why",
+   "sentence": "未查到公司公告；媒体提到 CEO 阿姆斯特朗近期关于比特币、稳定币和 AI 的表态 [S10]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.AMAT.why",
+   "sentence": "媒体称众议院表决对华芯片法案前，芯片设备股普遍承压 [S3]"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S11"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "20"
+   ],
+   "where": ".movers.BA.why",
+   "sentence": "媒体称与 UPS 计划增加 20 架波音货机有关 [S11]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.LRCX.why",
+   "sentence": "与科磊、应用材料同步下跌，媒体称与国会拟收紧对华芯片设备销售有关 [S12]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.MSTR.why",
+   "sentence": "随比特币下跌；媒体报道公司连续多周增持比特币 [S13]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".bull_bear[0][2]",
+   "sentence": "众议院已通过法案并送交总统 [S4]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".bull_bear[2][2]",
+   "sentence": "谷歌上涨的原因媒体说法不一 [S14][S15]，本报暂不归因"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S16"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "101.5",
+    "103.3"
+   ],
+   "where": ".next_day[0][2]",
+   "sentence": "媒体引述的共识约 101.5，前值 103.3 [S16]"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S17"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "Home",
+    "Paychex"
+   ],
+   "where": ".next_day[1][2]",
+   "sentence": "Paychex 盘前，KB Home 盘后 [S17]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".next_day[2][2]",
+   "sentence": "已送交总统 [S4]"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S7"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "3.7%"
+   ],
+   "where": ".next_day[3][2]",
+   "sentence": "道琼斯调查预计整体 PCE 同比 3.7% [S7]"
+  }
+ ],
+ "sources": {
+  "S1": "引文已核对",
+  "S2": "仅定性引用",
+  "S3": "仅定性引用",
+  "S4": "仅定性引用",
+  "S5": "引文已核对",
+  "S6": "引文已核对",
+  "S7": "引文已核对",
+  "S8": "仅定性引用",
+  "S9": "引文已核对",
+  "S10": "仅定性引用",
+  "S11": "引文已核对",
+  "S12": "仅定性引用",
+  "S13": "仅定性引用",
+  "S14": "仅定性引用",
+  "S15": "仅定性引用",
+  "S16": "引文已核对",
+  "S17": "引文已核对"
+ },
+ "cited_counts": {
+  "一手已核": 0,
+  "多源印证": 0,
+  "引文一致": 9,
+  "定性陈述": 11,
+  "引文不符": 0,
+  "缺引文": 0
+ },
+ "gate": {
+  "passed": true,
+  "blocking": [],
+  "narrative_sha": "cc40e24c78b8ca0dc2620fa169548744c052749e02f2d24a279b25690fe9ade6"
+ },
+ "selfcheck": []
+}

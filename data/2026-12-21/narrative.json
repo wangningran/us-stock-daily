@@ -1,0 +1,280 @@
+{
+ "headline": "标普 500 连续第四天上涨，涨幅 {{GSPC.chg_pct|abs}}；芯片设备股在对华出口管制法案推进之际下跌，10 年期美债收益率回到 {{TNX.close}}。",
+ "key_points": [
+  "<strong>大盘续涨，但涨幅收窄</strong>。【事实】标普 500 {{GSPC.chg_pct}}，纳斯达克综指 {{IXIC.chg_pct}}，道琼斯 {{DJI.chg_pct}}，罗素 2000 {{RUT.chg_pct}}；媒体称这是主要股指连续第四天上涨 [S1]。个股池上涨 {{BREADTH.up}} 只、下跌 {{BREADTH.down}} 只。【本报判断】涨幅较前一天（{{GSPC.prev_chg_pct}}）明显收窄，12 月 23 日 PCE 物价公布前，标普 500 单日涨跌幅预计不超过百分之一。",
+  "<strong>芯片设备股逆势下跌</strong>。【事实】科磊 {{KLAC.chg_pct}}、应用材料 {{AMAT.chg_pct}}、泛林 {{LRCX.chg_pct}}，半导体 ETF（SMH）{{SMH.chg_pct}}。【解读】媒体把下跌与参议院通过的对华芯片出口管制法案有关 [S2][S3]；众议院随后也已通过，法案送交总统 [S4]。【本报判断】下跌集中在设备股，博通（{{AVGO.chg_pct}}）和台积电（{{TSM.chg_pct}}）仍上涨；若明天科磊继续跑输半导体 ETF，说明周一的跌幅尚未充分反映法案通过。",
+  "<strong>利率重新成为约束</strong>。【事实】10 年期美债收益率 {{TNX.chg_bp}} 至 {{TNX.close}}，5 年期 {{FVX.chg_bp}}。【本报判断】上周五提出的 10 年期收益率保持在百分之五下方这一条件今天已不满足；若 PCE 公布后仍高于百分之五，罗素 2000 本月将继续跑输标普 500。"
+ ],
+ "indices": [
+  "【事实】标普 500 {{GSPC.chg_pct}}，收于 {{GSPC.close}}；纳斯达克综指 {{IXIC.chg_pct}}，纳斯达克 100 {{NDX.chg_pct}}，道琼斯 {{DJI.chg_pct}}，罗素 2000 {{RUT.chg_pct}}。本月累计：标普 500 {{GSPC.mtd_pct}}、纳斯达克 100 {{NDX.mtd_pct}}、道琼斯 {{DJI.mtd_pct}}、罗素 2000 {{RUT.mtd_pct}}。VIX 收于 {{VIX.close}}（{{VIX.chg_pct}}）。",
+  "【解读】新纳入纳斯达克 100 的 Anthropic 首日下跌，媒体称指数基金的买盘支撑减弱 [S5]；收盘跌幅各家口径不一，本报不写入具体数字。【本报判断】标普 500 本月累计已转正，上周五“收复本月跌幅才算修复”的条件刚刚达到，但幅度很小；道琼斯和罗素 2000 本月仍为负，修复并不均衡。"
+ ],
+ "sectors": [
+  "【事实】通信服务（{{XLC.chg_pct}}）和能源（{{XLE.chg_pct}}）领涨，必需消费最弱（{{XLP.chg_pct}}），房地产 {{XLRE.chg_pct}}，公用事业 {{XLU.chg_pct}}。必需消费 ETF 今天除息，每份分红 0.89124 美元 [S6]，表中跌幅没有剔除分红。",
+  "【本报判断】剔除分红后，必需消费 ETF 的实际跌幅约为表面跌幅的一半，但仍弱于大盘，百事（{{PEP.chg_pct}}）、宝洁（{{PG.chg_pct}}）同步下跌；最强与最弱板块相差 {{SPREAD.SECTOR|abs}}，这一差距被除息放大。",
+  "【本报判断】半导体 ETF 落后软件 ETF（{{IGV.chg_pct}}）{{SPREAD.SMH_IGV|abs}}，上周五提出的“周一芯片继续跑输软件”成立；但今天的差距主要来自设备股下跌，而不是资金大举流入软件，Salesforce（{{CRM.chg_pct}}）和 ServiceNow（{{NOW.chg_pct}}）仍下跌。"
+ ],
+ "macro": [
+  "【事实】10 年期美债收益率 {{TNX.chg_bp}} 至 {{TNX.close}}，5 年期 {{FVX.chg_bp}}，30 年期 {{TYX.chg_bp}} 至 {{TYX.close}}，3 个月期 {{IRX.chg_bp}}；10 年期与 3 个月期利差为 {{CURVE.10Y_3M}}。【解读】媒体关注 10 年期收益率在假期前重回 5% [S7]。",
+  "【本报判断】收益率上行、股市仍涨，说明盈利和个股消息暂时压过利率；美债收益率若继续上行，先受影响的将是小盘股和房地产。"
+ ],
+ "fed": [
+  "【事实】联邦基金目标区间为 {{FED.target_lo}}–{{FED.target_hi}}。期货显示 1 月 27 日会议加息概率为 {{FED.m1.prob}}，累计定价 {{FED.m1.cum_bp}}，较前一天变化 {{FED.m1.cum_chg_1d}}；到 6 月 9 日会议累计 {{FED.m4.cum_bp}}，较前一天变化 {{FED.m4.cum_chg_1d}}。",
+  "【本报判断】近端定价不变、远端小幅上移，今天收益率上行更多反映对明年加息次数的重估；这一方向若延续，对罗素 2000（本月累计 {{RUT.mtd_pct}}）的压制不会解除。"
+ ],
+ "fx": [
+  "【事实】按美股收盘时点，美元指数 {{DX_Y_NYB.chg_pct}}，本月累计 {{DX_Y_NYB.mtd_pct}}；欧元/美元 {{EURUSDX.chg_pct}}，美元/日元 {{JPYX.close}}（{{JPYX.chg_pct}}），美元/人民币 {{CNYX.close}}（{{CNYX.chg_pct}}）。【本报判断】美债收益率上行而美元小幅走弱，美元今天没有对美股形成压力；本月美元仍偏强，对跨国公司的下季指引不利。"
+ ],
+ "commodities": [
+  "【事实】WTI 原油 {{CLF.chg_pct}}，收于 {{CLF.close}} 美元/桶；布伦特 {{BZF.chg_pct}}，收于 {{BZF.close}} 美元/桶；铜 {{HGF.chg_pct}}，白银 {{SIF.chg_pct}}，天然气 {{NGF.chg_pct}}。WTI 1 月合约今天到期 [S8]，两种原油对应的交割月份不同，涨跌方向和价差不宜直接比较。",
+  "【本报判断】能源 ETF {{XLE.chg_pct}}，与 WTI 同向，60 日相关系数为 {{LINK.CLF.XLE.corr60}}，上周五的背离没有延续；铜价上涨而铜矿股 ETF（COPX）{{COPX.chg_pct}}，矿业股没有完全跟随。"
+ ],
+ "gold": [
+  "【事实】黄金结算价 {{GCF.chg_pct}}，按美股收盘时点为 {{GOLD.chg16_pct}}，黄金 ETF（GLD）{{GLD.chg_pct}}，金矿股 ETF（GDX）{{GDX.chg_pct}}。拆解看，美元贡献 {{GOLD.contrib_dxy}}，利率贡献 {{GOLD.contrib_tnx}}，美元和利率以外的因素 {{GOLD.resid}}。",
+  "【本报判断】今天金价下跌主要来自美元和利率以外的因素，未查到明确原因；金价在 50 日均线下方 {{GOLD.vs_ma50|abs}}，下行趋势没有改变。"
+ ],
+ "global": [
+  "【事实】欧股上涨：德国 DAX {{GDAXI.chg_pct}}、欧洲斯托克 50 {{STOXX50E.chg_pct}}、英国富时 100 {{FTSE.chg_pct}}。",
+  "【事实】亚洲市场本日数据未取到，表中仍是 12 月 18 日的收盘（见问题记录），本报不据此判断。"
+ ],
+ "crypto": [
+  "【事实】按美股收盘时点，比特币 {{BTC_USD.chg_pct}}，收于 {{BTC_USD.close}} 美元，本月累计 {{BTC_USD.mtd_pct}}；以太坊 {{ETH_USD.chg_pct}}；现货比特币 ETF（IBIT）{{IBIT.chg_pct}}，Strategy {{MSTR.chg_pct}}，Coinbase {{COIN.chg_pct}}。",
+  "【本报判断】Coinbase 与比特币的 60 日相关系数为 {{LINK.BTC_USD.COIN.corr60}}，今天方向相反，属于异常；若比特币明天继续下跌，Coinbase 难以保住今天的涨幅。"
+ ],
+ "movers": {
+  "CHWY": {
+   "why": "媒体报道与 Guggenheim 重申正面评级有关 [S9]",
+   "view": "成交量为 20 日均量的 {{CHWY.vol_ratio}}，本月累计 {{CHWY.mtd_pct}}，属于财报后上涨的延续，成交量没有明显放大"
+  },
+  "KLAC": {
+   "why": "媒体称与参议院通过对华芯片出口管制法案有关 [S2]",
+   "view": "超额涨跌为 {{KLAC.abn_pp}}，是三只设备股中跌幅最大的；众议院已通过法案 [S4]，周二若继续跑输半导体 ETF，说明政策风险尚未充分定价"
+  },
+  "COIN": {
+   "why": "未查到公司公告；媒体提到 CEO 阿姆斯特朗近期关于比特币、稳定币和 AI 的表态 [S10]",
+   "view": "与比特币（{{BTC_USD.chg_pct}}）方向相反，成交量只有 20 日均量的 {{COIN.vol_ratio}}，缩量上涨的持续性存疑"
+  },
+  "AMAT": {
+   "why": "媒体称众议院表决对华芯片法案前，芯片设备股普遍承压 [S3]",
+   "view": "超额涨跌为 {{AMAT.abn_pp}}，成交量为 20 日均量的 {{AMAT.vol_ratio}}，板块性下跌，未见恐慌性放量"
+  },
+  "BA": {
+   "why": "媒体称与 UPS 计划增加 20 架波音货机有关 [S11]",
+   "view": "超额涨跌为 {{BA.abn_pp}}，本月累计仍为 {{BA.mtd_pct}}，距 52 周高点 {{BA.off_high}}，属于低位反弹"
+  },
+  "LRCX": {
+   "why": "与科磊、应用材料同步下跌，媒体称与国会拟收紧对华芯片设备销售有关 [S12]",
+   "view": "超额涨跌为 {{LRCX.abn_pp}}，贝塔为 {{LRCX.beta}}，连续第二天下跌，本月累计 {{LRCX.mtd_pct}}"
+  },
+  "MSTR": {
+   "why": "随比特币下跌；媒体报道公司连续多周增持比特币 [S13]",
+   "view": "跌幅与比特币（{{BTC_USD.chg_pct}}）接近，没有出现通常的放大，本月累计 {{MSTR.mtd_pct}}"
+  }
+ },
+ "bull_bear": [
+  [
+   "芯片设备",
+   "总统是否签署尚无定论，设备股未见恐慌性放量",
+   "众议院已通过法案并送交总统 [S4]"
+  ],
+  [
+   "利率",
+   "近端加息定价较前一天变化 {{FED.m1.cum_chg_1d}}",
+   "10 年期收益率 {{TNX.close}}，远端加息定价较前一天变化 {{FED.m4.cum_chg_1d}}"
+  ],
+  [
+   "大型科技",
+   "谷歌 {{GOOGL.chg_pct}}、亚马逊 {{AMZN.chg_pct}}、微软 {{MSFT.chg_pct}}",
+   "谷歌上涨的原因媒体说法不一 [S14][S15]，本报暂不归因"
+  ]
+ ],
+ "pivot": "【本报判断】接下来两天看两件事：法案送交总统后设备股能否止跌，以及 12 月 23 日核心 PCE 能否低于前值 {{MACRO.core_pce_yoy}}；若 PCE 高于前值，10 年期收益率难以回到百分之五下方，四连涨将面临考验。",
+ "next_day": [
+  [
+   "12-22",
+   "美国 12 月消费者信心指数",
+   "媒体引述的共识约 101.5，前值 103.3 [S16]",
+   "明显低于共识会加重对消费的担忧"
+  ],
+  [
+   "12-22",
+   "Paychex 与 KB Home 财报",
+   "Paychex 盘前，KB Home 盘后 [S17]",
+   "就业服务需求与高房贷利率下的新房需求"
+  ],
+  [
+   "12-22",
+   "芯片出口管制法案",
+   "已送交总统 [S4]",
+   "设备股对众议院通过的首个完整交易日反应"
+  ],
+  [
+   "12-23",
+   "PCE 物价与 GDP",
+   "道琼斯调查预计整体 PCE 同比 3.7% [S7]",
+   "核心 PCE 前值为 {{MACRO.core_pce_yoy}}"
+  ]
+ ],
+ "watchlist": "【事实】观察池建池以来等权 {{WL.pool_ret}}，同期标普 500 {{WL.spx_ret}}，超额 {{WL.excess}}。已检验判断 {{WL.thesis_checked}} 条，成立 {{WL.thesis_hit}} 条；ServiceNow“一周内跑赢软件 ETF”的判断今天到期，不成立。【本报判断】不成立的原因是软件板块的反弹由网络安全和个别龙头带动，ServiceNow 没有跟上（本月累计 {{NOW.mtd_pct}}），转为复盘；新增“芯片出口管制”主题并加入科磊，检验法案影响能否持续一个月。",
+ "watchlist_actions": [
+  {
+   "symbol": "NOW",
+   "action": "复盘",
+   "note": "一周内跑赢软件 ETF 的判断到期不成立；软件板块反弹时没有跟上，复盘对板块反弹广度的假设。"
+  },
+  {
+   "symbol": "KLAC",
+   "action": "加入",
+   "theme": "芯片出口管制",
+   "note": "对华芯片出口管制法案获国会通过，设备股下跌；判断：一个月内跑输半导体 ETF。"
+  },
+  {
+   "symbol": "MU",
+   "action": "保留",
+   "note": "财报后连续第二天下跌，但半导体 ETF 同步下跌，尚不能说明分化只限于存储。"
+  },
+  {
+   "symbol": "COIN",
+   "action": "保留",
+   "note": "与比特币反向上涨，观察背离能否持续。"
+  }
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "Yahoo Finance：Dow, S&P 500, Nasdaq rise for 4th straight day",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-edge-higher-in-kick-off-to-shortened-christmas-trading-week-174326565.html",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Stock market today: Dow, S&P 500, Nasdaq rise for 4th straight day to kick off shortened Christmas week"
+  },
+  {
+   "id": "S2",
+   "title": "Yahoo Finance：KLA Sinks 6% as Senate Passes China Chip Export Bill",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/kla-sinks-6-senate-passes-165044367.html",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "KLA Sinks 6% as Senate Passes China Chip Export Bill: Schumer Calls It “A Giant Stop Sign”"
+  },
+  {
+   "id": "S3",
+   "title": "Yahoo Finance：Chip-equipment stocks slide as House readies vote",
+   "url": "https://finance.yahoo.com/technology/articles/chip-equipment-stocks-slide-house-153554075.html",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Chip-equipment stocks slide as House readies vote on Senate’s China chip bill"
+  },
+  {
+   "id": "S4",
+   "title": "NBC News：House passes AI chip export restrictions, sending bill to Trump’s desk",
+   "url": "https://www.nbcnews.com/business/economy/house-passes-ai-chip-export-limits-trump-nvidia-rcna615847",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "House passes AI chip export restrictions, sending bill to Trump’s desk"
+  },
+  {
+   "id": "S5",
+   "title": "Yahoo Finance：Anthropic shares fall on Nasdaq-100 debut",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/anthropic-shares-fall-nasdaq-100-133700599.html",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Anthropic shares fall on Nasdaq-100 debut as $19 billion buying boost fades"
+  },
+  {
+   "id": "S6",
+   "title": "Moomoo：Consumer Staples Select Sector SPDR Fund To Go Ex-Dividend",
+   "url": "https://www.moomoo.com/news/post/1008091530/consumer-staples-select-sector-spdr-fund-to-go-ex-dividend",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Consumer Staples Select Sector SPDR Fund To Go Ex-Dividend On December 21st, 2026 With 0.89124 USD Dividend Per Share"
+  },
+  {
+   "id": "S7",
+   "title": "CNBC：10-year Treasury yield retakes 5%",
+   "url": "https://cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
+   "type": "媒体",
+   "quote_kind": "搜索摘要",
+   "quote": "10-year Treasury yield retakes 5%. Why it’s rising before the holidays ... Economists polled by Dow Jones are forecasting headline inflation to be unchanged from October, but 3.7% higher than the same time last year"
+  },
+  {
+   "id": "S8",
+   "title": "Invezz：Oil price today: Brent retreats below $90",
+   "url": "https://invezz.com/news/2026/12/21/oil-price-today-brent-tops-90-hormuz-strikes-jazan-attack/",
+   "type": "媒体",
+   "quote_kind": "搜索摘要",
+   "quote": "The January WTI contract expires Monday."
+  },
+  {
+   "id": "S9",
+   "title": "Finexus：Guggenheim Reiteration Sparks 6% Chewy Surge",
+   "url": "https://api.finexus.net/api/news/earnings/140059/html",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Guggenheim Reiteration Sparks 6% Chewy Surge as AI Initiatives and Membership Redesign Take Center Stage"
+  },
+  {
+   "id": "S10",
+   "title": "Kalkine：Coinbase Stock Trading Up 5% Today as Armstrong Doubles Down",
+   "url": "https://kalkine.com/news/financial/coinbase-nasdaqcoin-stock-trading-up-5-today-as-armstrong-doubles-down-on-bitcoin-stablecoins-and-ai",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Coinbase (NASDAQ:COIN) Stock Trading Up 5% Today as Armstrong Doubles Down on Bitcoin, Stablecoins and AI"
+  },
+  {
+   "id": "S11",
+   "title": "Kiplinger：Stocks Rise on Solid Fundamentals and Seasonal Hope",
+   "url": "https://kiplinger.com/investing/stocks/stocks-rise-on-solid-fundamentals-and-seasonal-hope-stock-market-today",
+   "type": "媒体",
+   "quote_kind": "搜索摘要",
+   "quote": "Boeing (BA) led the Dow with a gain of 3.1%, as UPS (UPS, +2.2%) announced a plan to add 20 of the aerospace outfit's freighter jets to its fleet."
+  },
+  {
+   "id": "S12",
+   "title": "Yahoo Finance：ASML and Lam Research Stock Fall as Congress Moves to Curb Chip-Equipment Sales",
+   "url": "https://finance.yahoo.com/technology/articles/asml-lam-research-stock-fall-130759836.html",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "ASML and Lam Research Stock Fall as Congress Moves to Curb Chip-Equipment Sales to China"
+  },
+  {
+   "id": "S13",
+   "title": "TipRanks：Strategy Buys 1,500 Bitcoin in Eighth Straight Weekly Purchase",
+   "url": "https://www.tipranks.com/news/strategy-buys-1500-bitcoin-in-eighth-straight-weekly-purchase-as-strc-buybacks-top-328m",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Strategy Buys 1,500 Bitcoin in Eighth Straight Weekly Purchase as STRC Buybacks Top $328M"
+  },
+  {
+   "id": "S14",
+   "title": "The Motley Fool：Google's Gemini Helium Lifts Alphabet",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-midday-dec-21-markets-edge-higher-google-s-gemini-helium-lifts-alphabet/",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Stock Market Midday, Dec. 21: Markets Edge Higher, Google's Gemini Helium Lifts Alphabet"
+  },
+  {
+   "id": "S15",
+   "title": "Chip Dispatch：Alphabet rises 3.7% without a catalyst（据网址标题）",
+   "url": "https://chipdispatch.com/articles/anthropic-joins-nasdaq-100-as-alphabet-rises-3-7-without-a-catalyst",
+   "type": "聚合站",
+   "quote_kind": "搜索摘要",
+   "quote": "One report has the stock up 3.7% to $292.85 at 8:44 a.m. ET, with Reuters citing no company catalyst."
+  },
+  {
+   "id": "S16",
+   "title": "aktiencheck：US Consumer Confidence",
+   "url": "https://aktiencheck.de/en/artikel/us-verbrauchervertrauen-conference-board-meldet-sich-am-dienstag-um-16-uhr-was",
+   "type": "聚合站",
+   "quote_kind": "搜索摘要",
+   "quote": "Consensus is around 101.5, against 103.3 in November, according to Newsbit via aktiencheck."
+  },
+  {
+   "id": "S17",
+   "title": "StockTitan：Earnings Calendar for the Week of December 21, 2026",
+   "url": "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-21-2026",
+   "type": "聚合站",
+   "quote_kind": "搜索摘要",
+   "quote": "Paychex reports before the open, with its call at 9:30 a.m. ET. KB Home reports after the close, with its call at 5:00 p.m. ET."
+  }
+ ]
+}
