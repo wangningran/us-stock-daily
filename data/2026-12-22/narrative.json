@@ -31,7 +31,7 @@
  ],
  "commodities": [
   "【事实】WTI 原油收于 {{CLF.close}} 美元/桶（{{CLF.chg_pct}}），铜 {{HGF.chg_pct}}，白银 {{SIF.chg_pct}}，天然气 {{NGF.chg_pct}}。【解读】媒体称布伦特 2 月合约结算价上涨 3.63% 至 93.90 美元/桶，与海湾和红海油轮遇袭有关 [S8]。",
-  "【事实】表中布伦特 {{BZF.chg_pct}} 是换月造成的：昨天取 2 月合约，今天取 3 月合约，低估了实际涨幅；WTI 同样存在换月，影响较小。【本报判断】能源 ETF {{XLE.chg_pct}}，与 WTI 同向，60 日相关系数为 {{LINK.CLF.XLE.corr60}}，联动正常；铜价上涨而铜矿股 ETF（COPX）{{COPX.chg_pct}}，连续第二天没有跟随。"
+  "【事实】表中布伦特 {{BZF.chg_pct}} 是换月造成的：昨天取 2 月合约，今天取 3 月合约，低估了实际涨幅；WTI 同样存在换月，影响较小；上方的布伦特与 WTI 价差因此失真，不宜使用。【本报判断】能源 ETF {{XLE.chg_pct}}，与 WTI 同向，60 日相关系数为 {{LINK.CLF.XLE.corr60}}，联动正常；铜价上涨而铜矿股 ETF（COPX）{{COPX.chg_pct}}，连续第二天没有跟随。"
  ],
  "gold": [
   "【事实】黄金结算价 {{GCF.chg_pct}}，按美股收盘时点为 {{GOLD.chg16_pct}}，金矿股 ETF（GDX）{{GDX.chg_pct}}。拆解看，美元贡献 {{GOLD.contrib_dxy}}，利率贡献 {{GOLD.contrib_tnx}}，其他因素 {{GOLD.resid}}。",
