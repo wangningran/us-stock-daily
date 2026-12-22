@@ -1,0 +1,294 @@
+{
+ "headline": "对华芯片出口管制法案送交总统，半导体 ETF 下跌 {{SMH.chg_pct|abs}}，标普 500 结束四连涨；12 月消费者信心大幅低于预期。",
+ "key_points": [
+  "<strong>芯片股拖累大盘</strong>。【事实】标普 500 {{GSPC.chg_pct}}，纳斯达克综指 {{IXIC.chg_pct}}，道琼斯 {{DJI.chg_pct}}，罗素 2000 {{RUT.chg_pct}}；半导体 ETF（SMH）{{SMH.chg_pct}}，信息技术 {{XLK.chg_pct}}。【解读】媒体把下跌与对华芯片出口限制法案有关 [S1][S2]。【本报判断】下跌集中在芯片链，信息技术和工业以外的板块均收涨；若明天半导体 ETF 继续下跌而其余板块转跌，才说明风险在扩散。",
+  "<strong>消费者信心大幅回落</strong>。【事实】世界大型企业联合会 12 月消费者信心指数由 102.4 降至 92.2 [S3]。【本报判断】可选消费（{{XLY.chg_pct}}）当天仍上涨，股市暂未按消费走弱定价；若 1 月读数继续下降，可选消费将跑输标普 500。",
+  "<strong>利率没有因弱数据回落</strong>。【事实】10 年期美债收益率 {{TNX.chg_bp}} 至 {{TNX.close}}，期货显示 1 月加息概率为 {{FED.m1.prob}}。【本报判断】市场更看重通胀；明天 PCE 若不低于预期，10 年期收益率将继续高于百分之五。"
+ ],
+ "indices": [
+  "【事实】标普 500 {{GSPC.chg_pct}}，收于 {{GSPC.close}}；纳斯达克 100 {{NDX.chg_pct}}，道琼斯 {{DJI.chg_pct}}，罗素 2000 {{RUT.chg_pct}}。个股池上涨 {{BREADTH.up}} 只、下跌 {{BREADTH.down}} 只。VIX 收于 {{VIX.close}}（{{VIX.chg_pct}}）。媒体称纳斯达克结束四连涨 [S1]。",
+  "【本报判断】标普 500 本月累计 {{GSPC.mtd_pct}}，昨天刚收复的本月跌幅再次失守；VIX 升幅有限，更接近板块性调整，而不是全面避险。若明天标普 500 收涨，这一判断成立。"
+ ],
+ "sectors": [
+  "【事实】能源（{{XLE.chg_pct}}）、通信服务（{{XLC.chg_pct}}）和必需消费（{{XLP.chg_pct}}）领涨，信息技术（{{XLK.chg_pct}}）最弱，工业 {{XLI.chg_pct}}。",
+  "【事实】半导体 ETF {{SMH.chg_pct}}，软件 ETF（IGV）{{IGV.chg_pct}}，两者相差 {{SPREAD.SMH_IGV|abs}}；英伟达 {{NVDA.chg_pct}}，应用材料 {{AMAT.chg_pct}}，博通 {{AVGO.chg_pct}}，台积电 {{TSM.chg_pct}}。",
+  "【本报判断】昨天的下跌限于设备股，今天扩散到设计公司、代工和芯片设计软件；软件 ETF 的跌幅与 Cadence 和 Synopsys 有关，Adobe（{{ADBE.chg_pct}}）和 ServiceNow（{{NOW.chg_pct}}）仍上涨。法案签署前，半导体 ETF 本周预计跑输标普 500。"
+ ],
+ "macro": [
+  "【事实】10 年期美债收益率 {{TNX.chg_bp}} 至 {{TNX.close}}，5 年期 {{FVX.chg_bp}}，30 年期 {{TYX.chg_bp}} 至 {{TYX.close}}，3 个月期 {{IRX.chg_bp}}；10 年期与 3 个月期利差为 {{CURVE.10Y_3M}}。",
+  "【解读】媒体称法案已送交特朗普 [S4]，中国威胁采取反制措施 [S5]。截至发稿未查到总统签署或否决的消息。【本报判断】签署与反制是芯片股下一个风险点；若签署后一周内中国公布具体反制清单，设备股将继续跑输半导体 ETF。"
+ ],
+ "macro_data": [
+  "【事实】12 月消费者信心指数为 92.2，11 月为 102.4 [S3]；低于路透调查预期的 102.0 [S6]。预期值各家口径不一，另有来源称低于预期 9.4 点 [S7]。",
+  "【本报判断】降幅较大，但单月调查数据波动大，尚不足以改变 1 月加息定价（{{FED.m1.cum_chg_1d}}）；更重要的检验是明天的个人支出数据。"
+ ],
+ "fed": [
+  "【事实】联邦基金目标区间为 {{FED.target_lo}}–{{FED.target_hi}}。期货显示 1 月 27 日会议加息概率为 {{FED.m1.prob}}，累计定价 {{FED.m1.cum_bp}}，较前一天变化 {{FED.m1.cum_chg_1d}}；到 6 月 9 日会议累计 {{FED.m4.cum_bp}}，较前一天变化 {{FED.m4.cum_chg_1d}}。",
+  "【本报判断】加息定价基本未变，今天成长股下跌主要来自芯片政策，而不是利率；小盘股本月累计 {{RUT.mtd_pct}}，在加息定价回落之前预计继续跑输标普 500。"
+ ],
+ "fx": [
+  "【事实】按美股收盘时点，美元指数 {{DX_Y_NYB.chg_pct}}，本月累计 {{DX_Y_NYB.mtd_pct}}；欧元/美元 {{EURUSDX.chg_pct}}，美元/日元 {{JPYX.close}}（{{JPYX.chg_pct}}），美元/人民币 {{CNYX.close}}（{{CNYX.chg_pct}}）。【本报判断】中国威胁反制后人民币几乎没有波动，外汇市场暂未计入贸易摩擦升级；美元对今天的美股影响很小。"
+ ],
+ "commodities": [
+  "【事实】WTI 原油收于 {{CLF.close}} 美元/桶（{{CLF.chg_pct}}），铜 {{HGF.chg_pct}}，白银 {{SIF.chg_pct}}，天然气 {{NGF.chg_pct}}。【解读】媒体称布伦特 2 月合约结算价上涨 3.63% 至 93.90 美元/桶，与海湾和红海油轮遇袭有关 [S8]。",
+  "【事实】表中布伦特 {{BZF.chg_pct}} 是换月造成的：昨天取 2 月合约，今天取 3 月合约，低估了实际涨幅；WTI 同样存在换月，影响较小。【本报判断】能源 ETF {{XLE.chg_pct}}，与 WTI 同向，60 日相关系数为 {{LINK.CLF.XLE.corr60}}，联动正常；铜价上涨而铜矿股 ETF（COPX）{{COPX.chg_pct}}，连续第二天没有跟随。"
+ ],
+ "gold": [
+  "【事实】黄金结算价 {{GCF.chg_pct}}，按美股收盘时点为 {{GOLD.chg16_pct}}，金矿股 ETF（GDX）{{GDX.chg_pct}}。拆解看，美元贡献 {{GOLD.contrib_dxy}}，利率贡献 {{GOLD.contrib_tnx}}，其他因素 {{GOLD.resid}}。",
+  "【解读】媒体把下跌与美联储进一步加息的前景有关 [S9]。【本报判断】当天美元和利率几乎未动，不足以解释跌幅，其他因素未查到明确原因；金价在 50 日均线下方 {{GOLD.vs_ma50|abs}}，下行趋势未变。"
+ ],
+ "global": [
+  "【事实】欧股上涨：德国 DAX {{GDAXI.chg_pct}}、英国富时 100 {{FTSE.chg_pct}}、欧洲斯托克 50 {{STOXX50E.chg_pct}}。",
+  "【事实】亚洲市场 12 月 22 日数据未取到，表中是 12 月 21 日的收盘，早于众议院表决，本报不据此判断法案影响。"
+ ],
+ "crypto": [
+  "【事实】按美股收盘时点，比特币 {{BTC_USD.chg_pct}}，收于 {{BTC_USD.close}} 美元，本月累计 {{BTC_USD.mtd_pct}}；以太坊 {{ETH_USD.chg_pct}}；现货比特币 ETF（IBIT）{{IBIT.chg_pct}}，Strategy {{MSTR.chg_pct}}，Coinbase {{COIN.chg_pct}}。",
+  "【解读】一家聚合站把上涨与 Anthropic 发布的量子计算说明联系起来 [S10]，未找到第二家来源印证，本报暂不归因。【本报判断】Coinbase 与比特币的 60 日相关系数为 {{LINK.BTC_USD.COIN.corr60}}，今天几乎没有跟涨，属于异常；若比特币明天守住涨幅，Coinbase 应出现补涨。"
+ ],
+ "movers": {
+  "CDNS": {
+   "why": "媒体称与芯片出口管制法案冲击芯片设计软件有关 [S11]，未查到公司公告",
+   "view": "成交量为 20 日均量的 {{CDNS.vol_ratio}}，超额涨跌为 {{CDNS.abn_pp}}，跌幅远大于半导体 ETF；若一个月内不能跑赢软件 ETF，说明市场认为影响不只是情绪"
+  },
+  "SNPS": {
+   "why": "媒体称随芯片股因对华出口限制下跌 [S12]，未查到公司公告",
+   "view": "与 Cadence 同步下跌，成交量为 20 日均量的 {{SNPS.vol_ratio}}，属于行业性重估；本月累计 {{SNPS.mtd_pct}}，此前涨幅已全部回吐"
+  },
+  "MSTR": {
+   "why": "媒体称随比特币上涨 [S13]",
+   "view": "涨幅与比特币（{{BTC_USD.chg_pct}}）接近，没有出现通常的放大，成交量为 20 日均量的 {{MSTR.vol_ratio}}，本月累计仍为 {{MSTR.mtd_pct}}"
+  },
+  "KLAC": {
+   "why": "媒体称芯片设备股因法案等待总统签署而大跌 [S14]",
+   "view": "连续第二天跑输半导体 ETF（{{SMH.chg_pct}}），符合昨天“政策风险尚未充分定价”的判断；成交量为 20 日均量的 {{KLAC.vol_ratio}}，未见恐慌性放量"
+  },
+  "AMD": {
+   "why": "媒体称芯片股因出口法案临近总统签署而下跌，AMD 与泛林跌幅居前 [S15]",
+   "view": "跌幅大于英伟达（{{NVDA.chg_pct}}），本月累计仍为 {{AMD.mtd_pct}}，前期涨幅较大使回吐更明显"
+  },
+  "LRCX": {
+   "why": "与科磊、应用材料同步下跌，媒体称与出口法案有关 [S15]",
+   "view": "本周累计 {{LRCX.wtd_pct}}，连续第三天下跌，成交量为 20 日均量的 {{LRCX.vol_ratio}}；法案签署与否是下一个方向信号"
+  }
+ },
+ "earnings": {
+  "text": [
+   "【事实】KB HOME 盘后公布第四财季业绩：收入 15.4 亿美元，摊薄每股收益 1.07 美元，净订单 1,827 套，下降 24% [S16]。【本报判断】高房贷利率仍在压制新房需求；10 年期收益率高于百分之五期间，住宅建筑商订单难以恢复增长。",
+   "【事实】Paychex 盘前公布第二财季业绩，收入增长 4% 至 16.3 亿美元，每股收益 1.13 美元 [S17]。【本报判断】就业服务需求平稳，没有印证消费者信心的大幅恶化。"
+  ]
+ },
+ "bull_bear": [
+  [
+   "芯片",
+   "设备股未见恐慌性放量，总统是否签署尚无定论",
+   "下跌从设备扩散到设计软件，中国威胁反制 [S5]"
+  ],
+  [
+   "消费",
+   "可选消费 {{XLY.chg_pct}}，亚马逊 {{AMZN.chg_pct}}",
+   "消费者信心降至 92.2 [S3]"
+  ],
+  [
+   "能源与通胀",
+   "能源 ETF {{XLE.chg_pct}}",
+   "WTI {{CLF.chg_pct}}，油价上涨会推高后续通胀读数"
+  ]
+ ],
+ "pivot": "【本报判断】接下来看两件事：总统是否签署法案，以及 12 月 23 日核心 PCE 能否低于前值 {{MACRO.core_pce_yoy}}；若法案签署且 PCE 不低于前值，标普 500 本周涨幅（{{GSPC.wtd_pct}}）将难以保住。",
+ "next_day": [
+  [
+   "12-23",
+   "PCE 物价与个人收支",
+   "道琼斯调查预计整体 PCE 同比 3.7% [S18]",
+   "核心 PCE 前值为 {{MACRO.core_pce_yoy}}"
+  ],
+  [
+   "12-23",
+   "第三季度 GDP",
+   "美东 08:30 与 PCE 同时公布",
+   "若上修，加息定价可能走高"
+  ],
+  [
+   "12-23",
+   "芯片出口管制法案",
+   "等待总统决定 [S4]",
+   "签署时点与中国反制内容"
+  ],
+  [
+   "12-24",
+   "美股提前收盘",
+   "节前交易时段缩短",
+   "成交清淡，个股波动可能放大"
+  ]
+ ],
+ "watchlist": "【事实】观察池建池以来等权 {{WL.pool_ret}}，同期标普 500 {{WL.spx_ret}}，超额 {{WL.excess}}。【本报判断】科磊一个月内跑输半导体 ETF 的判断目前方向正确，但只过了一天；油价连续反弹，“油价回落”主题的前提动摇，埃克森美孚转为复盘；“芯片出口管制”主题加入 Cadence，检验设计软件的跌幅是否过度。",
+ "watchlist_actions": [
+  {
+   "symbol": "CDNS",
+   "action": "加入",
+   "theme": "芯片出口管制",
+   "note": "出口管制法案送交总统后大跌，跌幅远大于半导体 ETF；判断：一个月内跑赢软件 ETF。"
+  },
+  {
+   "symbol": "KLAC",
+   "action": "保留",
+   "note": "连续第二天跑输半导体 ETF，等待总统是否签署。"
+  },
+  {
+   "symbol": "XOM",
+   "action": "复盘",
+   "note": "油轮遇袭带动油价反弹，“油价回落”主题的前提动摇。"
+  },
+  {
+   "symbol": "COIN",
+   "action": "保留",
+   "note": "比特币大涨而股价几乎未动，与昨天的背离方向相反，继续观察。"
+  }
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "CNBC：Nasdaq drops 1% to end four-day rally",
+   "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Nasdaq drops 1% to end four-day rally as chips sell off on export restrictions measure"
+  },
+  {
+   "id": "S2",
+   "title": "Quartz：Nasdaq drops 1.1% as chip stocks fall on China export bill",
+   "url": "https://qz.com/nasdaq-chip-stocks-china-export-bill-122226",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Nasdaq drops 1.1% as chip stocks fall on China export bill"
+  },
+  {
+   "id": "S3",
+   "title": "Stock Analysis：Conference Board consumer confidence index falls",
+   "url": "https://stockanalysis.com/news/conference-board-consumer-confidence-december-2026/",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Conference Board consumer confidence index falls from 102.4 to 92.2 in December"
+  },
+  {
+   "id": "S4",
+   "title": "Nacionale：Congress sends an AI chip export bill to Trump",
+   "url": "https://www.nacionale.com/en/articles/why-is-nvidia-stock-down-today-december-22-chip-export-bill-trump-amd-lam",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Why is Nvidia stock down today? Chipmakers fall as Congress sends an AI chip export bill to Trump"
+  },
+  {
+   "id": "S5",
+   "title": "Quartz：China threatens countermeasures",
+   "url": "https://qz.com/china-countermeasures-ai-chip-export-bill-congress-122226",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "China threatens countermeasures after Congress passes AI chip export bill"
+  },
+  {
+   "id": "S6",
+   "title": "The Spokesman-Review：US consumer confidence falls in December",
+   "url": "https://www.spokesman.com/stories/2026/dec/22/us-consumer-confidence-falls-in-december-as-midter/",
+   "type": "媒体",
+   "quote_kind": "搜索摘要",
+   "quote": "The reading came in below the 102.0 that economists polled by Reuters had forecast."
+  },
+  {
+   "id": "S7",
+   "title": "Verified Investing：Consumer Confidence December 2026",
+   "url": "https://verifiedinvesting.com/blogs/us-economic-metrics/cb-consumer-confidence-december-2026",
+   "type": "聚合站",
+   "quote_kind": "搜索摘要",
+   "quote": "Consumer Confidence December 2026: Index Drops to 92.2, Misses by 9.4 Points"
+  },
+  {
+   "id": "S8",
+   "title": "GlobalEye24：Oil jumps as Brent settles at $93.90",
+   "url": "https://globaleye24.com/news/oil-jumps-as-brent-settles-at-93-90-6566",
+   "type": "聚合站",
+   "quote_kind": "搜索摘要",
+   "quote": "Oil jumps as Brent settles at $93.90 ... Brent settled 3.63% higher at $93.90 and US crude 3.27% higher at $84.34 as Gulf and Red Sea tanker attacks continue"
+  },
+  {
+   "id": "S9",
+   "title": "Investing.com（Kedia Advisory）：Gold Falls",
+   "url": "https://in.investing.com/news/commodities-news/gold-falls-as-further-fed-rate-hike-prospects-cloud-outlook-ahead-of-us-pce-data-5769113",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Gold Falls As Further Fed Rate Hike Prospects Cloud Outlook Ahead Of US PCE Data By Kedia Advisory"
+  },
+  {
+   "id": "S10",
+   "title": "Around Prague：BTC Tops $47,000 as Anthropic Posts Quantum Notes",
+   "url": "https://aroundprague.cz/en/news/us/why-is-bitcoin-up-today-btc-tops-47-000-as-anthropic-posts-quantum-notes",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Why Is Bitcoin Up Today? BTC Tops $47,000 as Anthropic Posts Quantum Notes"
+  },
+  {
+   "id": "S11",
+   "title": "Kalkine：Cadence Stock Falls as Chip Export-Control Bill Hits Chip Design Software",
+   "url": "https://kalkine.com/news/technology/cadence-design-systems-nasdaqcdns-stock-falls-12-today-as-chip-export-control-bill-hits-chip-design-software",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Cadence Design Systems (NASDAQ:CDNS) Stock Falls 12% Today as Chip Export-Control Bill Hits Chip Design Software"
+  },
+  {
+   "id": "S12",
+   "title": "Unusual Whales：Synopsys stock falls as chip shares sink",
+   "url": "https://unusualwhales.com/news/synopsys-stock-falls-chip-export-curbs-2026-12-22",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Synopsys stock falls 7.9% as chip shares sink on China export curbs"
+  },
+  {
+   "id": "S13",
+   "title": "Longbridge（Benzinga）：Strategy Stock Rises With Bitcoin",
+   "url": "https://longbridge.com/en/news/309507696",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Strategy Stock Rises With Bitcoin: What to Know"
+  },
+  {
+   "id": "S14",
+   "title": "Chip Dispatch：Chip Stocks Plunge",
+   "url": "https://chipdispatch.com/articles/chip-tools-stocks-plunge-as-match-act-heads-to-trump-s-desk",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Chip Stocks Plunge as MATCH Act Await Trump’s Signature — Chip Dispatch"
+  },
+  {
+   "id": "S15",
+   "title": "MLQ：Chip stocks sink as export bill nears Trump",
+   "url": "https://mlq.ai/news/chip-stocks-sink-56-as-export-bill-nears-trump-amd-and-lam-drop-7/",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Chip stocks sink 5.6% as export bill nears Trump; AMD and Lam drop 7%"
+  },
+  {
+   "id": "S16",
+   "title": "KB Home 8-K 附件 EX-99.1：2026 财年第四季度业绩",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000795266/000079526626000085/exh991kbh-earningsrelease1.htm",
+   "type": "一手官方",
+   "quote_kind": "搜索摘要",
+   "quote": "KB HOME - Form 8-K - FY2026 ... Revenues of $1.54 billion and diluted earnings per share of $1.07 for the quarter ended November 30, 2026 ... Net orders were 1,827, a decline of 24%"
+  },
+  {
+   "id": "S17",
+   "title": "Fazen Markets：Paychex Q2 Fiscal 2027",
+   "url": "https://fazen.markets/en/paychex-q2-fiscal-2027-results-revenue-eps-guidance-peo",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Paychex Q2 Fiscal 2027: Revenue Up 4% to $1.63B, EPS $1.13"
+  },
+  {
+   "id": "S18",
+   "title": "CNBC：10-year Treasury yield retakes 5%",
+   "url": "https://cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
+   "type": "媒体",
+   "quote_kind": "搜索摘要",
+   "quote": "Economists polled by Dow Jones are forecasting headline inflation to be unchanged from October, but 3.7% higher than the same time last year"
+  }
+ ]
+}

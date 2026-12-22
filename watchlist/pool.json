@@ -192,7 +192,7 @@
    "themes": [
     "油价回落"
    ],
-   "status": "观察",
+   "status": "复盘中",
    "added": "2026-12-11",
    "reason": "12-11 WTI 单日跌 5.75%，埃克森美孚随之下跌 5.26%。",
    "catalysts": [
@@ -359,7 +359,39 @@
     }
    },
    "next_earnings": "2027-01-28"
+  },
+  {
+   "symbol": "CDNS",
+   "name": "Cadence",
+   "industry": "芯片设计软件",
+   "themes": [
+    "芯片出口管制"
+   ],
+   "status": "观察",
+   "added": "2026-12-22",
+   "reason": "12-22 对华芯片出口管制法案送交总统，Cadence 下跌 13.86%，为当日个股池跌幅最大；媒体称与法案有关，未查到公司公告。",
+   "catalysts": [
+    "总统是否签署法案",
+    "2 月财报及中国区收入"
+   ],
+   "risks": [
+    "限制范围扩大到芯片设计软件",
+    "中国采取反制措施"
+   ],
+   "thesis": {
+    "text": "跌幅过度：一个月内 Cadence 跑赢软件 ETF。",
+    "made": "2026-12-22",
+    "check_by": "2027-01-22",
+    "check": {
+     "type": "relative",
+     "symbol": "CDNS",
+     "bench": "IGV",
+     "start": "2026-12-22",
+     "expect": "outperform"
+    }
+   },
+   "next_earnings": null
   }
  ],
- "updated": "2026-12-21"
+ "updated": "2026-12-22"
 }
