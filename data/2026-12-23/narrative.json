@@ -1,0 +1,253 @@
+{
+ "headline": "特朗普对签署芯片出口法案态度保留，英伟达反弹 {{NVDA.chg_pct|abs}}，标普 500 上涨 {{GSPC.chg_pct|abs}}，收复昨天跌幅；核心 PCE 同比升至 {{MACRO.core_pce_yoy}}，加息定价未回落。",
+ "key_points": [
+  "<strong>英伟达带动反弹</strong>。【事实】标普 500 {{GSPC.chg_pct}}，纳斯达克综指 {{IXIC.chg_pct}}，道琼斯 {{DJI.chg_pct}}；半导体 ETF（SMH）{{SMH.chg_pct}}，前一交易日为 {{SMH.prev_chg_pct}}。【解读】媒体把芯片股反弹与特朗普质疑出口法案联系起来 [S1]。【本报判断】半导体 ETF 只收复了昨天跌幅的一部分，本周累计仍为 {{SMH.wtd_pct}}；在总统作出决定之前，预计难以收复本周跌幅。",
+  "<strong>核心通胀回升</strong>。【事实】11 月核心 PCE 物价同比 {{MACRO.core_pce_yoy}}，前值 {{MACRO.core_pce_yoy_prev}}。【本报判断】昨天提出的条件“PCE 不低于预期，10 年期收益率继续高于百分之五”今天成立（收于 {{TNX.close}}）；若 1 月公布的 12 月 CPI 不回落，1 月加息概率将维持在八成以上。",
+  "<strong>油价回吐昨天涨幅</strong>。【事实】WTI 原油 {{CLF.chg_pct}}，前一交易日为 {{CLF.prev_chg_pct}}。【解读】媒体称与特朗普表示没有新的对伊朗打击计划有关 [S2]。【本报判断】能源 ETF 仍收涨（{{XLE.chg_pct}}），没有跟随油价；若油价继续回落，能源股下周将补跌。"
+ ],
+ "indices": [
+  "【事实】标普 500 {{GSPC.chg_pct}}，收于 {{GSPC.close}}；纳斯达克 100 {{NDX.chg_pct}}，道琼斯 {{DJI.chg_pct}}，收于 {{DJI.close}}，罗素 2000 {{RUT.chg_pct}}。个股池上涨 {{BREADTH.up}} 只、下跌 {{BREADTH.down}} 只。VIX 收于 {{VIX.close}}（{{VIX.chg_pct}}）。",
+  "【本报判断】昨天“更接近板块性调整，而不是全面避险”的判断成立：标普 500 收涨，VIX 回落。标普 500 本月累计转为 {{GSPC.mtd_pct}}；罗素 2000 本月累计仍为 {{RUT.mtd_pct}}，小盘股没有参与同等幅度的修复。节前成交清淡，反弹力度需要下周成交恢复后再确认。"
+ ],
+ "sectors": [
+  "【事实】十一个板块 ETF 见表，均收涨。工业（{{XLI.chg_pct}}）和信息技术（{{XLK.chg_pct}}）领涨，能源（{{XLE.chg_pct}}）和可选消费（{{XLY.chg_pct}}）涨幅最小。",
+  "【事实】半导体 ETF {{SMH.chg_pct}}，软件 ETF（IGV）{{IGV.chg_pct}}。英伟达 {{NVDA.chg_pct}}，博通 {{AVGO.chg_pct}}，AMD {{AMD.chg_pct}}；设备股反弹较弱，应用材料 {{AMAT.chg_pct}}，泛林 {{LRCX.chg_pct}}，科磊 {{KLAC.chg_pct}}。",
+  "【本报判断】芯片内部出现分化：设计公司反弹，设备股和芯片设计软件只收复了小部分跌幅（Cadence {{CDNS.chg_pct}}，Synopsys {{SNPS.chg_pct}}）。这说明市场仍在为法案落地定价；若总统否决，设备股和设计软件的反弹幅度应大于英伟达。"
+ ],
+ "macro": [
+  "【事实】10 年期美债收益率 {{TNX.chg_bp}} 至 {{TNX.close}}，5 年期 {{FVX.chg_bp}}，30 年期 {{TYX.chg_bp}} 至 {{TYX.close}}；10 年期与 3 个月期利差为 {{CURVE.10Y_3M}}。",
+  "【解读】媒体称特朗普没有承诺签署出口管制法案 [S3]，并称该法案可能引发贸易战 [S4]。截至发稿，未查到签署或否决的消息。【本报判断】悬而未决的状态对芯片股仍是压制；总统作出决定当天，半导体 ETF 的涨跌幅预计大于今天，方向取决于签署与否。"
+ ],
+ "macro_data": [
+  "【事实】11 月整体 PCE 物价同比由 3.9% 降至 3.8%，核心 PCE 同比升至 3.4%，为 2023 年以来最高 [S5]。道琼斯调查此前预计整体 PCE 同比为 3.7% [S6]。第三季度 GDP 增速维持在 4.3% [S7]。",
+  "【事实】首次申领失业金人数为 18.1 万，与前一周持平 [S8]。该读数低于市场预期 [S14]。",
+  "【本报判断】整体通胀高于预期，而裁员维持低位，两项数据都不支持美联储暂停加息；弱于预期的消费者信心暂未在就业数据中得到印证。"
+ ],
+ "fed": [
+  "【事实】联邦基金目标区间为 {{FED.target_lo}}–{{FED.target_hi}}。期货显示 1 月 27 日会议加息概率为 {{FED.m1.prob}}，累计定价 {{FED.m1.cum_bp}}，较前一天变化 {{FED.m1.cum_chg_1d}}；到 6 月 9 日会议累计 {{FED.m4.cum_bp}}，较前一天变化 {{FED.m4.cum_chg_1d}}。",
+  "【本报判断】核心 PCE 上行没有明显推高加息定价，说明市场此前已基本计入；成长股今天上涨来自芯片政策预期变化，而不是利率。若 1 月加息概率升破九成，小盘股相对标普 500 的弱势预计扩大。"
+ ],
+ "fx": [
+  "【事实】按美股收盘时点，美元指数 {{DX_Y_NYB.chg_pct}}，本月累计 {{DX_Y_NYB.mtd_pct}}；欧元/美元 {{EURUSDX.chg_pct}}，美元/日元 {{JPYX.close}}（{{JPYX.chg_pct}}），美元/人民币 {{CNYX.close}}（{{CNYX.chg_pct}}）。【本报判断】美元小幅走强与通胀数据方向一致，但幅度不足以影响美股；人民币几乎没有波动，外汇市场仍未计入贸易摩擦升级。"
+ ],
+ "commodities": [
+  "【事实】同一合约口径下，WTI 原油收于 {{CLF.close}} 美元/桶（{{CLF.chg_pct}}），布伦特 3 月合约 {{BZF.close}} 美元/桶（{{BZF.chg_pct}}），铜 {{HGF.chg_pct}}，白银 {{SIF.chg_pct}}，天然气 {{NGF.chg_pct}}。【解读】媒体报道的布伦特结算价为 90.65 美元/桶，下跌 3.25 美元 [S9]，对应的是 2 月合约。",
+  "【本报判断】WTI 与能源 ETF 的 60 日相关系数为 {{LINK.CLF.XLE.corr60}}，今天油价大跌而能源 ETF {{XLE.chg_pct}}，属于异常；若明天油价不反弹而能源股转跌，背离即告结束。铜矿股 ETF（COPX）{{COPX.chg_pct}}，与铜价同向，前两天的背离已消失。"
+ ],
+ "gold": [
+  "【事实】黄金结算价 {{GCF.chg_pct}}，按美股收盘时点为 {{GOLD.chg16_pct}}，金矿股 ETF（GDX）{{GDX.chg_pct}}。拆解看，美元贡献 {{GOLD.contrib_dxy}}，利率贡献 {{GOLD.contrib_tnx}}，其他因素 {{GOLD.resid}}。",
+  "【本报判断】美元和利率对金价都是拖累，上涨来自其他因素，未查到明确原因；金价仍在 50 日均线下方 {{GOLD.vs_ma50|abs}}，本周累计 {{GCF.wtd_pct}}，更接近下跌途中的反弹。"
+ ],
+ "global": [
+  "【事实】欧股上涨：德国 DAX {{GDAXI.chg_pct}}、英国富时 100 {{FTSE.chg_pct}}、欧洲斯托克 50 {{STOXX50E.chg_pct}}。",
+  "【解读】媒体称 12 月 23 日亚洲市场涨跌不一：日本和上海股市下跌，香港和韩国股市上涨 [S10]。【事实】本报数据源未取到亚洲市场最近两个交易日的行情，表中是 12 月 21 日的收盘。"
+ ],
+ "crypto": [
+  "【事实】按美股收盘时点，比特币 {{BTC_USD.chg_pct}}，收于 {{BTC_USD.close}} 美元，前一交易日为 {{BTC_USD.prev_chg_pct}}，本月累计 {{BTC_USD.mtd_pct}}；以太坊 {{ETH_USD.chg_pct}}；现货比特币 ETF（IBIT）{{IBIT.chg_pct}}，Coinbase {{COIN.chg_pct}}，Strategy {{MSTR.chg_pct}}。",
+  "【本报判断】昨天提出“比特币守住涨幅，Coinbase 应补涨”，今天两者都成立，但 Coinbase 补涨幅度有限；若比特币回吐昨天涨幅，Coinbase 本周累计涨幅（{{COIN.wtd_pct}}）预计同步收窄。"
+ ],
+ "movers": {
+  "NVDA": {
+   "why": "媒体称与特朗普对出口法案表示保留有关 [S1]，另有报道称 SpaceX 计划 2027 年采购 2,500 亿美元英伟达芯片 [S11]，两家公司均未确认",
+   "view": "涨幅与昨天的跌幅（{{NVDA.prev_chg_pct}}）接近，但成交量只有 20 日均量的 {{NVDA.vol_ratio}}，资金确认不足；若采购计划得到公司公告证实，英伟达应继续跑赢半导体 ETF"
+  },
+  "MU": {
+   "why": "未查到当天的公司层面消息",
+   "view": "半导体 ETF 上涨而美光收跌，超额涨跌为 {{MU.abn_pp}}，本周累计 {{MU.wtd_pct}}；财报后的弱势尚未结束，若下周仍跑输半导体 ETF，说明存储股已与芯片板块分化"
+  },
+  "ARM": {
+   "why": "未查到公司层面消息",
+   "view": "涨幅明显小于半导体 ETF（{{SMH.chg_pct}}），成交量为 20 日均量的 {{ARM.vol_ratio}}，更接近高贝塔股反弹乏力，而不是新的利空"
+  },
+  "MSTR": {
+   "why": "未查到当天的公司层面消息；媒体称比特币突破 4.9 万美元后回吐部分涨幅 [S12]",
+   "view": "昨天上涨 {{MSTR.prev_chg_pct|abs}} 后走平，与比特币（{{BTC_USD.chg_pct}}）的联动正常；入选只因涨幅落后于大盘，不构成新的信号"
+  }
+ },
+ "bull_bear": [
+  [
+   "芯片",
+   "总统对法案态度保留，英伟达 {{NVDA.chg_pct}}",
+   "设备股反弹不足，美光 {{MU.chg_pct}}"
+  ],
+  [
+   "通胀与利率",
+   "1 月加息定价仅变化 {{FED.m1.cum_chg_1d}}",
+   "核心 PCE 同比 {{MACRO.core_pce_yoy}}，10 年期收益率 {{TNX.close}}"
+  ],
+  [
+   "能源",
+   "能源 ETF {{XLE.chg_pct}}",
+   "WTI {{CLF.chg_pct}}，能源股存在补跌可能"
+  ]
+ ],
+ "pivot": "【本报判断】接下来最重要的是总统对出口管制法案的决定：若否决或要求修改，设备股将领涨半导体板块；若签署，半导体 ETF 将跌破昨天的收盘价。",
+ "next_day": [
+  [
+   "12-24",
+   "美股提前收盘",
+   "美东下午 1:00 收盘 [S13]",
+   "成交清淡，个股波动可能放大"
+  ],
+  [
+   "12-24",
+   "经济数据",
+   "首次申领失业金人数已提前至 12 月 23 日公布 [S8]",
+   "未查到其他重要数据安排"
+  ],
+  [
+   "12-24",
+   "芯片出口管制法案",
+   "总统未承诺签署 [S3]",
+   "签署、否决或要求修改"
+  ],
+  [
+   "12-25",
+   "圣诞节休市",
+   "12 月 28 日恢复交易",
+   "假期内的政策消息将在下周一集中反映"
+  ]
+ ],
+ "watchlist": "【事实】观察池建池以来等权 {{WL.pool_ret}}，同期标普 500 {{WL.spx_ret}}，超额 {{WL.excess}}；本周超额 {{WL.excess_wtd}}。【本报判断】Cadence 与科磊的两条判断都刚开始，前者相对软件 ETF 略占优，后者自 12 月 21 日以来仍跑输半导体 ETF，目前方向正确；今天没有到期判断，不作调入调出。",
+ "watchlist_actions": [
+  {
+   "symbol": "NVDA",
+   "action": "保留",
+   "note": "总统对出口法案态度保留，叠加 SpaceX 采购报道，股价反弹；采购计划未获公司确认。"
+  },
+  {
+   "symbol": "KLAC",
+   "action": "保留",
+   "note": "反弹弱于半导体 ETF，等待总统对法案的决定。"
+  },
+  {
+   "symbol": "CDNS",
+   "action": "保留",
+   "note": "大跌次日仅小幅反弹，略强于软件 ETF，判断 2027-01-22 检验。"
+  },
+  {
+   "symbol": "MU",
+   "action": "保留",
+   "note": "半导体 ETF 上涨而美光收跌，财报后弱势延续。"
+  },
+  {
+   "symbol": "COIN",
+   "action": "保留",
+   "note": "比特币守住涨幅，股价小幅补涨，昨天的判断成立。"
+  }
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "HK MoneyClub：Nvidia, Chip Stocks Poised to Rebound",
+   "url": "https://www.hkmoneyclub.com/en/2026/12/23/nvidia-chip-stocks-poised-to-rebound-in-todays-trading-as-trump-questions-chip-export-bill/",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Nvidia, Chip Stocks Poised to Rebound in Today's Trading as Trump Questions Chip Export Bill"
+  },
+  {
+   "id": "S2",
+   "title": "FXEmpire：WTI and Brent Fall After Trump Says No New Iran Attack Planned",
+   "url": "https://www.fxempire.com/forecasts/article/oil-news-wti-and-brent-fall-after-trump-says-no-new-iran-attack-planned-1654657",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Oil News: WTI and Brent Fall After Trump Says No New Iran Attack Planned"
+  },
+  {
+   "id": "S3",
+   "title": "Quartz：Trump won't commit to signing AI chip export controls bill",
+   "url": "https://qz.com/trump-ai-chip-export-bill-signing-122326",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Trump won't commit to signing AI chip export controls bill"
+  },
+  {
+   "id": "S4",
+   "title": "Yahoo Finance：Trump says chip export control bill could ignite a trade war",
+   "url": "https://finance.yahoo.com/markets/article/trump-signals-hesitation-over-signing-chip-export-control-bill-230811228.html",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Trump says chip export control bill could ignite a trade war"
+  },
+  {
+   "id": "S5",
+   "title": "Stock Analysis：US PCE inflation November",
+   "url": "https://stockanalysis.com/news/us-pce-inflation-november-2026/",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "US PCE inflation eases from 3.9% to 3.8% in November as core rate climbs to 3.4%, highest since 2023"
+  },
+  {
+   "id": "S6",
+   "title": "CNBC：10-year Treasury yield retakes 5%",
+   "url": "https://cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
+   "type": "媒体",
+   "quote_kind": "搜索摘要",
+   "quote": "Economists polled by Dow Jones are forecasting headline inflation to be unchanged from October, but 3.7% higher than the same time last year"
+  },
+  {
+   "id": "S7",
+   "title": "Babypips：U.S. Core PCE Nov. 2026; Q3 GDP Holds at 4.3%",
+   "url": "https://www.babypips.com/news/headline-us-core-pce-november-2026-yearly-rate-q3-gdp",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "U.S. Core PCE Nov. 2026: Rose to 3.4% Y/Y; Q3 GDP Holds at 4.3%"
+  },
+  {
+   "id": "S8",
+   "title": "Stock Analysis：US jobless claims hold at 181,000",
+   "url": "https://stockanalysis.com/news/jobless-claims-december-23-2026/",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "US jobless claims hold at 181,000 as four-week average falls to lowest since 1969"
+  },
+  {
+   "id": "S9",
+   "title": "House of Saud：Brent crude falls $3.25 to settle at $90.65",
+   "url": "https://houseofsaud.com/brent-crude-falls-90-65-us-commercial-stocks-december-23-2026/",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Brent crude falls $3.25 to settle at $90.65 a barrel"
+  },
+  {
+   "id": "S10",
+   "title": "Squawk News：Asian Markets Close",
+   "url": "https://squawknews.com/news/1144750-asian-markets-close-nikkei-1-3-hang-seng-1-6-shanghai-0-7-kospi-1-0",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Asian Markets Close: Nikkei -1.3%, Hang Seng +1.6%, Shanghai -0.7%, Kospi +1.0%"
+  },
+  {
+   "id": "S11",
+   "title": "Yahoo Finance：SpaceX reportedly plans $250 billion Nvidia chip purchase in 2027",
+   "url": "https://ca.finance.yahoo.com/news/spacex-reportedly-plans-250-billion-142000120.html",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "SpaceX reportedly plans $250 billion Nvidia chip purchase in 2027"
+  },
+  {
+   "id": "S12",
+   "title": "CryptoNews：Bitcoin Tops $49,000 Before Giving Up Part of Its Rally",
+   "url": "https://cryptonews.net/news/bitcoin/33937145",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Bitcoin Tops $49,000 Before Giving Up Part of Its Rally"
+  },
+  {
+   "id": "S13",
+   "title": "纽约证券交易所：Holidays & Trading Hours",
+   "url": "https://www.nyse.com/trade/hours-calendars",
+   "type": "一手官方",
+   "quote_kind": "搜索摘要",
+   "quote": "Each market will close early at 1:00 p.m. (1:15 p.m. for eligible options) on Thursday, December 24, 2026."
+  },
+  {
+   "id": "S14",
+   "title": "investingLive：US Initial jobless claims 181K vs 190K estimate",
+   "url": "https://investinglive.com/news/us-initial-jobless-claims-190k-vs-190k-estimate/",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "US Initial jobless claims 181K vs 190K estimate"
+  }
+ ]
+}

@@ -39,3 +39,8 @@
 {"date": "2026-12-22", "symbol": "KLAC", "action": "保留", "note": "连续第二天跑输半导体 ETF，等待总统是否签署。", "source": "data/2026-12-22 日报"}
 {"date": "2026-12-22", "symbol": "XOM", "action": "复盘", "note": "油轮遇袭带动油价反弹，“油价回落”主题的前提动摇。", "source": "data/2026-12-22 日报"}
 {"date": "2026-12-22", "symbol": "COIN", "action": "保留", "note": "比特币大涨而股价几乎未动，与昨天的背离方向相反，继续观察。", "source": "data/2026-12-22 日报"}
+{"date": "2026-12-23", "symbol": "NVDA", "action": "保留", "note": "总统对出口法案态度保留，叠加 SpaceX 采购报道，股价反弹；采购计划未获公司确认。", "source": "data/2026-12-23 日报"}
+{"date": "2026-12-23", "symbol": "KLAC", "action": "保留", "note": "反弹弱于半导体 ETF，等待总统对法案的决定。", "source": "data/2026-12-23 日报"}
+{"date": "2026-12-23", "symbol": "CDNS", "action": "保留", "note": "大跌次日仅小幅反弹，略强于软件 ETF，判断 2027-01-22 检验。", "source": "data/2026-12-23 日报"}
+{"date": "2026-12-23", "symbol": "MU", "action": "保留", "note": "半导体 ETF 上涨而美光收跌，财报后弱势延续。", "source": "data/2026-12-23 日报"}
+{"date": "2026-12-23", "symbol": "COIN", "action": "保留", "note": "比特币守住涨幅，股价小幅补涨，昨天的判断成立。", "source": "data/2026-12-23 日报"}

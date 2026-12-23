@@ -1,0 +1,281 @@
+{
+ "counts": {
+  "已核": 0,
+  "部分核到": 0,
+  "原文未找到": 0,
+  "无可核原文": 7
+ },
+ "items": [
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "11",
+    "3.9%",
+    "3.8%",
+    "3.4%"
+   ],
+   "where": ".macro_data[0]",
+   "sentence": "【事实】11 月整体 PCE 物价同比由 3.9% 降至 3.8%，核心 PCE 同比升至 3.4%，为 2023 年以来最高 [S5]。",
+   "companies": []
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "3.7%"
+   ],
+   "where": ".macro_data[0]",
+   "sentence": "道琼斯调查此前预计整体 PCE 同比为 3.7% [S6]。",
+   "companies": []
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "4.3%"
+   ],
+   "where": ".macro_data[0]",
+   "sentence": "第三季度 GDP 增速维持在 4.3% [S7]。",
+   "companies": []
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "18.1万"
+   ],
+   "where": ".macro_data[1]",
+   "sentence": "【事实】首次申领失业金人数为 18.1 万，与前一周持平 [S8]。",
+   "companies": []
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "90.65美元",
+    "3.25美元",
+    "2"
+   ],
+   "where": ".commodities[0]",
+   "sentence": "【解读】媒体报道的布伦特结算价为 90.65 美元/桶，下跌 3.25 美元 [S9]，对应的是 2 月合约。",
+   "companies": []
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "2,500亿美元"
+   ],
+   "where": ".movers.NVDA.why",
+   "sentence": "媒体称与特朗普对出口法案表示保留有关 [S1]，另有报道称 SpaceX 计划 2027 年采购 2,500 亿美元英伟达芯片 [S11]，两家公司均未确认",
+   "companies": [
+    "NVDA"
+   ]
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "4.9万"
+   ],
+   "where": ".movers.MSTR.why",
+   "sentence": "未查到当天的公司层面消息；媒体称比特币突破 4.9 万美元后回吐部分涨幅 [S12]",
+   "companies": [
+    "MSTR"
+   ]
+  }
+ ],
+ "cited": [
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".key_points[0]",
+   "sentence": "【解读】媒体把芯片股反弹与特朗普质疑出口法案联系起来 [S1]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".key_points[2]",
+   "sentence": "【解读】媒体称与特朗普表示没有新的对伊朗打击计划有关 [S2]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".macro[1]",
+   "sentence": "【解读】媒体称特朗普没有承诺签署出口管制法案 [S3]，并称该法案可能引发贸易战 [S4]。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S5"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "3.9%",
+    "3.8%",
+    "3.4%"
+   ],
+   "where": ".macro_data[0]",
+   "sentence": "【事实】11 月整体 PCE 物价同比由 3.9% 降至 3.8%，核心 PCE 同比升至 3.4%，为 2023 年以来最高 [S5]。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S6"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "3.7%"
+   ],
+   "where": ".macro_data[0]",
+   "sentence": "道琼斯调查此前预计整体 PCE 同比为 3.7% [S6]。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S7"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "4.3%"
+   ],
+   "where": ".macro_data[0]",
+   "sentence": "第三季度 GDP 增速维持在 4.3% [S7]。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S8"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "18.1万"
+   ],
+   "where": ".macro_data[1]",
+   "sentence": "【事实】首次申领失业金人数为 18.1 万，与前一周持平 [S8]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".macro_data[1]",
+   "sentence": "该读数低于市场预期 [S14]。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S9"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "90.65美元",
+    "3.25美元"
+   ],
+   "where": ".commodities[0]",
+   "sentence": "【解读】媒体报道的布伦特结算价为 90.65 美元/桶，下跌 3.25 美元 [S9]，对应的是 2 月合约。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".global[1]",
+   "sentence": "【解读】媒体称 12 月 23 日亚洲市场涨跌不一：日本和上海股市下跌，香港和韩国股市上涨 [S10]。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S11"
+   ],
+   "missing": {},
+   "no_quote": [
+    "S1"
+   ],
+   "anchors": [
+    "2,500亿美元",
+    "SpaceX"
+   ],
+   "where": ".movers.NVDA.why",
+   "sentence": "媒体称与特朗普对出口法案表示保留有关 [S1]，另有报道称 SpaceX 计划 2027 年采购 2,500 亿美元英伟达芯片 [S11]，两家公司均未确认"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S12"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "4.9万"
+   ],
+   "where": ".movers.MSTR.why",
+   "sentence": "未查到当天的公司层面消息；媒体称比特币突破 4.9 万美元后回吐部分涨幅 [S12]"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S13"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "1",
+    "00"
+   ],
+   "where": ".next_day[0][2]",
+   "sentence": "美东下午 1:00 收盘 [S13]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".next_day[1][2]",
+   "sentence": "首次申领失业金人数已提前至 12 月 23 日公布 [S8]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".next_day[2][2]",
+   "sentence": "总统未承诺签署 [S3]"
+  }
+ ],
+ "sources": {
+  "S1": "仅定性引用",
+  "S2": "仅定性引用",
+  "S3": "仅定性引用",
+  "S4": "仅定性引用",
+  "S5": "引文已核对",
+  "S6": "引文已核对",
+  "S7": "引文已核对",
+  "S8": "引文已核对",
+  "S9": "引文已核对",
+  "S10": "仅定性引用",
+  "S11": "引文已核对",
+  "S12": "引文已核对",
+  "S13": "一手官方",
+  "S14": "仅定性引用"
+ },
+ "cited_counts": {
+  "一手已核": 0,
+  "多源印证": 0,
+  "引文一致": 8,
+  "定性陈述": 7,
+  "引文不符": 0,
+  "缺引文": 0
+ },
+ "gate": {
+  "passed": true,
+  "blocking": [],
+  "narrative_sha": "86ebe16824b1735de68cb88c58ebd4a9cc716dea96d77b3bddc2528fcab3726b"
+ },
+ "selfcheck": []
+}

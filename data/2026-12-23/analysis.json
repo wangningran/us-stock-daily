@@ -1,0 +1,990 @@
+{
+ "date": "2026-12-23",
+ "weekday": "三",
+ "indices": [
+  {
+   "symbol": "^GSPC",
+   "name": "标普 500",
+   "group": "index",
+   "date": "2026-12-23",
+   "stale": false,
+   "chg": 0.8249459059308517,
+   "close": "GSPC.close",
+   "chg_pct": "GSPC.chg_pct",
+   "low_pct": "GSPC.low_pct",
+   "high_pct": "GSPC.high_pct",
+   "prev_chg_pct": "GSPC.prev_chg_pct",
+   "wtd_pct": "GSPC.wtd_pct",
+   "mtd_pct": "GSPC.mtd_pct"
+  },
+  {
+   "symbol": "^DJI",
+   "name": "道琼斯",
+   "group": "index",
+   "date": "2026-12-23",
+   "stale": false,
+   "chg": 0.653319464858404,
+   "close": "DJI.close",
+   "chg_pct": "DJI.chg_pct",
+   "low_pct": "DJI.low_pct",
+   "high_pct": "DJI.high_pct",
+   "prev_chg_pct": "DJI.prev_chg_pct",
+   "wtd_pct": "DJI.wtd_pct",
+   "mtd_pct": "DJI.mtd_pct"
+  },
+  {
+   "symbol": "^IXIC",
+   "name": "纳斯达克综指",
+   "group": "index",
+   "date": "2026-12-23",
+   "stale": false,
+   "chg": 1.1435490381134894,
+   "close": "IXIC.close",
+   "chg_pct": "IXIC.chg_pct",
+   "low_pct": "IXIC.low_pct",
+   "high_pct": "IXIC.high_pct",
+   "prev_chg_pct": "IXIC.prev_chg_pct",
+   "wtd_pct": "IXIC.wtd_pct",
+   "mtd_pct": "IXIC.mtd_pct"
+  },
+  {
+   "symbol": "^NDX",
+   "name": "纳斯达克 100",
+   "group": "index",
+   "date": "2026-12-23",
+   "stale": false,
+   "chg": 1.2234233489946789,
+   "close": "NDX.close",
+   "chg_pct": "NDX.chg_pct",
+   "low_pct": "NDX.low_pct",
+   "high_pct": "NDX.high_pct",
+   "prev_chg_pct": "NDX.prev_chg_pct",
+   "wtd_pct": "NDX.wtd_pct",
+   "mtd_pct": "NDX.mtd_pct"
+  },
+  {
+   "symbol": "^RUT",
+   "name": "罗素 2000",
+   "group": "index",
+   "date": "2026-12-23",
+   "stale": false,
+   "chg": 0.4450476090803068,
+   "close": "RUT.close",
+   "chg_pct": "RUT.chg_pct",
+   "low_pct": "RUT.low_pct",
+   "high_pct": "RUT.high_pct",
+   "prev_chg_pct": "RUT.prev_chg_pct",
+   "wtd_pct": "RUT.wtd_pct",
+   "mtd_pct": "RUT.mtd_pct"
+  },
+  {
+   "symbol": "^VIX",
+   "name": "VIX 波动率",
+   "group": "index",
+   "date": "2026-12-23",
+   "stale": false,
+   "chg": -9.625358471609335,
+   "close": "VIX.close",
+   "chg_pct": "VIX.chg_pct",
+   "low_pct": "VIX.low_pct",
+   "high_pct": "VIX.high_pct",
+   "prev_chg_pct": "VIX.prev_chg_pct",
+   "wtd_pct": "VIX.wtd_pct",
+   "mtd_pct": "VIX.mtd_pct"
+  }
+ ],
+ "sectors": [
+  {
+   "symbol": "XLI",
+   "name": "工业",
+   "group": "sector",
+   "date": "2026-12-23",
+   "stale": false,
+   "chg": 1.2797436305118204,
+   "close": "XLI.close",
+   "chg_pct": "XLI.chg_pct",
+   "low_pct": "XLI.low_pct",
+   "high_pct": "XLI.high_pct",
+   "prev_chg_pct": "XLI.prev_chg_pct",
+   "wtd_pct": "XLI.wtd_pct",
+   "mtd_pct": "XLI.mtd_pct"
+  },
+  {
+   "symbol": "XLK",
+   "name": "信息技术",
+   "group": "sector",
+   "date": "2026-12-23",
+   "stale": false,
+   "chg": 1.256520878819778,
+   "close": "XLK.close",
+   "chg_pct": "XLK.chg_pct",
+   "low_pct": "XLK.low_pct",
+   "high_pct": "XLK.high_pct",
+   "prev_chg_pct": "XLK.prev_chg_pct",
+   "wtd_pct": "XLK.wtd_pct",
+   "mtd_pct": "XLK.mtd_pct"
+  },
+  {
+   "symbol": "XLRE",
+   "name": "房地产",
+   "group": "sector",
+   "date": "2026-12-23",
+   "stale": false,
+   "chg": 0.9041531906993194,
+   "close": "XLRE.close",
+   "chg_pct": "XLRE.chg_pct",
+   "low_pct": "XLRE.low_pct",
+   "high_pct": "XLRE.high_pct",
+   "prev_chg_pct": "XLRE.prev_chg_pct",
+   "wtd_pct": "XLRE.wtd_pct",
+   "mtd_pct": "XLRE.mtd_pct"
+  },
+  {
+   "symbol": "XLB",
+   "name": "原材料",
+   "group": "sector",
+   "date": "2026-12-23",
+   "stale": false,
+   "chg": 0.8590762566614396,
+   "close": "XLB.close",
+   "chg_pct": "XLB.chg_pct",
+   "low_pct": "XLB.low_pct",
+   "high_pct": "XLB.high_pct",
+   "prev_chg_pct": "XLB.prev_chg_pct",
+   "wtd_pct": "XLB.wtd_pct",
+   "mtd_pct": "XLB.mtd_pct"
+  },
+  {
+   "symbol": "XLV",
+   "name": "医疗保健",
+   "group": "sector",
+   "date": "2026-12-23",
+   "stale": false,
+   "chg": 0.6833211351340962,
+   "close": "XLV.close",
+   "chg_pct": "XLV.chg_pct",
+   "low_pct": "XLV.low_pct",
+   "high_pct": "XLV.high_pct",
+   "prev_chg_pct": "XLV.prev_chg_pct",
+   "wtd_pct": "XLV.wtd_pct",
+   "mtd_pct": "XLV.mtd_pct"
+  },
+  {
+   "symbol": "XLU",
+   "name": "公用事业",
+   "group": "sector",
+   "date": "2026-12-23",
+   "stale": false,
+   "chg": 0.6033847159923278,
+   "close": "XLU.close",
+   "chg_pct": "XLU.chg_pct",
+   "low_pct": "XLU.low_pct",
+   "high_pct": "XLU.high_pct",
+   "prev_chg_pct": "XLU.prev_chg_pct",
+   "wtd_pct": "XLU.wtd_pct",
+   "mtd_pct": "XLU.mtd_pct"
+  },
+  {
+   "symbol": "XLF",
+   "name": "金融",
+   "group": "sector",
+   "date": "2026-12-23",
+   "stale": false,
+   "chg": 0.4886886113369737,
+   "close": "XLF.close",
+   "chg_pct": "XLF.chg_pct",
+   "low_pct": "XLF.low_pct",
+   "high_pct": "XLF.high_pct",
+   "prev_chg_pct": "XLF.prev_chg_pct",
+   "wtd_pct": "XLF.wtd_pct",
+   "mtd_pct": "XLF.mtd_pct"
+  },
+  {
+   "symbol": "XLP",
+   "name": "必需消费",
+   "group": "sector",
+   "date": "2026-12-23",
+   "stale": false,
+   "chg": 0.466125228789549,
+   "close": "XLP.close",
+   "chg_pct": "XLP.chg_pct",
+   "low_pct": "XLP.low_pct",
+   "high_pct": "XLP.high_pct",
+   "prev_chg_pct": "XLP.prev_chg_pct",
+   "wtd_pct": "XLP.wtd_pct",
+   "mtd_pct": "XLP.mtd_pct"
+  },
+  {
+   "symbol": "XLC",
+   "name": "通信服务",
+   "group": "sector",
+   "date": "2026-12-23",
+   "stale": false,
+   "chg": 0.3355413718625133,
+   "close": "XLC.close",
+   "chg_pct": "XLC.chg_pct",
+   "low_pct": "XLC.low_pct",
+   "high_pct": "XLC.high_pct",
+   "prev_chg_pct": "XLC.prev_chg_pct",
+   "wtd_pct": "XLC.wtd_pct",
+   "mtd_pct": "XLC.mtd_pct"
+  },
+  {
+   "symbol": "XLY",
+   "name": "可选消费",
+   "group": "sector",
+   "date": "2026-12-23",
+   "stale": false,
+   "chg": 0.2625316602284933,
+   "close": "XLY.close",
+   "chg_pct": "XLY.chg_pct",
+   "low_pct": "XLY.low_pct",
+   "high_pct": "XLY.high_pct",
+   "prev_chg_pct": "XLY.prev_chg_pct",
+   "wtd_pct": "XLY.wtd_pct",
+   "mtd_pct": "XLY.mtd_pct"
+  },
+  {
+   "symbol": "XLE",
+   "name": "能源",
+   "group": "sector",
+   "date": "2026-12-23",
+   "stale": false,
+   "chg": 0.14646039717289838,
+   "close": "XLE.close",
+   "chg_pct": "XLE.chg_pct",
+   "low_pct": "XLE.low_pct",
+   "high_pct": "XLE.high_pct",
+   "prev_chg_pct": "XLE.prev_chg_pct",
+   "wtd_pct": "XLE.wtd_pct",
+   "mtd_pct": "XLE.mtd_pct"
+  }
+ ],
+ "themes": [
+  {
+   "symbol": "SMH",
+   "name": "半导体",
+   "group": "theme",
+   "date": "2026-12-23",
+   "stale": false,
+   "chg": 1.7641064706398257,
+   "close": "SMH.close",
+   "chg_pct": "SMH.chg_pct",
+   "low_pct": "SMH.low_pct",
+   "high_pct": "SMH.high_pct",
+   "prev_chg_pct": "SMH.prev_chg_pct",
+   "wtd_pct": "SMH.wtd_pct",
+   "mtd_pct": "SMH.mtd_pct"
+  },
+  {
+   "symbol": "IGV",
+   "name": "软件",
+   "group": "theme",
+   "date": "2026-12-23",
+   "stale": false,
+   "chg": 0.0869686276877557,
+   "close": "IGV.close",
+   "chg_pct": "IGV.chg_pct",
+   "low_pct": "IGV.low_pct",
+   "high_pct": "IGV.high_pct",
+   "prev_chg_pct": "IGV.prev_chg_pct",
+   "wtd_pct": "IGV.wtd_pct",
+   "mtd_pct": "IGV.mtd_pct"
+  }
+ ],
+ "chip_vs_software": "SPREAD.SMH_IGV",
+ "sector_spread": "SPREAD.SECTOR",
+ "cross_asset": [
+  {
+   "symbol": "^IRX",
+   "name": "3 个月美债收益率",
+   "kind": "yield",
+   "group": "rates",
+   "date": "2026-12-23",
+   "stale": false,
+   "close": "IRX.close",
+   "chg": "IRX.chg_bp"
+  },
+  {
+   "symbol": "^FVX",
+   "name": "5 年期美债收益率",
+   "kind": "yield",
+   "group": "rates",
+   "date": "2026-12-23",
+   "stale": false,
+   "close": "FVX.close",
+   "chg": "FVX.chg_bp"
+  },
+  {
+   "symbol": "^TNX",
+   "name": "10 年期美债收益率",
+   "kind": "yield",
+   "group": "rates",
+   "date": "2026-12-23",
+   "stale": false,
+   "close": "TNX.close",
+   "chg": "TNX.chg_bp"
+  },
+  {
+   "symbol": "^TYX",
+   "name": "30 年期美债收益率",
+   "kind": "yield",
+   "group": "rates",
+   "date": "2026-12-23",
+   "stale": false,
+   "close": "TYX.close",
+   "chg": "TYX.chg_bp"
+  },
+  {
+   "symbol": "DX-Y.NYB",
+   "name": "美元指数",
+   "kind": "price",
+   "group": "fx",
+   "date": "2026-12-23",
+   "stale": false,
+   "close": "DX_Y_NYB.close",
+   "chg": "DX_Y_NYB.chg_pct",
+   "prev_chg_pct": "DX_Y_NYB.prev_chg_pct",
+   "wtd_pct": "DX_Y_NYB.wtd_pct",
+   "mtd_pct": "DX_Y_NYB.mtd_pct",
+   "linked": []
+  },
+  {
+   "symbol": "JPY=X",
+   "name": "美元/日元",
+   "kind": "price",
+   "group": "fx",
+   "date": "2026-12-23",
+   "stale": false,
+   "close": "JPYX.close",
+   "chg": "JPYX.chg_pct",
+   "prev_chg_pct": "JPYX.prev_chg_pct",
+   "wtd_pct": "JPYX.wtd_pct",
+   "mtd_pct": "JPYX.mtd_pct",
+   "linked": []
+  },
+  {
+   "symbol": "CNY=X",
+   "name": "美元/人民币",
+   "kind": "price",
+   "group": "fx",
+   "date": "2026-12-23",
+   "stale": false,
+   "close": "CNYX.close",
+   "chg": "CNYX.chg_pct",
+   "prev_chg_pct": "CNYX.prev_chg_pct",
+   "wtd_pct": "CNYX.wtd_pct",
+   "mtd_pct": "CNYX.mtd_pct",
+   "linked": []
+  },
+  {
+   "symbol": "EURUSD=X",
+   "name": "欧元/美元",
+   "kind": "price",
+   "group": "fx",
+   "date": "2026-12-23",
+   "stale": false,
+   "close": "EURUSDX.close",
+   "chg": "EURUSDX.chg_pct",
+   "prev_chg_pct": "EURUSDX.prev_chg_pct",
+   "wtd_pct": "EURUSDX.wtd_pct",
+   "mtd_pct": "EURUSDX.mtd_pct",
+   "linked": []
+  },
+  {
+   "symbol": "GC=F",
+   "name": "黄金（美元/盎司）",
+   "kind": "price",
+   "group": "commodity",
+   "date": "2026-12-23",
+   "stale": false,
+   "close": "GCF.close",
+   "chg": "GCF.chg_pct",
+   "prev_chg_pct": "GCF.prev_chg_pct",
+   "wtd_pct": "GCF.wtd_pct",
+   "mtd_pct": "GCF.mtd_pct",
+   "linked": [
+    {
+     "symbol": "GLD",
+     "name": "SPDR 黄金 ETF",
+     "chg_pct": "GLD.chg_pct",
+     "corr60": "LINK.GCF.GLD.corr60",
+     "vol_ratio": "GLD.vol_ratio",
+     "turnover": "GLD.turnover"
+    },
+    {
+     "symbol": "GDX",
+     "name": "黄金矿业 ETF",
+     "chg_pct": "GDX.chg_pct",
+     "corr60": "LINK.GCF.GDX.corr60",
+     "vol_ratio": "GDX.vol_ratio",
+     "turnover": "GDX.turnover"
+    }
+   ]
+  },
+  {
+   "symbol": "SI=F",
+   "name": "白银（美元/盎司）",
+   "kind": "price",
+   "group": "commodity",
+   "date": "2026-12-23",
+   "stale": false,
+   "close": "SIF.close",
+   "chg": "SIF.chg_pct",
+   "prev_chg_pct": "SIF.prev_chg_pct",
+   "wtd_pct": "SIF.wtd_pct",
+   "mtd_pct": "SIF.mtd_pct",
+   "linked": [
+    {
+     "symbol": "GDX",
+     "name": "黄金矿业 ETF",
+     "chg_pct": "GDX.chg_pct",
+     "corr60": "LINK.SIF.GDX.corr60",
+     "vol_ratio": "GDX.vol_ratio",
+     "turnover": "GDX.turnover"
+    }
+   ]
+  },
+  {
+   "symbol": "HG=F",
+   "name": "铜（美元/磅）",
+   "kind": "price",
+   "group": "commodity",
+   "date": "2026-12-23",
+   "stale": false,
+   "close": "HGF.close",
+   "chg": "HGF.chg_pct",
+   "prev_chg_pct": "HGF.prev_chg_pct",
+   "wtd_pct": "HGF.wtd_pct",
+   "mtd_pct": "HGF.mtd_pct",
+   "linked": [
+    {
+     "symbol": "FCX",
+     "name": "自由港麦克莫兰",
+     "chg_pct": "FCX.chg_pct",
+     "corr60": "LINK.HGF.FCX.corr60"
+    },
+    {
+     "symbol": "COPX",
+     "name": "铜矿股 ETF",
+     "chg_pct": "COPX.chg_pct",
+     "corr60": "LINK.HGF.COPX.corr60",
+     "vol_ratio": "COPX.vol_ratio",
+     "turnover": "COPX.turnover"
+    }
+   ]
+  },
+  {
+   "symbol": "CL=F",
+   "name": "WTI 原油（美元/桶）",
+   "kind": "price",
+   "group": "commodity",
+   "date": "2026-12-23",
+   "stale": false,
+   "close": "CLF.close",
+   "chg": "CLF.chg_pct",
+   "prev_chg_pct": "CLF.prev_chg_pct",
+   "wtd_pct": "CLF.wtd_pct",
+   "mtd_pct": "CLF.mtd_pct",
+   "linked": [
+    {
+     "symbol": "XLE",
+     "name": "能源",
+     "chg_pct": "XLE.chg_pct",
+     "corr60": "LINK.CLF.XLE.corr60"
+    },
+    {
+     "symbol": "XOM",
+     "name": "埃克森美孚",
+     "chg_pct": "XOM.chg_pct",
+     "corr60": "LINK.CLF.XOM.corr60"
+    },
+    {
+     "symbol": "CVX",
+     "name": "雪佛龙",
+     "chg_pct": "CVX.chg_pct",
+     "corr60": "LINK.CLF.CVX.corr60"
+    }
+   ]
+  },
+  {
+   "symbol": "BZ=F",
+   "name": "布伦特原油（美元/桶）",
+   "kind": "price",
+   "group": "commodity",
+   "date": "2026-12-23",
+   "stale": false,
+   "close": "BZF.close",
+   "chg": "BZF.chg_pct",
+   "prev_chg_pct": "BZF.prev_chg_pct",
+   "wtd_pct": "BZF.wtd_pct",
+   "mtd_pct": "BZF.mtd_pct",
+   "linked": [
+    {
+     "symbol": "XLE",
+     "name": "能源",
+     "chg_pct": "XLE.chg_pct",
+     "corr60": "LINK.BZF.XLE.corr60"
+    }
+   ]
+  },
+  {
+   "symbol": "NG=F",
+   "name": "天然气（美元/百万英热）",
+   "kind": "price",
+   "group": "commodity",
+   "date": "2026-12-23",
+   "stale": false,
+   "close": "NGF.close",
+   "chg": "NGF.chg_pct",
+   "prev_chg_pct": "NGF.prev_chg_pct",
+   "wtd_pct": "NGF.wtd_pct",
+   "mtd_pct": "NGF.mtd_pct",
+   "linked": [
+    {
+     "symbol": "EQT",
+     "name": "EQT（天然气生产商）",
+     "chg_pct": "EQT.chg_pct",
+     "corr60": "LINK.NGF.EQT.corr60",
+     "vol_ratio": "EQT.vol_ratio",
+     "turnover": "EQT.turnover"
+    }
+   ]
+  },
+  {
+   "symbol": "BTC-USD",
+   "name": "比特币（美元）",
+   "kind": "price",
+   "group": "crypto",
+   "date": "2026-12-23",
+   "stale": false,
+   "close": "BTC_USD.close",
+   "chg": "BTC_USD.chg_pct",
+   "prev_chg_pct": "BTC_USD.prev_chg_pct",
+   "wtd_pct": "BTC_USD.wtd_pct",
+   "mtd_pct": "BTC_USD.mtd_pct",
+   "linked": [
+    {
+     "symbol": "IBIT",
+     "name": "贝莱德现货比特币 ETF",
+     "chg_pct": "IBIT.chg_pct",
+     "corr60": "LINK.BTC_USD.IBIT.corr60",
+     "vol_ratio": "IBIT.vol_ratio",
+     "turnover": "IBIT.turnover"
+    },
+    {
+     "symbol": "COIN",
+     "name": "Coinbase",
+     "chg_pct": "COIN.chg_pct",
+     "corr60": "LINK.BTC_USD.COIN.corr60"
+    },
+    {
+     "symbol": "MSTR",
+     "name": "Strategy",
+     "chg_pct": "MSTR.chg_pct",
+     "corr60": "LINK.BTC_USD.MSTR.corr60"
+    }
+   ]
+  },
+  {
+   "symbol": "ETH-USD",
+   "name": "以太坊（美元）",
+   "kind": "price",
+   "group": "crypto",
+   "date": "2026-12-23",
+   "stale": false,
+   "close": "ETH_USD.close",
+   "chg": "ETH_USD.chg_pct",
+   "prev_chg_pct": "ETH_USD.prev_chg_pct",
+   "wtd_pct": "ETH_USD.wtd_pct",
+   "mtd_pct": "ETH_USD.mtd_pct",
+   "linked": [
+    {
+     "symbol": "COIN",
+     "name": "Coinbase",
+     "chg_pct": "COIN.chg_pct",
+     "corr60": "LINK.ETH_USD.COIN.corr60"
+    }
+   ]
+  },
+  {
+   "symbol": "SOL-USD",
+   "name": "Solana（美元）",
+   "kind": "price",
+   "group": "crypto",
+   "date": "2026-12-23",
+   "stale": false,
+   "close": "SOL_USD.close",
+   "chg": "SOL_USD.chg_pct",
+   "prev_chg_pct": "SOL_USD.prev_chg_pct",
+   "wtd_pct": "SOL_USD.wtd_pct",
+   "mtd_pct": "SOL_USD.mtd_pct",
+   "linked": []
+  }
+ ],
+ "ratios": {
+  "brent_wti": "RATIO.brent_wti",
+  "gold_silver": "RATIO.gold_silver",
+  "copper_gold": "RATIO.copper_gold"
+ },
+ "fed": {
+  "errors": [],
+  "target_lo": "FED.target_lo",
+  "target_hi": "FED.target_hi",
+  "effr": "FED.effr",
+  "effr_date": "2026-12-22",
+  "last_move": {
+   "date": "2026-12-10",
+   "bp": 25
+  },
+  "last_move_bp": "FED.last_move_bp",
+  "next_meetings": [
+   {
+    "start": "2027-01-26",
+    "end": "2027-01-27",
+    "sep": false
+   },
+   {
+    "start": "2027-03-16",
+    "end": "2027-03-17",
+    "sep": true
+   },
+   {
+    "start": "2027-04-27",
+    "end": "2027-04-28",
+    "sep": false
+   },
+   {
+    "start": "2027-06-08",
+    "end": "2027-06-09",
+    "sep": true
+   }
+  ],
+  "days_to_next": "FED.days_to_next",
+  "path": [
+   {
+    "date": "2027-01-27",
+    "dir": "加息",
+    "sep": false,
+    "rate": "FED.m1.rate",
+    "chg_bp": "FED.m1.chg_bp",
+    "cum_bp": "FED.m1.cum_bp",
+    "prob": "FED.m1.prob",
+    "cum_chg_1d": "FED.m1.cum_chg_1d"
+   },
+   {
+    "date": "2027-03-17",
+    "dir": "加息",
+    "sep": true,
+    "rate": "FED.m2.rate",
+    "chg_bp": "FED.m2.chg_bp",
+    "cum_bp": "FED.m2.cum_bp",
+    "prob": "FED.m2.prob",
+    "cum_chg_1d": "FED.m2.cum_chg_1d"
+   },
+   {
+    "date": "2027-04-28",
+    "dir": "加息",
+    "sep": false,
+    "rate": "FED.m3.rate",
+    "chg_bp": "FED.m3.chg_bp",
+    "cum_bp": "FED.m3.cum_bp",
+    "prob": "FED.m3.prob",
+    "cum_chg_1d": "FED.m3.cum_chg_1d"
+   },
+   {
+    "date": "2027-06-09",
+    "dir": "加息",
+    "sep": true,
+    "rate": "FED.m4.rate",
+    "chg_bp": "FED.m4.chg_bp",
+    "cum_bp": "FED.m4.cum_bp",
+    "prob": "FED.m4.prob",
+    "cum_chg_1d": "FED.m4.cum_chg_1d"
+   }
+  ]
+ },
+ "macro": {
+  "latest": [
+   {
+    "name": "CPI 同比",
+    "period": "2026-11",
+    "value": "MACRO.cpi_yoy",
+    "prev": "MACRO.cpi_yoy_prev"
+   },
+   {
+    "name": "核心 CPI 同比",
+    "period": "2026-11",
+    "value": "MACRO.core_cpi_yoy",
+    "prev": "MACRO.core_cpi_yoy_prev"
+   },
+   {
+    "name": "核心 PCE 物价同比",
+    "period": "2026-11",
+    "value": "MACRO.core_pce_yoy",
+    "prev": "MACRO.core_pce_yoy_prev"
+   },
+   {
+    "name": "失业率",
+    "period": "2026-11",
+    "value": "MACRO.unrate",
+    "prev": "MACRO.unrate_prev"
+   },
+   {
+    "name": "非农新增就业",
+    "period": "2026-11",
+    "value": "MACRO.nfp_chg",
+    "prev": "MACRO.nfp_chg_prev"
+   }
+  ],
+  "upcoming": [],
+  "errors": [],
+  "calendar_through": {
+   "CPI 消费者物价指数": "2026-12-10",
+   "非农就业报告": "2026-12-04",
+   "PCE 物价与个人收支": "2026-12-23",
+   "GDP": "2026-12-23",
+   "PPI 生产者物价指数": "2026-12-15",
+   "零售销售": "2026-12-16",
+   "JOLTS 职位空缺": "2026-12-01"
+  }
+ },
+ "gold": {
+  "ytd": "GOLD.ytd_pct",
+  "off_52w": "GOLD.off_52w",
+  "off_ath": "GOLD.off_ath",
+  "ath_date": "2026-01-29",
+  "vs_ma50": "GOLD.vs_ma50",
+  "vs_ma200": "GOLD.vs_ma200",
+  "chg16": "GOLD.chg16_pct",
+  "ccy": [
+   {
+    "name": "以欧元计价",
+    "chg_pct": "GOLD.in_eur.chg_pct",
+    "ytd": "GOLD.in_eur.ytd_pct"
+   },
+   {
+    "name": "以日元计价",
+    "chg_pct": "GOLD.in_jpy.chg_pct",
+    "ytd": "GOLD.in_jpy.ytd_pct"
+   },
+   {
+    "name": "以人民币计价",
+    "chg_pct": "GOLD.in_cny.chg_pct",
+    "ytd": "GOLD.in_cny.ytd_pct"
+   }
+  ],
+  "model": {
+   "beta_dxy": "GOLD.beta_dxy",
+   "beta_tnx": "GOLD.beta_tnx",
+   "r2": "GOLD.r2",
+   "c_dxy": "GOLD.contrib_dxy",
+   "c_tnx": "GOLD.contrib_tnx",
+   "resid": "GOLD.resid"
+  },
+  "corr_dxy": "GOLD.corr_dxy60",
+  "corr_tnx": "GOLD.corr_tnx60",
+  "real10": {
+   "date": "2026-12-22",
+   "level": "GOLD.real10",
+   "chg20": "GOLD.real10_chg20"
+  },
+  "be10": {
+   "date": "2026-12-22",
+   "level": "GOLD.be10",
+   "chg20": "GOLD.be10_chg20"
+  }
+ },
+ "curve": "CURVE.10Y_3M",
+ "global": [
+  {
+   "symbol": "^STOXX50E",
+   "name": "欧洲斯托克 50",
+   "group": "global",
+   "date": "2026-12-23",
+   "stale": false,
+   "chg": 1.1091832922364597,
+   "close": "STOXX50E.close",
+   "chg_pct": "STOXX50E.chg_pct",
+   "low_pct": "STOXX50E.low_pct",
+   "high_pct": "STOXX50E.high_pct",
+   "prev_chg_pct": "STOXX50E.prev_chg_pct",
+   "wtd_pct": "STOXX50E.wtd_pct",
+   "mtd_pct": "STOXX50E.mtd_pct"
+  },
+  {
+   "symbol": "^GDAXI",
+   "name": "德国 DAX",
+   "group": "global",
+   "date": "2026-12-23",
+   "stale": false,
+   "chg": 1.4097549878640203,
+   "close": "GDAXI.close",
+   "chg_pct": "GDAXI.chg_pct",
+   "low_pct": "GDAXI.low_pct",
+   "high_pct": "GDAXI.high_pct",
+   "prev_chg_pct": "GDAXI.prev_chg_pct",
+   "wtd_pct": "GDAXI.wtd_pct",
+   "mtd_pct": "GDAXI.mtd_pct"
+  },
+  {
+   "symbol": "^FTSE",
+   "name": "英国富时 100",
+   "group": "global",
+   "date": "2026-12-23",
+   "stale": false,
+   "chg": 0.9729355068118783,
+   "close": "FTSE.close",
+   "chg_pct": "FTSE.chg_pct",
+   "low_pct": "FTSE.low_pct",
+   "high_pct": "FTSE.high_pct",
+   "prev_chg_pct": "FTSE.prev_chg_pct",
+   "wtd_pct": "FTSE.wtd_pct",
+   "mtd_pct": "FTSE.mtd_pct"
+  },
+  {
+   "symbol": "^N225",
+   "name": "日经 225",
+   "group": "global",
+   "date": "2026-12-21",
+   "stale": true,
+   "chg": 1.581304515353854,
+   "close": "N225.close",
+   "chg_pct": "N225.chg_pct",
+   "low_pct": "N225.low_pct",
+   "high_pct": "N225.high_pct",
+   "prev_chg_pct": "N225.prev_chg_pct",
+   "wtd_pct": "N225.wtd_pct",
+   "mtd_pct": "N225.mtd_pct"
+  },
+  {
+   "symbol": "^HSI",
+   "name": "恒生指数",
+   "group": "global",
+   "date": "2026-12-21",
+   "stale": true,
+   "chg": 0.9458970126204891,
+   "close": "HSI.close",
+   "chg_pct": "HSI.chg_pct",
+   "low_pct": "HSI.low_pct",
+   "high_pct": "HSI.high_pct",
+   "prev_chg_pct": "HSI.prev_chg_pct",
+   "wtd_pct": "HSI.wtd_pct",
+   "mtd_pct": "HSI.mtd_pct"
+  },
+  {
+   "symbol": "000001.SS",
+   "name": "上证综指",
+   "group": "global",
+   "date": "2026-12-21",
+   "stale": true,
+   "chg": 0.12489836579276936,
+   "close": "000001_SS.close",
+   "chg_pct": "000001_SS.chg_pct",
+   "low_pct": "000001_SS.low_pct",
+   "high_pct": "000001_SS.high_pct",
+   "prev_chg_pct": "000001_SS.prev_chg_pct",
+   "wtd_pct": "000001_SS.wtd_pct",
+   "mtd_pct": "000001_SS.mtd_pct"
+  },
+  {
+   "symbol": "^KS11",
+   "name": "韩国综合",
+   "group": "global",
+   "date": "2026-12-21",
+   "stale": true,
+   "chg": 2.715472418330256,
+   "close": "KS11.close",
+   "chg_pct": "KS11.chg_pct",
+   "low_pct": "KS11.low_pct",
+   "high_pct": "KS11.high_pct",
+   "prev_chg_pct": "KS11.prev_chg_pct",
+   "wtd_pct": "KS11.wtd_pct",
+   "mtd_pct": "KS11.mtd_pct"
+  }
+ ],
+ "breadth": {
+  "up": "BREADTH.up",
+  "down": "BREADTH.down",
+  "total": "BREADTH.total"
+ },
+ "movers": [
+  {
+   "symbol": "NVDA",
+   "name": "英伟达",
+   "peer": "SMH",
+   "chg": 4.357818767984201,
+   "abn": 2.29244214952786,
+   "close": "NVDA.close",
+   "chg_pct": "NVDA.chg_pct",
+   "abn_pp": "NVDA.abn_pp",
+   "beta": "NVDA.beta",
+   "vol_ratio": "NVDA.vol_ratio",
+   "off_high": "NVDA.off_high",
+   "prev_chg_pct": "NVDA.prev_chg_pct",
+   "wtd_pct": "NVDA.wtd_pct",
+   "mtd_pct": "NVDA.mtd_pct",
+   "why_listed": "绝对涨跌"
+  },
+  {
+   "symbol": "MU",
+   "name": "美光",
+   "peer": "SMH",
+   "chg": -0.37277333882081987,
+   "abn": -3.05004865019649,
+   "close": "MU.close",
+   "chg_pct": "MU.chg_pct",
+   "abn_pp": "MU.abn_pp",
+   "beta": "MU.beta",
+   "vol_ratio": "MU.vol_ratio",
+   "off_high": "MU.off_high",
+   "prev_chg_pct": "MU.prev_chg_pct",
+   "wtd_pct": "MU.wtd_pct",
+   "mtd_pct": "MU.mtd_pct",
+   "why_listed": "超额涨跌"
+  },
+  {
+   "symbol": "ARM",
+   "name": "Arm",
+   "peer": "SMH",
+   "chg": 0.2511628765871077,
+   "abn": -2.7083749353822,
+   "close": "ARM.close",
+   "chg_pct": "ARM.chg_pct",
+   "abn_pp": "ARM.abn_pp",
+   "beta": "ARM.beta",
+   "vol_ratio": "ARM.vol_ratio",
+   "off_high": "ARM.off_high",
+   "prev_chg_pct": "ARM.prev_chg_pct",
+   "wtd_pct": "ARM.wtd_pct",
+   "mtd_pct": "ARM.mtd_pct",
+   "why_listed": "超额涨跌"
+  },
+  {
+   "symbol": "MSTR",
+   "name": "Strategy",
+   "peer": "XLK",
+   "chg": -0.16257219287812985,
+   "abn": -2.5181595573579587,
+   "close": "MSTR.close",
+   "chg_pct": "MSTR.chg_pct",
+   "abn_pp": "MSTR.abn_pp",
+   "beta": "MSTR.beta",
+   "vol_ratio": "MSTR.vol_ratio",
+   "off_high": "MSTR.off_high",
+   "prev_chg_pct": "MSTR.prev_chg_pct",
+   "wtd_pct": "MSTR.wtd_pct",
+   "mtd_pct": "MSTR.mtd_pct",
+   "why_listed": "超额涨跌"
+  }
+ ],
+ "history": [],
+ "earnings": [],
+ "earnings_today": [],
+ "stale": [
+  "日经 225（数据停在 2026-12-21）",
+  "恒生指数（数据停在 2026-12-21）",
+  "上证综指（数据停在 2026-12-21）",
+  "韩国综合（数据停在 2026-12-21）"
+ ]
+}
