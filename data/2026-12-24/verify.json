@@ -1,0 +1,184 @@
+{
+ "counts": {
+  "已核": 0,
+  "部分核到": 0,
+  "原文未找到": 0,
+  "无可核原文": 2
+ },
+ "items": [
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "90.80美元",
+    "2"
+   ],
+   "where": ".commodities[0]",
+   "sentence": "【解读】媒体报道的布伦特结算价为 90.80 美元/桶 [S6]，对应的是即将到期的 2 月合约。",
+   "companies": []
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "49,838美元"
+   ],
+   "where": ".crypto[0]",
+   "sentence": "【解读】媒体称比特币盘中最高 49,838 美元 [S4]。",
+   "companies": []
+  }
+ ],
+ "cited": [
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".key_points[0]",
+   "sentence": "【解读】媒体报道特朗普表示将签署芯片出口法案，芯片指数随后跌幅扩大 [S3]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".key_points[1]",
+   "sentence": "【解读】媒体报道中美将贸易休战延长六个月 [S2]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".macro[0]",
+   "sentence": "【解读】媒体报道特朗普在宣布延长对华贸易休战之后，表示将签署芯片出口法案 [S1]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".macro[0]",
+   "sentence": "【解读】路透社把今天美股上涨与贸易乐观情绪和大型科技股上涨联系起来 [S7]。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S6"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "90.80美元"
+   ],
+   "where": ".commodities[0]",
+   "sentence": "【解读】媒体报道的布伦特结算价为 90.80 美元/桶 [S6]，对应的是即将到期的 2 月合约。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".global[1]",
+   "sentence": "【解读】媒体称 12 月 24 日香港、上海和韩国股市上涨 [S10]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".global[1]",
+   "sentence": "日本股市的涨跌方向，两份报道互相矛盾 [S10][S11]，本报暂不归因。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S4"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "49,838美元"
+   ],
+   "where": ".crypto[0]",
+   "sentence": "【解读】媒体称比特币盘中最高 49,838 美元 [S4]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.MSTR.why",
+   "sentence": "与比特币上涨有关；媒体还称公司本周继续购入比特币 [S5]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.INTC.why",
+   "sentence": "未查到公司层面消息；与特朗普表示将签署芯片法案后芯片指数走低有关 [S3]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.ARM.why",
+   "sentence": "未查到公司层面消息；与芯片指数走低同向 [S3]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.MU.why",
+   "sentence": "未查到公司层面消息；与芯片指数走低同向 [S3]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.AMD.why",
+   "sentence": "未查到公司层面消息；与芯片指数走低同向 [S3]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".next_day[1][2]",
+   "sentence": "11 月商品贸易帐初值、12 月达拉斯联储制造业指数 [S9]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".next_day[2][2]",
+   "sentence": "总统表示将签署 [S1]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".next_day[3][2]",
+   "sentence": "12 月 30 日公布 [S8]"
+  }
+ ],
+ "sources": {
+  "S1": "仅定性引用",
+  "S2": "仅定性引用",
+  "S3": "仅定性引用",
+  "S4": "引文已核对",
+  "S5": "仅定性引用",
+  "S6": "引文已核对",
+  "S7": "仅定性引用",
+  "S8": "仅定性引用",
+  "S9": "仅定性引用",
+  "S10": "仅定性引用",
+  "S11": "仅定性引用"
+ },
+ "cited_counts": {
+  "一手已核": 0,
+  "多源印证": 0,
+  "引文一致": 2,
+  "定性陈述": 14,
+  "引文不符": 0,
+  "缺引文": 0
+ },
+ "gate": {
+  "passed": true,
+  "blocking": [],
+  "narrative_sha": "b1a61ecf2727a142e54cc340903d01a2e893be2c005b18cd9351d2c00a096f3b"
+ },
+ "selfcheck": []
+}

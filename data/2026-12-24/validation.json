@@ -1,0 +1,18 @@
+{
+ "first_pass": {
+  "errors": [
+   ".crypto[1]: 裸数字 ['5'] 没有事实 id 也没有来源 —— 「比特币本月仍为下跌；若不能站上 5 万美元，本周的上涨更可能是反弹，而不是趋势反转。」"
+  ],
+  "external": 3,
+  "tokens": 115
+ },
+ "final": {
+  "errors": [],
+  "external": 2,
+  "tokens": 116
+ },
+ "passes": 3,
+ "source_first_pass": 2,
+ "source_final": 2,
+ "source_passes": 1
+}

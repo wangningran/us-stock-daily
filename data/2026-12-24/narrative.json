@@ -1,0 +1,232 @@
+{
+ "headline": "特朗普表示将签署芯片出口法案，半导体 ETF 下跌 {{SMH.chg_pct|abs}}；中美延长贸易休战，标普 500 在圣诞前夜半日交易中上涨 {{GSPC.chg_pct|abs}}，个股池 {{BREADTH.up}} 只上涨、{{BREADTH.down}} 只下跌。",
+ "key_points": [
+  "<strong>芯片下跌，其余板块上涨</strong>。【事实】标普 500 {{GSPC.chg_pct}}，道琼斯 {{DJI.chg_pct}}，纳斯达克综指 {{IXIC.chg_pct}}；半导体 ETF（SMH）{{SMH.chg_pct}}，软件 ETF（IGV）{{IGV.chg_pct}}。【解读】媒体报道特朗普表示将签署芯片出口法案，芯片指数随后跌幅扩大 [S3]。【本报判断】法案正式签署前，半导体 ETF 将继续跑输标普 500。",
+  "<strong>贸易休战延长</strong>。【解读】媒体报道中美将贸易休战延长六个月 [S2]。【事实】美元/人民币 {{CNYX.chg_pct}}，收于 {{CNYX.close}}。【本报判断】休战降低了关税风险，但没有消除芯片管制风险；若中方在签署后公布反制措施，人民币今天的涨幅将大部分回吐。",
+  "<strong>比特币带动相关个股</strong>。【事实】比特币截至美股提前收盘时 {{BTC_USD.chg13_pct}}，此后回落，至美东下午四点为 {{BTC_USD.chg_pct}}；Strategy {{MSTR.chg_pct}}，Coinbase {{COIN.chg_pct}}。【本报判断】股价没有计入收盘后的回落；若比特币假期内不收复今天高点，两只股票下周一将低开。"
+ ],
+ "indices": [
+  "【事实】标普 500 {{GSPC.chg_pct}}，收于 {{GSPC.close}}；纳斯达克 100 {{NDX.chg_pct}}，道琼斯 {{DJI.chg_pct}}，收于 {{DJI.close}}，罗素 2000 {{RUT.chg_pct}}。VIX 收于 {{VIX.close}}（{{VIX.chg_pct}}）。美股今天提前收盘，各股成交量明显低于 20 日均量，量比不能与正常交易日直接比较。",
+  "【事实】本周标普 500 {{GSPC.wtd_pct}}，道琼斯 {{DJI.wtd_pct}}，纳斯达克 100 {{NDX.wtd_pct}}，罗素 2000 {{RUT.wtd_pct}}。【本报判断】本周上涨由通信、能源、工业和金融板块带动，芯片是拖累；若下周成交恢复后半导体 ETF 仍下跌，纳斯达克 100 将继续跑输道琼斯。"
+ ],
+ "sectors": [
+  "【事实】十一个板块 ETF 见表，均收涨。通信服务（{{XLC.chg_pct}}）、房地产（{{XLRE.chg_pct}}）和金融（{{XLF.chg_pct}}）领涨，信息技术（{{XLK.chg_pct}}）涨幅最小。",
+  "【事实】芯片股内部，英伟达 {{NVDA.chg_pct}}，英特尔 {{INTC.chg_pct}}，AMD {{AMD.chg_pct}}，美光 {{MU.chg_pct}}；设备股应用材料 {{AMAT.chg_pct}}，科磊 {{KLAC.chg_pct}}，泛林 {{LRCX.chg_pct}}。软件股 ServiceNow {{NOW.chg_pct}}，Adobe {{ADBE.chg_pct}}。",
+  "【本报判断】半导体与软件 ETF 的涨跌幅相差 {{SPREAD.SMH_IGV|abs}}，资金在科技板块内部由芯片转向软件。若法案签署后这一差距不再扩大，说明管制影响已基本计入股价。"
+ ],
+ "macro": [
+  "【解读】媒体报道特朗普在宣布延长对华贸易休战之后，表示将签署芯片出口法案 [S1]。截至发稿，未查到正式签署的消息。【解读】路透社把今天美股上涨与贸易乐观情绪和大型科技股上涨联系起来 [S7]。",
+  "【事实】10 年期美债收益率 {{TNX.chg_bp}}，收于 {{TNX.close}}；5 年期 {{FVX.chg_bp}}，30 年期 {{TYX.chg_bp}} 至 {{TYX.close}}；10 年期与 3 个月期利差为 {{CURVE.10Y_3M}}。【本报判断】利率几乎没有变化，今天板块之间的差异来自政策消息，而不是利率。"
+ ],
+ "fed": [
+  "【事实】联邦基金目标区间为 {{FED.target_lo}}–{{FED.target_hi}}。期货显示 1 月 27 日会议加息概率为 {{FED.m1.prob}}，累计定价 {{FED.m1.cum_bp}}；到 6 月 9 日会议累计 {{FED.m4.cum_bp}}，两者与前一天相比均无变化。",
+  "【本报判断】加息定价没有变化，股市上涨不是来自宽松预期。下周公布的 12 月会议纪要是年内最后一份重要的政策文件；若纪要偏向继续加息，1 月加息概率将升破九成，罗素 2000 将跑输标普 500。"
+ ],
+ "fx": [
+  "【事实】按美东下午四点前最后报价，美元指数 {{DX_Y_NYB.chg_pct}}，本月累计 {{DX_Y_NYB.mtd_pct}}；欧元/美元 {{EURUSDX.chg_pct}}，美元/日元 {{JPYX.close}}（{{JPYX.chg_pct}}），美元/人民币 {{CNYX.close}}（{{CNYX.chg_pct}}）。【本报判断】人民币升值幅度大于欧元，与休战延长的方向一致；昨天“外汇市场仍未计入贸易摩擦”的状态已改变，市场计入的是缓和而不是升级。"
+ ],
+ "commodities": [
+  "【事实】同一合约口径下，WTI 原油收于 {{CLF.close}} 美元/桶（{{CLF.chg_pct}}），布伦特 3 月合约 {{BZF.close}} 美元/桶（{{BZF.chg_pct}}），铜 {{HGF.chg_pct}}，白银 {{SIF.chg_pct}}，天然气 {{NGF.chg_pct}}。【解读】媒体报道的布伦特结算价为 90.80 美元/桶 [S6]，对应的是即将到期的 2 月合约。",
+  "【本报判断】WTI 与能源 ETF 的 60 日相关系数为 {{LINK.CLF.XLE.corr60}}，但能源 ETF 今天 {{XLE.chg_pct}}，连续第二天在油价下跌时收涨；昨天“能源股转跌、背离结束”的条件没有出现。若下周油价不反弹，能源 ETF 将回吐本周涨幅（{{XLE.wtd_pct}}）的一部分。"
+ ],
+ "gold": [
+  "【事实】黄金结算价 {{GCF.chg_pct}}，按当天最后报价计为 {{GOLD.chg16_pct}}，金矿股 ETF（GDX）{{GDX.chg_pct}}。拆解看，美元贡献 {{GOLD.contrib_dxy}}，利率贡献 {{GOLD.contrib_tnx}}，其他因素 {{GOLD.resid}}。",
+  "【本报判断】金价上涨主要与美元走弱有关，其他因素是拖累，与避险需求下降的方向一致。金价仍在 50 日均线下方 {{GOLD.vs_ma50|abs}}，本周累计 {{GCF.wtd_pct}}；若美元下周反弹，金价将再次走低。"
+ ],
+ "global": [
+  "【事实】欧洲斯托克 50 {{STOXX50E.chg_pct}}，英国富时 100 {{FTSE.chg_pct}}。德国和亚洲四个市场的数据停在 12 月 23 日，表中为前一天的收盘。",
+  "【解读】媒体称 12 月 24 日香港、上海和韩国股市上涨 [S10]。日本股市的涨跌方向，两份报道互相矛盾 [S10][S11]，本报暂不归因。"
+ ],
+ "crypto": [
+  "【事实】按美东下午四点报价，比特币 {{BTC_USD.chg_pct}}，收于 {{BTC_USD.close}} 美元，本周累计 {{BTC_USD.wtd_pct}}，本月累计 {{BTC_USD.mtd_pct}}；以太坊 {{ETH_USD.chg_pct}}；现货比特币 ETF（IBIT）{{IBIT.chg_pct}}。IBIT 随美股提前收盘，因此涨幅高于比特币。【解读】媒体称比特币盘中最高 49,838 美元 [S4]。",
+  "【本报判断】IBIT 与比特币的差距来自收盘时间不同，不是联动异常。比特币本月仍为下跌；若下周跌回本周涨幅的一半以下，本周的上涨更可能是反弹，而不是趋势反转。"
+ ],
+ "movers": {
+  "MSTR": {
+   "why": "与比特币上涨有关；媒体还称公司本周继续购入比特币 [S5]",
+   "view": "公司一年贝塔为 {{MSTR.beta}}，本周累计 {{MSTR.wtd_pct}}，涨幅来自比特币敞口；若比特币下周回落，Strategy 的跌幅将大于比特币"
+  },
+  "COIN": {
+   "why": "未查到公司层面消息；与比特币上涨同向（{{BTC_USD.chg_pct}}）",
+   "view": "与比特币的 60 日相关系数为 {{LINK.BTC_USD.COIN.corr60}}，涨幅低于 IBIT；若比特币守住本周涨幅，Coinbase 下周应继续上涨"
+  },
+  "INTC": {
+   "why": "未查到公司层面消息；与特朗普表示将签署芯片法案后芯片指数走低有关 [S3]",
+   "view": "跌幅大于半导体 ETF（{{SMH.chg_pct}}），本周累计 {{INTC.wtd_pct}}；若法案签署当天继续跑输半导体 ETF，说明市场担心其对华销售"
+  },
+  "ARM": {
+   "why": "未查到公司层面消息；与芯片指数走低同向 [S3]",
+   "view": "连续两天弱于英伟达，本周累计 {{ARM.wtd_pct}}；一年贝塔为 {{ARM.beta}}，芯片板块若继续下跌，Arm 的跌幅预计仍大于半导体 ETF"
+  },
+  "MU": {
+   "why": "未查到公司层面消息；与芯片指数走低同向 [S3]",
+   "view": "本周累计 {{MU.wtd_pct}}，跑输半导体 ETF（{{SMH.wtd_pct}}）；昨天提出的“存储股与芯片板块分化”仍在延续，留待下周检验"
+  },
+  "AMD": {
+   "why": "未查到公司层面消息；与芯片指数走低同向 [S3]",
+   "view": "英伟达收涨而 AMD 收跌，本周累计 {{AMD.wtd_pct}}；若法案签署后仍跑输英伟达，说明市场认为 AMD 的替代空间更小"
+  }
+ },
+ "bull_bear": [
+  [
+   "芯片",
+   "英伟达 {{NVDA.chg_pct}}，没有随板块下跌",
+   "总统表示将签署法案，半导体 ETF 本周 {{SMH.wtd_pct}}"
+  ],
+  [
+   "贸易",
+   "休战延长，美元/人民币 {{CNYX.chg_pct}}",
+   "法案签署后，中方可能采取反制措施"
+  ],
+  [
+   "利率",
+   "10 年期收益率变动 {{TNX.chg_bp}}，加息定价未上升",
+   "10 年期收益率仍在 {{TNX.close}}，1 月加息概率 {{FED.m1.prob}}"
+  ]
+ ],
+ "pivot": "【本报判断】昨天提出“若签署，半导体 ETF 将跌破 12 月 22 日收盘价”，目前总统只是表态，尚未签署，收盘价也未跌破，留待检验。接下来看两点：法案何时正式签署，以及中方是否反制；若签署后没有反制，半导体 ETF 将在一周内止跌。",
+ "next_day": [
+  [
+   "12-25",
+   "圣诞节休市",
+   "12 月 28 日恢复交易",
+   "假期内的政策消息将在下周一集中反映"
+  ],
+  [
+   "12-28",
+   "经济数据",
+   "11 月商品贸易帐初值、12 月达拉斯联储制造业指数 [S9]",
+   "未查到可靠的一致预期"
+  ],
+  [
+   "12-28",
+   "芯片出口管制法案",
+   "总统表示将签署 [S1]",
+   "正式签署的时间，以及中方回应"
+  ],
+  [
+   "12-30",
+   "美联储 12 月会议纪要",
+   "12 月 30 日公布 [S8]",
+   "委员对 1 月加息的分歧"
+  ]
+ ],
+ "watchlist": "【事实】周复盘：观察池建池以来等权 {{WL.pool_ret}}，同期标普 500 {{WL.spx_ret}}，超额 {{WL.excess}}；本周 {{WL.pool_wtd}}，超额 {{WL.excess_wtd}}。本周跑赢大盘的是比特币相关（Strategy {{MSTR.wtd_pct}}，Coinbase {{COIN.wtd_pct}}）和能源（雪佛龙 {{CVX.wtd_pct}}，埃克森美孚 {{XOM.wtd_pct}}）；跑输的是芯片和芯片设计软件（美光 {{MU.wtd_pct}}，科磊 {{KLAC.wtd_pct}}，Cadence {{CDNS.wtd_pct}}）。本周到期一条判断：ServiceNow 跑赢软件 ETF，结果不成立。累计检验 {{WL.thesis_checked}} 条，成立 {{WL.thesis_hit}} 条。【本报判断】未到期的四条中，博通、CrowdStrike 和科磊三条方向正确，Cadence 目前落后于软件 ETF；今天没有到期判断，不作调入调出。",
+ "watchlist_actions": [
+  {
+   "symbol": "MSTR",
+   "action": "保留",
+   "note": "随比特币大涨，本周涨幅居观察池首位；比特币在美股收盘后回落，下周一留意低开。"
+  },
+  {
+   "symbol": "COIN",
+   "action": "保留",
+   "note": "随比特币上涨，未查到公司层面消息。"
+  },
+  {
+   "symbol": "KLAC",
+   "action": "保留",
+   "note": "总统表示将签署出口法案，股价继续弱于半导体 ETF，判断 2027-01-21 检验。"
+  },
+  {
+   "symbol": "CDNS",
+   "action": "保留",
+   "note": "今天涨幅低于软件 ETF，判断转为落后，2027-01-22 检验。"
+  },
+  {
+   "symbol": "MU",
+   "action": "保留",
+   "note": "连续下跌，本周跑输半导体 ETF。"
+  }
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "PBS NewsHour：Trump says he'll sign chips export bill",
+   "url": "https://www.pbs.org/newshour/politics/trump-says-hell-sign-chips-export-bill-after-announcing-extension-of-trade-truce-with-china",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Trump says he'll sign chips export bill after announcing extension of trade truce with China"
+  },
+  {
+   "id": "S2",
+   "title": "CNBC：U.S., China extend trade truce by six months",
+   "url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "U.S., China extend trade truce by six months as Trump weighs AI chip export bill"
+  },
+  {
+   "id": "S3",
+   "title": "Longbridge：Trump Says He Will Sign Chip Control Bill; Semiconductor Index Extends Losses",
+   "url": "https://longbridge.com/en/news/309705981",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Trump Says He Will Sign Chip Control Bill, Has Reservations but \"Will Not Veto\"; Semiconductor Index Extends Losses"
+  },
+  {
+   "id": "S4",
+   "title": "CoinMarketCap：Bitcoin Nears $50K",
+   "url": "https://coinmarketcap.com/academy/article/crypto-news-today-dec-24-2026",
+   "type": "聚合站",
+   "quote_kind": "搜索摘要",
+   "quote": "came within $200 of $50,000 on Thursday, reaching $49,838"
+  },
+  {
+   "id": "S5",
+   "title": "AOL：Michael Saylor's Strategy Kept Buying Bitcoin This Week",
+   "url": "https://www.aol.com/articles/michael-saylor-strategy-kept-buying-165026000.html",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Michael Saylor’s Strategy Kept Buying Bitcoin This Week. Today the Stock Is Rising 7% and Is Up 23% in a Week"
+  },
+  {
+   "id": "S6",
+   "title": "The Circuitry：Brent settles at $90.80 and WTI at $80.93",
+   "url": "https://thecircuitry.to/article/brent-settles-at-9080-and-wti-at-8093-as-iran-fears-ease-my22vttz",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Brent settles at $90.80 and WTI at $80.93 as Iran fears ease"
+  },
+  {
+   "id": "S7",
+   "title": "The Spokesman-Review（路透社）：Wall Street ends higher on Christmas Eve",
+   "url": "https://www.spokesman.com/stories/2026/dec/24/wall-street-ends-higher-on-christmas-eve-on-trade-/",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Wall Street ends higher on Christmas Eve on trade optimism, megacap gains"
+  },
+  {
+   "id": "S8",
+   "title": "FinanceCalendar：FOMC Minutes Next Release",
+   "url": "https://www.financecalendar.com/fomc-minutes/",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "FOMC Minutes: Next Release Wednesday, 30 December 2026"
+  },
+  {
+   "id": "S9",
+   "title": "eOption：Weekly Event Calendar 12/27/2026",
+   "url": "https://www.eoption.com/weekly-event-calendar-12-27-2026-12-31-2026/",
+   "type": "聚合站",
+   "quote_kind": "搜索摘要",
+   "quote": "Monday December 28th Economic Calendar: 8:30 AM ET Advance Goods Trade Balance for November 10:30 AM ET Dallas fed Manufacturing Business Index for December"
+  },
+  {
+   "id": "S10",
+   "title": "Squawk News：Asian Markets Close",
+   "url": "https://squawknews.com/news/1154991-asian-markets-close-nikkei-1-0-hang-seng-0-5-shanghai-0-1-kospi-0-4",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Asian Markets Close: Nikkei -1.0%, Hang Seng +0.5%, Shanghai +0.1%, Kospi +0.4%"
+  },
+  {
+   "id": "S11",
+   "title": "TradingKey：Kospi and Nikkei 225 Both Close Higher",
+   "url": "https://tradingkey.com/analysis/stocks/more/262360311-japan-south-korea-stocks-kospi-nikkei-softbank-skhynix-skhy-samsung-kioxia-ai-match-tradingkey",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Kospi and Nikkei 225 Both Close Higher; SoftBank Gains Nearly 2%, Samsung Up 1.6%, Kioxia Drops Almost 3%"
+  }
+ ]
+}
