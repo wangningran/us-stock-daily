@@ -13,6 +13,6 @@
  },
  "passes": 3,
  "source_first_pass": 2,
- "source_final": 2,
- "source_passes": 1
+ "source_final": 0,
+ "source_passes": 2
 }
