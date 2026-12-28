@@ -1,0 +1,277 @@
+{
+ "headline": "特朗普不签署芯片出口法案、但允许其成为法律，美国又空袭古巴，标普 500 小幅下跌 {{GSPC.chg_pct|abs}}；半导体 ETF 低开后回升，收涨 {{SMH.chg_pct|abs}}，个股池 {{BREADTH.up}} 只上涨、{{BREADTH.down}} 只下跌。",
+ "key_points": [
+  "<strong>芯片低开高走</strong>。【事实】半导体 ETF（SMH）盘中最低较前收 {{SMH.low_pct}}，收盘 {{SMH.chg_pct}}；泛林 {{LRCX.chg_pct}}，英特尔 {{INTC.chg_pct}}，科磊 {{KLAC.chg_pct}}。【本报判断】12 月 24 日提出的“法案落地前半导体 ETF 将继续跑输标普 500”今天不成立；若中方一周内没有公布反制措施，半导体 ETF 将继续跑赢标普 500。",
+  "<strong>大型科技股和通信股拖累指数</strong>。【事实】标普 500 {{GSPC.chg_pct}}，纳斯达克综指 {{IXIC.chg_pct}}；通信服务板块 {{XLC.chg_pct}}，为十一个板块中最弱，Meta {{META.chg_pct}}，特斯拉 {{TSLA.chg_pct}}。【本报判断】各股成交量明显低于 20 日均量，今天的方向参考意义有限；成交恢复后若通信板块仍弱于大盘，才说明资金在撤出。",
+  "<strong>美元走强，黄金和加密股下跌</strong>。【事实】美元指数 {{DX_Y_NYB.chg_pct}}，黄金 {{GCF.chg_pct}}，Coinbase {{COIN.chg_pct}}，Strategy {{MSTR.chg_pct}}。【本报判断】空袭消息没有推高黄金，市场买入的避险资产是美元；若周三会议纪要偏向加息，美元将续涨，金价将续跌。"
+ ],
+ "indices": [
+  "【事实】标普 500 {{GSPC.chg_pct}}，收于 {{GSPC.close}}；道琼斯 {{DJI.chg_pct}}，收于 {{DJI.close}}；纳斯达克 100 {{NDX.chg_pct}}，罗素 2000 {{RUT.chg_pct}}。标普 500 盘中最低较前收 {{GSPC.low_pct}}，尾盘收复部分跌幅。VIX 收于 {{VIX.close}}（{{VIX.chg_pct}}）。",
+  "【解读】媒体把美股下跌与芯片管制担忧和美国空袭古巴联系起来 [S1]。【本报判断】VIX 仍处低位，市场没有把空袭当作持续风险定价；若冲突升级使 VIX 单日再涨两成以上，这一判断不成立。"
+ ],
+ "sectors": [
+  "【事实】十一个板块 ETF 见表。能源（{{XLE.chg_pct}}）、必需消费（{{XLP.chg_pct}}）和原材料（{{XLB.chg_pct}}）领涨；通信服务（{{XLC.chg_pct}}）和可选消费（{{XLY.chg_pct}}）跌幅最大。",
+  "【事实】芯片股内部，设备股应用材料 {{AMAT.chg_pct}}，泛林 {{LRCX.chg_pct}}，博通 {{AVGO.chg_pct}}，英伟达 {{NVDA.chg_pct}}，美光 {{MU.chg_pct}}。软件 ETF（IGV）{{IGV.chg_pct}}，甲骨文 {{ORCL.chg_pct}}，Intuit {{INTU.chg_pct}}。",
+  "【本报判断】半导体与软件 ETF 的涨跌幅相差 {{SPREAD.SMH_IGV|abs}}，方向与上一交易日相反，资金在科技板块内部由软件回到芯片。上周跌幅较大的设备股反弹最多，更接近超跌修复；若设备股本周不能守住今天涨幅，修复即告结束。"
+ ],
+ "macro": [
+  "【事实】特朗普表示不会签署芯片出口管制法案，但允许其在没有签名的情况下成为法律 [S2]。法案何时成为法律，来源说法不一：有的称已经成为法律 [S3]，有的称 1 月 1 日 [S4]。本报不采信任一日期，以官方公告为准。",
+  "【事实】11 月商品贸易逆差为 1,627 亿美元，大于市场预期 [S5]。达拉斯联储 12 月制造业活动指数为 -1.9，低于预期的 5.0 [S6]。",
+  "【事实】10 年期美债收益率 {{TNX.chg_bp}}，收于 {{TNX.close}}；5 年期 {{FVX.chg_bp}}，30 年期 {{TYX.chg_bp}} 至 {{TYX.close}}；10 年期与 3 个月期利差为 {{CURVE.10Y_3M}}。【本报判断】两项数据偏弱，长端收益率却没有下降，说明债市更关注加息和国债供给，而不是增长放缓。"
+ ],
+ "fed": [
+  "【事实】联邦基金目标区间为 {{FED.target_lo}}–{{FED.target_hi}}。期货显示 1 月 27 日会议加息概率为 {{FED.m1.prob}}，累计定价 {{FED.m1.cum_bp}}，较前一日变化 {{FED.m1.cum_chg_1d}}；到 6 月 9 日会议累计 {{FED.m4.cum_bp}}。",
+  "【本报判断】加息定价几乎没有变化，今天的美元走强和成长股下跌不是来自利率预期。周三公布的会议纪要是本周主要变量；若纪要显示委员对连续加息有分歧，1 月加息概率将回落，罗素 2000 将跑赢标普 500。"
+ ],
+ "fx": [
+  "【事实】按美东下午四点报价，美元指数 {{DX_Y_NYB.chg_pct}}，本月累计 {{DX_Y_NYB.mtd_pct}}；欧元/美元 {{EURUSDX.chg_pct}}，美元/日元 {{JPYX.close}}（{{JPYX.chg_pct}}），美元/人民币 {{CNYX.close}}（{{CNYX.chg_pct}}）。【解读】媒体称美国空袭古巴后美元上涨、股市承压 [S7]。【本报判断】人民币回吐了上一交易日涨幅的一部分，跌幅小于日元和欧元，外汇市场没有把中方反制当作主要情景；若中方公布稀土等反制措施，人民币将转为领跌。"
+ ],
+ "commodities": [
+  "【事实】同一合约口径下，天然气 {{NGF.chg_pct}}，收于 {{NGF.close}} 美元/百万英热；WTI 原油收于 {{CLF.close}} 美元/桶（{{CLF.chg_pct}}），布伦特 3 月合约 {{BZF.close}} 美元/桶（{{BZF.chg_pct}}），铜 {{HGF.chg_pct}}，白银 {{SIF.chg_pct}}。【解读】媒体把天然气大跌与偏暖的天气预报联系起来 [S8]。",
+  "【本报判断】天然气生产商 EQT {{EQT.chg_pct}}，但两者 60 日相关系数只有 {{LINK.NGF.EQT.corr60}}，跌幅未必持续。WTI 与能源 ETF 的相关系数为 {{LINK.CLF.XLE.corr60}}，今天油价下跌而能源 ETF {{XLE.chg_pct}}，已是连续第三个交易日背离；若油价本周继续下跌，能源 ETF 将补跌。"
+ ],
+ "gold": [
+  "【事实】黄金结算价 {{GCF.chg_pct}}，按美东下午四点报价为 {{GOLD.chg16_pct}}，金矿股 ETF（GDX）{{GDX.chg_pct}}。拆解看，美元贡献 {{GOLD.contrib_dxy}}，利率贡献 {{GOLD.contrib_tnx}}，其他因素 {{GOLD.resid}}。",
+  "【本报判断】金价下跌主要与美元走强有关，空袭没有带来避险买盘；12 月 24 日提出的“美元反弹则金价再次走低”今天成立。金价仍在 50 日均线下方 {{GOLD.vs_ma50|abs}}，美元不回落，金价难以收复该均线。"
+ ],
+ "global": [
+  "【事实】欧洲斯托克 50 {{STOXX50E.chg_pct}}，德国 DAX {{GDAXI.chg_pct}}。英国因节礼日补假休市；亚洲四个市场的数据尚未更新到 12 月 28 日，表中为此前最后一个交易日的收盘。",
+  "【解读】媒体称韩国股市 12 月 28 日下跌约 2%，与美国芯片出口限制有关 [S9]。【本报判断】亚洲芯片股先跌、美股芯片股后涨，若韩国股市明天不跟随反弹，说明亚洲市场更担心中方反制。"
+ ],
+ "crypto": [
+  "【事实】比特币收于 {{BTC_USD.close}} 美元，较 12 月 24 日下午四点 {{BTC_USD.chg_pct}}，但较当天美股提前收盘时 {{BTC_USD.from13_pct}}；以太坊 {{ETH_USD.chg_pct}}，现货比特币 ETF（IBIT）{{IBIT.chg_pct}}，本月比特币累计 {{BTC_USD.mtd_pct}}。",
+  "【本报判断】IBIT 的跌幅与比特币自提前收盘以来的跌幅接近，两者没有异常背离。Coinbase 和 Strategy 今天低开，补跌了比特币在上次美股收盘后的回落；比特币若本周不能收复假期高点，两只股票将继续跑输纳斯达克 100。"
+ ],
+ "movers": {
+  "LRCX": {
+   "why": "未查到公司层面公告；媒体称投资者在重新评估对华出口规则的影响 [S10]",
+   "view": "涨幅为半导体 ETF（{{SMH.chg_pct}}）的数倍，本月仍累计 {{LRCX.mtd_pct}}，属于超跌反弹；若实施细则收紧对华设备销售，泛林将重新跑输半导体 ETF"
+  },
+  "COIN": {
+   "why": "与圣诞节当天遭黑客攻击、公司自有资金受损有关 [S11]，比特币同期也在回落",
+   "view": "公司称客户资金未受影响 [S12]。若后续披露的损失没有扩大，Coinbase 与比特币的联动（60 日相关系数 {{LINK.BTC_USD.COIN.corr60}}）将在一周内恢复"
+  },
+  "MSTR": {
+   "why": "与比特币自上次美股收盘以来回落（{{BTC_USD.from13_pct}}）有关；公司公告称上周没有买卖比特币 [S13]",
+   "view": "一年贝塔为 {{MSTR.beta}}，60 日内与比特币的相关系数为 {{LINK.BTC_USD.MSTR.corr60}}；若比特币本周继续下跌，Strategy 的跌幅仍将大于比特币"
+  },
+  "INTC": {
+   "why": "未查到公司层面公告；媒体把上涨与新的芯片出口法律联系起来 [S14]，另有报道称其新款芯片获中国大额订单，但未经证实 [S15]",
+   "view": "涨幅超过上一交易日的跌幅（{{INTC.prev_chg_pct}}）；订单传闻若本周得不到公司确认，今天的涨幅将回吐"
+  },
+  "KLAC": {
+   "why": "未查到公司层面消息；与芯片设备股整体反弹同向（泛林 {{LRCX.chg_pct}}，应用材料 {{AMAT.chg_pct}}）",
+   "view": "今天跑赢半导体 ETF，但自 12 月 21 日加入观察池以来 {{WL.KLAC.since_added}}，仍小幅落后；原判断“一个月内跑输半导体 ETF”维持，2027-01-21 检验"
+  }
+ },
+ "bull_bear": [
+  [
+   "芯片",
+   "半导体 ETF 低开后转涨（{{SMH.chg_pct}}），设备股领涨",
+   "法案将成为法律，实施细则和中方反制尚不明确"
+  ],
+  [
+   "地缘",
+   "VIX 收于 {{VIX.close}}，布伦特 {{BZF.chg_pct}}，没有恐慌迹象",
+   "美国空袭古巴，后续行动不确定"
+  ],
+  [
+   "利率",
+   "1 月加息定价较前一日变化 {{FED.m1.cum_chg_1d}}，基本持平",
+   "10 年期收益率仍在 {{TNX.close}}，1 月加息概率 {{FED.m1.prob}}"
+  ]
+ ],
+ "pivot": "【本报判断】12 月 24 日提出“若没有反制，半导体 ETF 将在一周内止跌”，今天出现初步止跌，但只有一天。接下来看两点：中方是否公布反制措施，以及周三会议纪要是否偏向加息；两者都没有出现时，半导体 ETF 将在本周收于今天收盘价之上。",
+ "next_day": [
+  [
+   "12-29",
+   "房价指数",
+   "市场预期 10 月二十城房价同比上涨 2.4%，前值 2.6% [S16]",
+   "若低于预期，房地产板块的反应"
+  ],
+  [
+   "12-29",
+   "国债拍卖",
+   "7 年期国债拍卖 [S16]",
+   "认购需求能否压低长端收益率"
+  ],
+  [
+   "12-30",
+   "美联储 12 月会议纪要",
+   "12 月 30 日公布 [S17]",
+   "委员对 1 月加息的分歧"
+  ],
+  [
+   "本周",
+   "芯片出口管制法律",
+   "特朗普不签署、但允许其成为法律 [S2]",
+   "正式生效日期，以及中方回应"
+  ]
+ ],
+ "watchlist": "【事实】观察池建池以来等权 {{WL.pool_ret}}，同期标普 500 {{WL.spx_ret}}，超额 {{WL.excess}}；今天 {{WL.pool_wtd}}，超额 {{WL.excess_wtd}}。累计检验 {{WL.thesis_checked}} 条，成立 {{WL.thesis_hit}} 条，今天没有到期判断。【本报判断】未到期的四条中，博通、CrowdStrike 和科磊三条方向正确，其中科磊的优势今天明显收窄；Cadence 仍落后于软件 ETF。今天不作调入调出。",
+ "watchlist_actions": [
+  {
+   "symbol": "COIN",
+   "action": "保留",
+   "note": "圣诞节遭攻击，公司称客户资金未受影响；已把安全事件加入风险项，留意损失金额披露。"
+  },
+  {
+   "symbol": "MSTR",
+   "action": "保留",
+   "note": "随比特币回落，公告称上周没有买卖比特币。"
+  },
+  {
+   "symbol": "KLAC",
+   "action": "保留",
+   "note": "随设备股反弹，相对半导体 ETF 的落后幅度收窄，判断 2027-01-21 检验。"
+  },
+  {
+   "symbol": "CDNS",
+   "action": "保留",
+   "note": "跌幅小于软件 ETF，但加入以来仍落后，判断 2027-01-22 检验。"
+  },
+  {
+   "symbol": "MU",
+   "action": "保留",
+   "note": "板块反弹日仍下跌，继续弱于半导体 ETF，未查到公司层面消息。"
+  }
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "Yahoo Finance：Dow, S&P 500, Nasdaq slip",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-28-dow-sp-500-nasdaq-cuba-strike-143308358.html",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Stock market today: Dow, S&P 500, Nasdaq slip, pressured by chip curb concerns and US attack on Cuba"
+  },
+  {
+   "id": "S2",
+   "title": "CNBC：Trump will let export control bill become law",
+   "url": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Trump says he will let export control bill become law without his signature"
+  },
+  {
+   "id": "S3",
+   "title": "The Inference：Export Controls Modernization Act of 2026 becomes law",
+   "url": "https://theinference.org/article/cadence-s-worst-day-since-2008-priced-a-rule-commerce-has-not-written",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Export Controls Modernization Act of 2026 becomes law without Trump's signature"
+  },
+  {
+   "id": "S4",
+   "title": "Traders Agency：Become Law Jan. 1 Without His Signature",
+   "url": "https://tradersagency.com/blog/trump-lets-export-controls-modernization-act-become-law-jan-1-without-his-signature-asian-chip-stocks-slide",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Trump Lets Export Controls Modernization Act Become Law Jan. 1 Without His Signature; Asian Chip Stocks Slide"
+  },
+  {
+   "id": "S5",
+   "title": "Bifu：US November goods trade deficit",
+   "url": "https://bifu.co/news/detail/us-november-goods-trade-deficit-hits-162-7b-wider-than-forecasts",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "US November goods trade deficit hits $162.7B, wider than forecasts"
+  },
+  {
+   "id": "S6",
+   "title": "TradingEconomics：United States Calendar",
+   "url": "https://tradingeconomics.com/united-states/calendar",
+   "type": "聚合站",
+   "quote_kind": "搜索摘要",
+   "quote": "The Dallas Fed's general business activity index fell to -1.9 in December, its first negative since April, missing the +5.0 expected."
+  },
+  {
+   "id": "S7",
+   "title": "The Korea Times：World stocks under pressure, dollar gains",
+   "url": "https://www.koreatimes.co.kr/world/20261229/world-stocks-under-pressure-dollar-gains-after-us-strike-on-cuba",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "World stocks under pressure, dollar gains after US strike on Cuba"
+  },
+  {
+   "id": "S8",
+   "title": "MarketScreener：US natgas futures sink",
+   "url": "https://www.marketscreener.com/news/us-natgas-futures-sink-to-near-eight-week-low-on-bearish-weather-forecasts-ce7959dbd08cf220",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "US natgas futures sink to near eight-week low on bearish weather forecasts"
+  },
+  {
+   "id": "S9",
+   "title": "Economy Middle East：KOSPI falls 2 percent",
+   "url": "https://economymiddleeast.com/news/stock-market-today-kospi-falls-2-percent-nasdaq-100-futures-drop-0-79-percent-as-u-s-chip-export-restrictions-loom/",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Stock market today: KOSPI falls 2 percent, Nasdaq 100 futures drop 0.79 percent as U.S. chip export restrictions loom"
+  },
+  {
+   "id": "S10",
+   "title": "News Minimalist：Lam Research stock rises",
+   "url": "https://www.newsminimalist.com/articles/lam-research-stock-rises-2percent-as-investors-reassess-china-export-rule-impact-94f6b7f2",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Lam Research stock rises 2% as investors reassess China export rule impact"
+  },
+  {
+   "id": "S11",
+   "title": "GuruFocus：COIN Stock Falls After Hack",
+   "url": "https://www.gurufocus.com/news/9273333/coin-stock-falls-after-hack-exposes-corporate-funds",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "COIN Stock Falls After Hack Exposes Corporate Funds"
+  },
+  {
+   "id": "S12",
+   "title": "Yahoo Finance：Coinbase stock dips premarket after Christmas Day cyberattack",
+   "url": "https://ca.finance.yahoo.com/news/coinbase-hit-christmas-day-hack-225212235.html",
+   "type": "媒体",
+   "quote_kind": "搜索摘要",
+   "quote": "The company said no customer funds were affected and that customer accounts were not accessed."
+  },
+  {
+   "id": "S13",
+   "title": "Strategy 8-K（2026-12-28，仅见搜索摘要）",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001050446/000119312526509243/mstr-20261228.htm",
+   "type": "公司公告（搜索摘要）",
+   "quote_kind": "搜索摘要",
+   "quote": "no bitcoin purchases or sales were made this week"
+  },
+  {
+   "id": "S14",
+   "title": "TipRanks：Intel Stock Gains amid New Chip Export Law",
+   "url": "https://www.tipranks.com/news/intel-stock-nasdaqintc-gains-amid-new-chip-export-law",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Intel Stock (NASDAQ:INTC) Gains amid New Chip Export Law"
+  },
+  {
+   "id": "S15",
+   "title": "24/7 Wall St.：Intel's New AI Chip Has 2 Million China Orders",
+   "url": "https://247wallst.com/investing/2026/12/28/intels-new-ai-chip-has-2-million-china-orders-heres-what-actually-matters/",
+   "type": "媒体",
+   "quote_kind": "搜索摘要",
+   "quote": "reports of a massive Chinese appetite for Intel's newest inference chip have lit up the stock, but not one of those orders is confirmed"
+  },
+  {
+   "id": "S16",
+   "title": "Investing.com：S&P/Case-Shiller home prices and Treasury auction due Tuesday",
+   "url": "https://www.investing.com/news/stock-market-news/spcaseshiller-home-prices-and-treasury-auction-among-key-data-due-tuesday-93CH-5104997",
+   "type": "媒体",
+   "quote_kind": "搜索摘要",
+   "quote": "The Composite 20 consensus is a 2.4% year-over-year increase in the Composite 20 index for October down from 2.6% in September. Other items on the day's calendar include a 7-Year Treasury Note auction"
+  },
+  {
+   "id": "S17",
+   "title": "HeyGoTrade：FOMC Minutes Dec 30",
+   "url": "https://www.heygotrade.com/en/news/weekly-economic-outlook-2026-12-28/",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "FOMC Minutes Dec 30, US Stocks in the Final Week of 2026"
+  }
+ ]
+}
