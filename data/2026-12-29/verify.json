@@ -1,0 +1,301 @@
+{
+ "counts": {
+  "已核": 0,
+  "部分核到": 0,
+  "原文未找到": 0,
+  "无可核原文": 5
+ },
+ "items": [
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "7",
+    "4.985%"
+   ],
+   "where": ".macro[0]",
+   "sentence": "【事实】美国 7 年期国债拍卖需求偏弱，得标利率为 4.985% [S10]。",
+   "companies": []
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "10",
+    "0.2%",
+    "2.4%"
+   ],
+   "where": ".macro[0]",
+   "sentence": "10 月二十城房价环比上涨 0.2%，同比涨幅放缓至 2.4% [S11]。",
+   "companies": []
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "12",
+    "29",
+    "2%",
+    "225",
+    "60,000"
+   ],
+   "where": ".global[1]",
+   "sentence": "【解读】媒体称韩国股市 12 月 29 日上涨近 2%，日经 225 重回 60,000 点 [S14]。",
+   "companies": []
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "56.1",
+    "57.4"
+   ],
+   "where": ".next_day[0][2]",
+   "sentence": "市场预期为 56.1，前值为 57.4 [S16]。",
+   "companies": []
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "57"
+   ],
+   "where": ".next_day[0][2]",
+   "sentence": "另一来源的预期为 57 [S17]。",
+   "companies": []
+  }
+ ],
+ "cited": [
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".indices[1]",
+   "sentence": "【解读】媒体把下跌与对 AI 的担忧和收益率上升联系起来 [S1][S2]。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S9"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "Gemini"
+   ],
+   "where": ".sectors[1]",
+   "sentence": "谷歌称有攻击者在圣诞节期间窃取了两个 Gemini 模型的代码 [S9]。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S10"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "4.985%"
+   ],
+   "where": ".macro[0]",
+   "sentence": "【事实】美国 7 年期国债拍卖需求偏弱，得标利率为 4.985% [S10]。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S11"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "0.2%",
+    "2.4%"
+   ],
+   "where": ".macro[0]",
+   "sentence": "10 月二十城房价环比上涨 0.2%，同比涨幅放缓至 2.4% [S11]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".macro[2]",
+   "sentence": "【解读】媒体称芯片出口管制法案将于 2027 年 1 月 1 日在没有特朗普签名的情况下成为法律 [S19]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".macro[2]",
+   "sentence": "中方已表示将采取反制，媒体把 1 月 10 日视为稀土管制的首个观察日 [S15]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".commodities[0]",
+   "sentence": "媒体称油价已连续第四天下跌 [S12]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".gold[1]",
+   "sentence": "【解读】媒体把金价下跌与美元创 2026 年新高联系起来 [S13]。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S14"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "2%",
+    "225",
+    "60,000"
+   ],
+   "where": ".global[1]",
+   "sentence": "【解读】媒体称韩国股市 12 月 29 日上涨近 2%，日经 225 重回 60,000 点 [S14]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.OKTA.why",
+   "sentence": "未查到公司层面公告；媒体把上涨与谷歌披露遭网络入侵联系起来 [S5]"
+  },
+  {
+   "status": "多源印证",
+   "matched": [
+    "S3",
+    "S4"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "CXMT"
+   ],
+   "where": ".movers.MU.why",
+   "sentence": "与美国国防部把中国存储芯片企业 CXMT 移出涉军企业名单有关 [S3][S4]，市场担心竞争加剧"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.MU.view",
+   "sentence": "移出名单缘于法院裁决 [S4]，并不直接改变产能；美光本周累计 {{MU.wtd_pct}}，若一周内没有存储价格下调的消息，将重新跑赢半导体 ETF"
+  },
+  {
+   "status": "多源印证",
+   "matched": [
+    "S7",
+    "S8"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "Holding",
+    "Kingdom",
+    "Uber"
+   ],
+   "where": ".movers.UBER.why",
+   "sentence": "与沙特 Kingdom Holding 披露减持部分 Uber 股份有关 [S7][S8]"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S20"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "Uber"
+   ],
+   "where": ".movers.UBER.view",
+   "sentence": "披露的是已经完成的出售，不代表后续抛压；本月累计 {{UBER.mtd_pct}}，无人驾驶出租车的竞争才是主要压力 [S20]；若一周内没有合作进展，Uber 将继续跑输工业板块 ETF"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.CSCO.why",
+   "sentence": "媒体把上涨与谷歌披露代码被窃后网络安全股走强联系起来 [S6]"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S16"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "56.1",
+    "57.4"
+   ],
+   "where": ".next_day[0][2]",
+   "sentence": "市场预期为 56.1，前值为 57.4 [S16]。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S17"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "57"
+   ],
+   "where": ".next_day[0][2]",
+   "sentence": "另一来源的预期为 57 [S17]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".next_day[1][2]",
+   "sentence": "12 月 30 日公布 [S18]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".next_day[3][2]",
+   "sentence": "媒体称 1 月 1 日成为法律 [S19]"
+  }
+ ],
+ "sources": {
+  "S1": "仅定性引用",
+  "S2": "仅定性引用",
+  "S3": "引文已核对",
+  "S4": "引文已核对",
+  "S5": "仅定性引用",
+  "S6": "仅定性引用",
+  "S7": "引文已核对",
+  "S8": "引文已核对",
+  "S9": "引文已核对",
+  "S10": "引文已核对",
+  "S11": "引文已核对",
+  "S12": "仅定性引用",
+  "S13": "仅定性引用",
+  "S14": "引文已核对",
+  "S15": "仅定性引用",
+  "S16": "引文已核对",
+  "S17": "引文已核对",
+  "S18": "仅定性引用",
+  "S19": "仅定性引用",
+  "S20": "引文已核对"
+ },
+ "cited_counts": {
+  "一手已核": 0,
+  "多源印证": 2,
+  "引文一致": 7,
+  "定性陈述": 10,
+  "引文不符": 0,
+  "缺引文": 0
+ },
+ "gate": {
+  "passed": true,
+  "blocking": [],
+  "narrative_sha": "0ccf043e8d29d9ed9b040f23b38e8c6fa772b6053ba695f3828a62c983dda12c"
+ },
+ "selfcheck": []
+}

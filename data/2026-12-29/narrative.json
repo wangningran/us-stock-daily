@@ -1,0 +1,296 @@
+{
+ "headline": "美光领跌芯片股，10 年期美债收益率升至 {{TNX.close}}，标普 500 下跌 {{GSPC.chg_pct|abs}}，连续第二个交易日走低；半导体 ETF 下跌 {{SMH.chg_pct|abs}}，网络安全股和能源股上涨。",
+ "key_points": [
+  "<strong>芯片股回吐反弹</strong>。【事实】半导体 ETF（SMH）{{SMH.chg_pct}}，前一交易日为 {{SMH.prev_chg_pct}}；美光 {{MU.chg_pct}}，Arm {{ARM.chg_pct}}，泛林 {{LRCX.chg_pct}}。【本报判断】昨天提出的“半导体 ETF 本周收于 12 月 28 日收盘价之上”目前落后；若周四收盘前不能收复今天跌幅，该判断不成立。",
+  "<strong>网络安全股逆势上涨</strong>。【事实】Okta {{OKTA.chg_pct}}，Palo Alto {{PANW.chg_pct}}，CrowdStrike {{CRWD.chg_pct}}，软件 ETF（IGV）{{IGV.chg_pct}}。【本报判断】上涨由安全事件推动，持续性有待验证；若 CrowdStrike 本周收盘仍跑赢软件 ETF，说明资金不只是短线交易消息。",
+  "<strong>长端利率和美元同升</strong>。【事实】10 年期美债收益率 {{TNX.chg_bp}}，收于 {{TNX.close}}；美元指数 {{DX_Y_NYB.chg_pct}}，黄金 {{GCF.chg_pct}}。【本报判断】周三的美联储会议纪要是下一个检验点；若纪要偏向加息，10 年期收益率将维持在今天水平之上，成长股继续承压。"
+ ],
+ "indices": [
+  "【事实】标普 500 {{GSPC.chg_pct}}，收于 {{GSPC.close}}；道琼斯 {{DJI.chg_pct}}，收于 {{DJI.close}}；纳斯达克综指 {{IXIC.chg_pct}}，罗素 2000 {{RUT.chg_pct}}。标普 500 本周累计 {{GSPC.wtd_pct}}，本月累计 {{GSPC.mtd_pct}}。VIX 收于 {{VIX.close}}（{{VIX.chg_pct}}）。",
+  "【解读】媒体把下跌与对 AI 的担忧和收益率上升联系起来 [S1][S2]。【本报判断】个股池 {{BREADTH.up}} 只上涨、{{BREADTH.down}} 只下跌，成交明显低于 20 日均量，VIX 几乎未动，今天更像假期前的获利了结；若周三成交恢复后跌幅扩大，这一判断不成立。"
+ ],
+ "sectors": [
+  "【事实】十一个板块 ETF 见表。能源（{{XLE.chg_pct}}）领涨，原材料（{{XLB.chg_pct}}）和医疗保健（{{XLV.chg_pct}}）小幅上涨；通信服务（{{XLC.chg_pct}}）和房地产（{{XLRE.chg_pct}}）跌幅最大。",
+  "【事实】Alphabet {{GOOGL.chg_pct}}，奈飞 {{NFLX.chg_pct}}，Meta {{META.chg_pct}}，三者拖累通信服务板块。谷歌称有攻击者在圣诞节期间窃取了两个 Gemini 模型的代码 [S9]。",
+  "【本报判断】半导体与软件 ETF 的涨跌幅相差 {{SPREAD.SMH_IGV|abs}}，方向与昨天相反，资金在两者之间逐日切换，尚未形成趋势。昨天领涨的泛林和应用材料今天跌幅都大于半导体 ETF，但本周累计仍为 {{LRCX.wtd_pct}} 和 {{AMAT.wtd_pct}}；若本周收盘转为负值，超跌修复即告结束。"
+ ],
+ "macro": [
+  "【事实】美国 7 年期国债拍卖需求偏弱，得标利率为 4.985% [S10]。10 月二十城房价环比上涨 0.2%，同比涨幅放缓至 2.4% [S11]。",
+  "【事实】5 年期美债收益率 {{FVX.chg_bp}}，收于 {{FVX.close}}；10 年期 {{TNX.chg_bp}}，30 年期 {{TYX.chg_bp}} 至 {{TYX.close}}；10 年期与 3 个月期利差为 {{CURVE.10Y_3M}}。【本报判断】加息定价变化很小，收益率上升更多与国债供给和需求偏弱有关；若下次长期国债拍卖需求回升，10 年期收益率将回落。",
+  "【解读】媒体称芯片出口管制法案将于 2027 年 1 月 1 日在没有特朗普签名的情况下成为法律 [S19]。中方已表示将采取反制，媒体把 1 月 10 日视为稀土管制的首个观察日 [S15]。"
+ ],
+ "fed": [
+  "【事实】联邦基金目标区间为 {{FED.target_lo}}–{{FED.target_hi}}。期货显示 1 月 27 日会议加息概率为 {{FED.m1.prob}}，累计定价 {{FED.m1.cum_bp}}，较前一日变化 {{FED.m1.cum_chg_1d}}；到 6 月 9 日会议累计 {{FED.m4.cum_bp}}。",
+  "【本报判断】1 月加息已基本计入价格，会议纪要若只是确认加息倾向，对股市影响有限；若显示委员对连续加息有分歧，1 月加息概率将回落，罗素 2000 将跑赢标普 500。"
+ ],
+ "fx": [
+  "【事实】按美东下午四点报价，美元指数 {{DX_Y_NYB.chg_pct}}，本周累计 {{DX_Y_NYB.wtd_pct}}，本月累计 {{DX_Y_NYB.mtd_pct}}；欧元/美元 {{EURUSDX.chg_pct}}，美元/日元 {{JPYX.close}}（{{JPYX.chg_pct}}），美元/人民币 {{CNYX.close}}（{{CNYX.chg_pct}}）。【本报判断】美元走强主要来自欧元下跌，人民币反而升值，外汇市场仍未把中方反制当作主要情景；若中方公布稀土措施，人民币将转弱。"
+ ],
+ "commodities": [
+  "【事实】同一合约口径下，WTI 原油收于 {{CLF.close}} 美元/桶（{{CLF.chg_pct}}），布伦特 3 月合约 {{BZF.close}} 美元/桶（{{BZF.chg_pct}}），铜 {{HGF.chg_pct}}，白银 {{SIF.chg_pct}}，天然气 {{NGF.chg_pct}}。媒体称油价已连续第四天下跌 [S12]。",
+  "【本报判断】WTI 与能源 ETF 的 60 日相关系数为 {{LINK.CLF.XLE.corr60}}，但油价下跌而能源 ETF 上涨已持续四个交易日，属于异常。昨天提出的“油价继续下跌则能源 ETF 补跌”今天没有出现；若周四收盘前能源 ETF 仍未补跌，该判断不成立。"
+ ],
+ "gold": [
+  "【事实】黄金结算价 {{GCF.chg_pct}}，收于 {{GCF.close}} 美元/盎司，按美东下午四点报价为 {{GOLD.chg16_pct}}，金矿股 ETF（GDX）{{GDX.chg_pct}}。拆解看，美元贡献 {{GOLD.contrib_dxy}}，利率贡献 {{GOLD.contrib_tnx}}，其他因素 {{GOLD.resid}}。",
+  "【解读】媒体把金价下跌与美元创 2026 年新高联系起来 [S13]。【本报判断】金价已低于 50 日均线 {{GOLD.vs_ma50|abs}}，在美元回落之前难以收复该均线。"
+ ],
+ "global": [
+  "【事实】欧洲斯托克 50 {{STOXX50E.chg_pct}}，德国 DAX {{GDAXI.chg_pct}}，英国富时 100 {{FTSE.chg_pct}}。亚洲四个市场的数据停在 12 月 28 日，表中为当天收盘。",
+  "【解读】媒体称韩国股市 12 月 29 日上涨近 2%，日经 225 重回 60,000 点 [S14]。【本报判断】昨天提出的观察点得到回答：韩国股市跟随美股芯片股反弹。美股芯片股今天转跌，若韩国股市周三不跟随下跌，说明亚洲市场的担忧在减轻。"
+ ],
+ "crypto": [
+  "【事实】比特币收于 {{BTC_USD.close}} 美元，{{BTC_USD.chg_pct}}，本月累计 {{BTC_USD.mtd_pct}}；以太坊 {{ETH_USD.chg_pct}}，现货比特币 ETF（IBIT）{{IBIT.chg_pct}}。",
+  "【本报判断】Coinbase {{COIN.chg_pct}}，Strategy {{MSTR.chg_pct}}，跌幅与比特币接近，联动正常；两只股票今天都跑输纳斯达克 100，与昨天的判断一致。美元若继续走强，比特币本周难以转涨。"
+ ],
+ "movers": {
+  "OKTA": {
+   "why": "未查到公司层面公告；媒体把上涨与谷歌披露遭网络入侵联系起来 [S5]",
+   "view": "Palo Alto（{{PANW.chg_pct}}）和 CrowdStrike（{{CRWD.chg_pct}}）同步上涨，属于板块行情；若一周内没有新订单或评级支持，Okta 将回吐今天一半以上的涨幅"
+  },
+  "MU": {
+   "why": "与美国国防部把中国存储芯片企业 CXMT 移出涉军企业名单有关 [S3][S4]，市场担心竞争加剧",
+   "view": "移出名单缘于法院裁决 [S4]，并不直接改变产能；美光本周累计 {{MU.wtd_pct}}，若一周内没有存储价格下调的消息，将重新跑赢半导体 ETF"
+  },
+  "ARM": {
+   "why": "未查到公司层面消息；与芯片股整体下跌同向（半导体 ETF {{SMH.chg_pct}}）",
+   "view": "一年贝塔为 {{ARM.beta}}，成交量只有 20 日均量的 {{ARM.vol_ratio}}，跌幅主要来自高弹性；芯片板块止跌时，Arm 的反弹幅度将大于半导体 ETF"
+  },
+  "UBER": {
+   "why": "与沙特 Kingdom Holding 披露减持部分 Uber 股份有关 [S7][S8]",
+   "view": "披露的是已经完成的出售，不代表后续抛压；本月累计 {{UBER.mtd_pct}}，无人驾驶出租车的竞争才是主要压力 [S20]；若一周内没有合作进展，Uber 将继续跑输工业板块 ETF"
+  },
+  "CSCO": {
+   "why": "媒体把上涨与谷歌披露代码被窃后网络安全股走强联系起来 [S6]",
+   "view": "本月累计 {{CSCO.mtd_pct}}，涨幅已大；若网络安全板块回落，思科将先于信息技术板块 ETF 回调"
+  }
+ },
+ "bull_bear": [
+  [
+   "芯片",
+   "设备股本周累计仍为正（泛林 {{LRCX.wtd_pct}}），韩国芯片股反弹",
+   "美光两天连跌，本周累计 {{MU.wtd_pct}}；出口管制法律 1 月 1 日生效在即"
+  ],
+  [
+   "利率",
+   "1 月加息定价较前一日仅变化 {{FED.m1.cum_chg_1d}}",
+   "10 年期收益率升至 {{TNX.close}}，7 年期国债拍卖需求偏弱"
+  ],
+  [
+   "软件",
+   "软件 ETF {{IGV.chg_pct}}，网络安全股领涨",
+   "甲骨文 {{ORCL.chg_pct}}，Adobe {{ADBE.chg_pct}}，上涨面不宽"
+  ]
+ ],
+ "pivot": "【本报判断】接下来看两点：周三会议纪要是否偏向加息，以及 1 月 1 日法律生效前后中方是否公布反制。两者都没有出现时，10 年期收益率将回落，半导体 ETF 将收复今天跌幅；任何一项出现，纳斯达克 100 将继续跑输道琼斯。",
+ "next_day": [
+  [
+   "12-30",
+   "芝加哥 PMI",
+   "市场预期为 56.1，前值为 57.4 [S16]。另一来源的预期为 57 [S17]。",
+   "制造业是否继续扩张"
+  ],
+  [
+   "12-30",
+   "美联储 12 月会议纪要",
+   "12 月 30 日公布 [S18]",
+   "委员对 1 月加息的分歧"
+  ],
+  [
+   "12-31",
+   "本周最后一个交易日",
+   "1 月 1 日元旦休市",
+   "本报多条本周判断到期"
+  ],
+  [
+   "01-01",
+   "芯片出口管制法律",
+   "媒体称 1 月 1 日成为法律 [S19]",
+   "实施细则，以及中方回应"
+  ]
+ ],
+ "watchlist": "【事实】观察池建池以来等权 {{WL.pool_ret}}，同期标普 500 {{WL.spx_ret}}，超额 {{WL.excess}}；本周 {{WL.pool_wtd}}，超额 {{WL.excess_wtd}}。累计检验 {{WL.thesis_checked}} 条，成立 {{WL.thesis_hit}} 条，今天没有到期判断。【本报判断】未到期的四条中，博通、CrowdStrike 和科磊三条方向正确，科磊的领先幅度很小；Cadence 仍落后于软件 ETF，今天差距略有扩大。今天不作调入调出。",
+ "watchlist_actions": [
+  {
+   "symbol": "MU",
+   "action": "保留",
+   "note": "CXMT 被移出美国涉军企业名单（媒体报道），已加入风险项；继续弱于半导体 ETF。"
+  },
+  {
+   "symbol": "CRWD",
+   "action": "保留",
+   "note": "随网络安全板块上涨，继续跑赢软件 ETF，判断 2027-01-19 检验。"
+  },
+  {
+   "symbol": "KLAC",
+   "action": "保留",
+   "note": "与半导体 ETF 跌幅接近，判断仍小幅领先，2027-01-21 检验；催化改为实施细则。"
+  },
+  {
+   "symbol": "CDNS",
+   "action": "保留",
+   "note": "今天涨幅低于软件 ETF，仍落后，判断 2027-01-22 检验；催化改为实施细则。"
+  }
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "Yahoo Finance：Micron leads chip stocks lower",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Stock market today: Dow, S&P 500, Nasdaq decline as Micron leads chip stocks lower, Treasury yields rise"
+  },
+  {
+   "id": "S2",
+   "title": "The Standard（香港）：S&P 500, Nasdaq end lower",
+   "url": "https://thestandard.com.hk/finance/article/352645/SP-500-Nasdaq-end-lower-as-AI-worries-rising-yields-stir-caution",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "S&P 500, Nasdaq end lower as AI worries, rising yields stir caution"
+  },
+  {
+   "id": "S3",
+   "title": "Seeking Alpha：US removes CXMT from Pentagon list, Micron slides",
+   "url": "https://seekingalpha.com/news/4686970-us-removes-chinas-cxmt-from-pentagon-list-of-chinese-military-companies-micron-slides",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "US removes China's CXMT from Pentagon list of Chinese military companies, Micron slides (MU)"
+  },
+  {
+   "id": "S4",
+   "title": "StockAnalysis：Pentagon drops CXMT after court ruling",
+   "url": "https://stockanalysis.com/news/pentagon-removes-cxmt-chinese-military-list/",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Pentagon drops Chinese memory maker CXMT from military company list after court ruling"
+  },
+  {
+   "id": "S5",
+   "title": "Benzinga：Okta Stock Jumps",
+   "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64490128/okta-stock-jumps-amid-googles-cyber-intrusion-disclosure",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Okta Stock Jumps Amid Google's Cyber Intrusion Disclosure"
+  },
+  {
+   "id": "S6",
+   "title": "Benzinga：Cisco Stock Hits New 52-Week High",
+   "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64487303/cisco-stock-hits-new-52-week-high-whats-going-on",
+   "type": "媒体",
+   "quote_kind": "搜索摘要",
+   "quote": "Cisco Systems shares climb about 2% Tuesday as cybersecurity stocks rally after Google discloses code theft involving two Gemini AI models."
+  },
+  {
+   "id": "S7",
+   "title": "PrimeXBT：Uber shares fall as Kingdom Holding discloses partial stake sale",
+   "url": "https://primexbt.com/news/uber-shares-fall-as-kingdom-holding-discloses-partial-stake-sale/",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Uber shares fall as Kingdom Holding discloses partial stake sale"
+  },
+  {
+   "id": "S8",
+   "title": "The National：Kingdom Holding sells $2bn in global stocks",
+   "url": "https://www.thenationalnews.com/business/markets/2026/12/29/kingdom-holding-sells-2-billion-in-global-stocks-including-citi-meta-and-uber/",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Kingdom Holding sells $2bn in global stocks including Citi, Meta and Uber"
+  },
+  {
+   "id": "S9",
+   "title": "StockAnalysis：Google says attacker stole code",
+   "url": "https://stockanalysis.com/news/google-gemini-model-code-stolen-breach/",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Google says attacker stole code from two Gemini AI models over Christmas"
+  },
+  {
+   "id": "S10",
+   "title": "Helious：7-Year Note Auction",
+   "url": "https://helious.io/news/auc-91282CSE2-2026-12-29/7-year-note-auction-weak",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "7-Year Note Auction, Dec 29, 2026: 4.985% High, Weak"
+  },
+  {
+   "id": "S11",
+   "title": "Bifu：Case-Shiller home prices edge up",
+   "url": "https://bifu.co/news/detail/case-shiller-home-prices-edge-up-0-2-in-october-annual-growth-slows-to-2-4",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Case-Shiller home prices edge up 0.2% in October, annual growth slows to 2.4%"
+  },
+  {
+   "id": "S12",
+   "title": "InvestingLive：Oil falls for the fourth day",
+   "url": "https://investinglive.com/commodities/oil-falls-for-the-fourth-day-as-a-confounding-year-winds-down/",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Oil falls for the fourth day as a confounding year winds down"
+  },
+  {
+   "id": "S13",
+   "title": "FinScans：Gold Slips Below $3,600",
+   "url": "https://finscans.com/news/2026/12/29/gold-slips-below-3600-as-us-dollar-hits-fresh-2026-high-of",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Gold Slips Below $3,600 as US Dollar Hits Fresh 2026 High of 106.69"
+  },
+  {
+   "id": "S14",
+   "title": "TradingKey：Kospi Jumps Nearly 2%",
+   "url": "https://tradingkey.com/analysis/stocks/more/262363790-japan-south-korea-stocks-kospi-nikkei-softbank-skhynix-skhy-samsung-kioxia-ai-tradingkey",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "Kospi Jumps Nearly 2%, Nikkei 225 Reclaims 60,000 Mark; SK Hynix and Kioxia Rise About 2%"
+  },
+  {
+   "id": "S15",
+   "title": "InvestingLive：China vows chip-law retaliation",
+   "url": "https://investinglive.com/stocks/china-vows-chip-law-retaliation-but-january-10-is-the-first-real-rare-earth-test",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "China vows chip-law retaliation, but January 10 is the first real rare earth test"
+  },
+  {
+   "id": "S16",
+   "title": "FXNX：Economic Calendar 30 December 2026",
+   "url": "https://fxnx.com/en/blog/economic-calendar-wednesday-30-december-2026-usd-fomc",
+   "type": "聚合站",
+   "quote_kind": "搜索摘要",
+   "quote": "a forecast of 56.1 and a previous reading of 57.4"
+  },
+  {
+   "id": "S17",
+   "title": "StreetSignal：The Week Ahead",
+   "url": "https://streetsignal.substack.com/p/the-week-ahead-8d5",
+   "type": "聚合站",
+   "quote_kind": "搜索摘要",
+   "quote": "57 consensus vs. 57.4 prior"
+  },
+  {
+   "id": "S18",
+   "title": "HeyGoTrade：FOMC Minutes Dec 30",
+   "url": "https://www.heygotrade.com/en/news/weekly-economic-outlook-2026-12-28/",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "FOMC Minutes Dec 30, US Stocks in the Final Week of 2026"
+  },
+  {
+   "id": "S19",
+   "title": "The Kopi Notes：2.05% Kospi fall as US chip curbs near law",
+   "url": "https://thekopinotesasia.substack.com/p/asia-wire-2026-12-29",
+   "type": "聚合站",
+   "quote_kind": "搜索摘要",
+   "quote": "The US chip export bill becomes law on 1 January 2027 without Trump's signature."
+  },
+  {
+   "id": "S20",
+   "title": "CNBC：Uber snaps record losing streak",
+   "url": "https://www.cnbc.com/2026/12/16/uber-stock-robotaxi-pressures.html",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Uber snaps record losing streak as robotaxi pressure drags on the stock"
+  }
+ ]
+}
