@@ -1,0 +1,285 @@
+{
+ "counts": {
+  "已核": 0,
+  "部分核到": 0,
+  "原文未找到": 0,
+  "无可核原文": 4
+ },
+ "items": [
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "12",
+    "53.9",
+    "57.4",
+    "56.6"
+   ],
+   "where": ".macro[0]",
+   "sentence": "【事实】12 月芝加哥 PMI 为 53.9，低于前值 57.4，也低于预期 56.6 [S4]。",
+   "companies": []
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "12",
+    "30",
+    "1.16%",
+    "5,177.80"
+   ],
+   "where": ".global[1]",
+   "sentence": "【事实】媒体报道，韩国综合指数 12 月 30 日下跌 1.16%，收于 5,177.80 点，芯片股拖累大盘 [S13]。",
+   "companies": []
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "0.86亿美元"
+   ],
+   "where": ".movers.COIN.why",
+   "sentence": "未查到当天的新消息；圣诞节遭窃（外部估算约 0.86 亿美元）的影响仍在 [S8]",
+   "companies": [
+    "COIN"
+   ]
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "190",
+    "181"
+   ],
+   "where": ".next_day[0][2]",
+   "sentence": "市场预期为 190 千人，前值为 181 千人 [S14]",
+   "companies": []
+  }
+ ],
+ "cited": [
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".key_points[0]",
+   "sentence": "【事实】几乎所有官员认为还需要更多次加息 [S2]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".key_points[2]",
+   "sentence": "【事实】WTI 原油 {{CLF.chg_pct}}，能源 ETF（XLE）{{XLE.chg_pct}}，美国原油库存增加 [S11]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".indices[1]",
+   "sentence": "【解读】媒体把下跌与会议纪要支持 2027 年多次加息联系起来 [S1]。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S4"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "53.9",
+    "57.4",
+    "56.6"
+   ],
+   "where": ".macro[0]",
+   "sentence": "【事实】12 月芝加哥 PMI 为 53.9，低于前值 57.4，也低于预期 56.6 [S4]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".macro[0]",
+   "sentence": "不同媒体引用的预期值不一致，但实际值均低于预期 [S4][S5]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".macro[2]",
+   "sentence": "【解读】彭博报道称，中国可能先以较小幅度的措施回应美国芯片限制 [S15]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".fed[0]",
+   "sentence": "【事实】12 月会议纪要显示，几乎所有官员认为还会加息，有少数人对更大幅度持开放态度 [S2][S3]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".commodities[0]",
+   "sentence": "媒体称 WTI 连续第五天下跌，与美国原油库存大增有关 [S10]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".gold[1]",
+   "sentence": "【解读】媒体称金价跌至五周低点 [S12]。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S13"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "1.16%",
+    "5,177.80"
+   ],
+   "where": ".global[1]",
+   "sentence": "【事实】媒体报道，韩国综合指数 12 月 30 日下跌 1.16%，收于 5,177.80 点，芯片股拖累大盘 [S13]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.OKTA.why",
+   "sentence": "未查到公司层面公告；媒体把网络安全股上涨与 AI 驱动的攻击增多联系起来 [S6]"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S7"
+   ],
+   "missing": {},
+   "no_quote": [
+    "S6"
+   ],
+   "anchors": [
+    "CrowdStrike"
+   ],
+   "where": ".movers.CRWD.why",
+   "sentence": "与网络安全板块上涨有关 [S6]；富国银行把 CrowdStrike 列为首选软件股 [S7]"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S8"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "0.86亿美元"
+   ],
+   "where": ".movers.COIN.why",
+   "sentence": "未查到当天的新消息；圣诞节遭窃（外部估算约 0.86 亿美元）的影响仍在 [S8]"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S9"
+   ],
+   "missing": {},
+   "no_quote": [
+    "S6"
+   ],
+   "anchors": [
+    "StoneX"
+   ],
+   "where": ".movers.PANW.why",
+   "sentence": "随网络安全板块上涨 [S6]；同日 StoneX 以估值和增速放缓为由下调评级 [S9]，股价未受影响"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.PLTR.why",
+   "sentence": "媒体把上涨与网络安全行情带动软件股联系起来 [S16]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.CSCO.why",
+   "sentence": "媒体把上涨与网络安全担忧带动网络设备股联系起来 [S17]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".bull_bear[0][2]",
+   "sentence": "几乎所有官员支持继续加息 [S2]，10 年期收益率仍在 {{TNX.close}}"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S14"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "190",
+    "181"
+   ],
+   "where": ".next_day[0][2]",
+   "sentence": "市场预期为 190 千人，前值为 181 千人 [S14]"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S18"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "SIFMA"
+   ],
+   "where": ".next_day[1][2]",
+   "sentence": "SIFMA 建议美东下午两点收盘；股市为正常交易日 [S18]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".next_day[3][2]",
+   "sentence": "媒体称限制措施本周末生效 [S15]"
+  }
+ ],
+ "sources": {
+  "S1": "仅定性引用",
+  "S2": "仅定性引用",
+  "S3": "仅定性引用",
+  "S4": "引文已核对",
+  "S5": "仅定性引用",
+  "S6": "仅定性引用",
+  "S7": "引文已核对",
+  "S8": "引文已核对",
+  "S9": "引文已核对",
+  "S10": "仅定性引用",
+  "S11": "仅定性引用",
+  "S12": "仅定性引用",
+  "S13": "引文已核对",
+  "S14": "引文已核对",
+  "S15": "仅定性引用",
+  "S16": "仅定性引用",
+  "S17": "仅定性引用",
+  "S18": "引文已核对"
+ },
+ "cited_counts": {
+  "一手已核": 0,
+  "多源印证": 0,
+  "引文一致": 7,
+  "定性陈述": 13,
+  "引文不符": 0,
+  "缺引文": 0
+ },
+ "gate": {
+  "passed": true,
+  "blocking": [],
+  "narrative_sha": "6f8b6b6db3d76612b9e5e9a6b1f8e13129df655271beef0f0231a5c041f695fa"
+ },
+ "selfcheck": []
+}

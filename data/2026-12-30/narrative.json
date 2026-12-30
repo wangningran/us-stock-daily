@@ -1,0 +1,153 @@
+{
+ "headline": "美联储会议纪要偏向继续加息，标普 500 下跌 {{GSPC.chg_pct|abs}}，连续第三个交易日走低；原材料板块跌幅最大，网络安全股逆势上涨。",
+ "key_points": [
+  "<strong>纪要偏向加息，股市跌、长债稳</strong>。【事实】几乎所有官员认为还需要更多次加息 [S2]。标普 500 {{GSPC.chg_pct}}，罗素 2000 {{RUT.chg_pct}}，10 年期美债收益率 {{TNX.chg_bp}} 至 {{TNX.close}}。【本报判断】1 月加息概率与前一日持平，纪要没有带来新的加息定价；若周四罗素 2000 仍跑输标普 500，说明压力来自对增长的担忧。",
+  "<strong>网络安全股连续第二天大涨</strong>。【事实】Okta {{OKTA.chg_pct}}，CrowdStrike {{CRWD.chg_pct}}，Palo Alto {{PANW.chg_pct}}，软件 ETF（IGV）{{IGV.chg_pct}}，半导体 ETF（SMH）{{SMH.chg_pct}}。【本报判断】行情仍由谷歌代码被窃事件推动；若周四收盘 CrowdStrike 本周累计仍领先软件 ETF，昨天提出的“资金不只是短线交易”成立。",
+  "<strong>油价下跌终于传导到能源股</strong>。【事实】WTI 原油 {{CLF.chg_pct}}，能源 ETF（XLE）{{XLE.chg_pct}}，美国原油库存增加 [S11]。【本报判断】昨天的观察点“能源 ETF 补跌”今天开始出现，但跌幅仍小于油价；若油价周四不反弹，能源 ETF 将继续下跌。"
+ ],
+ "indices": [
+  "【事实】标普 500 {{GSPC.chg_pct}}，收于 {{GSPC.close}}；道琼斯 {{DJI.chg_pct}}，收于 {{DJI.close}}；纳斯达克综指 {{IXIC.chg_pct}}，纳斯达克 100 {{NDX.chg_pct}}，罗素 2000 {{RUT.chg_pct}}。标普 500 本周累计 {{GSPC.wtd_pct}}，本月累计 {{GSPC.mtd_pct}}。VIX 收于 {{VIX.close}}（{{VIX.chg_pct}}）。",
+  "【解读】媒体把下跌与会议纪要支持 2027 年多次加息联系起来 [S1]。【本报判断】个股池 {{BREADTH.up}} 只上涨、{{BREADTH.down}} 只下跌，跌面比昨天更宽，VIX 也明显上升，昨天“更像假期前获利了结”的说法已经减弱；若周四 VIX 继续上升，该说法不再成立。"
+ ],
+ "sectors": [
+  "【事实】十一个板块 ETF 的跌幅介于 {{XLV.chg_pct|abs}} 与 {{XLB.chg_pct|abs}} 之间。原材料（{{XLB.chg_pct}}）、公用事业（{{XLU.chg_pct}}）和通信服务（{{XLC.chg_pct}}）跌幅最大，医疗保健（{{XLV.chg_pct}}）跌幅最小。",
+  "【事实】半导体与软件 ETF 的涨跌幅相差 {{SPREAD.SMH_IGV|abs}}，软件连续两天占优。英伟达 {{NVDA.chg_pct}}，泛林 {{LRCX.chg_pct}}，应用材料 {{AMAT.chg_pct}}，美光 {{MU.chg_pct}}。",
+  "【本报判断】泛林和应用材料本周累计已转为 {{LRCX.wtd_pct}} 和 {{AMAT.wtd_pct}}，半导体 ETF 本周累计 {{SMH.wtd_pct}}；若周四收盘不能转正，本周初的超跌修复即告结束。软件 ETF 的上涨集中在网络安全股，Salesforce（{{CRM.chg_pct}}）和 Adobe（{{ADBE.chg_pct}}）仍在下跌，网络安全股回落时软件 ETF 将随之转跌。"
+ ],
+ "macro": [
+  "【事实】12 月芝加哥 PMI 为 53.9，低于前值 57.4，也低于预期 56.6 [S4]。不同媒体引用的预期值不一致，但实际值均低于预期 [S4][S5]。",
+  "【事实】5 年期美债收益率 {{FVX.chg_bp}}，收于 {{FVX.close}}；10 年期 {{TNX.chg_bp}}，30 年期 {{TYX.chg_bp}} 至 {{TYX.close}}；10 年期与 3 个月期利差为 {{CURVE.10Y_3M}}。【本报判断】短端收益率下降、超长端上升，纪要没有推高整条曲线；昨天提出“纪要偏向加息则 10 年期收益率维持在昨天水平之上”，今天略低于昨天，暂未成立。",
+  "【解读】彭博报道称，中国可能先以较小幅度的措施回应美国芯片限制 [S15]。【本报判断】若本周末只有小幅反制，芯片设备股下周将跑赢半导体 ETF。"
+ ],
+ "fed": [
+  "【事实】12 月会议纪要显示，几乎所有官员认为还会加息，有少数人对更大幅度持开放态度 [S2][S3]。联邦基金目标区间为 {{FED.target_lo}}–{{FED.target_hi}}；期货显示 1 月 27 日会议加息概率为 {{FED.m1.prob}}，累计定价 {{FED.m1.cum_bp}}，较前一日变化 {{FED.m1.cum_chg_1d}}；到 6 月 9 日会议累计 {{FED.m4.cum_bp}}。",
+  "【本报判断】加息倾向此前已计入价格，利率期货几乎没有反应，小盘股却跌得更多，说明股市担心的是高利率持续的时间；若 1 月加息概率一周内升破九成，罗素 2000 将继续跑输标普 500。"
+ ],
+ "fx": [
+  "【事实】按美东下午四点报价，美元指数 {{DX_Y_NYB.chg_pct}}，收于 {{DX_Y_NYB.close}}，本周累计 {{DX_Y_NYB.wtd_pct}}，本月累计 {{DX_Y_NYB.mtd_pct}}；欧元/美元 {{EURUSDX.chg_pct}}，美元/日元 {{JPYX.close}}（{{JPYX.chg_pct}}），美元/人民币 {{CNYX.close}}（{{CNYX.chg_pct}}）。【本报判断】美元走强仍主要来自欧元，日元和人民币都在升值，外汇市场没有把中方反制当作主要情景；若中方公布稀土措施，人民币将转弱。"
+ ],
+ "commodities": [
+  "【事实】同一合约口径下，WTI 原油 {{CLF.chg_pct}} 至 {{CLF.close}} 美元/桶，布伦特 3 月合约 {{BZF.chg_pct}} 至 {{BZF.close}} 美元/桶，铜 {{HGF.chg_pct}}，白银 {{SIF.chg_pct}}，天然气 {{NGF.chg_pct}}。媒体称 WTI 连续第五天下跌，与美国原油库存大增有关 [S10]。",
+  "【本报判断】铜与自由港麦克莫兰的 60 日相关系数为 {{LINK.HGF.FCX.corr60}}，今天铜价上涨而自由港 {{FCX.chg_pct}}，铜矿股 ETF {{COPX.chg_pct}}，属于异常，矿业股更多跟随大盘下跌；若铜价周四守住涨幅，自由港将跑赢原材料 ETF。"
+ ],
+ "gold": [
+  "【事实】黄金期货 {{GCF.chg_pct}} 至 {{GCF.close}} 美元/盎司，按美东下午四点报价为 {{GOLD.chg16_pct}}，金矿股 ETF（GDX）{{GDX.chg_pct}}。拆解看，美元贡献 {{GOLD.contrib_dxy}}，利率贡献 {{GOLD.contrib_tnx}}，其他因素 {{GOLD.resid}}。",
+  "【解读】媒体称金价跌至五周低点 [S12]。【本报判断】今天的下跌以美元因素为主，金价低于 50 日均线 {{GOLD.vs_ma50|abs}}；美元指数回落之前，金价难以收复该均线。"
+ ],
+ "global": [
+  "【事实】欧洲斯托克 50 {{STOXX50E.chg_pct}}，德国 DAX {{GDAXI.chg_pct}}，英国富时 100 {{FTSE.chg_pct}}。亚洲四个市场的数据停在 12 月 29 日，表中为当天收盘。",
+  "【事实】媒体报道，韩国综合指数 12 月 30 日下跌 1.16%，收于 5,177.80 点，芯片股拖累大盘 [S13]。【本报判断】昨天提出的观察点得到回答：韩国股市跟随美股芯片股下跌，亚洲市场的担忧没有减轻。韩国 2026 年交易已经结束，下一次检验要等新年开市。"
+ ],
+ "crypto": [
+  "【事实】比特币收于 {{BTC_USD.close}} 美元，{{BTC_USD.chg_pct}}，本周累计 {{BTC_USD.wtd_pct}}，本月累计 {{BTC_USD.mtd_pct}}；以太坊 {{ETH_USD.chg_pct}}，现货比特币 ETF（IBIT）{{IBIT.chg_pct}}。",
+  "【本报判断】Coinbase 与比特币的 60 日相关系数为 {{LINK.BTC_USD.COIN.corr60}}，今天比特币上涨而 Coinbase {{COIN.chg_pct}}，属于异常，压力来自公司自身；Strategy（{{MSTR.chg_pct}}）跌幅小得多。若比特币周四继续上涨而 Coinbase 仍下跌，说明被盗事件的影响尚未结束。"
+ ],
+ "movers": {
+  "OKTA": {
+   "why": "未查到公司层面公告；媒体把网络安全股上涨与 AI 驱动的攻击增多联系起来 [S6]",
+   "view": "成交量为 20 日均量的 {{OKTA.vol_ratio}}，本周累计 {{OKTA.wtd_pct}}，涨幅集中在两天；若一周内没有新订单或评级支持，将回吐本周一半以上的涨幅"
+  },
+  "CRWD": {
+   "why": "与网络安全板块上涨有关 [S6]；富国银行把 CrowdStrike 列为首选软件股 [S7]",
+   "view": "同时有事件和机构观点支持，涨势将比 Okta 更持久；一周后的累计涨幅若低于 Okta，这一判断不成立"
+  },
+  "COIN": {
+   "why": "未查到当天的新消息；圣诞节遭窃（外部估算约 0.86 亿美元）的影响仍在 [S8]",
+   "view": "比特币上涨时仍下跌，弱于 Strategy；若一周内没有新的公司利好，Coinbase 将继续跑输比特币"
+  },
+  "PANW": {
+   "why": "随网络安全板块上涨 [S6]；同日 StoneX 以估值和增速放缓为由下调评级 [S9]，股价未受影响",
+   "view": "本月累计 {{PANW.mtd_pct}}，高于 CrowdStrike 的 {{CRWD.mtd_pct}}；板块回落时，Palo Alto 的跌幅将大于 CrowdStrike"
+  },
+  "PLTR": {
+   "why": "媒体把上涨与网络安全行情带动软件股联系起来 [S16]",
+   "view": "本月累计 {{PLTR.mtd_pct}}，成交量为 20 日均量的 {{PLTR.vol_ratio}}，并非明显放量；若网络安全股周四回落，Palantir 将跑输软件 ETF"
+  },
+  "CSCO": {
+   "why": "媒体把上涨与网络安全担忧带动网络设备股联系起来 [S17]",
+   "view": "本月累计 {{CSCO.mtd_pct}}，涨幅已大；若网络安全板块回落，思科将先于信息技术板块 ETF 回调"
+  }
+ },
+ "bull_bear": [
+  [
+   "利率",
+   "1 月加息定价较前一日变化 {{FED.m1.cum_chg_1d}}，10 年期收益率 {{TNX.chg_bp}}",
+   "几乎所有官员支持继续加息 [S2]，10 年期收益率仍在 {{TNX.close}}"
+  ],
+  [
+   "芯片",
+   "科磊跌幅与半导体 ETF 接近，台积电仅 {{TSM.chg_pct}}",
+   "半导体 ETF 本周累计 {{SMH.wtd_pct}}，美光本周累计 {{MU.wtd_pct}}"
+  ],
+  [
+   "软件",
+   "软件 ETF {{IGV.chg_pct}}，网络安全股连续上涨",
+   "上涨集中在安全股，Salesforce {{CRM.chg_pct}}，甲骨文 {{ORCL.chg_pct}}"
+  ]
+ ],
+ "pivot": "【本报判断】接下来看两点：周四初请失业金人数是否明显高于预期，以及周末中方是否公布反制。失业金数据偏弱而加息概率不降，罗素 2000 将继续跑输；中方只采取小幅措施，半导体 ETF 将在下周收复今天跌幅。",
+ "next_day": [
+  [
+   "12-31",
+   "初请失业金人数（截至 12 月 26 日当周）",
+   "市场预期为 190 千人，前值为 181 千人 [S14]",
+   "就业市场是否降温"
+  ],
+  [
+   "12-31",
+   "债市提前收盘",
+   "SIFMA 建议美东下午两点收盘；股市为正常交易日 [S18]",
+   "尾盘流动性"
+  ],
+  [
+   "12-31",
+   "本周最后一个交易日",
+   "1 月 1 日元旦休市",
+   "本报多条本周判断到期"
+  ],
+  [
+   "次年 01-01",
+   "芯片出口管制法律",
+   "媒体称限制措施本周末生效 [S15]",
+   "实施细则，以及中方回应"
+  ]
+ ],
+ "watchlist": "【事实】观察池建池以来等权 {{WL.pool_ret}}，同期标普 500 {{WL.spx_ret}}，超额 {{WL.excess}}；本周 {{WL.pool_wtd}}，超额 {{WL.excess_wtd}}。累计检验 {{WL.thesis_checked}} 条，成立 {{WL.thesis_hit}} 条，今天没有到期判断。【本报判断】未到期的四条中，博通、CrowdStrike 和科磊三条方向正确，其中 CrowdStrike 的领先幅度扩大，科磊跑输半导体 ETF 的幅度很小；Cadence 跌幅大于软件 ETF，落后幅度明显扩大。今天不作调入调出。",
+ "watchlist_actions": [
+  {
+   "symbol": "CRWD",
+   "action": "保留",
+   "note": "随网络安全板块连续上涨，领先软件 ETF 的幅度扩大，判断 2027-01-19 检验。"
+  },
+  {
+   "symbol": "COIN",
+   "action": "保留",
+   "note": "比特币上涨日仍下跌，遭窃事件影响未消，继续跟踪。"
+  },
+  {
+   "symbol": "CDNS",
+   "action": "保留",
+   "note": "跌幅大于软件 ETF，落后幅度扩大，判断 2027-01-22 检验。"
+  }
+ ],
+ "sources": [
+  {"id":"S1","title":"Yahoo Finance：Fed minutes bolster chances of rate hikes","url":"https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html","type":"媒体","quote_kind":"标题","quote":"Stock market today: Dow, S&P 500, Nasdaq fall as Fed minutes bolster chances of multiple 2027 rate hikes"},
+  {"id":"S2","title":"StockAnalysis：Fed minutes","url":"https://stockanalysis.com/news/fed-minutes-december-2026/","type":"聚合站","quote_kind":"标题","quote":"Fed minutes show almost all officials saw more rate hikes ahead, with a couple open to larger moves"},
+  {"id":"S3","title":"CNBC：Fed officials see more rate hikes ahead","url":"https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html","type":"媒体","quote_kind":"标题","quote":"Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show"},
+  {"id":"S4","title":"Newsquawk：US Chicago PMI (Dec)","url":"https://www.newsquawk.com/headlines/us-chicago-pmi-dec-539-vs-exp-566-prev-574","type":"媒体","quote_kind":"标题","quote":"US Chicago PMI (Dec) 53.9 vs. Exp. 56.6 (Prev. 57.4)"},
+  {"id":"S5","title":"Seeking Alpha：Chicago PMI","url":"https://seekingalpha.com/news/4687573-chicago-pmi-drops-more-than-expected-in-december?feed_item_type=news","type":"媒体","quote_kind":"标题","quote":"Chicago PMI suggests growth slowed more than expected in December"},
+  {"id":"S6","title":"Yahoo Finance：Cybersecurity stocks rise","url":"https://finance.yahoo.com/markets/stocks/articles/cybersecurity-stocks-rise-premarket-ai-122451428.html","type":"媒体","quote_kind":"标题","quote":"Cybersecurity stocks rise premarket as AI-driven attacks escalate"},
+  {"id":"S7","title":"Yahoo Finance：Wells Fargo names CrowdStrike top pick","url":"https://finance.yahoo.com/technology/ai/articles/wells-fargo-names-crowdstrike-top-174820546.html","type":"媒体","quote_kind":"标题","quote":"Wells Fargo Names CrowdStrike Its Top Software Pick With a $280 Price Target"},
+  {"id":"S8","title":"Invezz：Coinbase after estimated $86 million hack","url":"https://invezz.com/en-ae/news/2026/12/29/coinbase-stock-faces-fresh-trouble-after-estimated-dollar86-million-hack/","type":"媒体","quote_kind":"标题","quote":"Coinbase stock faces fresh trouble after estimated $86 million hack"},
+  {"id":"S9","title":"Investing.com：Cybersecurity stocks surge","url":"https://www.investing.com/news/stock-market-news/cybersecurity-stocks-rise-premarket-as-aidriven-attacks-escalate-5107244","type":"媒体","quote_kind":"搜索摘要","quote":"StoneX downgraded Palo Alto Networks from Buy to Hold on Wednesday, citing valuation concerns and slowing growth"},
+  {"id":"S10","title":"FXStreet：WTI falls for fifth straight day","url":"https://www.fxstreet.com/news/wti-falls-for-fifth-straight-day-as-us-crude-stockpiles-surge-202612301815","type":"媒体","quote_kind":"标题","quote":"WTI falls for fifth straight day as US crude stockpiles surge"},
+  {"id":"S11","title":"BOE Report：EIA crude inventories","url":"https://boereport.com/2026/12/30/us-crude-stocks-and-distillate-inventories-rise-gasoline-inventories-fall-eia-says/","type":"媒体","quote_kind":"标题","quote":"US crude stocks and distillate inventories rise, gasoline inventories fall, EIA says"},
+  {"id":"S12","title":"Kitco：Gold falls to five-week low","url":"https://www.kitco.com/news/article/2026-12-30/gold-falls-five-week-low-silver-approaches-40-investors-await-fed-minutes","type":"媒体","quote_kind":"标题","quote":"Gold falls to five-week low, silver approaches $40 as investors await Fed minutes"},
+  {"id":"S13","title":"ad-hoc-news：KOSPI Closes Lower","url":"https://www.ad-hoc-news.de/boerse/news/marktberichte/kospi-closes-1-16-prozent-lower-at-5-177-80-as-chips-weigh/70711568","type":"聚合站","quote_kind":"标题","quote":"KOSPI Closes 1.16% Lower at 5,177.80 as Chips Weigh"},
+  {"id":"S14","title":"Zero Hedge：Key Events This Holiday-Shortened Week","url":"https://www.zerohedge.com/markets/key-events-holiday-shortened-week-fed-minutes-china-pmis-and-183-billion-treasury-supply","type":"聚合站","quote_kind":"搜索摘要","quote":"Initial jobless claims, week ended December 26 (GS 190k, consensus 190k, last 181k)"},
+  {"id":"S15","title":"Yahoo Finance / Bloomberg：China measured retaliation","url":"https://finance.yahoo.com/technology/ai/articles/china-set-start-measured-retaliation-120000855.html","type":"媒体","quote_kind":"搜索摘要","quote":"China is likely to take small steps of retaliation when sweeping US chip curbs take effect this weekend"},
+  {"id":"S16","title":"Kalkine：Palantir rises as cybersecurity rally lifts software","url":"https://kalkine.com/news/technology/palantir-nasdaqpltr-stock-rises-today-as-cybersecurity-rally-lifts-software-names-toward-a-record","type":"聚合站","quote_kind":"标题","quote":"Palantir (NASDAQ:PLTR) Stock Rises Today as Cybersecurity Rally Lifts Software Names Toward a Record"},
+  {"id":"S17","title":"Benzinga：Cisco Stock Hits All-Time High","url":"https://www.benzinga.com/trading-ideas/movers/26/12/64507394/cisco-stock-hits-all-time-high-as-cybersecurity-concerns-lift-networking-stocks","type":"媒体","quote_kind":"标题","quote":"Cisco Stock Hits All-Time High As Cybersecurity Concerns Lift Networking Stocks"},
+  {"id":"S18","title":"FinanceCalendar：SIFMA New Year's Eve Early Close","url":"https://www.financecalendar.com/event/bond-market-new-year-s-eve-2026-early-close/","type":"聚合站","quote_kind":"搜索摘要","quote":"SIFMA recommends closing at 2:00 p.m. ET on December 31 and a full close on January 1"}
+ ]
+}
