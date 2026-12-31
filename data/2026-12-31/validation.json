@@ -1,0 +1,18 @@
+{
+ "first_pass": {
+  "errors": [
+   ".pivot: 裸数字 ['5.1'] 没有事实 id 也没有来源 —— 「油价回落且非农低于预期，10 年期收益率将跌回 5.1% 以下，纳斯达克 100 将跑赢标普 500；油价继续上涨，则标」"
+  ],
+  "external": 7,
+  "tokens": 119
+ },
+ "final": {
+  "errors": [],
+  "external": 7,
+  "tokens": 119
+ },
+ "passes": 2,
+ "source_first_pass": 2,
+ "source_final": 0,
+ "source_passes": 2
+}

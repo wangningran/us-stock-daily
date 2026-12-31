@@ -290,12 +290,27 @@
    "reason": "全球主要铜矿商，与铜价 60 日相关系数约 0.8，用来跟踪铜价对美股的传导。",
    "catalysts": [
     "铜价",
+    "精炼铜进口关税 2027-01-01 生效（媒体报道），2028 年上调",
     "1 月下旬财报"
    ],
    "risks": [
-    "全球增长放缓压低铜价"
+    "全球增长放缓压低铜价",
+    "美国铜库存偏高，关税带来的铜价涨幅可能回吐",
+    "贸易协议可能使关税暂停或调整（媒体报道）"
    ],
-   "next_earnings": "2027-01-21"
+   "next_earnings": "2027-01-21",
+   "thesis": {
+    "text": "关税利好集中在美国本土冶炼：一个月内自由港跑赢铜矿股 ETF（COPX）。",
+    "made": "2026-12-31",
+    "check_by": "2027-01-29",
+    "check": {
+     "type": "relative",
+     "symbol": "FCX",
+     "bench": "COPX",
+     "start": "2026-12-31",
+     "expect": "outperform"
+    }
+   }
   },
   {
    "symbol": "CRWD",
@@ -392,8 +407,8 @@
      "expect": "outperform"
     }
    },
-   "next_earnings": null
+   "next_earnings": "2027-02-18"
   }
  ],
- "updated": "2026-12-30"
+ "updated": "2026-12-31"
 }

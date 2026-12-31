@@ -1,0 +1,295 @@
+{
+ "counts": {
+  "已核": 0,
+  "部分核到": 0,
+  "原文未找到": 0,
+  "无可核原文": 7
+ },
+ "items": [
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "1",
+    "1",
+    "15%",
+    "30%"
+   ],
+   "where": ".key_points[1]",
+   "sentence": "【事实】精炼铜进口关税自 1 月 1 日起为 15%，2028 年升至 30% [S2]。",
+   "companies": []
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "500",
+    "6.1%"
+   ],
+   "where": ".indices[1]",
+   "sentence": "【解读】媒体统计，标普 500 全年上涨 6.1%，为 2022 年以来最小年度涨幅 [S3]。",
+   "companies": []
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "12",
+    "26",
+    "188",
+    "190"
+   ],
+   "where": ".macro[0]",
+   "sentence": "【事实】截至 12 月 26 日当周，初请失业金人数为 188 千人，低于预期的 190 千人 [S4]。",
+   "companies": []
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "10",
+    "5%"
+   ],
+   "where": ".macro[1]",
+   "sentence": "【解读】媒体称，10 年期收益率将自 2001 年以来首次在年末高于 5% [S6]。",
+   "companies": []
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "51,000美元"
+   ],
+   "where": ".crypto[0]",
+   "sentence": "媒体称比特币隔夜曾升破 51,000 美元 [S9]，收盘时已回落。",
+   "companies": []
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "15%",
+    "70%"
+   ],
+   "where": ".movers.FCX.why",
+   "sentence": "与美国对精炼铜进口加征 15% 关税有关；媒体称自由港约占美国精炼铜产量的 70% [S2]",
+   "companies": [
+    "FCX"
+   ]
+  },
+  {
+   "status": "无可核原文",
+   "found": [],
+   "missing": [
+    "80,000"
+   ],
+   "where": ".next_day[3][2]",
+   "sentence": "FactSet 调查的经济学家预期新增 80,000 人，各家预期不一 [S12]",
+   "companies": []
+  }
+ ],
+ "cited": [
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".key_points[0]",
+   "sentence": "媒体报道特朗普正考虑重新大规模打击伊朗 [S1]。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S2"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "15%",
+    "30%"
+   ],
+   "where": ".key_points[1]",
+   "sentence": "【事实】精炼铜进口关税自 1 月 1 日起为 15%，2028 年升至 30% [S2]。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S3"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "500",
+    "6.1%"
+   ],
+   "where": ".indices[1]",
+   "sentence": "【解读】媒体统计，标普 500 全年上涨 6.1%，为 2022 年以来最小年度涨幅 [S3]。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S4"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "188",
+    "190"
+   ],
+   "where": ".macro[0]",
+   "sentence": "【事实】截至 12 月 26 日当周，初请失业金人数为 188 千人，低于预期的 190 千人 [S4]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".macro[0]",
+   "sentence": "【解读】媒体指出，多个州的申领系统遭网络攻击，部分数据为估算 [S5]。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S6"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "5%"
+   ],
+   "where": ".macro[1]",
+   "sentence": "【解读】媒体称，10 年期收益率将自 2001 年以来首次在年末高于 5% [S6]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".commodities[0]",
+   "sentence": "媒体称油价上涨与特朗普考虑再次打击伊朗的报道有关 [S1]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".commodities[1]",
+   "sentence": "【解读】有分析师称，美国已有的大量库存可能限制近期进口需求 [S13]。"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".global[1]",
+   "sentence": "【解读】媒体报道，对华芯片出口管制法律将于 1 月 1 日生效，特朗普没有签署 [S7]；中方表示将采取反制措施 [S8]。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S9"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "51,000美元"
+   ],
+   "where": ".crypto[0]",
+   "sentence": "媒体称比特币隔夜曾升破 51,000 美元 [S9]，收盘时已回落。"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S2"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "15%",
+    "70%"
+   ],
+   "where": ".movers.FCX.why",
+   "sentence": "与美国对精炼铜进口加征 15% 关税有关；媒体称自由港约占美国精炼铜产量的 70% [S2]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.MSTR.why",
+   "sentence": "与比特币隔夜反弹有关 [S9]；未查到公司层面公告"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".movers.COIN.why",
+   "sentence": "与比特币隔夜反弹有关 [S9]；未查到公司层面公告"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".next_day[0][2]",
+   "sentence": "美股休市；精炼铜关税和芯片出口管制法律同日生效 [S2][S7]"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S10"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "9",
+    "45"
+   ],
+   "where": ".next_day[1][2]",
+   "sentence": "美东上午 9:45 公布 [S10]"
+  },
+  {
+   "status": "定性陈述",
+   "detail": "没有数字或英文关键词可自动核对",
+   "matched": [],
+   "where": ".next_day[2][2]",
+   "sentence": "1 月改在第二个工作日公布 [S11]"
+  },
+  {
+   "status": "引文一致",
+   "matched": [
+    "S12"
+   ],
+   "missing": {},
+   "no_quote": [],
+   "anchors": [
+    "80,000",
+    "FactSet"
+   ],
+   "where": ".next_day[3][2]",
+   "sentence": "FactSet 调查的经济学家预期新增 80,000 人，各家预期不一 [S12]"
+  }
+ ],
+ "sources": {
+  "S1": "仅定性引用",
+  "S2": "引文已核对",
+  "S3": "引文已核对",
+  "S4": "引文已核对",
+  "S5": "仅定性引用",
+  "S6": "引文已核对",
+  "S7": "仅定性引用",
+  "S8": "仅定性引用",
+  "S9": "引文已核对",
+  "S10": "引文已核对",
+  "S11": "仅定性引用",
+  "S12": "引文已核对",
+  "S13": "仅定性引用"
+ },
+ "cited_counts": {
+  "一手已核": 0,
+  "多源印证": 0,
+  "引文一致": 8,
+  "定性陈述": 9,
+  "引文不符": 0,
+  "缺引文": 0
+ },
+ "gate": {
+  "passed": true,
+  "blocking": [],
+  "narrative_sha": "d092435c4f27bb4e624ae67fcb8b3b728eb4bae444e6cbf3067dce977b63e760"
+ },
+ "selfcheck": []
+}

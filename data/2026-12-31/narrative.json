@@ -1,0 +1,236 @@
+{
+ "headline": "美国对精炼铜加征关税、伊朗局势推高油价，10 年期美债收益率升至 {{TNX.close}}；标普 500 下跌 {{GSPC.chg_pct|abs}}，连续第四个交易日走低，铜矿股逆势大涨。",
+ "key_points": [
+  "<strong>油价和收益率同时跳升，股市承压</strong>。【事实】WTI 原油 {{CLF.chg_pct}}，10 年期美债收益率 {{TNX.chg_bp}}，标普 500 {{GSPC.chg_pct}}，纳斯达克 100 {{NDX.chg_pct}}。媒体报道特朗普正考虑重新大规模打击伊朗 [S1]。【本报判断】今天的压力来自通胀和利率；若下周一油价回落而 10 年期收益率仍高于 {{TNX.close}}，说明利率上升另有原因。",
+  "<strong>铜关税使铜矿股成为全场焦点</strong>。【事实】精炼铜进口关税自 1 月 1 日起为 15%，2028 年升至 30% [S2]。纽约铜 {{HGF.chg_pct}}，自由港麦克莫兰 {{FCX.chg_pct}}。【本报判断】关税利好集中在美国本土冶炼环节；一个月内自由港将跑赢铜矿股 ETF（COPX）。",
+  "<strong>能源股没有跟上油价</strong>。【事实】WTI 原油 {{CLF.chg_pct}}，能源 ETF（XLE）只有 {{XLE.chg_pct}}，但仍是十一个板块中唯一上涨的。【本报判断】股市没有把油价上涨视为长期变化；若下周一油价守住涨幅，能源 ETF 将补涨并跑赢标普 500。"
+ ],
+ "indices": [
+  "【事实】标普 500 {{GSPC.chg_pct}}，收于 {{GSPC.close}}；道琼斯 {{DJI.chg_pct}}，收于 {{DJI.close}}；纳斯达克综指 {{IXIC.chg_pct}}，纳斯达克 100 {{NDX.chg_pct}}，罗素 2000 {{RUT.chg_pct}}。标普 500 本周累计 {{GSPC.wtd_pct}}，本月累计 {{GSPC.mtd_pct}}。VIX 收于 {{VIX.close}}（{{VIX.chg_pct}}）。",
+  "【解读】媒体统计，标普 500 全年上涨 6.1%，为 2022 年以来最小年度涨幅 [S3]。【本报判断】个股池 {{BREADTH.up}} 只上涨、{{BREADTH.down}} 只下跌，VIX 连续上升，此前“假期前获利了结”的说法不再成立；若下周一 VIX 继续上升，标普 500 将续跌。"
+ ],
+ "sectors": [
+  "【事实】十一个板块 ETF 中只有能源上涨（{{XLE.chg_pct}}）。工业（{{XLI.chg_pct}}）、信息技术（{{XLK.chg_pct}}）和房地产（{{XLRE.chg_pct}}）跌幅最大，必需消费（{{XLP.chg_pct}}）跌幅较小。最强与最弱板块相差 {{SPREAD.SECTOR|abs}}。",
+  "【事实】半导体 ETF（SMH）{{SMH.chg_pct}}，本周累计 {{SMH.wtd_pct}}；软件 ETF（IGV）{{IGV.chg_pct}}，本周累计 {{IGV.wtd_pct}}。美光 {{MU.chg_pct}}，泛林 {{LRCX.chg_pct}}，科磊 {{KLAC.chg_pct}}。",
+  "【本报判断】泛林和应用材料本周累计为 {{LRCX.wtd_pct}} 和 {{AMAT.wtd_pct}}，未能转正，本周初的超跌修复已经结束。CrowdStrike 本周累计 {{CRWD.wtd_pct}}，明显领先软件 ETF，网络安全行情暂时守住；若下周 CrowdStrike 转为跑输软件 ETF，这一行情即告结束。"
+ ],
+ "macro": [
+  "【事实】截至 12 月 26 日当周，初请失业金人数为 188 千人，低于预期的 190 千人 [S4]。【解读】媒体指出，多个州的申领系统遭网络攻击，部分数据为估算 [S5]。【本报判断】数据没有显示就业转弱，但可靠性下降，1 月 8 日的非农报告更重要。",
+  "【事实】5 年期美债收益率 {{FVX.chg_bp}} 至 {{FVX.close}}，10 年期 {{TNX.chg_bp}} 至 {{TNX.close}}，30 年期 {{TYX.chg_bp}} 至 {{TYX.close}}；10 年期与 3 个月期利差为 {{CURVE.10Y_3M}}。【解读】媒体称，10 年期收益率将自 2001 年以来首次在年末高于 5% [S6]。【本报判断】5 年期升幅大于 30 年期，与加息预期升温一致；债市提前收盘可能放大了波动，若下周一 5 年期回落超过今天升幅的一半，说明年末流动性影响较大。"
+ ],
+ "fed": [
+  "【事实】联邦基金目标区间为 {{FED.target_lo}}–{{FED.target_hi}}；期货显示 1 月 27 日会议加息概率为 {{FED.m1.prob}}，累计定价 {{FED.m1.cum_bp}}，较前一日变化 {{FED.m1.cum_chg_1d}}；到 6 月 9 日会议累计 {{FED.m4.cum_bp}}，较前一日变化 {{FED.m4.cum_chg_1d}}。",
+  "【本报判断】1 月定价变化很小，6 月定价上升较多，市场调整的是加息持续的时间。纳斯达克 100 跌幅大于标普 500，与此一致；若 6 月累计定价继续上升，纳斯达克 100 将继续跑输标普 500。罗素 2000 今天跌幅与标普 500 接近，昨天“小盘股继续跑输”的判断没有得到支持。"
+ ],
+ "fx": [
+  "【事实】按美东下午四点报价，美元指数 {{DX_Y_NYB.chg_pct}}，收于 {{DX_Y_NYB.close}}，本周累计 {{DX_Y_NYB.wtd_pct}}，本月累计 {{DX_Y_NYB.mtd_pct}}；欧元/美元 {{EURUSDX.chg_pct}}，美元/日元 {{JPYX.close}}（{{JPYX.chg_pct}}），美元/人民币 {{CNYX.close}}（{{CNYX.chg_pct}}）。【本报判断】美元走强与美债收益率上升方向一致，对海外收入占比高的大型科技股不利；人民币仍在升值，说明外汇市场没有计入中方强力反制。"
+ ],
+ "commodities": [
+  "【事实】同一合约口径下，WTI 原油 {{CLF.chg_pct}} 至 {{CLF.close}} 美元/桶，布伦特 3 月合约 {{BZF.chg_pct}} 至 {{BZF.close}} 美元/桶；铜 {{HGF.chg_pct}} 至 {{HGF.close}} 美元/磅，白银 {{SIF.chg_pct}}，天然气 {{NGF.chg_pct}}。媒体称油价上涨与特朗普考虑再次打击伊朗的报道有关 [S1]。",
+  "【本报判断】WTI 与能源 ETF 的 60 日相关系数为 {{LINK.CLF.XLE.corr60}}，今天能源 ETF 涨幅远小于油价，属于异常；埃克森美孚 {{XOM.chg_pct}}、雪佛龙 {{CVX.chg_pct}}，涨幅集中在大型油企。铜矿股 ETF {{COPX.chg_pct}}，涨幅小于铜价。【解读】有分析师称，美国已有的大量库存可能限制近期进口需求 [S13]。【本报判断】关税带来的铜价涨幅可能部分回吐；若一周内纽约铜回吐今天涨幅的一半以上，这一判断成立。"
+ ],
+ "gold": [
+  "【事实】黄金期货 {{GCF.chg_pct}} 至 {{GCF.close}} 美元/盎司，金矿股 ETF（GDX）{{GDX.chg_pct}}，年内累计 {{GOLD.ytd_pct}}。按美东下午四点报价为 {{GOLD.chg16_pct}}，其中美元贡献 {{GOLD.contrib_dxy}}，利率贡献 {{GOLD.contrib_tnx}}，其他因素 {{GOLD.resid}}。",
+  "【本报判断】美元和利率都对金价不利，上涨来自其他因素，与伊朗局势升温的时间吻合，但未查到明确原因。若伊朗局势缓和，金价将回吐今天涨幅。"
+ ],
+ "global": [
+  "【事实】欧洲斯托克 50 {{STOXX50E.chg_pct}}，英国富时 100 {{FTSE.chg_pct}}。德国和亚洲四个市场的数据停在 12 月 30 日，表中为当天收盘：恒生指数 {{HSI.chg_pct}}，日经 225 {{N225.chg_pct}}，韩国综合 {{KS11.chg_pct}}。",
+  "【解读】媒体报道，对华芯片出口管制法律将于 1 月 1 日生效，特朗普没有签署 [S7]；中方表示将采取反制措施 [S8]。【本报判断】亚洲市场节后开市要同时消化油价、铜关税和芯片管制；若恒生指数首个交易日跌幅小于标普 500 今天的跌幅，说明管制影响大多已计入价格。"
+ ],
+ "crypto": [
+  "【事实】比特币收于 {{BTC_USD.close}} 美元，{{BTC_USD.chg_pct}}，本周累计 {{BTC_USD.wtd_pct}}，本月累计 {{BTC_USD.mtd_pct}}；以太坊 {{ETH_USD.chg_pct}}，现货比特币 ETF（IBIT）{{IBIT.chg_pct}}。媒体称比特币隔夜曾升破 51,000 美元 [S9]，收盘时已回落。",
+  "【本报判断】Coinbase {{COIN.chg_pct}}，昨天与比特币的背离今天消失，但涨幅仍小于比特币；若下周 Coinbase 继续弱于比特币，说明遭窃事件的影响尚未结束。"
+ ],
+ "movers": {
+  "FCX": {
+   "why": "与美国对精炼铜进口加征 15% 关税有关；媒体称自由港约占美国精炼铜产量的 70% [S2]",
+   "view": "成交量为 20 日均量的 {{FCX.vol_ratio}}，涨幅大于铜矿股 ETF 的 {{COPX.chg_pct}}；关税利好集中在本土冶炼，一个月内自由港将跑赢铜矿股 ETF"
+  },
+  "MSTR": {
+   "why": "与比特币隔夜反弹有关 [S9]；未查到公司层面公告",
+   "view": "本月累计仍为 {{MSTR.mtd_pct}}，若比特币下周跌回昨天收盘价之下，今天的涨幅将全部回吐"
+  },
+  "COIN": {
+   "why": "与比特币隔夜反弹有关 [S9]；未查到公司层面公告",
+   "view": "成交量为 20 日均量的 {{COIN.vol_ratio}}，属于缩量反弹，本周累计仍为 {{COIN.wtd_pct}}；若下周不能放量，将继续跑输比特币"
+  }
+ },
+ "bull_bear": [
+  [
+   "利率",
+   "1 月加息定价较前一日仅变化 {{FED.m1.cum_chg_1d}}，初请数据温和",
+   "10 年期收益率 {{TNX.chg_bp}}，6 月累计定价升至 {{FED.m4.cum_bp}}"
+  ],
+  [
+   "能源",
+   "大型油企上涨，雪佛龙 {{CVX.chg_pct}}",
+   "油价推高通胀预期，能源 ETF 仅 {{XLE.chg_pct}}"
+  ],
+  [
+   "铜",
+   "铜价 {{HGF.chg_pct}}，自由港成交放大",
+   "用铜行业成本上升，工业板块 {{XLI.chg_pct}}"
+  ]
+ ],
+ "pivot": "【本报判断】接下来看两点：美国是否对伊朗采取军事行动，以及 1 月 8 日非农报告。油价回落且非农低于预期，10 年期收益率将回落今天升幅的一半以上，纳斯达克 100 将跑赢标普 500；油价继续上涨，则标普 500 下周将跌破本周低点。",
+ "next_day": [
+  [
+   "01-01",
+   "元旦休市",
+   "美股休市；精炼铜关税和芯片出口管制法律同日生效 [S2][S7]",
+   "中方回应，伊朗局势"
+  ],
+  [
+   "01-04",
+   "标普全球制造业 PMI 终值（12 月）",
+   "美东上午 9:45 公布 [S10]",
+   "2027 年首个交易日"
+  ],
+  [
+   "01-05",
+   "ISM 制造业 PMI（12 月）",
+   "1 月改在第二个工作日公布 [S11]",
+   "制造业价格分项"
+  ],
+  [
+   "01-08",
+   "12 月非农就业报告",
+   "FactSet 调查的经济学家预期新增 80,000 人，各家预期不一 [S12]",
+   "1 月加息定价"
+  ]
+ ],
+ "watchlist": "【事实】观察池建池以来等权 {{WL.pool_ret}}，同期标普 500 {{WL.spx_ret}}，超额 {{WL.excess}}；本周 {{WL.pool_wtd}}，超额 {{WL.excess_wtd}}。累计检验 {{WL.thesis_checked}} 条，成立 {{WL.thesis_hit}} 条，本周没有到期判断。<br>【本报判断】本周复盘：加入以来，博通超额 {{WL.AVGO.excess_since_added}}，自由港 {{WL.FCX.excess_since_added}}，CrowdStrike {{WL.CRWD.excess_since_added}}；美光 {{WL.MU.excess_since_added}}，科磊 {{WL.KLAC.excess_since_added}}，落后较多。未到期的四条判断中，博通、CrowdStrike 和科磊方向正确，Cadence 仍落后软件 ETF。自由港的主题由铜价传导扩展到铜关税，新增一条判断，1 月 29 日检验；其余不作调入调出。",
+ "watchlist_actions": [
+  {
+   "symbol": "FCX",
+   "action": "更新判断",
+   "note": "美国对精炼铜进口加征关税，股价放量大涨；新判断：一个月内自由港跑赢铜矿股 ETF（COPX），2027-01-29 检验。"
+  },
+  {
+   "symbol": "XOM",
+   "action": "保留",
+   "note": "油价因伊朗局势大涨，股价涨幅大于能源 ETF，“油价回落”主题的前提进一步动摇。"
+  },
+  {
+   "symbol": "CRWD",
+   "action": "保留",
+   "note": "板块回落日跌幅小于 Okta 和 Palo Alto，仍领先软件 ETF，判断 2027-01-19 检验。"
+  },
+  {
+   "symbol": "COIN",
+   "action": "保留",
+   "note": "随比特币反弹，背离暂时消失，但涨幅仍小于比特币。"
+  },
+  {
+   "symbol": "CDNS",
+   "action": "保留",
+   "note": "跌幅继续大于软件 ETF，判断仍落后，2027-01-22 检验。"
+  }
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "CNBC：Oil prices post biggest annual gain in 5 years",
+   "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "Oil prices post biggest annual gain in 5 years as Trump weighs renewed Iran strikes"
+  },
+  {
+   "id": "S2",
+   "title": "StockAnalysis：Freeport, other copper stocks jump overnight",
+   "url": "https://stockanalysis.com/news/us-tariff-refined-copper-imports/",
+   "type": "聚合站",
+   "quote_kind": "搜索摘要",
+   "quote": "Freeport-McMoRan and Southern Copper jumped in overnight trading after President Trump put a 15% tariff on refined copper imports from January 1, rising to 30% in 2028. ... Freeport-McMoRan, which says it produces about 70% of US refined copper, and Rio Tinto own the country's only two primary copper smelters"
+  },
+  {
+   "id": "S3",
+   "title": "The New Pulse FM：The Closing Bell",
+   "url": "https://www.thenewpulsefm.com/2026/12/31/20344/",
+   "type": "媒体",
+   "quote_kind": "搜索摘要",
+   "quote": "The benchmark S&P 500 index eked out a 6.1% gain for the year, its weakest annual increase going back to 2022"
+  },
+  {
+   "id": "S4",
+   "title": "investingLive：US initial jobless claims",
+   "url": "https://investinglive.com/news/us-initial-jobless-claims-188k-vs-190k-estimate",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "US initial jobless claims 188K vs 190K estimate"
+  },
+  {
+   "id": "S5",
+   "title": "Startup Fortune：US jobless claims lean on estimates",
+   "url": "https://startupfortune.com/us-jobless-claims-of-188000-lean-on-estimates-after-states-were-hacked",
+   "type": "聚合站",
+   "quote_kind": "标题",
+   "quote": "US jobless claims of 188,000 lean on estimates after states were hacked"
+  },
+  {
+   "id": "S6",
+   "title": "Investing.com：U.S. 10-year yield year-end",
+   "url": "https://www.investing.com/news/forex-news/us-10year-yield-heads-for-1st-yearend-above-5-since-2001-on-fed-pivots-5108771",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "U.S. 10-year yield heads for 1st year-end above 5% since 2001 on Fed pivots"
+  },
+  {
+   "id": "S7",
+   "title": "美联社（ABC News 转载）：New US chip export curbs",
+   "url": "https://abcnews.com/International/wireStory/new-us-chip-export-curbs-impact-china-world-139205989",
+   "type": "媒体",
+   "quote_kind": "搜索摘要",
+   "quote": "The new measures are set to become law on Jan. 1 after they were overwhelmingly passed by both houses of Congress, though U.S. President Donald Trump did not sign the legislation"
+  },
+  {
+   "id": "S8",
+   "title": "Express Tribune：China vows to retaliate",
+   "url": "https://tribune.com.pk/story/2647403/china-vows-to-retaliate-against-us-chip-export-controls",
+   "type": "媒体",
+   "quote_kind": "标题",
+   "quote": "China vows to retaliate against US chip export controls"
+  },
+  {
+   "id": "S9",
+   "title": "Invezz：Why Strategy, Coinbase and Robinhood stocks are soaring",
+   "url": "https://invezz.com/news/2026/12/31/why-strategy-coinbase-and-robinhood-stocks-are-soaring-today/",
+   "type": "媒体",
+   "quote_kind": "搜索摘要",
+   "quote": "Bitcoin rose above $51,000 in overnight trading"
+  },
+  {
+   "id": "S10",
+   "title": "CNBC：2027 trading kicks off next week",
+   "url": "https://www.cnbc.com/2026/12/31/stock-market-next-week-outlook-for-jan-4-8-2027.html",
+   "type": "媒体",
+   "quote_kind": "搜索摘要",
+   "quote": "Monday, Jan. 4 9:45 a.m. S & P Global PMI Manufacturing final (December)"
+  },
+  {
+   "id": "S11",
+   "title": "Admiral Markets：Week Ahead 4-8 January 2027",
+   "url": "https://admiralmarkets.com/analytics/traders-blog/week-ahead-4-january-2027",
+   "type": "聚合站",
+   "quote_kind": "搜索摘要",
+   "quote": "ISM itself names Tuesday 5 January 2027, because the January edition comes out on the second business day"
+  },
+  {
+   "id": "S12",
+   "title": "CNBC：2027 trading kicks off next week（非农预期）",
+   "url": "https://www.cnbc.com/2026/12/31/stock-market-next-week-outlook-for-jan-4-8-2027.html",
+   "type": "媒体",
+   "quote_kind": "搜索摘要",
+   "quote": "Economists polled by FactSet expect that December's nonfarm payrolls will show the U.S. economy added 80,000 jobs this month"
+  },
+  {
+   "id": "S13",
+   "title": "NBC News：Trump shocks markets with copper tariffs",
+   "url": "https://nbcnews.com/business/markets/trump-copper-tariffs-oil-iran-markets-rcna617217",
+   "type": "媒体",
+   "quote_kind": "搜索摘要",
+   "quote": "substantial inventories already held in the country could limit near-term import demand"
+  }
+ ]
+}
